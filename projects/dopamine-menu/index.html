@@ -31,7 +31,8 @@
       "image": "https://kwonjiwoong.github.io/side-project/projects/dopamine-menu/images/og-image.png",
       "featureList": [
         "5분·15분·30분 쉬는 시간 고르기",
-        "휴대폰 없이 하는 딴짓 90가지 추천",
+        "휴대폰 없이 하는 딴짓 100가지 추천",
+        "집 안에서 · 밖에 나가서 장소 고르기",
         "하루 3번까지 다른 메뉴로 바꾸기",
         "딴짓 타이머",
         "주간 도장판",
@@ -56,7 +57,7 @@
           "name": "어떤 딴짓이 나오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "몸 움직이기, 손으로 하기, 정리, 바깥, 쉬기 다섯 갈래에서 시간마다 30가지씩, 모두 90가지가 있어요. 예를 들면 ‘창문 열고 바깥 소리 3가지 찾기’ 같은 거예요."
+            "text": "몸 움직이기, 손으로 하기, 정리, 바깥, 쉬기 다섯 갈래에서 5분·15분·30분 합쳐 모두 100가지가 있어요. 예를 들면 ‘창문 열고 바깥 소리 3가지 찾기’ 같은 거예요."
           }
         },
         {
@@ -65,6 +66,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "[다른 거]를 누르면 하루에 3번까지 바꿀 수 있어요. 고르는 데 오래 걸리면 그것도 휴대폰을 오래 보는 일이 되니까 횟수를 정해 두었어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "집에서 할 수 있는 것만 고를 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[어디서 할까요?]에서 집 안에서, 밖에 나가서, 어디서든 중에 고르면 그 안에서만 뽑아 드려요. 고른 값은 다음에 와도 그대로예요."
           }
         },
         {
@@ -180,6 +189,15 @@
           <button type="button" class="time-tabs__tab" role="tab" id="tab30" data-time="30" aria-selected="false" aria-controls="orderPanel" tabindex="-1"><span class="time-tabs__num">30</span>분</button>
         </div>
 
+        <fieldset class="place" id="placeSet">
+          <legend class="place__legend">어디서 할까요?</legend>
+          <div class="place__opts">
+            <label class="place__opt"><input class="place__input" type="radio" name="place" value="all" checked><span class="place__text">어디서든</span></label>
+            <label class="place__opt"><input class="place__input" type="radio" name="place" value="home"><span class="place__text">집 안에서</span></label>
+            <label class="place__opt"><input class="place__input" type="radio" name="place" value="out"><span class="place__text">밖에 나가서</span></label>
+          </div>
+        </fieldset>
+
         <div class="order__panel" id="orderPanel" role="tabpanel" aria-labelledby="tab5" tabindex="0">
           <p class="order__lead" id="orderLead">메뉴를 불러오고 있어요.</p>
 
@@ -254,11 +272,15 @@
         </details>
         <details class="faq__item">
           <summary class="faq__q">어떤 딴짓이 나오나요?</summary>
-          <p class="faq__a">몸 움직이기, 손으로 하기, 정리, 바깥, 쉬기 다섯 갈래에서 시간마다 30가지씩, 모두 90가지가 있어요. 예를 들면 ‘창문 열고 바깥 소리 3가지 찾기’ 같은 거예요.</p>
+          <p class="faq__a">몸 움직이기, 손으로 하기, 정리, 바깥, 쉬기 다섯 갈래에서 5분·15분·30분 합쳐 모두 100가지가 있어요. 예를 들면 ‘창문 열고 바깥 소리 3가지 찾기’ 같은 거예요.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q">마음에 안 들면 바꿀 수 있나요?</summary>
           <p class="faq__a">[다른 거]를 누르면 하루에 3번까지 바꿀 수 있어요. 고르는 데 오래 걸리면 그것도 휴대폰을 오래 보는 일이 되니까 횟수를 정해 두었어요.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">집에서 할 수 있는 것만 고를 수 있나요?</summary>
+          <p class="faq__a">[어디서 할까요?]에서 집 안에서, 밖에 나가서, 어디서든 중에 고르면 그 안에서만 뽑아 드려요. 고른 값은 다음에 와도 그대로예요.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q">도장판은 뭔가요?</summary>
