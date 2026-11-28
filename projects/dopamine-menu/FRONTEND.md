@@ -22,7 +22,8 @@ dopamine-menu/
 │  ├─ main.js            화면 동작 전부
 │  └─ ads.js             광고 자리 (ID가 비어 있으면 아무것도 안 함)
 ├─ data/activities.json  활동 목록
-├─ images/              favicon.svg, og-image.png(1200×630 공유 미리보기)
+├─ images/              favicon.svg, icon-180·192·512.png(홈 화면 아이콘), og-image.png(1200×630 공유 미리보기)
+├─ manifest.webmanifest  홈 화면에 추가할 때 쓰는 이름·아이콘
 ├─ sitemap.xml           검색 엔진용 페이지 목록 (Search Console에 제출)
 ├─ llms.txt              AI 검색용 서비스 요약
 ├─ DESIGN.md · FRONTEND.md
@@ -81,7 +82,7 @@ dopamine-menu/
 | `desc` | 한 문장 설명 |
 | `category` | `categories`의 키. 없으면 "딴짓"으로 표시 |
 
-- 활동 추가: 맨 아래에 같은 형식으로 한 줄 추가. 시간대별 15~20개 유지
+- 활동 추가: 맨 아래에 같은 형식으로 한 줄 추가. 시간대별 30개 안팎 유지
 - 활동 빼기: 그 줄만 지우면 된다. 그 활동을 오늘 뽑아 둔 사람은 [뽑기 전]으로 돌아간다
 - 작성 기준: 준비물 없이, 혼자, 안전하게, 한 문장으로 (기획서 기준)
 - 형식이 틀린 항목은 조용히 빠진다. 남는 항목이 하나도 없으면 [불러오기 실패]가 된다
@@ -261,5 +262,5 @@ python3 -m http.server 8000
 
 - `index.html` `<head>`: `canonical`, `robots`, 설명, 공유 미리보기(OG), JSON-LD 2개(`WebApplication`, `FAQPage`)
 - 도장판 아래 **자주 묻는 질문**(`<details>`)과 JSON-LD `FAQPage`는 문구가 똑같아야 한다
-- 활동 수(지금 51가지)·하루 바꾸기 횟수(3번)·광고 상태가 바뀌면 FAQ · JSON-LD · `llms.txt`를 같이 고친다
+- 활동 수(지금 90가지)·하루 바꾸기 횟수(3번)·광고 상태가 바뀌면 FAQ · JSON-LD · `llms.txt`를 같이 고친다
 - 자체 도메인으로 옮길 때(BACKEND.md 3장) `canonical` · `og:url` · `og:image` · JSON-LD 주소 · `sitemap.xml` · `llms.txt`를 한꺼번에 고친다
