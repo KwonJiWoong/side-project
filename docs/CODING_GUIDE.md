@@ -41,7 +41,7 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 | 쉬운 폰 배우기 `easy-phone` | 시니어 | 포트폴리오 | 있음 |
 | 아 맞다 약! `pill-check` | 시니어 | 실서비스 | 있음 |
 | 핏루틴 `workout-planner` | 일반 + 시니어 (첫 화면에서 고름) | 포트폴리오 | 있음 |
-| 딴짓 메뉴 `dopamine-menu` | 일반 | 실서비스 | 없음 |
+| 도파민 메뉴판 `dopamine-menu` | 일반 | 실서비스 | 없음 |
 | 자라는 시간 `phone-timer` | 일반 | 실서비스 | 없음 |
 
 - 대상이 애매하면 **시니어**로 정한다.
@@ -63,7 +63,7 @@ side-project/                    GitHub Pages로 공개 (main 브랜치)
 │  ├─ easy-phone/                쉬운 폰 배우기 (+ guides/)
 │  ├─ pill-check/                아 맞다 약! (실서비스, + privacy·terms·sw.js)
 │  ├─ workout-planner/           핏루틴 (페이지 여러 개)
-│  ├─ dopamine-menu/             딴짓 메뉴 (실서비스, + privacy.html, data/)
+│  ├─ dopamine-menu/             도파민 메뉴판 (실서비스, + privacy.html, data/)
 │  └─ phone-timer/               자라는 시간 (실서비스, JS 역할별 파일)
 ├─ services/                     서버 쪽 코드 (pill-push: 웹 푸시 알림, AWS)
 ├─ docs/                         작업 규칙 문서와 가이드 뷰어
