@@ -47,6 +47,14 @@
     { "id": "t5-34", "time": 5, "title": "우편함 확인하고 오기", "desc": "1층 우편함까지 걸어가 우편물을 확인하고 와요.", "category": "outside", "place": "out" },
     { "id": "t5-35", "time": 5, "title": "집 앞 벤치에 잠깐 앉기", "desc": "집 근처 벤치에 잠깐 앉아 지나가는 풍경을 봐요.", "category": "outside", "place": "out" },
     { "id": "t5-36", "time": 5, "title": "분리수거 내놓고 오기", "desc": "모아 둔 분리수거를 들고 나가 버리고 와요.", "category": "tidy", "place": "out" },
+    { "id": "t5-37", "time": 5, "title": "집 앞 골목 끝까지 갔다 오기", "desc": "집 앞 골목 끝까지 걸어갔다가 돌아와요.", "category": "outside", "place": "out" },
+    { "id": "t5-38", "time": 5, "title": "밖에서 새소리 찾기", "desc": "밖에 나가 새소리나 바람 소리에 귀를 기울여 봐요.", "category": "rest", "place": "out" },
+    { "id": "t5-39", "time": 5, "title": "건물 한 바퀴 돌기", "desc": "사는 건물이나 단지 둘레를 한 바퀴 걸어요.", "category": "move", "place": "out" },
+    { "id": "t5-40", "time": 5, "title": "밖에서 기지개 켜기", "desc": "밖에 나가 팔을 하늘로 쭉 뻗고 크게 기지개를 켜요.", "category": "move", "place": "out" },
+    { "id": "t5-41", "time": 5, "title": "길가에 핀 꽃 하나 찾기", "desc": "동네 길가에서 꽃 한 송이를 찾아 색과 모양을 살펴봐요.", "category": "outside", "place": "out" },
+    { "id": "t5-42", "time": 5, "title": "편의점에서 물 한 병 사 오기", "desc": "가까운 편의점까지 걸어가 물 한 병을 사 와요.", "category": "outside", "place": "out" },
+    { "id": "t5-43", "time": 5, "title": "내 그림자 길이 보기", "desc": "밖에 나가 지금 내 그림자가 얼마나 긴지 봐요.", "category": "rest", "place": "out" },
+    { "id": "t5-44", "time": 5, "title": "집 앞 쓰레기 하나 줍기", "desc": "집 앞에 떨어진 쓰레기 하나를 주워 버려요.", "category": "tidy", "place": "out" },
 
     { "id": "t15-01", "time": 15, "title": "집 안 한 바퀴 천천히 걷기", "desc": "집 안을 천천히 걸으며 방마다 한 번씩 둘러봐요.", "category": "move", "place": "home" },
     { "id": "t15-02", "time": 15, "title": "쌓인 설거지 끝내기", "desc": "싱크대에 있는 그릇을 깨끗이 씻어 물기를 빼 두어요.", "category": "tidy", "place": "home" },
@@ -82,6 +90,14 @@
     { "id": "t15-32", "time": 15, "title": "동네 화단 꽃 구경하기", "desc": "동네 화단이나 가로수 아래 핀 꽃을 찾아 구경해요.", "category": "outside", "place": "out" },
     { "id": "t15-33", "time": 15, "title": "미뤄 둔 짧은 볼일 다녀오기", "desc": "걸어서 다녀올 수 있는 짧은 볼일 하나를 끝내고 와요.", "category": "outside", "place": "out" },
     { "id": "t15-34", "time": 15, "title": "밖에서 구름 모양 찾기", "desc": "밖에 나가 구름을 보며 닮은 모양을 찾아봐요.", "category": "outside", "place": "out" },
+    { "id": "t15-35", "time": 15, "title": "근처 공원 한 바퀴 걷기", "desc": "가까운 공원이나 놀이터를 한 바퀴 걷고 와요.", "category": "outside", "place": "out" },
+    { "id": "t15-36", "time": 15, "title": "버스 한 정거장 걸어가 보기", "desc": "집 근처 버스 정류장 한 정거장 거리를 걸어갔다 와요.", "category": "move", "place": "out" },
+    { "id": "t15-37", "time": 15, "title": "처음 보는 간판 3개 찾기", "desc": "동네를 걸으며 처음 보는 가게 간판을 세 개 찾아봐요.", "category": "outside", "place": "out" },
+    { "id": "t15-38", "time": 15, "title": "빵집·과일가게 구경하기", "desc": "동네 빵집이나 과일가게를 천천히 구경하고 와요.", "category": "outside", "place": "out" },
+    { "id": "t15-39", "time": 15, "title": "벤치에 앉아 풍경 구경하기", "desc": "밖에 있는 벤치에 앉아 지나가는 사람과 풍경을 구경해요.", "category": "rest", "place": "out" },
+    { "id": "t15-40", "time": 15, "title": "가까운 산책로 걷기", "desc": "집 근처 하천이나 산책로를 따라 걷다 와요.", "category": "outside", "place": "out" },
+    { "id": "t15-41", "time": 15, "title": "철봉에 10초 매달리기", "desc": "놀이터 철봉에 두 손으로 매달려 10초씩 몇 번 버텨요.", "category": "move", "place": "out" },
+    { "id": "t15-42", "time": 15, "title": "계단으로 우리 층까지 올라오기", "desc": "1층에서 우리 집까지 난간을 잡고 계단으로 천천히 올라와요.", "category": "move", "place": "out" },
 
     { "id": "t30-01", "time": 30, "title": "동네 산책하기", "desc": "휴대폰은 주머니에 넣고, 동네를 30분 동안 천천히 걸어요.", "category": "outside", "place": "out" },
     { "id": "t30-02", "time": 30, "title": "욕실 세면대와 거울 닦기", "desc": "세면대, 수도꼭지, 거울을 차례로 깨끗하게 닦아요.", "category": "tidy", "place": "home" },
@@ -112,6 +128,14 @@
     { "id": "t30-27", "time": 30, "title": "누워서 다리 운동하기", "desc": "바닥에 누워 다리 들어 올리기와 엉덩이 들기를 번갈아 해요.", "category": "move", "place": "home" },
     { "id": "t30-28", "time": 30, "title": "자주 신는 신발 닦기", "desc": "자주 신는 신발을 꺼내 젖은 걸레로 깨끗이 닦아요.", "category": "hand", "place": "home" },
     { "id": "t30-29", "time": 30, "title": "앨범 한 장 끝까지 듣기", "desc": "휴대폰 화면은 끈 채, 좋아하는 앨범 한 장을 처음부터 끝까지 들어요.", "category": "rest", "place": "home" },
-    { "id": "t30-30", "time": 30, "title": "걸어서 장 보고 오기", "desc": "가까운 마트나 시장까지 걸어가서 필요한 것을 사 와요.", "category": "outside", "place": "out" }
+    { "id": "t30-30", "time": 30, "title": "걸어서 장 보고 오기", "desc": "가까운 마트나 시장까지 걸어가서 필요한 것을 사 와요.", "category": "outside", "place": "out" },
+    { "id": "t30-31", "time": 30, "title": "동네 둘레길 걷기", "desc": "가까운 둘레길이나 산책로를 정해 30분 동안 걸어요.", "category": "outside", "place": "out" },
+    { "id": "t30-32", "time": 30, "title": "공원 운동기구 써 보기", "desc": "공원에 있는 운동기구를 하나씩 천천히 써 봐요.", "category": "move", "place": "out" },
+    { "id": "t30-33", "time": 30, "title": "옆 동네까지 걸어가 보기", "desc": "버스 한 정거장 떨어진 옆 동네까지 걸어가 구경하고 와요.", "category": "outside", "place": "out" },
+    { "id": "t30-34", "time": 30, "title": "꽃집·화원 구경하기", "desc": "가까운 꽃집이나 화원에 들러 식물을 구경해요.", "category": "outside", "place": "out" },
+    { "id": "t30-35", "time": 30, "title": "운동장 트랙 걷기", "desc": "가까운 학교 운동장이나 트랙을 몇 바퀴 걸어요.", "category": "move", "place": "out" },
+    { "id": "t30-36", "time": 30, "title": "제철 과일 하나 사 오기", "desc": "시장이나 과일가게에서 제철 과일 하나를 골라 사 와요.", "category": "outside", "place": "out" },
+    { "id": "t30-37", "time": 30, "title": "물가에 앉아 쉬기", "desc": "가까운 하천이나 강가에 앉아 물 흐르는 것을 봐요.", "category": "rest", "place": "out" },
+    { "id": "t30-38", "time": 30, "title": "지도 없이 동네 걷기", "desc": "익숙한 동네 안에서 지도 앱 없이 발길 닿는 대로 걷다 와요.", "category": "outside", "place": "out" }
   ]
 }
