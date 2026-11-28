@@ -36,7 +36,10 @@ function seoPlugin() {
           acceptedAnswer: { '@type': 'Answer', text: item.a }
         }))
       };
-      const ld = `<script type="application/ld+json">\n${JSON.stringify([app, faq], null, 2)}\n  </script>`;
+      /* 검색 결과에 주소 대신 사이트 이름이 보이도록 */
+      const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['소소한 이벤트', 'tinyevent'] };
+      if (url) site.url = url;
+      const ld = `<script type="application/ld+json">\n${JSON.stringify([site, app, faq], null, 2)}\n  </script>`;
       let out = html.replace('<!-- JSON-LD -->', ld);
       /* 주소가 비어 있으면 __SITE_URL__ 이 들어간 줄을 지움 */
       out = url
