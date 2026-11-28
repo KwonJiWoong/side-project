@@ -77,7 +77,7 @@
 
 | 경우 | 바꾸는 곳 | 예 |
 |---|---|---|
-| 기기 다크 모드를 따름 | `@media (prefers-color-scheme: dark) { :root { … } }` | 딴짓 메뉴 |
+| 기기 다크 모드를 따름 | `@media (prefers-color-scheme: dark) { :root { … } }` | 도파민 메뉴판 |
 | 화면 하나만 어둡게 | 그 화면 표시 속성에 토큰을 덮어씀 `body[data-screen="run"] { … }` | 자라는 시간 진행 화면 |
 | 사용자가 고름 | `html[data-theme="dark|light"] { … }` | 핏루틴 |
 
