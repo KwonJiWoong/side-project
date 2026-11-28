@@ -1,6 +1,6 @@
 /* 사이트 설정 — 도메인이 정해지면 여기만 고친다 (README: FRONTEND.md 6장) */
 export const SITE = {
-  name: '소소한 일상의 이벤트',
+  name: '소소 우체국',
   /* 예: 'https://example.com/' (끝에 / 포함). 비어 있으면 canonical·og:url·QR을 만들지 않음 */
   url: 'https://tinyevent.kr/'
 };

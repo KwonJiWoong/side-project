@@ -37,7 +37,7 @@ function seoPlugin() {
         }))
       };
       /* 검색 결과에 주소 대신 사이트 이름이 보이도록 */
-      const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['소소한 이벤트', 'tinyevent'] };
+      const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['소소우체국', '소소한 일상의 이벤트', 'tinyevent'] };
       if (url) site.url = url;
       const ld = `<script type="application/ld+json">\n${JSON.stringify([site, app, faq], null, 2)}\n  </script>`;
       let out = html.replace('<!-- JSON-LD -->', ld);

@@ -29,7 +29,7 @@ export default function InviteCard({ event, type, number, entering, titleRef }) 
             {event.level}
           </li>
         </ul>
-        <p className="invite__from">발신: 일상 우체국 · 수신: 오늘의 나</p>
+        <p className="invite__from">발신: 소소 우체국 · 수신: 오늘의 나</p>
       </div>
     </article>
   );

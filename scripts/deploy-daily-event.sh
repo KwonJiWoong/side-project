@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 소소한 일상의 이벤트 사이트를 빌드해서 S3에 올리고 CloudFront 캐시를 비움
+# 소소 우체국 사이트를 빌드해서 S3에 올리고 CloudFront 캐시를 비움
 # - Vite가 css · js 파일 이름에 해시를 붙이므로 assets/는 1년, 그림은 하루, 나머지는 매번 새로 받게
 #
 # 쓰는 법:

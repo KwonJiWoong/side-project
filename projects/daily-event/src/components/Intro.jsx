@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import ThemeSwitch from './ThemeSwitch.jsx';
 
-/* 첫 방문 소개: 일상 우체국에서 온 편지 (여러 장)
+/* 첫 방문 소개: 소소 우체국에서 온 편지 (여러 장)
    - 한 장씩 큰 글씨로 한 글자씩 써지고, 다 써지면 [다음 장]
    - 써지는 중에 버튼을 누르면 그 장의 글이 바로 다 보임
    - 낭독기는 장마다 숨긴 전체 글을 읽음 (타자 효과 부분은 aria-hidden)
@@ -87,12 +87,12 @@ export default function Intro({ headingRef, onStart, theme, onTheme }) {
 
   return (
     <main className="intro" id="main" tabIndex={-1}>
-      <h1 className="sr-only" ref={headingRef} tabIndex={-1}>일상 우체국에서 온 편지</h1>
+      <h1 className="sr-only" ref={headingRef} tabIndex={-1}>소소 우체국에서 온 편지</h1>
 
       <div className="intro__top">
         <p className="intro__brand">
           <Icon name="i-mail" />
-          소소한 일상의 이벤트
+          소소 우체국
         </p>
         {onTheme && <ThemeSwitch theme={theme} onTheme={onTheme} className="intro__theme" />}
       </div>
@@ -118,7 +118,7 @@ export default function Intro({ headingRef, onStart, theme, onTheme }) {
           </p>
         </div>
 
-        {last && <p className={`letter__from${done ? ' letter__from--show' : ''}`}>From. 일상 우체국</p>}
+        {last && <p className={`letter__from${done ? ' letter__from--show' : ''}`}>From. 소소 우체국</p>}
         {theme === 'pastel' ? (
           <>
             <span className="letter__tape letter__tape--left" aria-hidden="true" />

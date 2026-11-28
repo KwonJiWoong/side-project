@@ -84,7 +84,7 @@ export default function TodayPanel({
               도착한 초대장 1통
             </h3>
             <Envelope opening={opening} />
-            <p className="mailbox__from">발신: 일상 우체국 · 수신: 오늘의 나</p>
+            <p className="mailbox__from">발신: 소소 우체국 · 수신: 오늘의 나</p>
           </section>
           <div className="today__actions">
             <button

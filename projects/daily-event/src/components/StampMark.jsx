@@ -6,7 +6,7 @@ export default function StampMark({ done, dateText, fresh }) {
   return (
     <div className={`stamp${fresh ? ' stamp--fresh' : ''}`}>
       <div className="stamp__ring">
-        <span className="stamp__office">일상 우체국</span>
+        <span className="stamp__office">소소 우체국</span>
         <span className="stamp__date">{dateText}</span>
         <span className="stamp__word">완료</span>
       </div>

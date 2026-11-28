@@ -17,7 +17,7 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
-        <p className="footer__copy">© 2026 소소한 일상의 이벤트</p>
+        <p className="footer__copy">© 2026 소소 우체국</p>
       </div>
     </footer>
   );

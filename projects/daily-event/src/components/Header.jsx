@@ -8,7 +8,7 @@ export default function Header({ type, picking, onChangeType }) {
       <div className="container header__inner">
         <h1 className="header__title" id="siteTitle" tabIndex={-1}>
           <Icon name="i-mail" className="header__logo" />
-          소소한 일상의 이벤트
+          소소 우체국
         </h1>
         {type && !picking && (
           <button type="button" className="header__type" onClick={onChangeType}>
