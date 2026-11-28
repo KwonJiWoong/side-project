@@ -265,5 +265,5 @@ python3 -m http.server 8000
 
 - `index.html` `<head>`: `canonical`, `robots`, 설명, 공유 미리보기(OG), JSON-LD 2개(`WebApplication`, `FAQPage`)
 - 도장판 아래 **자주 묻는 질문**(`<details>`)과 JSON-LD `FAQPage`는 문구가 똑같아야 한다
-- 활동 수(지금 100가지: 집 안 79 · 밖 21)·하루 바꾸기 횟수(3번)·광고 상태가 바뀌면 FAQ · JSON-LD · `llms.txt`를 같이 고친다
+- 활동 수(지금 124가지: 집 안 79 · 밖 45)·하루 바꾸기 횟수(3번)·광고 상태가 바뀌면 FAQ · JSON-LD · `llms.txt`를 같이 고친다
 - 자체 도메인으로 옮길 때(BACKEND.md 3장) `canonical` · `og:url` · `og:image` · JSON-LD 주소 · `sitemap.xml` · `llms.txt`를 한꺼번에 고친다
