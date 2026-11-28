@@ -3,6 +3,7 @@
 
   /* 기본 요소 */
   const TIMES = [5, 15, 30];
+  const PLACES = { all: '어디서든', home: '집 안에서', out: '밖에 나가서' };
   const CHANGE_LIMIT = 3;
   const RECENT_SIZE = 3;
   const DAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'];
@@ -11,7 +12,8 @@
     today: 'dopamine-today',
     recent: 'dopamine-recent',
     timer: 'dopamine-timer',
-    stamps: 'dopamine-stamps'
+    stamps: 'dopamine-stamps',
+    place: 'dopamine-place'
   };
 
   const $ = (id) => document.getElementById(id);
@@ -20,6 +22,7 @@
     order: $('order'), orderTitle: $('orderTitle'),
     tabs: Array.from(document.querySelectorAll('[role="tab"]')),
     tablist: document.querySelector('[role="tablist"]'),
+    placeSet: $('placeSet'),
     panel: $('orderPanel'), lead: $('orderLead'),
     loadError: $('loadError'), retry: $('retryBtn'),
     ticket: $('ticket'), ticketInner: $('ticketInner'), front: $('ticketFront'), back: $('ticketBack'),
@@ -103,6 +106,7 @@
     recent: { 5: [], 15: [], 30: [] },
     timer: null,                  // { id, title, desc, category, time, startAt, duration, isDone }
     stamps: null,                 // { weekStart, items: [] }
+    place: 'all',                 // all | home | out
     newStampDate: null
   };
   let ticker = null;
@@ -173,12 +177,15 @@
     renderOrder();
   }
 
-  const getPool = (time) => state.activities.filter((a) => a.time === time);
+  const getPlace = (a) => (a.place === 'out' ? 'out' : 'home');
+  const getPool = (time) => state.activities.filter((a) => a.time === time
+    && (state.place === 'all' || getPlace(a) === state.place));
   const getPick = (time) => state.byId[state.today.picks[time]] || null;
   const getCategoryLabel = (key) => state.categories[key] || '딴짓';
 
   function drawActivity(time) {
-    const pool = getPool(time);
+    let pool = getPool(time);
+    if (!pool.length) pool = state.activities.filter((a) => a.time === time);
     const current = state.today.picks[time];
     const recent = state.recent[time];
     let candidates = pool.filter((a) => !recent.includes(a.id) && a.id !== current);
@@ -218,7 +225,7 @@
   }
 
   function fillTicket(pick) {
-    el.ticketMeta.textContent = `${getCategoryLabel(pick.category)} · ${pick.time}분`;
+    el.ticketMeta.textContent = `${getCategoryLabel(pick.category)} · ${pick.time}분${getPlace(pick) === 'out' && pick.category !== 'outside' ? ' · 밖에서' : ''}`;
     el.ticketTitle.textContent = pick.title;
     el.ticketDesc.textContent = pick.desc || '';
   }
@@ -468,6 +475,15 @@
   }
 
   /* 이벤트 */
+  el.placeSet.addEventListener('change', (e) => {
+    if (!(e.target.value in PLACES)) return;
+    state.place = e.target.value;
+    store.set(KEY.place, state.place);
+    const pick = state.status === 'ready' ? getPick(state.time) : null;
+    const isMismatch = pick && state.place !== 'all' && getPlace(pick) !== state.place;
+    say(`${PLACES[state.place]} 할 수 있는 딴짓으로 뽑을게요.${isMismatch ? ' 지금 카드는 그대로라, 바꾸려면 다른 거를 눌러 주세요.' : ''}`);
+  });
+
   el.tablist.addEventListener('click', (e) => {
     const tab = e.target.closest('[role="tab"]');
     if (tab) selectTab(Number(tab.dataset.time), false);
@@ -511,6 +527,10 @@
 
   /* 시작 */
   el.storageNote.hidden = store.isOk;
+
+  const savedPlace = store.get(KEY.place);
+  state.place = savedPlace in PLACES ? savedPlace : 'all';
+  el.placeSet.querySelector(`[value="${state.place}"]`).checked = true;
 
   ensureToday();
   ensureWeek();

@@ -91,6 +91,38 @@ main:focus { outline: none; }
 }
 .time-tabs__tab[aria-selected="true"]::before { content: "✓"; margin-right: 0.25rem; }
 
+/* 장소 고르기 */
+.place { margin-top: 1rem; padding: 0; border: 0; }
+.place__legend { margin-bottom: 0.5rem; font-size: 0.9375rem; font-weight: 700; color: var(--color-text-sub); }
+.place__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.place__opt { position: relative; }
+.place__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.place__text {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-soft);
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.15s;
+}
+.place__input:hover + .place__text { background: color-mix(in srgb, var(--color-soft) 85%, var(--color-text)); }
+.place__input:checked + .place__text {
+  color: var(--color-bg);
+  background: var(--color-text);
+}
+.place__input:checked + .place__text::before { content: "✓"; margin-right: 0.25rem; }
+.place__input:focus-visible + .place__text { outline: 0.1875rem solid var(--color-focus); outline-offset: 0.2rem; }
+
 /* 메뉴판 패널 */
 .order__panel { margin-top: 1rem; }
 .order__panel:focus-visible { border-radius: var(--radius-lg); }

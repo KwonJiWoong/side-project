@@ -69,7 +69,7 @@ dopamine-menu/
 {
   "categories": { "move": "몸 움직이기", "hand": "손으로 하기", "tidy": "정리", "outside": "바깥", "rest": "쉬기" },
   "activities": [
-    { "id": "t5-01", "time": 5, "title": "창문 열고 바깥 소리 3가지 찾기", "desc": "…", "category": "rest" }
+    { "id": "t5-01", "time": 5, "title": "창문 열고 바깥 소리 3가지 찾기", "desc": "…", "category": "rest", "place": "home" }
   ]
 }
 ```
@@ -81,6 +81,7 @@ dopamine-menu/
 | `title` | 한 줄, 카드 제목. 필수 |
 | `desc` | 한 문장 설명 |
 | `category` | `categories`의 키. 없으면 "딴짓"으로 표시 |
+| `place` | `home`(집 안에서 할 수 있음) / `out`(밖에 나가야 함). 없으면 `home`. 창가·베란다는 `home` |
 
 - 활동 추가: 맨 아래에 같은 형식으로 한 줄 추가. 시간대별 30개 안팎 유지
 - 활동 빼기: 그 줄만 지우면 된다. 그 활동을 오늘 뽑아 둔 사람은 [뽑기 전]으로 돌아간다
@@ -97,6 +98,7 @@ dopamine-menu/
 | `dopamine-recent` | `{ 5: [id×3], 15: [...], 30: [...] }` 시간대별 최근 뽑은 3개 | 안 지움 (계속 덮어씀) |
 | `dopamine-timer` | `{ id, title, desc, category, time, startAt, duration, isDone }` | 도장 찍기·그만하기 때 삭제 |
 | `dopamine-stamps` | `{ weekStart, items: [{ date, id, title, time, category }] }` | 월요일(`weekStart`)이 바뀌면 |
+| `dopamine-place` | `all` / `home` / `out` 마지막에 고른 장소 | 안 지움 |
 
 - 모든 읽기·쓰기는 `store` 객체로만 한다. `try/catch`로 감싸져 있고, 저장소를 못 쓰는 환경(시크릿 모드 등)에서는 **메모리에만 보관**하고 `#storageNote` 안내를 띄운다
 - 읽은 값은 형식을 확인하고, 틀리면 기본값으로 시작한다 (`ensureToday`, `ensureWeek`, `loadRecent`, `loadTimer`)
@@ -112,6 +114,7 @@ dopamine-menu/
 | 첫 뽑기는 무료 | [오늘의 추천 뽑기]는 횟수를 안 씀 (`onDraw`) |
 | 바꾸기 하루 3번 | `CHANGE_LIMIT = 3`. [다른 거]를 누를 때마다 `changesLeft - 1`. 0이면 버튼을 숨기고 `#limitNote` 표시. **세 시간대가 함께 쓴다** |
 | 탭을 오가도 공짜 뽑기 없음 | 시간대마다 뽑은 메뉴를 그날 동안 `picks`에 유지 |
+| 장소 고르기 | `[어디서 할까요?]` 라디오(`#placeSet`). 뽑기·바꾸기 후보를 `place`로 거름. 이미 뽑은 카드는 그대로 두고 다음 뽑기부터 적용 (장소를 바꿔 공짜로 다시 뽑는 것을 막음) |
 | 최근 3개 제외 | `RECENT_SIZE = 3`. 후보가 없으면 지금 메뉴만 빼고, 그래도 없으면 전체에서 뽑음 (`drawActivity`) |
 | 도장 찍으면 새로 뽑기 | 도장을 찍은 시간대의 `picks`를 지움 → 같은 시간대에서 다시 무료로 뽑을 수 있음 |
 | 날짜·주가 바뀜 | 동작할 때와 화면으로 돌아올 때(`visibilitychange`) `ensureToday` · `ensureWeek`로 확인 |
@@ -262,5 +265,5 @@ python3 -m http.server 8000
 
 - `index.html` `<head>`: `canonical`, `robots`, 설명, 공유 미리보기(OG), JSON-LD 2개(`WebApplication`, `FAQPage`)
 - 도장판 아래 **자주 묻는 질문**(`<details>`)과 JSON-LD `FAQPage`는 문구가 똑같아야 한다
-- 활동 수(지금 90가지)·하루 바꾸기 횟수(3번)·광고 상태가 바뀌면 FAQ · JSON-LD · `llms.txt`를 같이 고친다
+- 활동 수(지금 100가지: 집 안 79 · 밖 21)·하루 바꾸기 횟수(3번)·광고 상태가 바뀌면 FAQ · JSON-LD · `llms.txt`를 같이 고친다
 - 자체 도메인으로 옮길 때(BACKEND.md 3장) `canonical` · `og:url` · `og:image` · JSON-LD 주소 · `sitemap.xml` · `llms.txt`를 한꺼번에 고친다
