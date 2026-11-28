@@ -5,7 +5,7 @@ import { mockClient } from 'aws-sdk-client-mock';
 import { DynamoDBDocumentClient, QueryCommand, BatchWriteCommand } from '@aws-sdk/lib-dynamodb';
 import webpush from 'web-push';
 
-process.env.VAPID_SUBJECT = 'mailto:kjobaba@naver.com';
+process.env.VAPID_SUBJECT = 'mailto:kjwworks92@naver.com';
 const keys = webpush.generateVAPIDKeys();
 process.env.VAPID_PUBLIC_KEY = keys.publicKey;
 process.env.VAPID_PRIVATE_KEY = keys.privateKey;
