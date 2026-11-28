@@ -21,6 +21,7 @@
   white-space: nowrap;
 }
 .header__logo { width: 1.5rem; height: 1.5rem; color: var(--color-primary); }
+.header__home { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--touch); color: inherit; text-decoration: none; }
 .header__type {
   display: inline-flex;
   flex-shrink: 0;

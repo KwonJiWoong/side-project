@@ -114,7 +114,9 @@ export default function App() {
     else delete root.dataset.type;
   }, [shownType]);
 
-  const showIntro = !data.type && !data.introSeen;
+  /* 주소 끝 ?intro: 소개 편지 다시 보기 (기록은 그대로) */
+  const [replayIntro, setReplayIntro] = useState(() => new URLSearchParams(window.location.search).has('intro'));
+  const showIntro = replayIntro || (!data.type && !data.introSeen);
 
   /* 화면이 바뀌면 그 화면 제목으로 포커스 */
   useEffect(() => {
@@ -129,8 +131,17 @@ export default function App() {
 
   /* 첫 방문: 소개 편지 → 유형 고르기 */
   const startFromIntro = () => {
+    if (replayIntro) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('intro');
+      window.history.replaceState(null, '', url);
+      setReplayIntro(false);
+    }
     setData((prev) => ({ ...prev, introSeen: true }));
-    go(() => setPicking(true));
+    go(() => {
+      if (!data.type) setPicking(true);
+      else setTab('today');
+    });
   };
 
   const record = data.days[today];
@@ -193,7 +204,7 @@ export default function App() {
   const todayEvent = record?.eventId ? events.find((ev) => ev.id === record.eventId) : null;
 
   /* 첫 방문: 화면 전체를 덮는 소개 편지 */
-  if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} />;
+  if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '오늘의 초대장 보러 가기' : '내 하루 고르기'} />;
 
   return (
     <>

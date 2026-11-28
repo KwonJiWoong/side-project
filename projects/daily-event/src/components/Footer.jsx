@@ -2,6 +2,7 @@
 const LINKS = [
   { href: './guide.html', label: '이용 방법' },
   { href: './events.html', label: '이벤트 모아보기' },
+  { href: './?intro', label: '소개 편지 다시 보기' },
   { href: './about.html', label: '만든 이유' },
   { href: './privacy.html', label: '개인정보 처리방침' }
 ];

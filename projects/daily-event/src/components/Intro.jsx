@@ -35,7 +35,7 @@ const HEAD_PAUSE_MS = 350;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lengthOf = (i) => PAGES[i].head.length + PAGES[i].body.length;
 
-export default function Intro({ headingRef, onStart, theme, onTheme }) {
+export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel = '내 하루 고르기' }) {
   const [page, setPage] = useState(0);
   const { head, body } = PAGES[page];
   const total = lengthOf(page);
@@ -165,7 +165,7 @@ export default function Intro({ headingRef, onStart, theme, onTheme }) {
           </button>
         )}
         <button type="button" className="btn intro__next" onClick={onNext}>
-          {!done ? '글 모두 보기' : last ? '내 하루 고르기' : '다음 장'}
+          {!done ? '글 모두 보기' : last ? finishLabel : '다음 장'}
           <Icon name="i-next" />
         </button>
       </div>
