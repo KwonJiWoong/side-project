@@ -5,6 +5,7 @@ import TypePicker from './components/TypePicker.jsx';
 import TodayPanel from './components/TodayPanel.jsx';
 import CalendarPanel from './components/CalendarPanel.jsx';
 import HandoffCard from './components/HandoffCard.jsx';
+import { needsHomeTip } from './components/HomeTip.jsx';
 import AdSlot from './components/AdSlot.jsx';
 import Faq from './components/Faq.jsx';
 import Footer from './components/Footer.jsx';
@@ -186,6 +187,7 @@ export default function App() {
   const changeMemo = (memo) => updateToday({ memo });
 
   const closeHandoff = () => setData((prev) => ({ ...prev, handoffClosed: true }));
+  const [iosTip] = useState(needsHomeTip);
 
   const number = Object.values(data.days).filter((r) => r.opened).length || 1;
   const todayEvent = record?.eventId ? events.find((ev) => ev.id === record.eventId) : null;
@@ -229,7 +231,7 @@ export default function App() {
                 setNotice('오늘 기록을 지웠어요. 봉투부터 다시 시작해요.');
               }}
               onResetAll={() => {
-                setData((prev) => ({ v: 1, type: null, days: {}, handoffClosed: false, introSeen: false, theme: prev.theme }));
+                setData((prev) => ({ v: 1, type: null, days: {}, handoffClosed: false, introSeen: false, homeTipClosed: false, theme: prev.theme }));
                 changeOffset(0);
                 setPicking(true);
                 setNotice('모든 기록을 지웠어요.');
@@ -268,6 +270,8 @@ export default function App() {
               onStamp={toggleStamp}
               onMemo={changeMemo}
               onCalendar={() => go(() => setTab('calendar'))}
+              showHomeTip={!data.homeTipClosed && iosTip}
+              onCloseHomeTip={() => setData((prev) => ({ ...prev, homeTipClosed: true }))}
             />
           ) : (
             <CalendarPanel

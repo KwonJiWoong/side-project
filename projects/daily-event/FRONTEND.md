@@ -83,6 +83,7 @@ daily-event/
   v: 1,
   type: 'worker',                // student | worker | free | null(첫 방문)
   handoffClosed: false,          // PC 안내 카드를 닫았는지
+  homeTipClosed: false,          // 아이폰 홈 화면 안내(첫 소인 뒤)를 닫았는지
   introSeen: true,               // 소개 편지를 끝까지 봤는지
   theme: 'airmail',              // airmail | pastel
   days: {

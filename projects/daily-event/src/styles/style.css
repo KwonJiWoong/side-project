@@ -744,3 +744,20 @@ html[data-theme="pastel"] .envelope__stamp-edge { stroke: #d9b3b6; }
 .footer__list { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--space-md); }
 .footer__link[aria-current="page"] { color: var(--color-primary); }
 .event-list__intro { margin-bottom: var(--space-sm); color: var(--color-text-sub); }
+
+/* 아이폰 홈 화면 안내 (첫 소인 뒤 한 번) */
+.home-tip {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: var(--space-sm) 3.25rem var(--space-sm) var(--space-md);
+  text-align: left;
+  background: var(--color-soft);
+  border-radius: var(--radius);
+}
+.home-tip > .ico { flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; color: var(--color-primary); }
+.home-tip__title { font-size: var(--fs-md); font-weight: 700; }
+.home-tip__text { margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+.home-tip__close { position: absolute; top: 0.25rem; right: 0.25rem; background: transparent; }

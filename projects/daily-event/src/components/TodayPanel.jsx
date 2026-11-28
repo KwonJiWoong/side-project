@@ -3,6 +3,7 @@ import Icon from './Icon.jsx';
 import Envelope from './Envelope.jsx';
 import InviteCard from './InviteCard.jsx';
 import StampMark from './StampMark.jsx';
+import HomeTip from './HomeTip.jsx';
 import { formatDot, formatLong } from '../lib/date.js';
 import { SLOT_NAMES } from '../lib/meta.js';
 
@@ -12,7 +13,8 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 /* 오늘의 초대장: 봉투 → 초대장 → 도전 중(소인 · 한 줄 기록) */
 export default function TodayPanel({
   headingRef, today, type, status, record, event, number,
-  onRetry, onOpen, onSwap, onAccept, onStamp, onMemo, onCalendar
+  onRetry, onOpen, onSwap, onAccept, onStamp, onMemo, onCalendar,
+  showHomeTip, onCloseHomeTip
 }) {
   const [opening, setOpening] = useState(false);
   const [entering, setEntering] = useState(false);
@@ -155,6 +157,7 @@ export default function TodayPanel({
               <Icon name={record.done ? 'i-undo' : 'i-stamp'} />
               {record.done ? '소인 취소하기' : '완료 소인 찍기'}
             </button>
+            {record.done && showHomeTip && <HomeTip onClose={onCloseHomeTip} />}
           </section>
 
           <form className="memo" onSubmit={(e) => e.preventDefault()}>
