@@ -25,7 +25,7 @@ function seoPlugin() {
       };
       if (url) {
         app.url = url;
-        app.image = url + 'images/og-image.png';
+        app.image = url + 'images/og-image.png?v=2';
       }
       const faq = {
         '@context': 'https://schema.org',
