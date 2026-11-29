@@ -215,12 +215,13 @@ html[data-theme="pastel"] body:has(.intro) { background: var(--color-bg); }
 .letter__head { padding-right: 2.5rem; font-family: var(--font-deco); font-size: clamp(1.625rem, 7vw, 2rem); font-weight: 700; line-height: 1.4; }
 .letter__text { font-size: clamp(1.25rem, 5.2vw, 1.375rem); font-weight: 500; line-height: 1.75; }
 .letter__rest { visibility: hidden; }
+.letter__body--wait { visibility: hidden; animation: none; }
 /* 깜빡이지 않는 고정 커서 */
 .letter__caret {
   display: inline-block;
   width: 0.125rem;
   height: 1.1em;
-  margin-inline: 0.0625rem;
+  margin-inline: 0.0625rem -0.1875rem; /* 커서가 글 폭을 차지하지 않게 (합계 0) */
   vertical-align: text-bottom;
   background: var(--color-primary);
 }

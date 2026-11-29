@@ -45,13 +45,24 @@ export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel
   const pageRef = useRef(null);
   const moved = useRef(false);
 
+  /* 글꼴이 다 온 뒤에 편지를 보여 줌: 글꼴이 바뀌며 줄이 밀리는 것 방지 (최대 1.5초 기다림) */
+  const [fontsReady, setFontsReady] = useState(() => !document.fonts);
+  useEffect(() => {
+    if (fontsReady) return undefined;
+    let alive = true;
+    const show = () => { if (alive) setFontsReady(true); };
+    const timer = setTimeout(show, 1500);
+    requestAnimationFrame(() => document.fonts.ready.then(show));
+    return () => { alive = false; clearTimeout(timer); };
+  }, [fontsReady]);
+
   /* 한 글자씩: 제목 줄이 끝나면 잠깐 쉼 */
   useEffect(() => {
-    if (done) return undefined;
+    if (done || !fontsReady) return undefined;
     const wait = count === head.length ? HEAD_PAUSE_MS : CHAR_MS;
     const timer = setTimeout(() => setCount((c) => c + 1), wait);
     return () => clearTimeout(timer);
-  }, [count, done, head.length]);
+  }, [count, done, head.length, fontsReady]);
 
   /* 장이 바뀌면 낭독기 포커스를 새 장 제목으로 */
   useEffect(() => {
@@ -105,7 +116,7 @@ export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel
         <p className="sr-only">{body}</p>
 
         {/* 화면용 타자 효과 (아직 안 쓴 글자도 자리를 잡아 둠) */}
-        <div className="letter__body" key={page} aria-hidden="true">
+        <div className={`letter__body${fontsReady ? '' : ' letter__body--wait'}`} key={page} aria-hidden="true">
           <p className="letter__head">
             <span>{head.slice(0, count)}</span>
             {caretInHead && <span className="letter__caret" />}
