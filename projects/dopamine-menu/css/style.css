@@ -310,6 +310,9 @@ main:focus { outline: none; }
 }
 .board__note .ico { width: 1rem; height: 1rem; margin-top: 0.15rem; }
 
+/* 도장판 공유 */
+.board__share { margin-top: 1rem; }
+
 /* 홈 화면에 추가 안내 */
 .install {
   margin-top: 1.25rem;
