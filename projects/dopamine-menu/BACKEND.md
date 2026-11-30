@@ -44,7 +44,13 @@
 | WAF | IP당 5분 1,000건 넘으면 차단 (월 약 6달러 고정비) |
 | Route 53 | 루트 · www 모두 CloudFront 별칭(A · AAAA) |
 
-실제 버킷 이름 · 배포 ID는 3장 배포 명령에 적는다.
+| 실제 값 | |
+|---|---|
+| S3 버킷 | `phonedownplz-site-507974150416` (ap-southeast-2 시드니 — 조직 정책상 서울 리전은 막혀 있음. CloudFront가 앞에서 캐시하므로 속도 차이는 거의 없음) |
+| CloudFront | `E1G1OR2HX7BGZP` (`d344quafq691wr.cloudfront.net`), 가격 등급 200 |
+| WAF | `phonedownplz-acl` (us-east-1) |
+| CloudFront 함수 | `phonedownplz-www-redirect` (www → 루트, `/폴더/` → `index.html`) |
+| Route 53 | 호스팅 영역 `Z03162933B1J1X5X36AG0` |
 
 ---
 
@@ -52,8 +58,18 @@
 
 본인 컴퓨터에서 스크립트로 올린다 (GitHub Actions 연결 안 함). 순서: 브랜치 → PR → `main` 병합 → 배포.
 
+처음 한 번, `~/.aws/config`에 멤버 계정으로 역할 전환하는 프로필을 만든다 (`default`는 관리 계정 키):
+
+```ini
+[profile phonedownplz]
+role_arn = arn:aws:iam::507974150416:role/OrganizationAccountAccessRole
+source_profile = default
+```
+
+올릴 때마다:
+
 ```bash
-BUCKET=버킷이름 DISTRIBUTION_ID=배포ID ./scripts/deploy-dopamine-menu.sh
+AWS_PROFILE=phonedownplz BUCKET=phonedownplz-site-507974150416 DISTRIBUTION_ID=E1G1OR2HX7BGZP ./scripts/deploy-dopamine-menu.sh
 ```
 
 **캐시 규칙** (스크립트가 정한다)
