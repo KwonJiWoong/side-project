@@ -262,6 +262,16 @@
         <p class="board__empty" id="boardEmpty">이번 주 첫 도장을 찍어 보세요</p>
         <h3 class="board__subtitle" id="boardListTitle" hidden>이번 주에 한 일 <span id="boardTotal"></span></h3>
         <ul class="board__list" id="boardList" aria-labelledby="boardListTitle"></ul>
+        <!-- 홈 화면에 추가 안내 (휴대폰에서 도장을 찍은 직후 한 번) -->
+        <aside class="install" id="install" aria-labelledby="installTitle" hidden>
+          <h3 class="install__title" id="installTitle">홈 화면에 추가해 둘까요?</h3>
+          <p class="install__text">숏폼 앱 옆에 두면, 열기 전에 여기를 먼저 누를 수 있어요.</p>
+          <p class="install__steps" id="installSteps" hidden></p>
+          <div class="install__actions">
+            <button type="button" class="btn btn--primary" id="installBtn">홈 화면에 추가</button>
+            <button type="button" class="btn" id="installLater">다음에</button>
+          </div>
+        </aside>
         <p class="board__note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg> 도장 기록은 이 기기 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라져요.</p>
       </section>
 

@@ -109,6 +109,7 @@ dopamine-menu/
 | `dopamine-stamps` | `{ weekStart, items: [{ date, id, title, time, category }] }` | 월요일(`weekStart`)이 바뀌면 |
 | `dopamine-place` | `all` / `home` / `out` 마지막에 고른 장소 | 안 지움 |
 | `dopamine-intro` | `seen` — 첫 방문 소개를 닫았음 | 안 지움 |
+| `dopamine-install` | `done`(추가함) 또는 [다음에]를 누른 시각(ms) — 홈 화면에 추가 안내 | 안 지움 |
 
 - 모든 읽기·쓰기는 `store` 객체로만 한다. `try/catch`로 감싸져 있고, 저장소를 못 쓰는 환경(시크릿 모드 등)에서는 **메모리에만 보관**하고 `#storageNote` 안내를 띄운다
 - 읽은 값은 형식을 확인하고, 틀리면 기본값으로 시작한다 (`ensureToday`, `ensureWeek`, `loadRecent`, `loadTimer`)
@@ -144,6 +145,7 @@ dopamine-menu/
 
 ## 6-1. 첫 방문 소개 (`#intro`)
 
+- 휴대폰(`pointer: coarse`)에서 도장을 찍은 직후, 아직 앱으로 열지 않았다면 도장판 아래에 `#install` 안내를 보여 준다. 안드로이드 Chrome은 `beforeinstallprompt`로 설치 창을 띄우고, 아이폰 Safari나 설치 창이 없는 브라우저는 방법을 글로 보여 준다. [다음에]는 7일 동안 다시 안 띄운다
 - 처음 들어오면 화면 전체를 덮는 `<dialog class="welcome">`이 5장짜리 소개를 보여 준다. 닫으면 `dopamine-intro = seen`을 저장해 다시 띄우지 않는다. 푸터 [처음 소개 다시 보기]로 다시 열 수 있다
 - 장마다 제목이 한 글자씩 써지고(`INTRO_CHAR_MS` 60ms, `requestAnimationFrame`), 다 써지면 설명이 나타난다(`data-ready`). 써지는 중에 [다음]을 누르면 바로 다 보인다. 움직임 줄이기 설정이면 처음부터 다 보인다
 - 낭독기는 제목 전체(`sr-only`)를 읽고, 장이 바뀌면 `#introStatus`(aria-live)가 "2/5. 제목 설명"을 읽는다. 타자 효과 글자는 `aria-hidden`
