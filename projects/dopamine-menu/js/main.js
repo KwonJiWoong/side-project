@@ -42,6 +42,7 @@
     stamp: $('stampBtn'), quit: $('quitBtn'),
     boardTitle: $('boardTitle'), boardRange: $('boardRange'), boardDays: $('boardDays'),
     boardEmpty: $('boardEmpty'), boardListTitle: $('boardListTitle'), boardTotal: $('boardTotal'), boardList: $('boardList'),
+    share: $('shareBtn'),
     install: $('install'), installSteps: $('installSteps'), installBtn: $('installBtn'), installLater: $('installLater'),
     notice: $('notice')
   };
@@ -388,6 +389,7 @@
     el.boardListTitle.hidden = !hasItems;
     el.boardList.hidden = !hasItems;
     el.boardTotal.textContent = hasItems ? `(${items.length}개)` : '';
+    el.share.hidden = !hasItems;
 
     const list = document.createDocumentFragment();
     items.slice().reverse().forEach((it) => {
@@ -479,6 +481,164 @@
     el.boardTitle.focus();
     const hasInstall = offerInstall();
     say(`오늘 칸에 도장을 찍었어요. 이번 주 도장은 모두 ${state.stamps.items.length}개예요.${hasInstall ? ' 도장판 아래에 홈 화면에 추가하는 안내가 있어요.' : ''}`);
+  }
+
+  /* 도장판 공유 이미지 (서버 없이 canvas로 그려서 공유 · 저장) */
+  const SHARE = { w: 1080, h: 1350, bg: '#ffffff', soft: '#f4f3f0', text: '#18181b', sub: '#45434a', primary: '#a51d14', line: '#c9c6c0' };
+  const FONT = "'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function fitText(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    let t = text;
+    while (t.length > 1 && ctx.measureText(`${t}…`).width > maxWidth) t = t.slice(0, -1);
+    return `${t}…`;
+  }
+
+  // 로고와 같은 도장 (64칸 기준 좌표를 크기에 맞춰 그림)
+  function drawStamp(ctx, cx, cy, size, color) {
+    const s = size / 64;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-12 * Math.PI / 180);
+    ctx.translate(-32 * s, -32 * s);
+    ctx.strokeStyle = color;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3.5 * s;
+    ctx.beginPath(); ctx.arc(32 * s, 32 * s, 28 * s, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1.6 * s;
+    ctx.beginPath(); ctx.arc(32 * s, 32 * s, 22.5 * s, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 5 * s;
+    ctx.beginPath(); ctx.moveTo(20 * s, 33 * s); ctx.lineTo(28 * s, 41 * s); ctx.lineTo(44 * s, 24 * s); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShareImage() {
+    const monday = getMonday(new Date());
+    const items = state.stamps.items;
+    const canvas = document.createElement('canvas');
+    canvas.width = SHARE.w;
+    canvas.height = SHARE.h;
+    const ctx = canvas.getContext('2d');
+    const left = 120;
+    const right = SHARE.w - 120;
+
+    ctx.fillStyle = SHARE.bg;
+    ctx.fillRect(0, 0, SHARE.w, SHARE.h);
+    ctx.fillStyle = SHARE.soft;
+    roundRect(ctx, 60, 60, SHARE.w - 120, SHARE.h - 120, 48);
+    ctx.fill();
+
+    ctx.textBaseline = 'alphabetic';
+    drawStamp(ctx, left + 24, 172, 52, SHARE.primary);
+    ctx.fillStyle = SHARE.text;
+    ctx.font = `800 40px ${FONT}`;
+    ctx.fillText('도파민 메뉴판', left + 66, 186);
+
+    ctx.font = `800 92px ${FONT}`;
+    ctx.fillText(`이번 주 도장 ${items.length}개`, left, 340);
+    ctx.fillStyle = SHARE.sub;
+    ctx.font = `700 38px ${FONT}`;
+    ctx.fillText(`${formatMonthDay(monday)}(월) ~ ${formatMonthDay(addDays(monday, 6))}(일)`, left, 402);
+
+    // 요일 7칸
+    const cellW = (right - left) / 7;
+    DAY_NAMES.forEach((name, i) => {
+      const cx = left + cellW * i + cellW / 2;
+      const key = toDateKey(addDays(monday, i));
+      const count = items.filter((it) => it.date === key).length;
+      ctx.fillStyle = SHARE.bg;
+      roundRect(ctx, cx - cellW / 2 + 6, 460, cellW - 12, 210, 28);
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = SHARE.text;
+      ctx.font = `800 36px ${FONT}`;
+      ctx.fillText(name, cx, 522);
+      if (count > 0) {
+        drawStamp(ctx, cx, 584, 76, SHARE.primary);
+        ctx.fillStyle = SHARE.primary;
+        ctx.font = `800 26px ${FONT}`;
+        ctx.fillText(`${count}개`, cx, 652);
+      } else {
+        ctx.strokeStyle = SHARE.line;
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath(); ctx.arc(cx, 590, 32, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.textAlign = 'left';
+    });
+
+    // 한 일 (최근 5개)
+    ctx.fillStyle = SHARE.text;
+    ctx.font = `800 44px ${FONT}`;
+    ctx.fillText('이번 주에 한 딴짓', left, 780);
+    const shown = items.slice().reverse().slice(0, 5);
+    shown.forEach((it, i) => {
+      const y = 860 + i * 66;
+      const dayIndex = (new Date(`${it.date}T00:00:00`).getDay() + 6) % 7;
+      const when = `${DAY_NAMES[dayIndex]} · ${it.time}분`;
+      ctx.fillStyle = SHARE.primary;
+      ctx.font = `800 34px ${FONT}`;
+      ctx.fillText(when, left, y);
+      ctx.fillStyle = SHARE.text;
+      ctx.font = `700 36px ${FONT}`;
+      ctx.fillText(fitText(ctx, it.title, right - left - 190), left + 190, y);
+    });
+    if (items.length > shown.length) {
+      ctx.fillStyle = SHARE.sub;
+      ctx.font = `700 32px ${FONT}`;
+      ctx.fillText(`외 ${items.length - shown.length}개`, left, 860 + shown.length * 66);
+    }
+
+    ctx.fillStyle = SHARE.sub;
+    ctx.font = `700 34px ${FONT}`;
+    ctx.fillText('숏폼 대신 딴짓 한 판 · phonedownplz.com', left, SHARE.h - 130);
+    return canvas;
+  }
+
+  async function onShare() {
+    el.share.disabled = true;
+    try {
+      if (document.fonts) await document.fonts.ready;
+      const canvas = drawShareImage();
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('blob');
+      const file = new File([blob], `dopamine-menu-${toDateKey(getMonday(new Date()))}.png`, { type: 'image/png' });
+      const text = `이번 주 숏폼 대신 딴짓 도장 ${state.stamps.items.length}개 찍었어요. https://phonedownplz.com/`;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: '이번 주 도장판 | 도파민 메뉴판', text });
+          say('도장판 이미지를 공유했어요.');
+        } catch (e) {
+          if (e.name !== 'AbortError') throw e;
+        }
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      say('도장판 이미지를 저장했어요. 사진이나 다운로드 폴더에서 볼 수 있어요.');
+    } catch (e) {
+      say('이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+    } finally {
+      el.share.disabled = false;
+    }
   }
 
   /* 홈 화면에 추가 안내 */
@@ -679,6 +839,7 @@
   el.ticketInner.addEventListener('animationend', () => el.ticketInner.classList.remove('ticket__inner--spin'));
 
   el.stamp.addEventListener('click', onStamp);
+  el.share.addEventListener('click', onShare);
   el.installBtn.addEventListener('click', onInstall);
   el.installLater.addEventListener('click', () => {
     closeInstall(String(Date.now()));

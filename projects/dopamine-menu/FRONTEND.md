@@ -145,6 +145,7 @@ dopamine-menu/
 
 ## 6-1. 첫 방문 소개 (`#intro`)
 
+- 도장이 1개 이상이면 [도장판 이미지로 공유]가 보인다. `drawShareImage()`가 canvas로 1080×1350 PNG를 그리고(밝은 색 고정, 최근 5개), `navigator.share`로 파일 공유가 되면 공유 창을, 안 되면 내려받기를 한다. 서버로 보내는 것은 없다
 - 휴대폰(`pointer: coarse`)에서 도장을 찍은 직후, 아직 앱으로 열지 않았다면 도장판 아래에 `#install` 안내를 보여 준다. 안드로이드 Chrome은 `beforeinstallprompt`로 설치 창을 띄우고, 아이폰 Safari나 설치 창이 없는 브라우저는 방법을 글로 보여 준다. [다음에]는 7일 동안 다시 안 띄운다
 - 처음 들어오면 화면 전체를 덮는 `<dialog class="welcome">`이 5장짜리 소개를 보여 준다. 닫으면 `dopamine-intro = seen`을 저장해 다시 띄우지 않는다. 푸터 [처음 소개 다시 보기]로 다시 열 수 있다
 - 장마다 제목이 한 글자씩 써지고(`INTRO_CHAR_MS` 60ms, `requestAnimationFrame`), 다 써지면 설명이 나타난다(`data-ready`). 써지는 중에 [다음]을 누르면 바로 다 보인다. 움직임 줄이기 설정이면 처음부터 다 보인다
