@@ -354,7 +354,7 @@ html[data-timer="on"] .ad { display: none; }
   padding-block: 1.25rem 1.75rem;
   border-top: 0.0625rem solid var(--color-divider);
 }
-.footer__inner { display: grid; justify-items: center; gap: 0.25rem; text-align: center; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1rem; text-align: center; }
 .footer__link {
   display: inline-flex;
   align-items: center;
@@ -365,7 +365,44 @@ html[data-timer="on"] .ad { display: none; }
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.footer__copy { font-size: 0.875rem; color: var(--color-text-sub); }
+.footer__copy { flex-basis: 100%; margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-text-sub); }
+
+/* 읽을거리 · 소개 (글 페이지) */
+.article { padding-block: 2rem 2.5rem; }
+.article__kicker { font-size: 0.9375rem; font-weight: 700; }
+.article__crumb { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--color-primary); }
+.article__title { font-size: clamp(1.625rem, 7vw, 2.25rem); font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; }
+.article__lead { margin-top: 1rem; font-size: 1.0625rem; }
+.article__meta { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-text-sub); }
+.article__section { margin-top: 2.5rem; }
+.article__heading { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.article__text { margin-top: 0.75rem; }
+.article__list { display: grid; gap: 0.625rem; margin-top: 0.75rem; padding-left: 1.25rem; list-style: disc; }
+.article__item::marker { color: var(--color-primary); }
+.article__cta { margin-top: 2.5rem; padding: 1.25rem; background: var(--color-soft); border-radius: var(--radius); }
+.article__cta-text { margin-bottom: 1rem; }
+.article__related { margin-top: 2.5rem; }
+.article__rel-list { margin-top: 0.5rem; }
+.article__rel-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.article__back { margin-top: 2.5rem; }
+.guides { display: grid; gap: 0.75rem; margin-top: 2rem; }
+.guides__link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.125rem;
+  background: var(--color-soft);
+  border-radius: var(--radius);
+}
+.guides__name { font-size: 1.125rem; font-weight: 800; }
+.guides__desc { color: var(--color-text-sub); }
+.article + .ad { margin-top: 0; }
 
 /* 개인정보 처리방침 */
 .policy__title { font-size: clamp(1.5rem, 6.5vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
@@ -422,6 +459,7 @@ html[data-timer="on"] .ad { display: none; }
 .ideas__name { font-weight: 800; }
 .ideas__desc { margin-top: 0.125rem; color: var(--color-text-sub); }
 .ideas__cat { margin-top: 0.25rem; font-size: 0.8125rem; font-weight: 700; color: var(--color-text-sub); }
+.ideas__more { margin-top: 1rem; text-align: center; }
 .ideas + .ad { margin-top: 2.5rem; }
 @media (min-width: 768px) {
   .ideas__list { grid-template-columns: 1fr 1fr; }

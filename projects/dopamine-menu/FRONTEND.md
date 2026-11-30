@@ -14,6 +14,9 @@
 dopamine-menu/
 ├─ index.html            메인 화면 (메뉴판 · 타이머 · 도장판이 한 페이지)
 ├─ list.html             딴짓 전체 목록 (시간 → 장소별, 검색 유입·광고 심사용 글 페이지)
+├─ guides.html           읽을거리 모음 (상황별 글 목록)
+├─ before-sleep.html · break-time.html · rainy-day.html · dopamine-detox.html  상황별 글 (.article, 광고 자리 data-ad="article")
+├─ about.html            소개 (운영 목적 · 딴짓 기준 · 문의)
 ├─ privacy.html          개인정보 처리방침 (JS 없음)
 ├─ 404.html              없는 주소 안내 (CloudFront 오류 페이지, 경로는 /로 시작)
 ├─ css/
@@ -34,6 +37,7 @@ dopamine-menu/
 
 - `main.js`는 `index.html`, `list.js`는 `list.html`에서만 불러온다. `privacy.html` · `404.html`은 CSS만 쓴다
 - CSS · JS 링크에는 `?v=dev`를 붙여 둔다. 배포 스크립트가 올릴 때마다 실제 버전으로 바꾼다 (손으로 안 바꿈)
+- 글 페이지는 정적 HTML이다. 새 글을 쓰면 `guides.html` 목록, 다른 글의 "다른 읽을거리", `sitemap.xml`, `llms.txt`에 함께 추가한다
 - 활동 수가 바뀌면 `list.html`의 제목 · 설명, `llms.txt`의 숫자도 같이 고친다 (화면 숫자는 JS가 바꾸지만 검색용 글은 HTML 그대로라서)
 - 아이콘은 `index.html` 위쪽 `<svg class="sprite">` 안의 `<symbol>`로 모아 두고 `<use href="#i-이름">`으로 쓴다 (`privacy.html`은 로고 하나만 직접 넣음)
 
