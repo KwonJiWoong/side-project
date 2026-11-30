@@ -139,6 +139,7 @@
   <!-- 아이콘 모음 -->
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-draw" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="4" y="4" width="16" height="16" rx="3"/><circle fill="currentColor" cx="9" cy="9" r="1.6"/><circle fill="currentColor" cx="15" cy="15" r="1.6"/><circle fill="currentColor" cx="15" cy="9" r="1.6"/><circle fill="currentColor" cx="9" cy="15" r="1.6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-change" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h11a5 5 0 0 1 0 10H9"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8 5-4 4 4 4"/></symbol>
@@ -313,10 +314,54 @@
   <!-- 푸터 -->
   <footer class="footer">
     <div class="container footer__inner">
+      <button type="button" class="footer__link" id="introAgain">처음 소개 다시 보기</button>
       <a class="footer__link" href="privacy.html">개인정보 처리방침</a>
       <p class="footer__copy">© 2026 도파민 메뉴판</p>
     </div>
   </footer>
+
+  <!-- 첫 방문 소개 (처음 한 번만, 푸터에서 다시 보기) -->
+  <dialog class="welcome" id="intro" aria-labelledby="introLabel">
+    <div class="welcome__inner">
+      <div class="welcome__top">
+        <p class="welcome__brand" id="introLabel" tabindex="-1"><svg class="ico welcome__logo" aria-hidden="true" focusable="false"><use href="#s-done"></use></svg> 도파민 메뉴판 소개</p>
+        <button type="button" class="welcome__skip" id="introSkip">건너뛰기</button>
+      </div>
+
+      <div class="welcome__pages">
+        <section class="welcome__page" data-intro-page>
+          <p class="welcome__mark" aria-hidden="true">?</p>
+          <h2 class="welcome__head" data-intro-head>또 숏폼 열려고 했죠?</h2>
+          <p class="welcome__text" data-intro-text>괜찮아요. 손이 먼저 가는 건 누구나 그래요.</p>
+        </section>
+        <section class="welcome__page" data-intro-page hidden>
+          <h2 class="welcome__head" data-intro-head>딱 1번만 뽑아 보세요</h2>
+          <p class="welcome__text" data-intro-text>숏폼 대신 할 짧은 딴짓 하나를 메뉴판에서 골라 드려요.</p>
+        </section>
+        <section class="welcome__page" data-intro-page hidden>
+          <h2 class="welcome__head" data-intro-head>시간이랑 장소만 고르면 돼요</h2>
+          <p class="welcome__text" data-intro-text>5분·15분·30분, 집 안에서 또는 밖에 나가서. 폰 없이 할 수 있는 것만 담아 뒀어요.</p>
+        </section>
+        <section class="welcome__page" data-intro-page hidden>
+          <h2 class="welcome__head" data-intro-head>바꾸기는 하루 3번까지</h2>
+          <p class="welcome__text" data-intro-text>고르는 데 오래 걸리면 그것도 폰을 보는 시간이 되니까요.</p>
+        </section>
+        <section class="welcome__page" data-intro-page hidden>
+          <svg class="welcome__stamp" aria-hidden="true" focusable="false"><use href="#s-done"></use></svg>
+          <h2 class="welcome__head" data-intro-head>다 하면 도장 꾹</h2>
+          <p class="welcome__text" data-intro-text>이번 주 도장판을 채워 보세요. 가입 없이, 기록은 이 기기에만 남아요.</p>
+        </section>
+      </div>
+
+      <div class="welcome__bottom">
+        <p class="sr-only" id="introStatus" aria-live="polite"></p>
+        <ol class="welcome__dots" id="introDots" aria-hidden="true">
+          <li class="welcome__dot"></li><li class="welcome__dot"></li><li class="welcome__dot"></li><li class="welcome__dot"></li><li class="welcome__dot"></li>
+        </ol>
+        <button type="button" class="btn btn--primary btn--block" id="introNext"><span id="introNextText">다음</span> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>

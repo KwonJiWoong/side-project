@@ -41,6 +41,12 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  /* 첫 방문 소개가 화면을 덮고 있으면 닫힌 뒤에 광고를 불러옴 (광고를 가리지 않게) */
+  function begin() {
+    if (document.documentElement.dataset.intro === 'open') document.addEventListener('dopamine:intro-closed', start, { once: true });
+    else start();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin);
+  else begin();
 })();

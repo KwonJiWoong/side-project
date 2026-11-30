@@ -13,12 +13,18 @@
     recent: 'dopamine-recent',
     timer: 'dopamine-timer',
     stamps: 'dopamine-stamps',
-    place: 'dopamine-place'
+    place: 'dopamine-place',
+    intro: 'dopamine-intro'
   };
+  const INTRO_CHAR_MS = 60;
 
+  const root = document.documentElement;
   const $ = (id) => document.getElementById(id);
   const el = {
     storageNote: $('storageNote'),
+    intro: $('intro'), introPages: Array.from(document.querySelectorAll('[data-intro-page]')),
+    introDots: Array.from(document.querySelectorAll('#introDots li')), introStatus: $('introStatus'),
+    introNext: $('introNext'), introNextText: $('introNextText'), introSkip: $('introSkip'), introAgain: $('introAgain'),
     order: $('order'), orderTitle: $('orderTitle'),
     tabs: Array.from(document.querySelectorAll('[role="tab"]')),
     tablist: document.querySelector('[role="tablist"]'),
@@ -474,7 +480,102 @@
     say('타이머를 멈추고 메뉴로 돌아왔어요.');
   }
 
+  /* 첫 방문 소개 */
+  let introFrame = 0;
+  let introOpener = null;
+  let introPage = 0;
+  const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function prepareIntro() {
+    el.introPages.forEach((page) => {
+      const head = page.querySelector('[data-intro-head]');
+      const text = head.textContent.trim();
+      const visual = document.createElement('span');
+      visual.setAttribute('aria-hidden', 'true');
+      const typed = makeText('span', 'welcome__typed', '');
+      const rest = makeText('span', 'welcome__rest', text);
+      typed.dataset.introTyped = '';
+      rest.dataset.introRest = '';
+      visual.append(typed, rest);
+      head.dataset.text = text;
+      head.replaceChildren(makeText('span', 'sr-only', text), visual);
+    });
+  }
+
+  function finishTyping(page) {
+    cancelAnimationFrame(introFrame);
+    const head = page.querySelector('[data-intro-head]');
+    head.querySelector('[data-intro-typed]').textContent = head.dataset.text;
+    head.querySelector('[data-intro-rest]').textContent = '';
+    page.dataset.ready = 'true';
+  }
+
+  function typeIntro(page) {
+    const head = page.querySelector('[data-intro-head]');
+    const text = head.dataset.text;
+    const typed = head.querySelector('[data-intro-typed]');
+    const rest = head.querySelector('[data-intro-rest]');
+    page.dataset.ready = 'false';
+    typed.textContent = '';
+    rest.textContent = text;
+    if (isReducedMotion()) {
+      finishTyping(page);
+      return;
+    }
+    const startAt = performance.now();
+    const step = (now) => {
+      const count = Math.min(text.length, Math.floor((now - startAt) / INTRO_CHAR_MS));
+      typed.textContent = text.slice(0, count);
+      rest.textContent = text.slice(count);
+      if (count < text.length) introFrame = requestAnimationFrame(step);
+      else page.dataset.ready = 'true';
+    };
+    cancelAnimationFrame(introFrame);
+    introFrame = requestAnimationFrame(step);
+  }
+
+  function showIntroPage(index) {
+    const last = el.introPages.length - 1;
+    introPage = index;
+    el.introPages.forEach((page, i) => { page.hidden = i !== index; });
+    el.introDots.forEach((dot, i) => { dot.dataset.on = String(i === index); });
+    el.introNextText.textContent = index === last ? '메뉴판 열기' : '다음';
+    const page = el.introPages[index];
+    el.introStatus.textContent = `${index + 1}/${last + 1}. ${page.querySelector('[data-intro-head]').dataset.text} ${page.querySelector('[data-intro-text]').textContent}`;
+    typeIntro(page);
+  }
+
+  function openIntro() {
+    if (typeof el.intro.showModal !== 'function') return;
+    introOpener = document.activeElement;
+    root.dataset.intro = 'open';
+    showIntroPage(0);
+    el.intro.showModal();
+    $('introLabel').focus();
+  }
+
   /* 이벤트 */
+  el.introNext.addEventListener('click', () => {
+    const page = el.introPages[introPage];
+    if (page.dataset.ready !== 'true') {
+      finishTyping(page);
+      return;
+    }
+    if (introPage === el.introPages.length - 1) el.intro.close();
+    else showIntroPage(introPage + 1);
+  });
+  el.introSkip.addEventListener('click', () => el.intro.close());
+  el.introAgain.addEventListener('click', openIntro);
+  el.intro.addEventListener('close', () => {
+    cancelAnimationFrame(introFrame);
+    store.set(KEY.intro, 'seen');
+    delete root.dataset.intro;
+    document.dispatchEvent(new CustomEvent('dopamine:intro-closed'));
+    const back = introOpener && introOpener !== document.body ? introOpener : (state.timer ? el.timerTitle : el.orderTitle);
+    back.focus();
+    introOpener = null;
+  });
+
   el.placeSet.addEventListener('change', (e) => {
     if (!(e.target.value in PLACES)) return;
     state.place = e.target.value;
@@ -540,4 +641,7 @@
   renderAll();
   tickTimer();
   loadActivities();
+
+  prepareIntro();
+  if (store.get(KEY.intro) !== 'seen') openIntro();
 })();
