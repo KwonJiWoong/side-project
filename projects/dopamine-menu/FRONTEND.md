@@ -13,23 +13,28 @@
 ```
 dopamine-menu/
 ├─ index.html            메인 화면 (메뉴판 · 타이머 · 도장판이 한 페이지)
+├─ list.html             딴짓 전체 목록 (시간 → 장소별, 검색 유입·광고 심사용 글 페이지)
 ├─ privacy.html          개인정보 처리방침 (JS 없음)
+├─ 404.html              없는 주소 안내 (CloudFront 오류 페이지, 경로는 /로 시작)
 ├─ css/
 │  ├─ reset.css          브라우저 초기화
 │  ├─ common.css         색 토큰(밝은/어두운), 기본값, .btn · .ico · .sr-only 등 공통 부품
 │  └─ style.css          화면별 스타일 (헤더 → 탭 → 카드 → 타이머 → 도장판 → 자주 묻는 질문 → 광고 → 푸터 → 처리방침 순)
 ├─ js/
-│  ├─ main.js            화면 동작 전부
+│  ├─ main.js            메인 화면 동작 전부
+│  ├─ list.js            list.html 목록 그리기 (activities.json → 시간·장소별 목록)
 │  └─ ads.js             광고 자리 (ID가 비어 있으면 아무것도 안 함)
 ├─ data/activities.json  활동 목록
 ├─ images/              favicon.svg, icon-180·192·512.png(홈 화면 아이콘), og-image.png(1200×630 공유 미리보기)
 ├─ manifest.webmanifest  홈 화면에 추가할 때 쓰는 이름·아이콘
-├─ sitemap.xml           검색 엔진용 페이지 목록 (Search Console에 제출)
+├─ sitemap.xml · robots.txt  검색 엔진용 페이지 목록 (Search Console에 제출)
 ├─ llms.txt              AI 검색용 서비스 요약
 ├─ DESIGN.md · FRONTEND.md
 ```
 
-- `main.js`는 `index.html`에서만 불러온다. `privacy.html`은 CSS만 쓴다
+- `main.js`는 `index.html`, `list.js`는 `list.html`에서만 불러온다. `privacy.html` · `404.html`은 CSS만 쓴다
+- CSS · JS 링크에는 `?v=dev`를 붙여 둔다. 배포 스크립트가 올릴 때마다 실제 버전으로 바꾼다 (손으로 안 바꿈)
+- 활동 수가 바뀌면 `list.html`의 제목 · 설명, `llms.txt`의 숫자도 같이 고친다 (화면 숫자는 JS가 바꾸지만 검색용 글은 HTML 그대로라서)
 - 아이콘은 `index.html` 위쪽 `<svg class="sprite">` 안의 `<symbol>`로 모아 두고 `<use href="#i-이름">`으로 쓴다 (`privacy.html`은 로고 하나만 직접 넣음)
 
 ---
@@ -138,9 +143,9 @@ dopamine-menu/
 - 처음 들어오면 화면 전체를 덮는 `<dialog class="welcome">`이 5장짜리 소개를 보여 준다. 닫으면 `dopamine-intro = seen`을 저장해 다시 띄우지 않는다. 푸터 [처음 소개 다시 보기]로 다시 열 수 있다
 - 장마다 제목이 한 글자씩 써지고(`INTRO_CHAR_MS` 60ms, `requestAnimationFrame`), 다 써지면 설명이 나타난다(`data-ready`). 써지는 중에 [다음]을 누르면 바로 다 보인다. 움직임 줄이기 설정이면 처음부터 다 보인다
 - 낭독기는 제목 전체(`sr-only`)를 읽고, 장이 바뀌면 `#introStatus`(aria-live)가 "2/5. 제목 설명"을 읽는다. 타자 효과 글자는 `aria-hidden`
-- [건너뛰기]·Esc·마지막 장 [메뉴판 열기]는 모두 `dialog.close()` → `close` 이벤트 한 곳에서 저장·포커스 복귀·`dopamine:intro-closed` 알림
+- [건너뛰기]·Esc·마지막 장 [메뉴판 열기]는 모두 `dialog.close()` → `close` 이벤트 한 곳에서 저장·포커스 복귀·`dopamine:screen-change` 알림
 - 소개 문구는 HTML에 그대로 있어서(JS 없이도) 검색엔진이 읽는다. 문구를 고칠 때는 `index.html`의 `[data-intro-page]`만 고친다
-- 광고(`js/ads.js`)는 소개가 열려 있으면(`html[data-intro="open"]`) 닫힐 때까지 기다렸다가 불러온다 (광고를 덮지 않게)
+- 광고(`js/ads.js`)는 소개가 열려 있거나(`html[data-intro="open"]`) 타이머가 돌아가는 동안(`html[data-timer="on"]`)은 불러오지 않고 `dopamine:screen-change`를 기다린다. 이미 불러온 광고는 타이머 동안 CSS로 숨긴다 (구글 정책: 화면에서 눈을 떼는 게 목적인 화면엔 광고 금지)
 
 ## 7. `main.js` 구조
 

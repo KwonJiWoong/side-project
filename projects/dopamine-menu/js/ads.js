@@ -9,7 +9,8 @@
     client: '',          /* 예: 'ca-pub-1234567890123456' */
     domain: '',          /* 예: 'dopaminemenu.com' (www 포함 여부 상관없음) */
     slots: {             /* 애드센스에서 만든 '디스플레이 광고' 단위 ID */
-      bottom: ''
+      bottom: '',        /* 메인 화면 도장판 아래 */
+      list: ''           /* 딴짓 목록 페이지 맨 아래 */
     }
   };
 
@@ -41,10 +42,21 @@
     });
   }
 
-  /* 첫 방문 소개가 화면을 덮고 있으면 닫힌 뒤에 광고를 불러옴 (광고를 가리지 않게) */
+  /* 첫 방문 소개가 화면을 덮고 있거나(광고를 가리지 않게) 타이머가 돌아가는 동안(폰을 내려놓는 화면)은
+     광고를 불러오지 않고 기다림. 이미 불러온 광고는 타이머 동안 CSS로 숨김 */
+  let isStarted = false;
+  const canShow = () => {
+    const flag = document.documentElement.dataset;
+    return flag.intro !== 'open' && flag.timer !== 'on';
+  };
+  function tryStart() {
+    if (isStarted || !canShow()) return;
+    isStarted = true;
+    start();
+  }
   function begin() {
-    if (document.documentElement.dataset.intro === 'open') document.addEventListener('dopamine:intro-closed', start, { once: true });
-    else start();
+    document.addEventListener('dopamine:screen-change', tryStart);
+    tryStart();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin);

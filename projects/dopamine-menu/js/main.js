@@ -287,6 +287,13 @@
   function renderTimer() {
     const t = state.timer;
     el.timer.hidden = !t;
+    /* 타이머 화면(폰을 내려놓는 화면)에는 광고를 두지 않음 */
+    const timerFlag = t ? 'on' : undefined;
+    if (root.dataset.timer !== timerFlag) {
+      if (timerFlag) root.dataset.timer = timerFlag;
+      else delete root.dataset.timer;
+      document.dispatchEvent(new CustomEvent('dopamine:screen-change'));
+    }
     if (!t) {
       document.title = PAGE_TITLE;
       syncTicker();
@@ -570,7 +577,7 @@
     cancelAnimationFrame(introFrame);
     store.set(KEY.intro, 'seen');
     delete root.dataset.intro;
-    document.dispatchEvent(new CustomEvent('dopamine:intro-closed'));
+    document.dispatchEvent(new CustomEvent('dopamine:screen-change'));
     const back = introOpener && introOpener !== document.body ? introOpener : (state.timer ? el.timerTitle : el.orderTitle);
     back.focus();
     introOpener = null;

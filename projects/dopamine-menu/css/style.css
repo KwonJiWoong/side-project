@@ -47,6 +47,15 @@ main:focus { outline: none; }
   letter-spacing: -0.03em;
 }
 .intro__desc { margin-top: 0.75rem; color: var(--color-text-sub); }
+.intro__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 700;
+  color: var(--color-text-sub);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 
 /* 공통 섹션 제목 */
 .section-title {
@@ -338,6 +347,7 @@ main:focus { outline: none; }
 /* 광고가 늦게 떠도 화면이 밀리지 않게 자리를 미리 잡아 둠 */
 .ad__box { min-height: 15.625rem; margin-top: 0.5rem; }
 .ad__unit { display: block; }
+html[data-timer="on"] .ad { display: none; }
 
 /* 푸터 */
 .footer {
@@ -377,6 +387,45 @@ main:focus { outline: none; }
 .policy__th { font-weight: 700; background: var(--color-soft); }
 .policy__date { margin-top: 2rem; font-size: 0.9375rem; color: var(--color-text-sub); }
 .policy__back { margin-top: 1.5rem; }
+
+/* 딴짓 목록 페이지 */
+.ideas__title { font-size: clamp(1.625rem, 7vw, 2.25rem); font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; }
+.ideas__lead { margin-top: 0.75rem; color: var(--color-text-sub); }
+.ideas__cta { margin-top: 1.5rem; }
+.ideas__jump {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-block: 0.5rem;
+  background: var(--color-bg);
+}
+.ideas__jump-link {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  font-weight: 700;
+  background: var(--color-soft);
+  border-radius: var(--radius-pill);
+}
+.ideas__status { margin-top: 1.5rem; text-align: center; color: var(--color-text-sub); }
+.ideas__time { margin-top: 2.5rem; scroll-margin-top: 7.5rem; }
+.ideas__time-title { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
+.ideas__time-desc { margin-top: 0.25rem; color: var(--color-text-sub); }
+.ideas__place { margin-top: 1.5rem; font-size: 1rem; font-weight: 800; color: var(--color-primary); }
+.ideas__list { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.ideas__item { padding: 0.875rem 1rem; background: var(--color-soft); border-radius: var(--radius); }
+.ideas__name { font-weight: 800; }
+.ideas__desc { margin-top: 0.125rem; color: var(--color-text-sub); }
+.ideas__cat { margin-top: 0.25rem; font-size: 0.8125rem; font-weight: 700; color: var(--color-text-sub); }
+.ideas + .ad { margin-top: 2.5rem; }
+@media (min-width: 768px) {
+  .ideas__list { grid-template-columns: 1fr 1fr; }
+}
 
 /* 첫 방문 소개 (화면 전체) */
 .welcome {
