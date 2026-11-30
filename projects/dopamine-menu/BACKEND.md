@@ -56,7 +56,12 @@
 
 ## 3. 배포
 
-본인 컴퓨터에서 스크립트로 올린다 (GitHub Actions 연결 안 함). 순서: 브랜치 → PR → `main` 병합 → 배포.
+순서: 브랜치 → PR → `main` 병합 → 배포. 배포 방법은 둘 중 하나.
+
+**가) CodeBuild (기본)** — AWS 콘솔(시드니 리전) → CodeBuild → `phonedownplz-deploy` → **빌드 시작**.
+GitHub `main`을 받아서 아래 스크립트를 그대로 실행한다. 역할 `phonedownplz-deploy`는 이 버킷 올리기와 캐시 비우기만 할 수 있다. 로그는 CloudWatch `/codebuild/phonedownplz-deploy` (14일 보관).
+
+**나) 본인 컴퓨터에서**
 
 처음 한 번, `~/.aws/config`에 멤버 계정으로 역할 전환하는 프로필을 만든다 (`default`는 관리 계정 키):
 
