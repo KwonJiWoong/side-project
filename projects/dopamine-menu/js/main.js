@@ -14,8 +14,10 @@
     timer: 'dopamine-timer',
     stamps: 'dopamine-stamps',
     place: 'dopamine-place',
-    intro: 'dopamine-intro'
+    intro: 'dopamine-intro',
+    install: 'dopamine-install'
   };
+  const INSTALL_AGAIN_DAYS = 7;
   const INTRO_CHAR_MS = 60;
 
   const root = document.documentElement;
@@ -40,6 +42,7 @@
     stamp: $('stampBtn'), quit: $('quitBtn'),
     boardTitle: $('boardTitle'), boardRange: $('boardRange'), boardDays: $('boardDays'),
     boardEmpty: $('boardEmpty'), boardListTitle: $('boardListTitle'), boardTotal: $('boardTotal'), boardList: $('boardList'),
+    install: $('install'), installSteps: $('installSteps'), installBtn: $('installBtn'), installLater: $('installLater'),
     notice: $('notice')
   };
 
@@ -474,7 +477,61 @@
 
     renderAll();
     el.boardTitle.focus();
-    say(`오늘 칸에 도장을 찍었어요. 이번 주 도장은 모두 ${state.stamps.items.length}개예요.`);
+    const hasInstall = offerInstall();
+    say(`오늘 칸에 도장을 찍었어요. 이번 주 도장은 모두 ${state.stamps.items.length}개예요.${hasInstall ? ' 도장판 아래에 홈 화면에 추가하는 안내가 있어요.' : ''}`);
+  }
+
+  /* 홈 화면에 추가 안내 */
+  let installPrompt = null;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function isInstalled() {
+    return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  }
+
+  function shouldOfferInstall() {
+    if (isInstalled() || !window.matchMedia('(pointer: coarse)').matches) return false;
+    const saved = store.get(KEY.install);
+    if (saved === 'done') return false;
+    const laterAt = Number(saved);
+    return !laterAt || Date.now() - laterAt > INSTALL_AGAIN_DAYS * 86400000;
+  }
+
+  function offerInstall() {
+    if (!shouldOfferInstall()) return false;
+    el.installSteps.hidden = true;
+    el.installBtn.hidden = false;
+    el.installBtn.textContent = installPrompt ? '홈 화면에 추가' : '추가하는 방법 보기';
+    el.install.hidden = false;
+    return true;
+  }
+
+  function closeInstall(value) {
+    store.set(KEY.install, value);
+    el.install.hidden = true;
+  }
+
+  async function onInstall() {
+    if (installPrompt) {
+      const promptEvent = installPrompt;
+      installPrompt = null;
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice.outcome === 'accepted') {
+        closeInstall('done');
+        say('홈 화면에 추가했어요.');
+      } else {
+        el.installBtn.textContent = '추가하는 방법 보기';
+      }
+      return;
+    }
+    el.installSteps.textContent = isIos
+      ? 'Safari 아래쪽 [공유] 버튼을 누르고, [홈 화면에 추가]를 눌러 주세요.'
+      : '브라우저 오른쪽 위 메뉴(⋮)에서 [홈 화면에 추가] 또는 [앱 설치]를 눌러 주세요.';
+    el.installSteps.hidden = false;
+    el.installBtn.hidden = true;
+    el.installLater.textContent = '확인했어요';
+    el.installLater.focus();
   }
 
   function onQuit() {
@@ -622,6 +679,18 @@
   el.ticketInner.addEventListener('animationend', () => el.ticketInner.classList.remove('ticket__inner--spin'));
 
   el.stamp.addEventListener('click', onStamp);
+  el.installBtn.addEventListener('click', onInstall);
+  el.installLater.addEventListener('click', () => {
+    closeInstall(String(Date.now()));
+    el.installLater.textContent = '다음에';
+    el.boardTitle.focus();
+  });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    if (!el.install.hidden && el.installSteps.hidden) el.installBtn.textContent = '홈 화면에 추가';
+  });
+  window.addEventListener('appinstalled', () => closeInstall('done'));
   el.quit.addEventListener('click', onQuit);
 
   document.addEventListener('visibilitychange', () => {
