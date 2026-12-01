@@ -645,6 +645,18 @@ html[data-theme="pastel"] .envelope__stamp-edge { stroke: #d9b3b6; }
 .policy__title { font-family: var(--font-deco); font-size: var(--fs-xxl); font-weight: 700; }
 .policy__lead { margin-top: var(--space-sm); color: var(--color-text-sub); }
 .policy__section { margin-top: var(--space-lg); }
+.policy__notice {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 0.125rem solid var(--color-primary);
+  border-radius: var(--radius);
+}
+.policy__notice-title { margin-bottom: var(--space-xs); font-size: var(--fs-md); font-weight: 700; color: var(--color-primary); }
+.policy__notice .policy__list { margin-top: var(--space-xs); }
+.policy__notice .policy__list + .policy__text { margin-top: var(--space-xs); }
+.footer__notice { margin-bottom: var(--space-sm); text-align: center; }
+.footer__notice-link { font-weight: 700; color: var(--color-primary); text-decoration: underline; }
 .policy__heading { margin-bottom: var(--space-xs); font-size: var(--fs-lg); font-weight: 700; }
 .policy__text + .policy__list,
 .policy__list + .policy__text,
