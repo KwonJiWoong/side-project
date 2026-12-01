@@ -4,6 +4,8 @@ import Tabs from './components/Tabs.jsx';
 import TypePicker from './components/TypePicker.jsx';
 import TodayPanel from './components/TodayPanel.jsx';
 import CalendarPanel from './components/CalendarPanel.jsx';
+import ImportPanel from './components/ImportPanel.jsx';
+import { hasTransfer, readTransfer, clearTransferHash, mergeDays } from './lib/transfer.js';
 import HandoffCard from './components/HandoffCard.jsx';
 import { needsHomeTip } from './components/HomeTip.jsx';
 import AdSlot from './components/AdSlot.jsx';
@@ -36,6 +38,10 @@ export default function App() {
   const [picking, setPicking] = useState(!data.type);
   const [preview, setPreview] = useState(null);
   const [notice, setNotice] = useState('');
+  /* 기록 옮기기 링크(#import=)로 열었을 때 */
+  const [importing, setImporting] = useState(hasTransfer);
+  const [incoming, setIncoming] = useState(null);
+  const [importFailed, setImportFailed] = useState(false);
   const headingRef = useRef(null);
   const moved = useRef(false);
 
@@ -55,6 +61,18 @@ export default function App() {
   }, []);
 
   useEffect(loadEvents, [loadEvents]);
+
+  useEffect(() => {
+    if (!importing) return;
+    readTransfer().then(setIncoming).catch(() => setImportFailed(true));
+  }, [importing]);
+
+  /* 이미 열린 탭에 링크를 붙여 넣은 경우 (# 뒤만 바뀜) */
+  useEffect(() => {
+    const on = () => { if (hasTransfer()) setImporting(true); };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
 
   /* 기록 저장 */
   useEffect(() => {
@@ -202,6 +220,45 @@ export default function App() {
   const todayEvent = record?.eventId ? events.find((ev) => ev.id === record.eventId) : null;
 
   /* 첫 방문: 화면 전체를 덮는 소개 편지 */
+  /* 기록 가져오기 */
+  const finishImport = (accept) => {
+    clearTransferHash();
+    if (accept && incoming) {
+      const count = Object.keys(incoming.days).length;
+      setData((prev) => ({
+        ...prev,
+        type: prev.type || incoming.type,
+        introSeen: true,
+        days: mergeDays(prev.days, incoming.days)
+      }));
+      if (data.type || incoming.type) setPicking(false);
+      setTab('calendar');
+      setNotice(`기록 ${count}일치를 가져왔어요.`);
+    }
+    setImporting(false);
+    setIncoming(null);
+    setImportFailed(false);
+  };
+
+  if (importing) {
+    return (
+      <>
+        <Header type={data.type} picking onChangeType={() => {}} />
+        <main id="main" className="main" tabIndex={-1}>
+          <div className="container">
+            <ImportPanel
+              incoming={incoming}
+              failed={importFailed}
+              myType={data.type}
+              onConfirm={() => finishImport(true)}
+              onCancel={() => finishImport(false)}
+            />
+          </div>
+        </main>
+      </>
+    );
+  }
+
   if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '오늘의 초대장 보러 가기' : '내 하루 고르기'} />;
 
   return (
@@ -287,6 +344,7 @@ export default function App() {
               headingRef={headingRef}
               today={today}
               days={data.days}
+              data={data}
               events={events}
               onToday={() => go(() => setTab('today'))}
             />

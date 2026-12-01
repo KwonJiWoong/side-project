@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
 import { fromKey, formatDot } from '../lib/date.js';
 import { makeShareCard } from '../lib/shareCard.js';
+import { makeTransferLink, IN_KAKAO, openInBrowser } from '../lib/transfer.js';
+import { loadData } from '../lib/storage.js';
 
 const toDataUrl = (blob) => new Promise((resolve) => {
   const reader = new FileReader();
@@ -103,7 +105,14 @@ export default function ShareCard({ today, slotName, event, memo }) {
       {IN_APP && (
         <p className="share-card__inapp">
           앱 안의 브라우저에서는 바로 공유 버튼이 동작하지 않아요. 사진첩에 저장한 뒤 인스타 · 카톡에서 사진으로 올려 주세요.
+          {IN_KAKAO && ' 아니면 기록을 Safari · Chrome으로 옮겨서 바로 공유할 수도 있어요.'}
         </p>
+      )}
+      {IN_KAKAO && (
+        <button type="button" className="btn btn--block" onClick={async () => openInBrowser(await makeTransferLink(loadData()))}>
+          <Icon name="i-share" />
+          Safari · Chrome으로 옮겨서 공유하기
+        </button>
       )}
       <p className="share-card__status" role="status">
         {failed ? '카드를 만들지 못했어요. 화면을 새로 고친 뒤 다시 눌러 주세요.' : status}

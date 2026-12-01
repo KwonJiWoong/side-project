@@ -813,3 +813,23 @@ body:has(.intro) #footer-root > * { display: none; }
 
 .share-card__preview--large { width: min(85%, 20rem); -webkit-touch-callout: default; }
 .share-card__inapp { padding: var(--space-sm); font-size: var(--fs-sm); background: var(--color-soft); border-radius: var(--radius); word-break: keep-all; }
+
+/* 기록 옮기기 · 가져오기 */
+.transfer,
+.import {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 0.0625rem solid var(--color-divider);
+  border-radius: var(--radius);
+}
+.transfer__title { font-size: var(--fs-lg); font-weight: 700; }
+.transfer__text,
+.import__text { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+.transfer__warn { display: flex; gap: var(--space-xs); font-size: var(--fs-sm); color: var(--color-text); word-break: keep-all; }
+.transfer__warn .ico { flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; color: var(--color-accent); }
+.transfer__status:empty { display: none; }
+.transfer__status { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); }
+.import__title { font-family: var(--font-deco); font-size: var(--fs-xl); font-weight: 700; word-break: keep-all; }
+.import__list { display: grid; gap: 0.25rem; padding-left: 1.25rem; list-style: disc; }

@@ -173,3 +173,9 @@ daily-event/
 - 소인을 찍으면 `ShareCard.jsx`가 `lib/shareCard.js`로 1080×1350(인스타 4:5) PNG를 캔버스에 그려 둔다 (한 줄 기록을 고치면 0.4초 뒤 다시 그림)
 - 휴대폰은 Web Share API(파일 공유)로 공유 창을 열고, 안 되는 브라우저는 PNG 저장으로 바꾼다
 - 미리보기는 data URL을 쓴다 (CSP `img-src`에 blob:이 없어서). 이미지는 기기 안에서만 만들고 어디에도 보내지 않는다
+
+## 기록 옮기기 (브라우저끼리)
+- `lib/transfer.js`: 기록을 압축(deflate-raw)해 `#import=` 뒤에 담은 링크를 만든다. `#` 뒤는 서버로 가지 않는다
+- 행 형식: `[날짜, eventId, firstId(바꿨을 때만), 진행 플래그(열기1·바꿈2·도전4·완료8), 한 줄 기록, 유형 번호]`
+- 링크로 열면 `ImportPanel`이 확인 → 합치기(같은 날은 더 진행된 쪽, 한 줄 기록은 이 브라우저 것이 있으면 유지) → 주소창에서 `#import=` 지움
+- 카카오톡 앱 안에서는 `kakaotalk://web/openExternal`로 Safari · Chrome을 바로 연다 (공식 약속된 기능은 아니라 [링크 복사]도 함께 둠)

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import Icon from './Icon.jsx';
+import TransferBox from './TransferBox.jsx';
 import { WEEKDAYS, fromKey, monthWeeks } from '../lib/date.js';
 
 /* 월간 이벤트 달력 */
-export default function CalendarPanel({ headingRef, today, days, events, onToday }) {
+export default function CalendarPanel({ headingRef, today, days, data, events, onToday }) {
   const now = fromKey(today);
   const [view, setView] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const [sel, setSel] = useState(today);
@@ -125,6 +126,8 @@ export default function CalendarPanel({ headingRef, today, days, events, onToday
         <Icon name="i-info" />
         <span>기록은 이 기기 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라져요.</span>
       </p>
+
+      <TransferBox data={data} />
     </section>
   );
 }
