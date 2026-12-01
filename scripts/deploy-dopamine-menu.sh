@@ -54,7 +54,8 @@ aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths 
 # IndexNow (빙 · 네이버 등에 바뀐 주소 알리기)
 # sitemap.xml에서 lastmod가 오늘(한국 날짜)인 주소만 보낸다. 실패해도 배포는 성공으로 둔다
 echo "▶ 검색 엔진에 바뀐 주소 알리기 (IndexNow)"
-INDEXNOW_KEY="$(cat "$SRC"/*.txt 2>/dev/null | grep -Eo '^[0-9a-f]{32}$' | head -1 || true)"
+INDEXNOW_KEY="$(ls "$SRC" | grep -Eo '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//' || true)"
+[ -n "$INDEXNOW_KEY" ] || echo "  키 파일이 없어 건너뜀"
 TODAY_KST="$(TZ=Asia/Seoul date +%Y-%m-%d)"
 if [ -n "$INDEXNOW_KEY" ]; then
   BODY="$(python3 - "$SRC/sitemap.xml" "$TODAY_KST" "$INDEXNOW_KEY" <<'PY'
