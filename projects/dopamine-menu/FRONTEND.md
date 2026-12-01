@@ -38,6 +38,7 @@ dopamine-menu/
 - `main.js`는 `index.html`, `list.js`는 `list.html`에서만 불러온다. `privacy.html` · `404.html`은 CSS만 쓴다
 - CSS · JS 링크에는 `?v=dev`를 붙여 둔다. 배포 스크립트가 올릴 때마다 실제 버전으로 바꾼다 (손으로 안 바꿈)
 - 글 페이지는 정적 HTML이다. 새 글을 쓰면 `guides.html` 목록, 다른 글의 "다른 읽을거리", `sitemap.xml`, `llms.txt`에 함께 추가한다
+- 페이지 내용을 고치면 `sitemap.xml`의 그 주소 `lastmod`를 그날 날짜로 바꾼다 (배포 때 IndexNow가 이 날짜로 바뀐 주소를 골라 보냄)
 - 활동 수가 바뀌면 `list.html`의 제목 · 설명, `llms.txt`의 숫자도 같이 고친다 (화면 숫자는 JS가 바꾸지만 검색용 글은 HTML 그대로라서)
 - 아이콘은 `index.html` 위쪽 `<svg class="sprite">` 안의 `<symbol>`로 모아 두고 `<use href="#i-이름">`으로 쓴다 (`privacy.html`은 로고 하나만 직접 넣음)
 
