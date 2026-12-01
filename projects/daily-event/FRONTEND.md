@@ -163,3 +163,8 @@ daily-event/
 - 규칙(교체 횟수, 7일, 이벤트 수)이 바뀌면 `faq.js` · `public/llms.txt` · `index.html` description · `vite.config.js` featureList를 함께 고친다
 - 저장 항목이 바뀌면 `privacy.html` 2장 표도 고친다
 - 글 페이지를 더하면 `vite.config.js` input, 푸터 링크(`Footer.jsx`와 각 정적 페이지), `public/sitemap.xml`, `public/llms.txt`를 같이 고친다
+
+## 검색 · 광고 검토용 정적 글 (index.html)
+- 서비스 소개와 자주 묻는 질문은 React가 아니라 빌드할 때 `vite.config.js`의 `siteInfoPlugin`이 `index.html`의 `<!-- SITE_INFO -->` 자리에 HTML로 채운다 (자바스크립트 없이도 읽힘)
+- 질문 글은 `src/data/faq.js` 하나만 고치면 화면 · JSON-LD에 같이 반영된다
+- 푸터는 `#footer-root`에 따로 그린다 (`main.jsx`). 인트로 편지를 보는 동안은 소개 · 질문 · 푸터를 숨긴다

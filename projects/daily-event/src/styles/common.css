@@ -71,7 +71,8 @@ body {
   overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
 }
-#root { display: contents; }
+#root,
+#footer-root { display: contents; }
 
 /* 키보드 포커스 */
 :focus-visible {

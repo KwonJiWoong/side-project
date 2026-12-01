@@ -50,6 +50,40 @@ function seoPlugin() {
   };
 }
 
+/* index.html: 서비스 소개와 자주 묻는 질문을 HTML로 미리 넣음 (검색 · 광고 검토 봇이 자바스크립트 없이도 읽도록) */
+function siteInfoPlugin() {
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return {
+    name: 'daily-event-site-info',
+    transformIndexHtml(html) {
+      if (!html.includes('<!-- SITE_INFO -->')) return html;
+      const faq = FAQ.map((item) => `        <details class="faq__item">
+          <summary class="faq__q">${esc(item.q)}</summary>
+          <p class="faq__a">${esc(item.a)}</p>
+        </details>`).join('\n');
+      const block = `<aside class="site-info" aria-label="서비스 소개와 자주 묻는 질문">
+    <div class="container site-info__inner">
+      <section class="site-info__about" aria-labelledby="aboutTitle">
+        <h2 class="site-info__title" id="aboutTitle">소소 우체국은 이런 곳이에요</h2>
+        <p class="site-info__text">소소 우체국은 반복되는 하루에 작은 변화를 건네는 무료 웹 서비스예요. 학생 · 직장인 · 자유인 중에서 내 하루를 고르면, 매일 5~10분이면 할 수 있는 작은 이벤트가 초대장 한 통으로 도착해요. 한 정거장 먼저 내려 걷기, 처음 보는 메뉴 골라 보기, 퇴근길 노을 한 장 찍기처럼 돈이 거의 들지 않는 일들이에요.</p>
+        <p class="site-info__text">해낸 날엔 완료 소인을 찍고 30자 한 줄 기록을 남길 수 있어요. 소인은 이벤트 달력에 차곡차곡 모여, 한 달을 다시 꺼내 보는 작은 추억이 돼요. 가입이나 설치 없이 쓰고, 기록은 이용자 기기에만 저장돼요.</p>
+        <ul class="site-info__links">
+          <li><a class="site-info__link" href="./guide.html">이용 방법 보기</a></li>
+          <li><a class="site-info__link" href="./events.html">이벤트 75가지 모아보기</a></li>
+          <li><a class="site-info__link" href="./about.html">만든 이유 읽기</a></li>
+        </ul>
+      </section>
+      <section class="faq" aria-labelledby="faqTitle">
+        <h2 class="faq__title" id="faqTitle">자주 묻는 질문</h2>
+${faq}
+      </section>
+    </div>
+  </aside>`;
+      return html.replace('<!-- SITE_INFO -->', block);
+    }
+  };
+}
+
 /* events.html: public/data/events.json으로 이벤트 목록을 글로 채움 (검색·광고 검토용) */
 function eventsPagePlugin() {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -108,7 +142,7 @@ function notFoundPathPlugin() {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
+  plugins: [react(), siteInfoPlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
   build: {
     rollupOptions: {
       input: {

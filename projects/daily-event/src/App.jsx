@@ -7,8 +7,6 @@ import CalendarPanel from './components/CalendarPanel.jsx';
 import HandoffCard from './components/HandoffCard.jsx';
 import { needsHomeTip } from './components/HomeTip.jsx';
 import AdSlot from './components/AdSlot.jsx';
-import Faq from './components/Faq.jsx';
-import Footer from './components/Footer.jsx';
 import Icon from './components/Icon.jsx';
 import TestBar from './components/TestBar.jsx';
 import Intro from './components/Intro.jsx';
@@ -295,11 +293,9 @@ export default function App() {
           )}
 
           {!picking && !showIntro && <AdSlot name="bottom" />}
-          <Faq />
           <p className="sr-only" role="status">{notice}</p>
         </div>
       </main>
-      <Footer />
     </>
   );
 }
