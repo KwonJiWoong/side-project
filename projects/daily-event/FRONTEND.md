@@ -168,3 +168,8 @@ daily-event/
 - 서비스 소개와 자주 묻는 질문은 React가 아니라 빌드할 때 `vite.config.js`의 `siteInfoPlugin`이 `index.html`의 `<!-- SITE_INFO -->` 자리에 HTML로 채운다 (자바스크립트 없이도 읽힘)
 - 질문 글은 `src/data/faq.js` 하나만 고치면 화면 · JSON-LD에 같이 반영된다
 - 푸터는 `#footer-root`에 따로 그린다 (`main.jsx`). 인트로 편지를 보는 동안은 소개 · 질문 · 푸터를 숨긴다
+
+## 결과 카드 이미지 공유
+- 소인을 찍으면 `ShareCard.jsx`가 `lib/shareCard.js`로 1080×1350(인스타 4:5) PNG를 캔버스에 그려 둔다 (한 줄 기록을 고치면 0.4초 뒤 다시 그림)
+- 휴대폰은 Web Share API(파일 공유)로 공유 창을 열고, 안 되는 브라우저는 PNG 저장으로 바꾼다
+- 미리보기는 data URL을 쓴다 (CSP `img-src`에 blob:이 없어서). 이미지는 기기 안에서만 만들고 어디에도 보내지 않는다

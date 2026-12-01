@@ -4,6 +4,7 @@ import Envelope from './Envelope.jsx';
 import InviteCard from './InviteCard.jsx';
 import StampMark from './StampMark.jsx';
 import HomeTip from './HomeTip.jsx';
+import ShareCard from './ShareCard.jsx';
 import { formatDot, formatLong } from '../lib/date.js';
 import { SLOT_NAMES } from '../lib/meta.js';
 
@@ -180,6 +181,8 @@ export default function TodayPanel({
               {memo.length} / 30자
             </p>
           </form>
+
+          {record.done && <ShareCard today={today} slotName={SLOT_NAMES[type]?.[event.slot]} event={event} memo={memo} />}
 
           <button type="button" className="btn btn--block" onClick={onCalendar}>
             <Icon name="i-calendar" />
