@@ -51,4 +51,25 @@ aws s3 cp "$OUT/manifest.webmanifest" "s3://$BUCKET/manifest.webmanifest" \
 echo "▶ CloudFront 캐시 비우기"
 aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query 'Invalidation.Id' --output text
 
+# IndexNow (빙 · 네이버 등에 바뀐 주소 알리기)
+# sitemap.xml에서 lastmod가 오늘(한국 날짜)인 주소만 보낸다. 실패해도 배포는 성공으로 둔다
+echo "▶ 검색 엔진에 바뀐 주소 알리기 (IndexNow)"
+INDEXNOW_KEY="$(cat "$SRC"/*.txt 2>/dev/null | grep -Eo '^[0-9a-f]{32}$' | head -1 || true)"
+TODAY_KST="$(TZ=Asia/Seoul date +%Y-%m-%d)"
+if [ -n "$INDEXNOW_KEY" ]; then
+  BODY="$(python3 - "$SRC/sitemap.xml" "$TODAY_KST" "$INDEXNOW_KEY" <<'PY'
+import json, re, sys
+xml, today, key = open(sys.argv[1]).read(), sys.argv[2], sys.argv[3]
+urls = [loc for loc, mod in re.findall(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>', xml) if mod.startswith(today)]
+print(json.dumps({"host": "phonedownplz.com", "key": key, "keyLocation": f"https://phonedownplz.com/{key}.txt", "urlList": urls}) if urls else "")
+PY
+)"
+  if [ -n "$BODY" ]; then
+    curl -s -o /dev/null -w "  IndexNow 응답 %{http_code}\n" -m 20 -X POST "https://api.indexnow.org/indexnow" \
+      -H "Content-Type: application/json; charset=utf-8" --data "$BODY" || echo "  IndexNow 보내기 실패 (배포는 끝남)"
+  else
+    echo "  오늘 바뀐 주소 없음 (sitemap.xml lastmod 기준)"
+  fi
+fi
+
 echo "✓ 올리기 끝 (버전 $VERSION) → https://phonedownplz.com/"

@@ -89,6 +89,8 @@ AWS_PROFILE=phonedownplz BUCKET=phonedownplz-site-507974150416 DISTRIBUTION_ID=E
 | `images/*` | 하루 |
 
 - `.md` 문서는 올리지 않는다
+- 마지막에 **IndexNow**로 빙 · 네이버 등에 바뀐 주소를 알린다. `sitemap.xml`에서 `lastmod`가 오늘(한국 날짜)인 주소만 보낸다. 키 파일은 사이트 맨 위 `85da711d62d5d9365224de7618d129cc.txt` (지우거나 바꾸지 않기)
+- 그래서 **페이지 내용을 고치면 `sitemap.xml`의 그 주소 `lastmod`를 그날 날짜로 바꾼다** (구글도 lastmod를 참고한다)
 - 올린 뒤 캐시 비우기(`/*`)까지 스크립트가 한다
 
 ---
