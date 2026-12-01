@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="container footer__inner">
         {showNotice() && (
           <p className="footer__notice">
-            <a className="footer__notice-link" href="./privacy.html#change">알림 · 12월 8일부터 개인정보 처리방침이 바뀌어요</a>
+            <a className="footer__notice-link" href="./privacy.html#p4">알림 · 12월 1일 개인정보 처리방침이 바뀌었어요</a>
           </p>
         )}
         <nav className="footer__nav" aria-label="사이트 안내">

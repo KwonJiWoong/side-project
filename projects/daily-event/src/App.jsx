@@ -5,6 +5,7 @@ import TypePicker from './components/TypePicker.jsx';
 import TodayPanel from './components/TodayPanel.jsx';
 import CalendarPanel from './components/CalendarPanel.jsx';
 import ImportPanel from './components/ImportPanel.jsx';
+import { track } from './lib/analytics.js';
 import { hasTransfer, readTransfer, clearTransferHash, mergeDays } from './lib/transfer.js';
 import HandoffCard from './components/HandoffCard.jsx';
 import { needsHomeTip } from './components/HomeTip.jsx';
@@ -178,6 +179,7 @@ export default function App() {
       if (rec && !rec.done && rec.type !== type) delete days[today];
       return { ...prev, type, days };
     });
+    track('choose_type', { user_type: type });
     setPreview(null);
     go(() => {
       setPicking(false);
@@ -190,6 +192,7 @@ export default function App() {
     const ev = pickEvent(events, data.type, today, data.days);
     if (!ev) return;
     updateToday({ type: data.type, eventId: ev.id, opened: true });
+    track('open_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
     setNotice(`오늘의 초대장을 열었어요. ${ev.title}`);
   };
 
@@ -198,17 +201,20 @@ export default function App() {
     const ev = pickEvent(events, data.type, today, data.days, [record.eventId]);
     if (!ev) return;
     updateToday({ firstId: record.eventId, eventId: ev.id, swapped: true });
+    track('swap_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
     setNotice(`다른 초대장으로 바꿨어요. ${ev.title}`);
   };
 
   const acceptInvite = () => {
     updateToday({ accepted: true });
+    track('accept_invite', { user_type: data.type, event_id: record?.eventId });
     setNotice('도전을 시작했어요. 해내면 소인을 찍어 주세요.');
   };
 
   const toggleStamp = () => {
     const done = !record?.done;
     updateToday({ done });
+    track(done ? 'stamp_done' : 'stamp_cancel', { user_type: data.type, event_id: record?.eventId });
     setNotice(done ? '오늘의 소인을 찍었어요.' : '소인을 취소했어요.');
   };
 
@@ -227,6 +233,7 @@ export default function App() {
     if (mode && incoming) {
       const count = Object.keys(incoming.days).length;
       const overwrite = mode === 'overwrite';
+      track('transfer_import', { mode, days: count });
       setData((prev) => ({
         ...prev,
         type: overwrite ? (incoming.type || prev.type) : (prev.type || incoming.type),

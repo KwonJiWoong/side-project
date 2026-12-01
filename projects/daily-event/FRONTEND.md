@@ -181,3 +181,8 @@ daily-event/
   - 합치기(추천): 같은 날은 더 진행된 쪽 기록을 통째로 남김. 한 줄 기록은 남긴 쪽 것을 따르고, 비어 있으면 같은 초대장일 때만 다른 쪽 기록으로 채움
   - 덮어쓰기: 이 브라우저 기록을 모두 지우고 가져온 기록으로 바꿈 (지울 기록이 있으면 한 번 더 확인)
 - 카카오톡 앱 안에서는 `kakaotalk://web/openExternal`로 Safari · Chrome을 바로 연다 (공식 약속된 기능은 아니라 [링크 복사]도 함께 둠)
+
+## 방문 분석 (Google Analytics 4)
+- 측정 ID는 `src/config.js`의 `GA` — `tinyevent.kr`에서 열렸을 때만 켜진다 (로컬 · 미리보기는 꺼짐)
+- `lib/analytics.js`: gtag를 외부 파일로 불러옴 (CSP가 인라인 스크립트를 막아서). 글 페이지는 `src/static-page.js`
+- 보내는 이벤트: `choose_type` · `open_invite` · `swap_invite` · `accept_invite` · `stamp_done` · `stamp_cancel` · `share_card` · `transfer_export` · `transfer_import` (유형 · 갈래 · 초대장 ID · 방법만, 한 줄 기록은 보내지 않음)

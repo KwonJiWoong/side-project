@@ -4,6 +4,7 @@ import { fromKey, formatDot } from '../lib/date.js';
 import { makeShareCard } from '../lib/shareCard.js';
 import { makeTransferLink, IN_KAKAO, openInBrowser } from '../lib/transfer.js';
 import { loadData } from '../lib/storage.js';
+import { track } from '../lib/analytics.js';
 
 const toDataUrl = (blob) => new Promise((resolve) => {
   const reader = new FileReader();
@@ -57,6 +58,7 @@ export default function ShareCard({ today, slotName, event, memo }) {
     document.body.append(a);
     a.click();
     a.remove();
+    track('share_card', { method: 'save' });
     setStatus('이미지를 저장했어요. 사진첩이나 다운로드 폴더에서 찾을 수 있어요.');
   };
 
@@ -67,6 +69,7 @@ export default function ShareCard({ today, slotName, event, memo }) {
     try {
       await navigator.share({ files: [file], title: '소소 우체국', text: '오늘의 소인 💌 소소 우체국 tinyevent.kr' });
       setStatus('카드를 보냈어요.');
+      track('share_card', { method: 'share' });
     } catch (err) {
       if (err?.name === 'AbortError') return;
       save();

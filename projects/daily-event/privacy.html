@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/src/styles/style.css">
   <!-- 방문자 통계 (Cloudflare Web Analytics, 쿠키 없음) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "080017bd7f29440eb9ea05ad88a6a151"}'></script>
+  <script type="module" src="/src/static-page.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -37,17 +38,6 @@
       <h1 class="policy__title" id="policyTitle">개인정보 처리방침</h1>
       <p class="policy__lead">'소소 우체국'(이하 '서비스')는 가입이나 로그인 없이 쓰는 서비스예요. 이름 · 연락처 · 이메일 같은 개인정보를 받지 않고, 고른 하루와 초대장 기록은 이용자 기기(브라우저) 안에만 저장돼요.</p>
 
-      <section class="policy__notice" id="change" aria-labelledby="pNotice">
-        <h2 class="policy__notice-title" id="pNotice">변경 예고 · 2026년 12월 8일부터 바뀌어요</h2>
-        <p class="policy__text">더 나은 서비스를 만들기 위해 방문 분석 도구를 하나 더 쓰려고 해요. 12월 8일부터 아래 내용이 이 방침에 더해져요.</p>
-        <ul class="policy__list">
-          <li class="policy__item"><strong>Google Analytics를 함께 써요.</strong> 어떤 화면을 봤는지, 어떤 버튼(초대장 열기 · 도전 · 소인 찍기 등)을 눌렀는지, 기기와 브라우저 종류, 대략적인 지역, 어디서 들어왔는지를 모아요.</li>
-          <li class="policy__item"><strong>쿠키를 써요.</strong> 쿠키에는 이용자를 구분하는 임의의 값만 담겨요. 이름 · 연락처 같은 개인정보나 초대장 · 한 줄 기록 내용은 보내지 않아요.</li>
-          <li class="policy__item"><strong>국외로 보내져요.</strong> 받는 곳: Google LLC(미국) · 보내는 때: 사이트를 볼 때 인터넷으로 · 목적: 이용 통계 · 보관: 14개월 뒤 자동 삭제</li>
-          <li class="policy__item"><strong>원하지 않으면</strong> 브라우저 설정에서 쿠키를 막거나 <a class="policy__link" href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener noreferrer">Google 애널리틱스 차단 부가 기능<span class="sr-only"> (새 창으로 열림)</span></a>을 쓸 수 있어요. 막아도 서비스는 똑같이 쓸 수 있어요.</li>
-        </ul>
-        <p class="policy__text">궁금한 점은 아래 6장의 이메일로 알려 주세요.</p>
-      </section>
 
       <section class="policy__section" aria-labelledby="p1">
         <h2 class="policy__heading" id="p1">1. 운영자가 받는 개인정보</h2>
@@ -76,11 +66,11 @@
 
       <section class="policy__section" aria-labelledby="p3">
         <h2 class="policy__heading" id="p3">3. 접속할 때 자동으로 처리되는 정보</h2>
-        <p class="policy__text">화면을 보내 드리는 과정에서 접속 주소(IP), 브라우저 종류, 접속 시각 같은 정보가 사이트를 전달하는 업체(Amazon Web Services)와 글꼴을 전달하는 업체(jsDelivr, Google Fonts), 방문자 수를 세는 업체(Cloudflare)의 시스템에서 처리될 수 있어요. 이 정보는 화면 전달과 보안에만 쓰이고, 운영자는 이것으로 이용자가 누구인지 알아보지 않아요.</p>
+        <p class="policy__text">화면을 보내 드리는 과정에서 접속 주소(IP), 브라우저 종류, 접속 시각 같은 정보가 사이트를 전달하는 업체(Amazon Web Services)와 글꼴을 전달하는 업체(jsDelivr, Google Fonts), 방문 통계를 내는 업체(Cloudflare, Google)의 시스템에서 처리될 수 있어요. 이 정보는 화면 전달과 보안에만 쓰이고, 운영자는 이것으로 이용자가 누구인지 알아보지 않아요.</p>
       </section>
 
       <section class="policy__section" aria-labelledby="p4">
-        <h2 class="policy__heading" id="p4">4. 광고와 쿠키</h2>
+        <h2 class="policy__heading" id="p4">4. 방문 분석 · 광고와 쿠키</h2>
         <p class="policy__text">서비스는 화면 아래쪽 한 곳에 구글 애드센스 광고를 보여 줄 수 있어요.</p>
         <ul class="policy__list">
           <li class="policy__item">구글을 비롯한 제3자 광고 업체는 쿠키를 써서, 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여 줄 수 있어요.</li>
@@ -88,6 +78,15 @@
           <li class="policy__item">맞춤 광고를 원하지 않으면 <a class="policy__link" href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">구글 광고 설정<span class="sr-only"> (새 창으로 열림)</span></a>에서 끄거나, 브라우저 설정에서 쿠키를 막을 수 있어요.</li>
           <li class="policy__item">초대장과 한 줄 기록은 광고에 쓰이지 않고, 구글로 보내지지 않아요.</li>
           <li class="policy__item">방문자 수와 많이 본 화면을 알기 위해 Cloudflare Web Analytics를 써요. 쿠키를 쓰지 않고, 방문한 페이지 · 브라우저 종류 · 나라 정도만 모아 이용자 한 사람 한 사람을 알아보지 않아요. 초대장과 한 줄 기록은 보내지지 않아요.</li>
+        </ul>
+
+        <h3 class="policy__subheading">Google Analytics</h3>
+        <p class="policy__text">서비스를 더 낫게 만들기 위해 Google Analytics를 함께 써요.</p>
+        <ul class="policy__list">
+          <li class="policy__item"><strong>모으는 것</strong>: 어떤 화면을 봤는지, 어떤 버튼(초대장 열기 · 도전 · 소인 찍기 · 카드 공유 등)을 눌렀는지, 기기와 브라우저 종류, 대략적인 지역, 어디서 들어왔는지</li>
+          <li class="policy__item"><strong>쿠키</strong>: 이용자를 구분하는 임의의 값만 담겨요. 이름 · 연락처 같은 개인정보나 초대장 · 한 줄 기록 내용은 보내지 않아요.</li>
+          <li class="policy__item"><strong>국외 이전</strong>: 받는 곳 Google LLC(미국) · 보내는 때 사이트를 볼 때 인터넷으로 · 목적 이용 통계 · 보관 14개월 뒤 자동 삭제</li>
+          <li class="policy__item"><strong>거부 방법</strong>: 브라우저 설정에서 쿠키를 막거나 <a class="policy__link" href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener noreferrer">Google 애널리틱스 차단 부가 기능<span class="sr-only"> (새 창으로 열림)</span></a>을 쓸 수 있어요. 막아도 서비스는 똑같이 쓸 수 있어요.</li>
         </ul>
       </section>
 
@@ -112,9 +111,14 @@
       <section class="policy__section" aria-labelledby="p7">
         <h2 class="policy__heading" id="p7">7. 방침이 바뀔 때</h2>
         <p class="policy__text">이 방침이 바뀌면 바뀌는 날 7일 전부터 이 페이지에 알려 드려요.</p>
+        <h3 class="policy__subheading" id="history">바뀐 기록</h3>
+        <ul class="policy__list">
+          <li class="policy__item">2026년 12월 1일: 방문 분석에 Google Analytics를 더함 (4장)</li>
+          <li class="policy__item">2026년 11월 28일: 처음 시행</li>
+        </ul>
       </section>
 
-      <p class="policy__date">시행일: 2026년 11월 28일 · 변경 예고: 2026년 12월 1일 (12월 8일 시행)</p>
+      <p class="policy__date">시행일: 2026년 12월 1일</p>
       <a class="btn btn--block policy__back" href="./">오늘의 초대장으로 돌아가기</a>
     </article>
   </main>

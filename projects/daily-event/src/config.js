@@ -14,6 +14,12 @@ export const ADS = {
   }
 };
 
+/* 방문 분석 (Google Analytics 4) — domain에서 열렸을 때만 켜짐 */
+export const GA = {
+  id: 'G-1VG5MVW0S7',
+  domain: 'tinyevent.kr'
+};
+
 /* 화면 테마 — 지금은 파스텔만 보임. 항공우편을 다시 열려면 switchable: true */
 export const THEME = {
   default: 'pastel',  /* 'pastel' | 'airmail' */

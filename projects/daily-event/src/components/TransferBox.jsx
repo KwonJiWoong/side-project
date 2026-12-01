@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Icon from './Icon.jsx';
 import { makeTransferLink, IN_KAKAO, openInBrowser } from '../lib/transfer.js';
+import { track } from '../lib/analytics.js';
 
 /* 기록 옮기기: 다른 브라우저(카톡 → Safari · Chrome 등)로 기록을 넘기는 링크 */
 export default function TransferBox({ data }) {
@@ -11,6 +12,7 @@ export default function TransferBox({ data }) {
     try {
       const link = await makeTransferLink(data);
       await navigator.clipboard.writeText(link);
+      track('transfer_export', { method: 'copy', days: count });
       setStatus('링크를 복사했어요. 옮길 브라우저의 주소창에 붙여 넣어 열어 주세요.');
     } catch {
       setStatus('복사하지 못했어요. 브라우저에서 복사를 허용했는지 확인해 주세요.');
@@ -19,6 +21,7 @@ export default function TransferBox({ data }) {
 
   const move = async () => {
     const link = await makeTransferLink(data);
+    track('transfer_export', { method: 'kakao', days: count });
     openInBrowser(link);
   };
 
