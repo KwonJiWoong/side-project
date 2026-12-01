@@ -421,7 +421,6 @@ html[data-timer="on"] .ad { display: none; }
 .article + .ad { margin-top: 0; }
 
 /* 개인정보 처리방침 */
-.policy__notice { margin-top: 1rem; padding: 0.875rem 1rem; background: var(--color-soft); border-left: 0.25rem solid var(--color-primary); border-radius: var(--radius); }
 .policy__title { font-size: clamp(1.5rem, 6.5vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
 .policy__lead { margin-top: 0.75rem; color: var(--color-text-sub); }
 .policy__section { margin-top: 2rem; }

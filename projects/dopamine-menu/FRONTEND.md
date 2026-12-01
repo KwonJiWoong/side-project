@@ -292,7 +292,7 @@ python3 -m http.server 8000
 
 ## 방문 통계 이벤트 (`js/analytics.js` → `window.dopamineTrack`)
 
-`main.js`는 `track(이름, 값)`만 부른다. analytics.js가 꺼져 있으면(시작일 전 · localhost · ID 없음) 아무 일도 없다.
+`main.js`는 `track(이름, 값)`만 부른다. analytics.js가 꺼져 있으면(localhost · ID 없음) 아무 일도 없다.
 
 | 이벤트 | 언제 | 값 |
 |---|---|---|
