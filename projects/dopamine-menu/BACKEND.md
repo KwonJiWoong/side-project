@@ -33,6 +33,7 @@
 
 ## 2. AWS 구성
 
+- 조직 SCP(`AdvancedModeRegionRestrictionSecurityControlPolicy`)가 리전을 시드니 · 버지니아(전역 서비스만) · 오리건으로 막는다. 정액 요금제 관리를 위해 `pricingplanmanager:*`를 us-east-1 허용 목록에 넣어 두었다
 - 계정: 조직 멤버 계정 `phonedownplz` (507974150416). 관리 계정에서 **역할 전환**(OrganizationAccountAccessRole)으로 들어간다. 이 계정은 루트 비밀번호가 없다
 - 도메인: 가비아에서 구매, 네임서버만 Route 53으로 바꿔 둠. DNS 레코드는 Route 53에서만 고친다
 
@@ -41,13 +42,14 @@
 | S3 | 퍼블릭 차단, CloudFront OAC로만 읽기 |
 | ACM | `phonedownplz.com`, `www.phonedownplz.com` (us-east-1, DNS 검증 — 자동 갱신) |
 | CloudFront | 자동 압축, 기본 문서 `index.html`, HTTP→HTTPS, 관리형 보안 헤더 정책, 403·404 → `/404.html`(404), www → 루트 301 (CloudFront 함수) |
-| WAF | IP당 5분 1,000건 넘으면 차단 (월 약 6달러 고정비) |
+| WAF | IP당 5분 1,000건 넘으면 차단 |
+| 요금 | **CloudFront 정액 요금제 Free** (월 0원 · 요청 100만 건 · 전송 100GB까지, 넘어도 추가 요금 없음). WAF · CloudFront 함수 · Route 53 별칭 조회 포함. 이 요금제는 웹 ACL을 떼면 안 되고, WAF 규칙은 5개까지 |
 | Route 53 | 루트 · www 모두 CloudFront 별칭(A · AAAA) |
 
 | 실제 값 | |
 |---|---|
 | S3 버킷 | `phonedownplz-site-507974150416` (ap-southeast-2 시드니 — 조직 정책상 서울 리전은 막혀 있음. CloudFront가 앞에서 캐시하므로 속도 차이는 거의 없음) |
-| CloudFront | `E1G1OR2HX7BGZP` (`d344quafq691wr.cloudfront.net`), 가격 등급 200 |
+| CloudFront | `E1G1OR2HX7BGZP` (`d344quafq691wr.cloudfront.net`), 정액 요금제라 모든 엣지 사용 |
 | WAF | `phonedownplz-acl` (us-east-1) |
 | CloudFront 함수 | `phonedownplz-www-redirect` (www → 루트, `/폴더/` → `index.html`) |
 | Route 53 | 호스팅 영역 `Z03162933B1J1X5X36AG0` |
