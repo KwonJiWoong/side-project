@@ -79,6 +79,9 @@
   }
   function writeJSON(key, value) { store.set(key, JSON.stringify(value)); }
 
+  /* 방문 통계 (analytics.js가 없거나 꺼져 있으면 아무것도 안 함) */
+  const track = (name, params) => { if (typeof window.dopamineTrack === 'function') window.dopamineTrack(name, params); };
+
   /* 도우미 함수 */
   const pad2 = (n) => String(n).padStart(2, '0');
   const toDateKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -421,6 +424,7 @@
     ensureToday();
     if (state.status !== 'ready') return;
     const pick = drawActivity(state.time);
+    track('draw_menu', { menu_time: state.time, place: state.place, category: pick.category });
     renderOrder();
     el.ticketTitle.focus();
     say(`오늘의 추천은 ${pick.title}이에요. ${pick.desc}`);
@@ -434,6 +438,7 @@
     }
     state.today.changesLeft -= 1;
     const pick = drawActivity(state.time);
+    track('change_menu', { menu_time: state.time, changes_left: state.today.changesLeft });
     el.ticketInner.classList.remove('ticket__inner--spin');
     void el.ticketInner.offsetWidth; // 애니메이션 다시 시작
     el.ticketInner.classList.add('ticket__inner--spin');
@@ -453,6 +458,7 @@
       startAt: Date.now(), duration: pick.time * 60 * 1000, isDone: false
     };
     writeJSON(KEY.timer, state.timer);
+    track('start_activity', { menu_time: pick.time, category: pick.category });
     renderOrder();
     renderTimer();
     el.timerTitle.focus();
@@ -467,6 +473,7 @@
     const todayKey = toDateKey(new Date());
     state.stamps.items.push({ date: todayKey, id: t.id, title: t.title, time: t.time, category: t.category });
     writeJSON(KEY.stamps, state.stamps);
+    track('stamp', { menu_time: t.time, category: t.category, week_total: state.stamps.items.length, timer_finished: t.isDone || getRemaining() <= 0 });
 
     if (state.today.picks[t.time] === t.id) {
       delete state.today.picks[t.time];
@@ -619,6 +626,7 @@
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title: '이번 주 도장판 | 도파민 메뉴판', text });
+          track('share_board', { method: 'share' });
           say('도장판 이미지를 공유했어요.');
         } catch (e) {
           if (e.name !== 'AbortError') throw e;
@@ -633,6 +641,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      track('share_board', { method: 'download' });
       say('도장판 이미지를 저장했어요. 사진이나 다운로드 폴더에서 볼 수 있어요.');
     } catch (e) {
       say('이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.');
@@ -663,6 +672,7 @@
     el.installBtn.hidden = false;
     el.installBtn.textContent = installPrompt ? '홈 화면에 추가' : '추가하는 방법 보기';
     el.install.hidden = false;
+    track('install_prompt', { step: 'shown' });
     return true;
   }
 
@@ -677,6 +687,7 @@
       installPrompt = null;
       promptEvent.prompt();
       const choice = await promptEvent.userChoice;
+      track('install_prompt', { step: choice.outcome });
       if (choice.outcome === 'accepted') {
         closeInstall('done');
         say('홈 화면에 추가했어요.');
@@ -689,12 +700,14 @@
       ? 'Safari 아래쪽 [공유] 버튼을 누르고, [홈 화면에 추가]를 눌러 주세요.'
       : '브라우저 오른쪽 위 메뉴(⋮)에서 [홈 화면에 추가] 또는 [앱 설치]를 눌러 주세요.';
     el.installSteps.hidden = false;
+    track('install_prompt', { step: 'steps' });
     el.installBtn.hidden = true;
     el.installLater.textContent = '확인했어요';
     el.installLater.focus();
   }
 
   function onQuit() {
+    if (state.timer) track('quit_activity', { menu_time: state.timer.time });
     state.timer = null;
     store.remove(KEY.timer);
     renderOrder();
@@ -843,6 +856,7 @@
   el.installBtn.addEventListener('click', onInstall);
   el.installLater.addEventListener('click', () => {
     closeInstall(String(Date.now()));
+    track('install_prompt', { step: 'later' });
     el.installLater.textContent = '다음에';
     el.boardTitle.focus();
   });

@@ -289,3 +289,20 @@ python3 -m http.server 8000
 - 도장판 아래 **자주 묻는 질문**(`<details>`)과 JSON-LD `FAQPage`는 문구가 똑같아야 한다
 - 활동 수(지금 124가지: 집 안 79 · 밖 45)·하루 바꾸기 횟수(3번)·광고 상태가 바뀌면 FAQ · JSON-LD · `llms.txt`를 같이 고친다
 - 자체 도메인으로 옮길 때(BACKEND.md 3장) `canonical` · `og:url` · `og:image` · JSON-LD 주소 · `sitemap.xml` · `llms.txt`를 한꺼번에 고친다
+
+## 방문 통계 이벤트 (`js/analytics.js` → `window.dopamineTrack`)
+
+`main.js`는 `track(이름, 값)`만 부른다. analytics.js가 꺼져 있으면(시작일 전 · localhost · ID 없음) 아무 일도 없다.
+
+| 이벤트 | 언제 | 값 |
+|---|---|---|
+| `draw_menu` | [오늘의 추천 뽑기] | `menu_time`, `place`, `category` |
+| `change_menu` | [다른 거] | `menu_time`, `changes_left` |
+| `start_activity` | [이걸로 할게요] | `menu_time`, `category` |
+| `stamp` | 도장 찍기 | `menu_time`, `category`, `week_total`, `timer_finished` |
+| `quit_activity` | 그만하기 | `menu_time` |
+| `share_board` | 도장판 이미지 | `method`(share · download) |
+| `install_prompt` | 홈 화면 추가 안내 | `step`(shown · accepted · dismissed · steps · later) |
+
+활동 이름 · id · 도장 목록은 보내지 않는다 (처리방침 4번).
+
