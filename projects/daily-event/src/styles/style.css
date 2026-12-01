@@ -810,3 +810,6 @@ body:has(.intro) #footer-root > * { display: none; }
 }
 .share-card__status:empty { display: none; }
 .share-card__status { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); }
+
+.share-card__preview--large { width: min(85%, 20rem); -webkit-touch-callout: default; }
+.share-card__inapp { padding: var(--space-sm); font-size: var(--fs-sm); background: var(--color-soft); border-radius: var(--radius); word-break: keep-all; }

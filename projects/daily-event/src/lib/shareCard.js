@@ -147,7 +147,8 @@ export async function makeShareCard({ monthDay, dateDot, slotName, title, desc, 
   } else {
     ctx.fillStyle = sub;
     ctx.font = '500 36px Pretendard, sans-serif';
-    ctx.fillText('발신: 소소 우체국 · 수신: 오늘의 나', tx, lineY + 95);
+    ctx.fillText('발신: 소소 우체국', tx, lineY + 95);
+    ctx.fillText('수신: 오늘의 나', tx, lineY + 150);
   }
 
   /* 소인 */
