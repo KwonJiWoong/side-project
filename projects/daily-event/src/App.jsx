@@ -42,6 +42,7 @@ export default function App() {
   const [importing, setImporting] = useState(hasTransfer);
   const [incoming, setIncoming] = useState(null);
   const [importFailed, setImportFailed] = useState(false);
+  const [importDone, setImportDone] = useState('');
   const headingRef = useRef(null);
   const moved = useRef(false);
 
@@ -221,19 +222,20 @@ export default function App() {
 
   /* 첫 방문: 화면 전체를 덮는 소개 편지 */
   /* 기록 가져오기 */
-  const finishImport = (accept) => {
+  const finishImport = (mode) => {
     clearTransferHash();
-    if (accept && incoming) {
+    if (mode && incoming) {
       const count = Object.keys(incoming.days).length;
+      const overwrite = mode === 'overwrite';
       setData((prev) => ({
         ...prev,
-        type: prev.type || incoming.type,
+        type: overwrite ? (incoming.type || prev.type) : (prev.type || incoming.type),
         introSeen: true,
-        days: mergeDays(prev.days, incoming.days)
+        days: overwrite ? { ...incoming.days } : mergeDays(prev.days, incoming.days)
       }));
       if (data.type || incoming.type) setPicking(false);
       setTab('calendar');
-      setNotice(`기록 ${count}일치를 가져왔어요.`);
+      setImportDone(overwrite ? `기록 ${count}일치로 덮어썼어요.` : `기록 ${count}일치를 합쳐서 가져왔어요.`);
     }
     setImporting(false);
     setIncoming(null);
@@ -250,8 +252,9 @@ export default function App() {
               incoming={incoming}
               failed={importFailed}
               myType={data.type}
-              onConfirm={() => finishImport(true)}
-              onCancel={() => finishImport(false)}
+              myDays={data.days}
+              onConfirm={(mode) => finishImport(mode)}
+              onCancel={() => finishImport(null)}
             />
           </div>
         </main>
@@ -274,6 +277,15 @@ export default function App() {
 
       <main id="main" className="main" tabIndex={-1}>
         <div className="container">
+          {importDone && (
+            <p className="notice notice--done" role="status">
+              <Icon name="i-check" />
+              <span>{importDone}</span>
+              <button type="button" className="btn btn--icon notice__close" onClick={() => setImportDone('')} aria-label="알림 닫기">
+                <Icon name="i-close" />
+              </button>
+            </p>
+          )}
           {!canStore && (
             <p className="notice notice--warn" role="status">
               <Icon name="i-info" />

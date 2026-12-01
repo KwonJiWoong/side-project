@@ -1,11 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { typeName } from '../lib/meta.js';
+import { overlapCount } from '../lib/transfer.js';
 
-/* 기록 가져오기 확인 (링크로 열었을 때) */
-export default function ImportPanel({ incoming, failed, myType, onConfirm, onCancel }) {
+/* 기록 가져오기 확인 (링크로 열었을 때): 합치기 / 덮어쓰기 */
+export default function ImportPanel({ incoming, failed, myType, myDays, onConfirm, onCancel }) {
   const titleRef = useRef(null);
+  const confirmRef = useRef(null);
+  const [mode, setMode] = useState('merge');
+  const [asking, setAsking] = useState(false);
   useEffect(() => { titleRef.current?.focus(); }, [incoming, failed]);
+  useEffect(() => { if (asking) confirmRef.current?.focus(); }, [asking]);
 
   if (failed) {
     return (
@@ -26,22 +31,68 @@ export default function ImportPanel({ incoming, failed, myType, onConfirm, onCan
 
   const days = Object.values(incoming.days);
   const done = days.filter((d) => d.done).length;
+  const mine = Object.keys(myDays).length;
+  const overlap = overlapCount(myDays, incoming.days);
   const differentType = myType && incoming.type && myType !== incoming.type;
+
+  /* 덮어쓰기는 이 브라우저 기록이 지워지므로 한 번 더 확인 */
+  if (asking) {
+    return (
+      <section className="import import--warn" aria-labelledby="overwriteTitle">
+        <h2 className="import__title" id="overwriteTitle" ref={confirmRef} tabIndex={-1}>이 브라우저 기록을 지우고 덮어쓸까요?</h2>
+        <p className="import__text">
+          지금 이 브라우저에 있는 기록 <strong>{mine}일치</strong>가 지워지고, 가져온 기록 {days.length}일치로 바뀌어요. 지운 기록은 되살릴 수 없어요.
+        </p>
+        <button type="button" className="btn btn--danger btn--block" onClick={() => onConfirm('overwrite')}>
+          네, 덮어쓸게요
+        </button>
+        <button type="button" className="btn btn--block" onClick={() => setAsking(false)}>
+          돌아가기
+        </button>
+      </section>
+    );
+  }
+
+  const submit = () => {
+    if (mode === 'overwrite' && mine > 0) setAsking(true);
+    else onConfirm(mode);
+  };
 
   return (
     <section className="import" aria-labelledby="importTitle">
       <h2 className="import__title" id="importTitle" ref={titleRef} tabIndex={-1}>다른 브라우저의 기록을 가져올까요?</h2>
       <ul className="import__list">
-        <li className="import__item">기록 <strong>{days.length}일치</strong> · 완료 소인 <strong>{done}개</strong></li>
+        <li className="import__item">가져올 기록 <strong>{days.length}일치</strong> · 완료 소인 <strong>{done}개</strong></li>
         {incoming.type && <li className="import__item">고른 하루: {typeName(incoming.type)}</li>}
+        {mine > 0 && <li className="import__item">이 브라우저의 기록 {mine}일치 (겹치는 날 {overlap}일)</li>}
       </ul>
-      <p className="import__text">
-        이 브라우저에 있던 기록은 지워지지 않고 함께 합쳐져요. 같은 날 기록이 둘 다 있으면 더 많이 진행한 쪽을 남겨요.
-        {differentType && ` 고른 하루는 지금 쓰는 '${typeName(myType)}'로 그대로 둬요.`}
-      </p>
-      <button type="button" className="btn btn--primary btn--block" onClick={onConfirm}>
+
+      {mine > 0 && (
+        <fieldset className="import__choice">
+          <legend className="import__legend">가져오는 방법</legend>
+          <label className="import__option">
+            <input type="radio" name="importMode" value="merge" checked={mode === 'merge'} onChange={() => setMode('merge')} />
+            <span>
+              <strong className="import__option-title">합치기 (추천)</strong>
+              <span className="import__option-desc">
+                두 기록을 모두 남겨요. 같은 날 기록이 둘 다 있으면 더 많이 진행한 쪽(완료 &gt; 도전 &gt; 열기)을 남겨요.
+                {differentType && ` 고른 하루는 지금 쓰는 '${typeName(myType)}'로 그대로 둬요.`}
+              </span>
+            </span>
+          </label>
+          <label className="import__option">
+            <input type="radio" name="importMode" value="overwrite" checked={mode === 'overwrite'} onChange={() => setMode('overwrite')} />
+            <span>
+              <strong className="import__option-title">덮어쓰기</strong>
+              <span className="import__option-desc">이 브라우저 기록을 모두 지우고, 가져온 기록으로 바꿔요. 고른 하루도 가져온 쪽을 따라요.</span>
+            </span>
+          </label>
+        </fieldset>
+      )}
+
+      <button type="button" className={`btn btn--block ${mode === 'overwrite' && mine > 0 ? 'btn--danger' : 'btn--primary'}`} onClick={submit}>
         <Icon name="i-check" />
-        기록 가져오기
+        {mine === 0 ? '기록 가져오기' : mode === 'merge' ? '합쳐서 가져오기' : '덮어쓰고 가져오기'}
       </button>
       <button type="button" className="btn btn--block" onClick={onCancel}>
         그만두기

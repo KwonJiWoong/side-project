@@ -77,20 +77,25 @@ export function clearTransferHash() {
   window.history.replaceState(null, '', url);
 }
 
-/* 합치기: 같은 날이면 더 진행된 쪽, 한 줄 기록은 비어 있지 않은 쪽 */
+/* 합치기: 같은 날이면 더 진행된 쪽을 통째로 남김.
+   한 줄 기록은 남긴 쪽 것을 따르고, 비어 있으면 같은 초대장일 때만 다른 쪽 기록으로 채움 */
 const progress = (r) => (r.done ? 3 : r.accepted ? 2 : r.opened ? 1 : 0);
 export function mergeDays(mine, incoming) {
   const out = { ...mine };
   Object.entries(incoming).forEach(([date, inc]) => {
     const cur = out[date];
     if (!cur) { out[date] = { ...inc }; return; }
-    const base = progress(inc) > progress(cur) ? { ...cur, ...inc } : { ...cur };
-    base.memo = cur.memo || inc.memo || '';
-    base.swapped = Boolean(cur.swapped || inc.swapped);
-    out[date] = base;
+    const [keep, other] = progress(inc) > progress(cur) ? [inc, cur] : [cur, inc];
+    const merged = { ...keep };
+    if (!merged.memo && other.memo && other.eventId === keep.eventId) merged.memo = other.memo;
+    merged.swapped = Boolean(cur.swapped || inc.swapped);
+    out[date] = merged;
   });
   return out;
 }
+
+/* 겹치는 날짜 수 */
+export const overlapCount = (mine, incoming) => Object.keys(incoming).filter((d) => mine[d]).length;
 
 /* 카카오톡 앱 안에서 바깥 브라우저(Safari · Chrome)로 열기 */
 export const IN_KAKAO = /KAKAOTALK/i.test(navigator.userAgent);

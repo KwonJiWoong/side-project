@@ -28,7 +28,7 @@ export default function TransferBox({ data }) {
     <section className="transfer" aria-labelledby="transferTitle">
       <h3 className="transfer__title" id="transferTitle">기록 옮기기</h3>
       <p className="transfer__text">
-        다른 브라우저에서도 이어서 쓰고 싶다면 기록 {count}일치를 링크에 담아 옮길 수 있어요. 옮긴 브라우저에서 확인을 누르면 기록이 합쳐져요.
+        다른 브라우저에서도 이어서 쓰고 싶다면 기록 {count}일치를 링크에 담아 옮길 수 있어요. 옮긴 브라우저에서 합치기나 덮어쓰기를 고를 수 있어요.
       </p>
       {IN_KAKAO && (
         <button type="button" className="btn btn--primary btn--block" onClick={move}>

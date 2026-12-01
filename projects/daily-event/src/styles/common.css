@@ -159,6 +159,12 @@ body {
   border-color: var(--color-primary);
 }
 .btn--primary:hover { background: color-mix(in srgb, var(--color-primary) 85%, var(--color-text)); }
+.btn--danger {
+  color: #ffffff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.btn--danger:hover { background: color-mix(in srgb, var(--color-accent) 85%, var(--color-text)); }
 .btn--primary[disabled] { color: var(--color-on-primary); background: var(--color-line); border-color: var(--color-line); }
 .btn--icon { width: 2.75rem; min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; border-color: transparent; background: var(--color-bg); }
 
