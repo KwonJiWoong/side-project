@@ -4,16 +4,12 @@ const H = 1350;
 
 const css = (name, fallback) => getComputedStyle(document.body).getPropertyValue(name).trim() || fallback;
 
-/* 글꼴이 준비될 때까지 기다림 (최대 2초) */
-async function loadFonts(withMemo) {
+/* 카드에 쓸 글자로 글꼴을 미리 받음 (구글 폰트 한글은 글자 묶음별로 나뉘어 있어서,
+   실제 글자를 넘겨야 그 글자가 든 묶음까지 받아짐) — 최대 3초 */
+async function loadFonts(list) {
   if (!document.fonts) return;
-  const list = [
-    document.fonts.load('700 72px "Gowun Batang"', '초대장'),
-    document.fonts.load('700 34px Pretendard', '오늘'),
-    document.fonts.load('500 38px Pretendard', '오늘')
-  ];
-  if (withMemo) list.push(document.fonts.load('400 60px "Nanum Pen Script"', '오늘'));
-  await Promise.race([Promise.allSettled(list), new Promise((r) => setTimeout(r, 2000))]);
+  const jobs = list.filter(([, text]) => text).map(([font, text]) => document.fonts.load(font, text));
+  await Promise.race([Promise.allSettled(jobs), new Promise((r) => setTimeout(r, 3000))]);
 }
 
 /* 띄어쓰기 기준 줄바꿈 (너무 긴 낱말은 글자 단위로) */
@@ -73,7 +69,14 @@ function drawStamp(ctx, cx, cy, color, dateText) {
 }
 
 export async function makeShareCard({ monthDay, dateDot, slotName, title, desc, memo }) {
-  await loadFonts(Boolean(memo));
+  const head = `오늘의 초대장 · ${monthDay}${slotName ? ` · ${slotName}` : ''}`;
+  await loadFonts([
+    ['700 72px "Gowun Batang"', `${title}소소 우체국`],
+    ['700 34px Pretendard', `${head}소소 우체국완료`],
+    ['800 66px Pretendard', dateDot],
+    ['500 38px Pretendard', `${desc}발신: 소소 우체국수신: 오늘의 나소중한 하루에 소소한 행복을 담아 · tinyevent.kr`],
+    ['400 60px "Nanum Pen Script"', memo ? `“${memo}”` : '']
+  ]);
   const bg = css('--color-bg', '#f6e7e1');
   const surface = css('--color-surface', '#fffbf5');
   const text = css('--color-text', '#3a2a2e');
@@ -117,7 +120,7 @@ export async function makeShareCard({ monthDay, dateDot, slotName, title, desc, 
   ctx.textAlign = 'left';
   ctx.fillStyle = primary;
   ctx.font = '700 34px Pretendard, sans-serif';
-  ctx.fillText(`오늘의 초대장 · ${monthDay}${slotName ? ` · ${slotName}` : ''}`, tx, y);
+  ctx.fillText(head, tx, y);
 
   y += 100;
   ctx.fillStyle = text;
