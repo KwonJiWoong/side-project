@@ -3,11 +3,13 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import Footer from './components/Footer.jsx';
 import { initAnalytics } from './lib/analytics.js';
+import { initPwa } from './lib/pwa.js';
 import './styles/reset.css';
 import './styles/common.css';
 import './styles/style.css';
 
 initAnalytics();
+initPwa();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

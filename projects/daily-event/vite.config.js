@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { FAQ } from './src/data/faq.js';
 import { SITE } from './src/config.js';
 
@@ -46,6 +47,34 @@ function seoPlugin() {
         ? out.replaceAll('__SITE_URL__', url)
         : out.split('\n').filter((line) => !line.includes('__SITE_URL__')).join('\n');
       return out;
+    }
+  };
+}
+
+/* 서비스 워커(sw.js): 빌드 결과 파일 목록으로 미리 담을 파일을 정함 */
+function swPlugin() {
+  const PUBLIC_KEEP = /^(data\/events\.json|manifest\.webmanifest|favicon\.ico|images\/(favicon\.svg|icon-.*\.png|qr\.svg))$/;
+  const walk = (dir, base = '') => readdirSync(dir).flatMap((name) => {
+    const rel = base ? `${base}/${name}` : name;
+    return statSync(resolve(dir, name)).isDirectory() ? walk(resolve(dir, name), rel) : [rel];
+  });
+  return {
+    name: 'daily-event-sw',
+    apply: 'build',
+    generateBundle: {
+      order: 'post',
+      handler(_, bundle) {
+        const built = Object.keys(bundle).filter((f) => f.startsWith('assets/') || ['index.html', 'guide.html', 'events.html', 'about.html', 'privacy.html'].includes(f));
+        const pub = walk(resolve(import.meta.dirname, 'public')).filter((f) => PUBLIC_KEEP.test(f));
+        const files = ['./', ...[...built, ...pub].sort().map((f) => `./${f}`)];
+        const hash = createHash('sha256');
+        built.sort().forEach((f) => { const b = bundle[f]; hash.update(f); hash.update(b.type === 'chunk' ? b.code : String(b.source)); });
+        pub.forEach((f) => hash.update(readFileSync(resolve(import.meta.dirname, 'public', f))));
+        const source = readFileSync(resolve(import.meta.dirname, 'src/sw-template.js'), 'utf-8')
+          .replace('__VERSION__', hash.digest('hex').slice(0, 10))
+          .replace('__FILES__', JSON.stringify(files, null, 2));
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+      }
     }
   };
 }
@@ -142,7 +171,7 @@ function notFoundPathPlugin() {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), siteInfoPlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
+  plugins: [react(), swPlugin(), siteInfoPlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
   build: {
     rollupOptions: {
       input: {

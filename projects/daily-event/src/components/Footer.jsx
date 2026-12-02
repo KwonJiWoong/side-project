@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react';
+import Icon from './Icon.jsx';
+import { canInstall, onInstallChange, promptInstall } from '../lib/pwa.js';
 /* 푸터 — 안내 페이지 링크 (정적 페이지 푸터와 같은 목록) */
 const LINKS = [
   { href: './guide.html', label: '이용 방법' },
@@ -15,10 +18,33 @@ const showNotice = () => {
   return key < NOTICE_UNTIL;
 };
 
+function InstallButton() {
+  const [show, setShow] = useState(canInstall);
+  const [msg, setMsg] = useState('');
+  useEffect(() => onInstallChange(setShow), []);
+  const install = async () => {
+    const outcome = await promptInstall();
+    if (outcome === 'accepted') setMsg('홈 화면에 소소 우체국을 설치했어요.');
+  };
+  if (!show && !msg) return null;
+  return (
+    <div className="footer__install">
+      {show && (
+        <button type="button" className="btn btn--primary footer__install-btn" onClick={install}>
+          <Icon name="i-download" />
+          앱으로 설치하기
+        </button>
+      )}
+      <p className="footer__install-msg" role="status">{msg}</p>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
+        <InstallButton />
         {showNotice() && (
           <p className="footer__notice">
             <a className="footer__notice-link" href="./privacy.html#p4">알림 · 12월 1일 개인정보 처리방침이 바뀌었어요</a>

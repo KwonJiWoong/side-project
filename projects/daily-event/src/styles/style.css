@@ -845,3 +845,8 @@ body:has(.intro) #footer-root > * { display: none; }
 .notice__close { margin-left: auto; }
 
 .policy__subheading { margin-top: var(--space-md); margin-bottom: var(--space-xs); font-size: var(--fs-md); font-weight: 700; }
+
+/* 앱으로 설치하기 (설치할 수 있는 브라우저에서만) */
+.footer__install { display: grid; justify-items: center; gap: var(--space-xs); margin-bottom: var(--space-sm); }
+.footer__install-msg:empty { display: none; }
+.footer__install-msg { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); }

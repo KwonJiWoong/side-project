@@ -186,3 +186,11 @@ daily-event/
 - 측정 ID는 `src/config.js`의 `GA` — `tinyevent.kr`에서 열렸을 때만 켜진다 (로컬 · 미리보기는 꺼짐)
 - `lib/analytics.js`: gtag를 외부 파일로 불러옴 (CSP가 인라인 스크립트를 막아서). 글 페이지는 `src/static-page.js`
 - 보내는 이벤트: `choose_type` · `open_invite` · `swap_invite` · `accept_invite` · `stamp_done` · `stamp_cancel` · `share_card` · `transfer_export` · `transfer_import` (유형 · 갈래 · 초대장 ID · 방법만, 한 줄 기록은 보내지 않음)
+
+## PWA (앱처럼 설치 · 인터넷 없이 열기)
+- `public/manifest.webmanifest`: 이름 · 아이콘(일반 + 마스크용 `icon-maskable-512.png`) · 설치 화면 스크린샷(`images/screens/`)
+- 서비스 워커 `sw.js`는 빌드할 때 `vite.config.js`의 `swPlugin`이 `src/sw-template.js`로 만든다. 빌드 결과(assets · 글 페이지)와 꼭 필요한 public 파일을 미리 담고, 내용이 바뀌면 버전이 바뀌어 예전 캐시를 지운다
+  - 페이지: 인터넷 먼저 → 안 되면 저장본 / events.json: 저장본 먼저 + 뒤에서 새로 받음 / 나머지: 저장본 먼저
+  - 바깥 주소(글꼴 · 통계)는 건드리지 않음 (CSP connect-src 때문)
+- `lib/pwa.js`: 서비스 워커 등록(배포 빌드에서만), 설치 가능한 브라우저(안드로이드 Chrome 등)에서는 푸터에 [앱으로 설치하기] 버튼. 아이폰은 기존 홈 화면 안내(HomeTip)
+- public에 미리 담을 파일을 늘리려면 `swPlugin`의 `PUBLIC_KEEP` 정규식을 고친다
