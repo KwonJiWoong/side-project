@@ -12,6 +12,9 @@ import { needsHomeTip } from './components/HomeTip.jsx';
 import AdSlot from './components/AdSlot.jsx';
 import Icon from './components/Icon.jsx';
 import TestBar from './components/TestBar.jsx';
+import WeekRail from './components/WeekRail.jsx';
+import LastMemo from './components/LastMemo.jsx';
+import useMedia, { DESK_QUERY } from './lib/useMedia.js';
 import Intro from './components/Intro.jsx';
 import { loadData, saveData, storageAvailable } from './lib/storage.js';
 import { THEME } from './config.js';
@@ -46,6 +49,7 @@ export default function App() {
   const [importDone, setImportDone] = useState('');
   const headingRef = useRef(null);
   const moved = useRef(false);
+  const desk = useMedia(DESK_QUERY);
 
   /* 초대장 목록 불러오기 */
   const loadEvents = useCallback(() => {
@@ -271,19 +275,47 @@ export default function App() {
 
   if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '오늘의 초대장 보러 가기' : '내 하루 고르기'} />;
 
+  const showTabs = !picking && data.type;
+  const changeTab = (next) => go(() => setTab(next));
+  /* PC 오늘 화면: 왼쪽(이번 주) · 가운데(편지) · 오른쪽(휴대폰 · 지난 한 줄) */
+  const deskToday = desk && !picking && tab === 'today';
+  const showHandoff = !picking && !showIntro && !data.handoffClosed;
+  const containerClass = `container${deskToday ? ' container--desk' : desk && !picking ? ' container--mid' : ''}`;
+
+  const todayPanel = (
+    <TodayPanel
+      headingRef={headingRef}
+      today={today}
+      type={data.type}
+      status={status}
+      record={record}
+      event={todayEvent}
+      number={number}
+      onRetry={loadEvents}
+      onOpen={openInvite}
+      onSwap={swapInvite}
+      onAccept={acceptInvite}
+      onStamp={toggleStamp}
+      onMemo={changeMemo}
+      onCalendar={() => changeTab('calendar')}
+      showHomeTip={!data.homeTipClosed && iosTip}
+      onCloseHomeTip={() => setData((prev) => ({ ...prev, homeTipClosed: true }))}
+    />
+  );
+
   return (
     <>
       <Header
         type={data.type}
         picking={picking}
         onChangeType={() => go(() => setPicking(true))}
-      />
-      {!picking && data.type && (
-        <Tabs tab={tab} onChange={(next) => go(() => setTab(next))} />
-      )}
+      >
+        {showTabs && desk && <Tabs desk tab={tab} onChange={changeTab} />}
+      </Header>
+      {showTabs && !desk && <Tabs tab={tab} onChange={changeTab} />}
 
       <main id="main" className="main" tabIndex={-1}>
-        <div className="container">
+        <div className={containerClass}>
           {importDone && (
             <p className="notice notice--done" role="status">
               <Icon name="i-check" />
@@ -324,7 +356,7 @@ export default function App() {
             />
           )}
 
-          {!picking && !showIntro && !data.handoffClosed && <HandoffCard onClose={closeHandoff} />}
+          {showHandoff && !deskToday && <HandoffCard onClose={closeHandoff} />}
 
           {picking ? (
             <TypePicker
@@ -339,25 +371,17 @@ export default function App() {
                 go(() => setPicking(false));
               }}
             />
+          ) : deskToday ? (
+            <div className="desk">
+              <WeekRail today={today} number={number} days={data.days} onCalendar={() => changeTab('calendar')} />
+              <div className="desk__center">{todayPanel}</div>
+              <div className="desk__side">
+                {showHandoff && <HandoffCard onClose={closeHandoff} />}
+                <LastMemo today={today} days={data.days} events={events} />
+              </div>
+            </div>
           ) : tab === 'today' ? (
-            <TodayPanel
-              headingRef={headingRef}
-              today={today}
-              type={data.type}
-              status={status}
-              record={record}
-              event={todayEvent}
-              number={number}
-              onRetry={loadEvents}
-              onOpen={openInvite}
-              onSwap={swapInvite}
-              onAccept={acceptInvite}
-              onStamp={toggleStamp}
-              onMemo={changeMemo}
-              onCalendar={() => go(() => setTab('calendar'))}
-              showHomeTip={!data.homeTipClosed && iosTip}
-              onCloseHomeTip={() => setData((prev) => ({ ...prev, homeTipClosed: true }))}
-            />
+            todayPanel
           ) : (
             <CalendarPanel
               headingRef={headingRef}
@@ -365,7 +389,7 @@ export default function App() {
               days={data.days}
               data={data}
               events={events}
-              onToday={() => go(() => setTab('today'))}
+              onToday={() => changeTab('today')}
             />
           )}
 

@@ -1,8 +1,8 @@
 import Icon from './Icon.jsx';
 import { typeName } from '../lib/meta.js';
 
-/* 헤더: 사이트 이름 + 유형 바꾸기 */
-export default function Header({ type, picking, onChangeType }) {
+/* 헤더: 사이트 이름 + (PC 메뉴) + 유형 바꾸기 */
+export default function Header({ type, picking, onChangeType, children }) {
   return (
     <header className="header">
       <div className="container header__inner">
@@ -12,6 +12,7 @@ export default function Header({ type, picking, onChangeType }) {
             소소 우체국
           </a>
         </h1>
+        {children}
         {type && !picking && (
           <button type="button" className="header__type" onClick={onChangeType}>
             <Icon name="i-edit" />

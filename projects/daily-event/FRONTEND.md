@@ -40,8 +40,10 @@ daily-event/
 │  ├─ App.jsx              상태 전부 (유형, 날짜, 기록, 탭) + 화면 배치
 │  ├─ config.js            사이트 주소(SITE), 광고 설정(ADS)
 │  ├─ components/
-│  │  ├─ Header.jsx        사이트 이름 + 유형 버튼
-│  │  ├─ Tabs.jsx          오늘의 초대장 / 이벤트 달력
+│  │  ├─ Header.jsx        사이트 이름 + (PC 메뉴) + 유형 버튼
+│  │  ├─ Tabs.jsx          오늘의 초대장 / 이벤트 달력 (PC는 desk: 헤더 안 + 안내 페이지 링크)
+│  │  ├─ WeekRail.jsx      PC 오늘 화면 왼쪽: 날짜 + 이번 주 소인
+│  │  ├─ LastMemo.jsx      PC 오늘 화면 오른쪽: 지난 한 줄 기록
 │  │  ├─ Intro.jsx         첫 방문 소개 편지 5장 (화면 전체, 타자 효과)
 │  │  ├─ ThemeSwitch.jsx   테마 고르기 (항공우편 / 파스텔)
 │  │  ├─ TypePicker.jsx    유형 고르기 (fieldset + 라디오 카드) + 테마
@@ -57,6 +59,7 @@ daily-event/
 │  ├─ data/faq.js          자주 묻는 질문 (화면 + JSON-LD가 같이 씀)
 │  ├─ lib/
 │  │  ├─ date.js           날짜 키(YYYY-MM-DD), 달력 칸
+│  │  ├─ useMedia.js       미디어 쿼리 훅 (DESK_QUERY = 1024px 이상)
 │  │  ├─ pick.js           오늘의 초대장 고르기
 │  │  ├─ storage.js        localStorage 읽기·쓰기
 │  │  └─ meta.js           유형 · 시간대 · 분류 이름과 아이콘

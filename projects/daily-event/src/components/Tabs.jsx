@@ -6,10 +6,16 @@ const ITEMS = [
   { id: 'calendar', label: '이벤트 달력', icon: 'i-calendar' }
 ];
 
-export default function Tabs({ tab, onChange }) {
+/* PC 헤더 메뉴에만 붙는 안내 페이지 */
+const PAGES = [
+  { href: './guide.html', label: '이렇게 써요' },
+  { href: './events.html', label: '이벤트 모음' }
+];
+
+export default function Tabs({ tab, onChange, desk = false }) {
   return (
-    <nav className="tabs" aria-label="주요 메뉴">
-      <ul className="container tabs__list">
+    <nav className={`tabs${desk ? ' tabs--desk' : ''}`} aria-label="주요 메뉴">
+      <ul className={desk ? 'tabs__list' : 'container tabs__list'}>
         {ITEMS.map((item) => (
           <li key={item.id} className="tabs__item">
             <button
@@ -21,6 +27,11 @@ export default function Tabs({ tab, onChange }) {
               <Icon name={item.icon} />
               {item.label}
             </button>
+          </li>
+        ))}
+        {desk && PAGES.map((page) => (
+          <li key={page.href} className="tabs__item">
+            <a className="tabs__btn" href={page.href}>{page.label}</a>
           </li>
         ))}
       </ul>
