@@ -283,7 +283,7 @@ export default function App() {
     );
   }
 
-  if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '오늘의 초대장 보러 가기' : '내 하루 고르기'} />;
+  if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '초대장 보러 가기' : '내 하루 고르기'} />;
 
   const showTabs = !picking && data.type;
   const changeTab = (next) => go(() => setTab(next));

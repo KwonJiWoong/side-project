@@ -159,7 +159,7 @@ html[data-theme="pastel"] body:has(.intro) { background: var(--color-bg); }
   border-color: color-mix(in srgb, var(--intro-ink) 70%, transparent);
 }
 .intro__prev:hover { background: color-mix(in srgb, var(--intro-ink) 12%, transparent); }
-.intro__next { flex: 1; white-space: nowrap; color: var(--intro-btn-ink); background: var(--intro-btn); border-color: var(--intro-btn); }
+.intro__next { flex: 1; min-width: 0; text-wrap: balance; color: var(--intro-btn-ink); background: var(--intro-btn); border-color: var(--intro-btn); }
 .intro__next:hover { background: color-mix(in srgb, var(--intro-btn) 88%, var(--intro-btn-ink)); }
 
 /* 테마 고르기 */
