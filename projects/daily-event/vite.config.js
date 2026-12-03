@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { FAQ, FAQ_MAIN, FAQ_GROUPS } from './src/data/faq.js';
 import { SITE } from './src/config.js';
+import { NAV } from './src/data/nav.js';
 
 /* index.html에 구조화 데이터(JSON-LD)를 넣고, 주소가 필요한 줄을 채움 */
 function seoPlugin() {
@@ -131,6 +132,23 @@ ${faq}
   };
 }
 
+/* 글 페이지 헤더: <!-- SITE_NAV:페이지id --> 자리에 PC 메뉴 탭을 넣음 (모바일에서는 숨김) */
+function siteNavPlugin() {
+  return {
+    name: 'daily-event-site-nav',
+    transformIndexHtml(html) {
+      const m = html.match(/<!-- SITE_NAV:(\w+) -->/);
+      if (!m) return html;
+      const items = NAV.map((item) => `          <li class="tabs__item"><a class="tabs__btn" href="${item.href}"${item.id === m[1] ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('\n');
+      return html.replace(m[0], `<nav class="tabs tabs--desk site-nav" aria-label="주요 메뉴">
+        <ul class="tabs__list">
+${items}
+        </ul>
+      </nav>`);
+    }
+  };
+}
+
 /* faq.html: src/data/faq.js로 질문 전체(짧은 답 + 자세히)와 FAQPage JSON-LD를 채움 */
 function faqPagePlugin() {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -234,7 +252,7 @@ function notFoundPathPlugin() {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), swPlugin(), siteInfoPlugin(), faqPagePlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
+  plugins: [react(), swPlugin(), siteInfoPlugin(), siteNavPlugin(), faqPagePlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
   build: {
     rollupOptions: {
       input: {

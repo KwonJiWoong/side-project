@@ -63,6 +63,8 @@
   border-bottom-color: var(--color-primary);
 }
 .tabs__btn .ico { width: 1.25rem; height: 1.25rem; }
+/* 글 페이지 헤더 메뉴: PC에서만 */
+.site-nav { display: none; }
 
 /* 본문 */
 .main { flex: 1; padding-block: var(--space-md) var(--space-lg); }
@@ -957,10 +959,12 @@ body:has(.intro) #footer-root > * { display: none; }
   .header__inner { gap: var(--space-lg); min-height: 4.5rem; }
   .header__title { font-size: var(--fs-lg); }
   .header__type { min-height: var(--touch); padding-inline: 1.125rem; font-size: var(--fs-md); }
-  .tabs--desk { flex: 1; background: none; border: 0; }
-  .tabs--desk .tabs__list { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-  .tabs--desk .tabs__btn { width: auto; min-height: 4.5rem; padding-inline: var(--space-sm); text-decoration: none; }
+  .tabs--desk { display: block; flex: 1; background: none; border: 0; }
+  .tabs--desk .tabs__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+  .tabs--desk .tabs__btn { width: auto; min-height: 4.5rem; padding-inline: 0.5rem; font-size: var(--fs-md); text-decoration: none; white-space: nowrap; }
+  .tabs--desk .tabs__btn .ico { display: none; }
   .tabs--desk .tabs__btn:hover { color: var(--color-primary); }
+  .tabs--desk .tabs__btn:focus-visible { outline-offset: -0.1875rem; }
 
   /* 본문 폭 */
   .container--desk { max-width: 75rem; padding-inline: 2.5rem; }
@@ -1029,6 +1033,7 @@ body:has(.intro) #footer-root > * { display: none; }
 
 /* 1280px 이상: 세 단 (이번 주 · 편지 · 휴대폰) */
 @media (min-width: 1280px) {
+  .tabs--desk .tabs__btn { padding-inline: var(--space-sm); }
   .desk {
     grid-template-columns: minmax(11rem, 14rem) minmax(0, 40rem) minmax(15rem, 17rem);
     grid-template-areas: "week center side";

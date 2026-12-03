@@ -38,7 +38,8 @@ export default function App() {
   const offsetRef = useRef(offset);
   const realToday = () => addDays(toKey(new Date()), offsetRef.current);
   const [today, setToday] = useState(realToday);
-  const [tab, setTab] = useState('today');
+  /* 글 페이지 메뉴에서 ./?tab=calendar 로 들어오면 달력부터 */
+  const [tab, setTab] = useState(() => (new URLSearchParams(window.location.search).get('tab') === 'calendar' ? 'calendar' : 'today'));
   const [picking, setPicking] = useState(!data.type);
   const [preview, setPreview] = useState(null);
   const [notice, setNotice] = useState('');
@@ -137,6 +138,14 @@ export default function App() {
   }, [shownType]);
 
   /* 주소 끝 ?intro: 소개 편지 다시 보기 (기록은 그대로) */
+  /* ?tab= 은 한 번 읽고 주소에서 지움 (새로고침하면 오늘 화면) */
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('tab')) return;
+    url.searchParams.delete('tab');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }, []);
+
   const [replayIntro, setReplayIntro] = useState(() => new URLSearchParams(window.location.search).has('intro'));
   const showIntro = replayIntro || (!data.type && !data.introSeen);
 
