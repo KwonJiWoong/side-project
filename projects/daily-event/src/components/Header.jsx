@@ -2,7 +2,7 @@ import Icon from './Icon.jsx';
 import { typeName } from '../lib/meta.js';
 
 /* 헤더: 사이트 이름 + (PC 메뉴) + 유형 바꾸기 */
-export default function Header({ type, picking, onChangeType, children }) {
+export default function Header({ type, picking, onChangeType, children, menu }) {
   return (
     <header className="header">
       <div className="container header__inner">
@@ -20,6 +20,7 @@ export default function Header({ type, picking, onChangeType, children }) {
             <span className="sr-only"> · 내 하루 바꾸기</span>
           </button>
         )}
+        {menu}
       </div>
     </header>
   );

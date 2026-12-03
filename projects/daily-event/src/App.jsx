@@ -13,6 +13,7 @@ import AdSlot from './components/AdSlot.jsx';
 import Icon from './components/Icon.jsx';
 import TestBar from './components/TestBar.jsx';
 import WeekRail from './components/WeekRail.jsx';
+import MobileMenu from './components/MobileMenu.jsx';
 import LastMemo from './components/LastMemo.jsx';
 import useMedia, { DESK_QUERY } from './lib/useMedia.js';
 import Intro from './components/Intro.jsx';
@@ -318,6 +319,7 @@ export default function App() {
         type={data.type}
         picking={picking}
         onChangeType={() => go(() => setPicking(true))}
+        menu={showTabs && !desk ? <MobileMenu current={tab} onTab={changeTab} /> : null}
       >
         {showTabs && desk && <Tabs desk tab={tab} onChange={changeTab} />}
       </Header>

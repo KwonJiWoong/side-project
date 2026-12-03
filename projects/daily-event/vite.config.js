@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { FAQ, FAQ_MAIN, FAQ_GROUPS } from './src/data/faq.js';
 import { SITE } from './src/config.js';
 import { NAV } from './src/data/nav.js';
+import { menuHtml } from './src/lib/menu.js';
 
 /* index.html에 구조화 데이터(JSON-LD)를 넣고, 주소가 필요한 줄을 채움 */
 function seoPlugin() {
@@ -144,7 +145,10 @@ function siteNavPlugin() {
         <ul class="tabs__list">
 ${items}
         </ul>
-      </nav>`);
+      </nav>
+      <div class="menu-root">
+${menuHtml(m[1])}
+      </div>`);
     }
   };
 }

@@ -44,6 +44,7 @@ daily-event/
 │  │  ├─ Tabs.jsx          오늘의 초대장 / 이벤트 달력 (PC는 desk: 헤더 안 + 안내 페이지 링크)
 │  │  ├─ WeekRail.jsx      PC 오늘 화면 왼쪽: 날짜 + 이번 주 소인
 │  │  ├─ LastMemo.jsx      PC 오늘 화면 오른쪽: 지난 한 줄 기록
+│  │  ├─ MobileMenu.jsx    모바일 [메뉴] 버튼 + 전체 메뉴 (lib/menu.js)
 │  │  ├─ Intro.jsx         첫 방문 소개 편지 5장 (화면 전체, 타자 효과)
 │  │  ├─ ThemeSwitch.jsx   테마 고르기 (항공우편 / 파스텔)
 │  │  ├─ TypePicker.jsx    유형 고르기 (fieldset + 라디오 카드) + 테마
@@ -60,6 +61,7 @@ daily-event/
 │  ├─ lib/
 │  │  ├─ date.js           날짜 키(YYYY-MM-DD), 달력 칸
 │  │  ├─ useMedia.js       미디어 쿼리 훅 (DESK_QUERY = 1024px 이상)
+│  │  ├─ menu.js           모바일 전체 메뉴 마크업 + 열고 닫기 (React 화면 · 글 페이지 공용)
 │  │  ├─ pick.js           오늘의 초대장 고르기
 │  │  ├─ storage.js        localStorage 읽기·쓰기
 │  │  └─ meta.js           유형 · 시간대 · 분류 이름과 아이콘
