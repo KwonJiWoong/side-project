@@ -16,6 +16,7 @@
 | 문의처 | kjwworks92@naver.com (처리방침 · 소개 페이지) |
 | Google Analytics | 켜짐 (`G-1VG5MVW0S7`) |
 | 검색 등록 | Google Search Console · 네이버 서치어드바이저 · Bing 인증 완료 |
+| 메뉴(길 찾기) | 모든 페이지에 PC 헤더 탭 6개 + 모바일 [메뉴] 전체 메뉴 (2026-12-03) |
 
 ### 페이지별 본문 글자 수 (공백 뺌, `dist` 기준)
 
