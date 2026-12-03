@@ -1,0 +1,80 @@
+# 소소 우체국 — Google Analytics 노트
+
+> 분석 관련 작업(이벤트 추가 · 이름 변경 · GA 설정)을 할 때 이 파일을 먼저 읽고, 끝나면 표를 고친다.
+> 새 이벤트를 넣으면 **3장 표 · GA 맞춤 측정기준 · 개인정보 처리방침(수집 항목이 바뀔 때)** 세 곳을 같이 본다.
+
+## 1. 기본 정보
+
+| 항목 | 값 |
+|---|---|
+| GA 계정 · 속성 | kjwworks92 → `tinyevent` |
+| 측정 ID | `G-1VG5MVW0S7` (`src/config.js`의 `GA.id`) |
+| 켜지는 조건 | 주소가 `tinyevent.kr`일 때만 (`GA.domain`). 로컬 · 미리보기 · 다른 주소는 꺼짐 |
+| 불러오는 방식 | `src/lib/analytics.js`가 gtag 스크립트를 외부 파일로 붙임 (CSP가 인라인 스크립트를 막아서). 태그 관리자에 태그를 따로 추가하지 않는다 → 중복 집계됨 |
+| 적용 페이지 | 메인(React, `src/main.jsx`) + 글 페이지 · 404 (`src/static-page.js`) |
+| 시작일 | 2026-12-01 (처리방침 시행일과 같음) |
+| CSP 허용 | `googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com` (BACKEND.md 보안 헤더) |
+
+## 2. 보내지 않는 것 (지킬 것)
+
+- 한 줄 기록(메모) 내용, 기록 옮기기 링크 내용은 절대 보내지 않는다
+- 기록 옮기기 데이터는 주소의 `#import=` (해시)에만 둔다. GA의 페이지 주소에는 해시가 들어가지 않으므로 안전. **쿼리(`?`)로 옮기지 말 것**
+- 이름 · 이메일 같은 개인 정보를 이벤트 값에 넣지 않는다
+
+## 3. 보내는 이벤트
+
+자동: `page_view`(페이지 열 때), GA 향상된 측정(스크롤 · 바깥 링크 클릭 등)
+
+| 이벤트 | 언제 | 값(매개변수) | 코드 위치 |
+|---|---|---|---|
+| `choose_type` | 유형 고르기 | `user_type` | App.jsx `chooseType` |
+| `open_invite` | 봉투 열기 | `user_type`, `category`, `event_id` | App.jsx `openInvite` |
+| `swap_invite` | 다른 초대장 받기 | `user_type`, `category`, `event_id`(새 초대장) | App.jsx `swapInvite` |
+| `accept_invite` | 도전할게요 | `user_type`, `event_id` | App.jsx `acceptInvite` |
+| `stamp_done` | 완료 소인 찍기 ★ | `user_type`, `event_id` | App.jsx `toggleStamp` |
+| `stamp_cancel` | 소인 취소 | `user_type`, `event_id` | App.jsx `toggleStamp` |
+| `share_card` | 결과 카드 저장 · 공유 | `method` (`save` · `share`) | ShareCard.jsx |
+| `transfer_export` | 기록 옮기기 링크 만들기 | `method` (`copy` · `kakao`), `days` | TransferBox.jsx |
+| `transfer_import` | 기록 옮기기 받기 | `mode` (`merge` · `overwrite`), `days` | App.jsx `finishImport` |
+| `pwa_install_prompt` | 설치 창에서 고름 | `outcome` (`accepted` · `dismissed`) | lib/pwa.js |
+| `pwa_installed` | 앱 설치 완료 ★ | — | lib/pwa.js |
+
+★ = GA에서 주요 이벤트로 표시할 것
+
+## 4. GA 관리 화면 설정
+
+| 설정 | 값 | 상태 |
+|---|---|---|
+| 데이터 보관 | 이벤트 데이터 14개월 (처리방침과 같게) | 확인 필요 |
+| Google 신호 | 끄기 (처리방침과 같게) | 확인 필요 |
+| 내부 트래픽 정의 | 내 IP → `traffic_type = internal` | 완료 (2026-12-04) |
+| 데이터 필터 | Internal Traffic · 제외 · 사용중 | 완료 (2026-12-04) |
+| Search Console 링크 | sc-domain:tinyevent.kr 연결 | 할 일 |
+| 주요 이벤트 | `stamp_done`, `pwa_installed` 별표 | 할 일 (이벤트가 한 번 들어온 뒤 '최근 활동' 탭에서) |
+| 맞춤 측정기준 (범위: 이벤트) | 유형=`user_type`, 갈래=`category`, 이벤트 번호=`event_id`, 방법=`method` | 할 일 |
+
+- 내부 트래픽은 IP 기준이라 휴대폰 데이터(LTE · 5G)로 접속하면 걸러지지 않는다
+- '이벤트 만들기'(파생 이벤트)는 쓰지 않는다 → 같은 행동이 두 번 잡힐 수 있음
+- 태그 설정 화면이 '태그 관리자 컨테이너' 모양으로 바뀌었음 (구글 변경). 속성마다 컨테이너가 따로라 이름 확인 (도파민 메뉴판과 헷갈리지 않기)
+
+## 5. 볼 보고서
+
+| 보고서 | 보는 것 |
+|---|---|
+| 홈 · 실시간 | 방문자 수, 블로그 글 올린 직후 반응 |
+| 보고서 → 획득 → 트래픽 획득 | 어디서 왔는지 (Direct · 검색 · SNS). 블로그 · 카톡 링크는 Direct로 잡힐 때가 많음 |
+| 보고서 → 참여도 → 이벤트 | 이벤트별 횟수 |
+| 탐색 → 유입경로 탐색 (만들어 둘 것) | `open_invite` → `accept_invite` → `stamp_done`, 세부 항목 '유형' |
+| 탐색 → 자유 형식 | '이벤트 번호'별 `swap_invite` 많은 초대장 = 바꿀 후보 |
+
+## 6. 읽을 때 주의
+
+- 해외(미국 등) 방문 일부는 검색 · AI 수집 프로그램일 수 있다
+- `stamp_done`은 찍었다 취소하고 다시 찍으면 두 번 잡힌다 → 정확한 수는 `stamp_done` − `stamp_cancel`로 어림
+- 오늘 ↔ 달력 탭 이동은 페이지가 바뀌지 않아 `page_view`가 없다
+- 앱으로 설치한 뒤 열면 주소가 `/?source=pwa`로 시작해서 페이지 목록에 따로 보인다
+
+## 7. 바뀐 기록
+
+- 2026-12-01 GA4 적용, 처리방침 4장에 GA 안내 추가
+- 2026-12-04 내부 트래픽 필터 사용 시작, 이 문서 작성
