@@ -1138,3 +1138,17 @@ html.is-menu-open { overflow: hidden; }
 @media (min-width: 1024px) {
   .menu-root { display: none; }
 }
+
+/* 전체 메뉴: 앱으로 설치하기 */
+.menu__install { display: grid; gap: var(--space-xs); }
+.menu__install[hidden] { display: none; }
+.menu__install-btn { width: 100%; text-align: left; border-radius: 0; }
+.menu__install-ico { background: var(--color-primary); color: var(--color-on-primary); }
+.menu__install-btn[aria-expanded="true"] .menu__row-next { transform: rotate(90deg); }
+.menu__ios { padding: var(--space-sm) var(--space-md); background: var(--color-soft); border-radius: var(--radius); }
+.menu__ios[hidden] { display: none; }
+.menu__ios-title { font-weight: 700; }
+.menu__ios-steps { margin-top: var(--space-xs); padding-left: 1.25rem; list-style: decimal; display: grid; gap: 0.375rem; word-break: keep-all; }
+.menu__ios-note { margin-top: var(--space-xs); font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+.menu__install-msg:empty { display: none; }
+.menu__install-msg { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); }

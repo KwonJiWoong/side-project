@@ -1,3 +1,5 @@
+import { canInstall, onInstallChange, promptInstall } from './pwa.js';
+
 /* 모바일 전체 메뉴 — 마크업(빌드 때 글 페이지에 넣음 + React 화면이 같이 씀)과 열고 닫기 동작
    PC(1024px 이상)에서는 CSS로 숨기고 헤더 탭을 씀 */
 
@@ -10,6 +12,7 @@ const ICON = {
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   replay: '<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  install: '<path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   next: '<path d="m9 6 6 6-6 6"/>'
 };
@@ -42,6 +45,19 @@ export function menuHtml(current) {
   </div>
   <nav class="menu__body" aria-label="전체 메뉴">
     <ul class="menu__cards">${main}</ul>
+    <div class="menu__install" hidden>
+      <button type="button" class="menu__row menu__install-btn" aria-controls="menuIos"><span class="menu__row-ico menu__install-ico">${svg('install', '')}</span><span class="menu__row-text"><span class="menu__row-label">앱으로 설치하기</span><span class="menu__row-desc">홈 화면에 아이콘을 두고 앱처럼 열어요</span></span>${svg('next', 'menu__row-next')}</button>
+      <div class="menu__ios" id="menuIos" hidden>
+        <p class="menu__ios-title">아이폰은 Safari에서 이렇게 설치해요</p>
+        <ol class="menu__ios-steps">
+          <li>화면 아래쪽 <strong>공유 버튼</strong>(네모에 위쪽 화살표)을 눌러요</li>
+          <li>목록을 내려 <strong>‘홈 화면에 추가’</strong>를 골라요</li>
+          <li>오른쪽 위 <strong>‘추가’</strong>를 누르면 끝이에요</li>
+        </ol>
+        <p class="menu__ios-note">설치해 두면 7일 동안 안 열어도 소인과 기록이 지워지지 않아요. 카카오톡 · 인스타그램 안에서 열었다면 먼저 Safari로 열어 주세요.</p>
+      </div>
+    </div>
+    <p class="menu__install-msg" role="status"></p>
     <ul class="menu__rows">${pages}</ul>
     <p class="menu__contact">궁금한 점은 <a href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>
   </nav>
@@ -72,10 +88,34 @@ export function initMenu(root, onTab) {
       onTab(tabLink.dataset.tab);
     }
   };
+  /* 앱 설치 줄: 이미 앱으로 열었으면 숨김. 안드로이드 등은 설치 창, 아이폰은 방법 안내 */
+  const box = dlg.querySelector('.menu__install');
+  const installBtn = dlg.querySelector('.menu__install-btn');
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  const updateInstall = () => { box.hidden = standalone || !(ios || canInstall()); };
+  updateInstall();
+  const offInstall = onInstallChange(updateInstall);
+  if (ios) installBtn.setAttribute('aria-expanded', 'false');
+  else installBtn.removeAttribute('aria-controls');
+  const onInstall = async () => {
+    if (ios) {
+      const guide = dlg.querySelector('.menu__ios');
+      guide.hidden = !guide.hidden;
+      installBtn.setAttribute('aria-expanded', String(!guide.hidden));
+      return;
+    }
+    const outcome = await promptInstall();
+    dlg.querySelector('.menu__install-msg').textContent = outcome === 'accepted' ? '홈 화면에 소소 우체국을 설치했어요.' : '';
+  };
+  installBtn.addEventListener('click', onInstall);
+
   btn.addEventListener('click', open);
   dlg.addEventListener('click', onClick);
   dlg.addEventListener('close', onClose);
   return () => {
+    offInstall();
+    installBtn.removeEventListener('click', onInstall);
     btn.removeEventListener('click', open);
     dlg.removeEventListener('click', onClick);
     dlg.removeEventListener('close', onClose);
