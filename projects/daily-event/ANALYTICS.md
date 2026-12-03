@@ -25,6 +25,8 @@
 
 자동: `page_view`(페이지 열 때), GA 향상된 측정(스크롤 · 바깥 링크 클릭 등)
 
+주소의 `?tab=` · `?intro` · `?source=`는 `lib/entry.js`가 분석이 켜지기 전에 지운다 → 페이지뷰가 두 번 잡히지 않고, 페이지 목록에 `/?source=pwa` 같은 줄이 따로 생기지 않음
+
 | 이벤트 | 언제 | 값(매개변수) | 코드 위치 |
 |---|---|---|---|
 | `choose_type` | 유형 고르기 | `user_type` | App.jsx `chooseType` |
@@ -38,6 +40,12 @@
 | `transfer_import` | 기록 옮기기 받기 | `mode` (`merge` · `overwrite`), `days` | App.jsx `finishImport` |
 | `pwa_install_prompt` | 설치 창에서 고름 | `outcome` (`accepted` · `dismissed`) | lib/pwa.js |
 | `pwa_installed` | 앱 설치 완료 ★ | — | lib/pwa.js |
+| `install_guide_open` | 메뉴의 '앱으로 설치하기'에서 설치 방법을 펼침 (설치 창이 없을 때) | `os` (`ios` · `android`) | lib/menu.js |
+| `view_calendar` | 오늘 → 이벤트 달력 탭으로 바꿈 | — | App.jsx `changeTab` |
+| `intro_finish` | 소개 편지 마지막 장에서 시작 | `replay` (`yes` = 메뉴에서 다시 보기) | App.jsx `startFromIntro` |
+| `faq_open` | 자주 묻는 질문을 펼침 (메인 · faq.html) | `faq_question` (질문 앞 60자), `page` | lib/analytics.js |
+
+모든 이벤트에 붙는 값: `display_mode` (`app` = 홈 화면 앱으로 열림, `browser` = 브라우저)
 
 ★ = GA에서 주요 이벤트로 표시할 것
 
@@ -52,7 +60,7 @@
 | 데이터 필터 | Internal Traffic · 제외 · 사용중 | 완료 (2026-12-04) |
 | Search Console 링크 | tinyevent.kr(도메인) ↔ 소소 우체국 스트림 | 완료 (2026-12-04) |
 | 주요 이벤트 | `stamp_done`, `pwa_installed` 별표 | 완료 (2026-12-04) |
-| 맞춤 측정기준 (범위: 이벤트) | 유형=`user_type`, 갈래=`category`, 이벤트 번호=`event_id`, 방법=`method` | 완료 (2026-12-04, 이날부터 들어온 데이터에만 적용) |
+| 맞춤 측정기준 (범위: 이벤트) | 유형=`user_type`, 갈래=`category`, 이벤트 번호=`event_id`, 방법=`method`, 질문=`faq_question`, 실행 방식=`display_mode` | 완료 (2026-12-04, 이날부터 들어온 데이터에만 적용) |
 | 데이터 스트림 | 소소 우체국 · `G-1VG5MVW0S7` · 향상된 측정 켜짐 · 데이터 수정(이메일 · 쿼리) 켜짐 | 확인 (스트림 URL이 `www.tinyevent.kr`로 적혀 있음 — 집계엔 영향 없음) |
 
 - 내부 트래픽은 IP 기준이라 휴대폰 데이터(LTE · 5G)로 접속하면 걸러지지 않는다
@@ -74,11 +82,12 @@
 - 해외(미국 등) 방문 일부는 검색 · AI 수집 프로그램일 수 있다
 - `form_start`는 향상된 측정이 한 줄 기록 입력을 '양식 시작'으로 잡은 것 (의미 없음)
 - `stamp_done`은 찍었다 취소하고 다시 찍으면 두 번 잡힌다 → 정확한 수는 `stamp_done` − `stamp_cancel`로 어림
-- 오늘 ↔ 달력 탭 이동은 페이지가 바뀌지 않아 `page_view`가 없다
-- 앱으로 설치한 뒤 열면 주소가 `/?source=pwa`로 시작해서 페이지 목록에 따로 보인다
+- 오늘 ↔ 달력 탭 이동은 페이지가 바뀌지 않아 `page_view`가 없다 → `view_calendar`로 본다
+- 홈 화면 앱 사용자는 '실행 방식 = app'으로 나눠 본다 (아이폰은 설치 완료 신호가 없어서 설치 수 대신 이것으로 어림)
 
 ## 7. 바뀐 기록
 
 - 2026-12-01 GA4 적용, 처리방침 4장에 GA 안내 추가
 - 2026-12-04 내부 트래픽 필터 사용 시작, 이 문서 작성
+- 2026-12-04 이벤트 4개(`install_guide_open` · `view_calendar` · `intro_finish` · `faq_open`)와 `display_mode` 추가, 주소 정리를 분석 전으로 옮김
 - 2026-12-04 데이터 보관 14개월, 맞춤 측정기준 4개 등록, 주요 이벤트 2개 확인

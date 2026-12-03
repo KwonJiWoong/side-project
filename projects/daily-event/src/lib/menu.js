@@ -1,4 +1,5 @@
 import { canInstall, promptInstall } from './pwa.js';
+import { track } from './analytics.js';
 
 /* 모바일 전체 메뉴 — 마크업(빌드 때 글 페이지에 넣음 + React 화면이 같이 씀)과 열고 닫기 동작
    PC(1024px 이상)에서는 CSS로 숨기고 헤더 탭을 씀 */
@@ -122,6 +123,7 @@ export function initMenu(root, onTab) {
     }
     guide.hidden = !guide.hidden;
     installBtn.setAttribute('aria-expanded', String(!guide.hidden));
+    if (!guide.hidden) track('install_guide_open', { os: ios ? 'ios' : 'android' });
   };
   installBtn.addEventListener('click', onInstall);
 

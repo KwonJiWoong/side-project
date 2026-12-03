@@ -61,6 +61,7 @@ daily-event/
 │  ├─ lib/
 │  │  ├─ date.js           날짜 키(YYYY-MM-DD), 달력 칸
 │  │  ├─ useMedia.js       미디어 쿼리 훅 (DESK_QUERY = 1024px 이상)
+│  │  ├─ entry.js          첫 주소의 ?tab · ?intro · ?source 를 읽고 지움 (분석 켜지기 전)
 │  │  ├─ menu.js           모바일 전체 메뉴 마크업 + 열고 닫기 (React 화면 · 글 페이지 공용)
 │  │  ├─ pick.js           오늘의 초대장 고르기
 │  │  ├─ storage.js        localStorage 읽기·쓰기

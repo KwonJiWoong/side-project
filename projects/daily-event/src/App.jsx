@@ -16,6 +16,7 @@ import WeekRail from './components/WeekRail.jsx';
 import MobileMenu from './components/MobileMenu.jsx';
 import LastMemo from './components/LastMemo.jsx';
 import useMedia, { DESK_QUERY } from './lib/useMedia.js';
+import { ENTRY } from './lib/entry.js';
 import Intro from './components/Intro.jsx';
 import { loadData, saveData, storageAvailable } from './lib/storage.js';
 import { THEME } from './config.js';
@@ -39,8 +40,8 @@ export default function App() {
   const offsetRef = useRef(offset);
   const realToday = () => addDays(toKey(new Date()), offsetRef.current);
   const [today, setToday] = useState(realToday);
-  /* 글 페이지 메뉴에서 ./?tab=calendar 로 들어오면 달력부터 */
-  const [tab, setTab] = useState(() => (new URLSearchParams(window.location.search).get('tab') === 'calendar' ? 'calendar' : 'today'));
+  /* 글 페이지 메뉴에서 ./?tab=calendar 로 들어오면 달력부터 (lib/entry.js) */
+  const [tab, setTab] = useState(ENTRY.tab);
   const [picking, setPicking] = useState(!data.type);
   const [preview, setPreview] = useState(null);
   const [notice, setNotice] = useState('');
@@ -139,15 +140,7 @@ export default function App() {
   }, [shownType]);
 
   /* 주소 끝 ?intro: 소개 편지 다시 보기 (기록은 그대로) */
-  /* ?tab= 은 한 번 읽고 주소에서 지움 (새로고침하면 오늘 화면) */
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    if (!url.searchParams.has('tab')) return;
-    url.searchParams.delete('tab');
-    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-  }, []);
-
-  const [replayIntro, setReplayIntro] = useState(() => new URLSearchParams(window.location.search).has('intro'));
+  const [replayIntro, setReplayIntro] = useState(ENTRY.intro);
   const showIntro = replayIntro || (!data.type && !data.introSeen);
 
   /* 화면이 바뀌면 그 화면 제목으로 포커스 */
@@ -163,12 +156,8 @@ export default function App() {
 
   /* 첫 방문: 소개 편지 → 유형 고르기 */
   const startFromIntro = () => {
-    if (replayIntro) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('intro');
-      window.history.replaceState(null, '', url);
-      setReplayIntro(false);
-    }
+    track('intro_finish', { replay: replayIntro ? 'yes' : 'no' });
+    if (replayIntro) setReplayIntro(false);
     setData((prev) => ({ ...prev, introSeen: true }));
     go(() => {
       if (!data.type) setPicking(true);
@@ -286,7 +275,10 @@ export default function App() {
   if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '초대장 보러 가기' : '내 하루 고르기'} />;
 
   const showTabs = !picking && data.type;
-  const changeTab = (next) => go(() => setTab(next));
+  const changeTab = (next) => {
+    if (next === 'calendar' && tab !== 'calendar') track('view_calendar');
+    go(() => setTab(next));
+  };
   /* PC 오늘 화면: 왼쪽(이번 주) · 가운데(편지) · 오른쪽(휴대폰 · 지난 한 줄) */
   const deskToday = desk && !picking && tab === 'today';
   const showHandoff = !picking && !showIntro && !data.handoffClosed;
