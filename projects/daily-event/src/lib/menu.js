@@ -14,9 +14,11 @@ const ICON = {
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   install: '<path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
-  next: '<path d="m9 6 6 6-6 6"/>'
+  next: '<path d="m9 6 6 6-6 6"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
-const svg = (name, cls) => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</g></svg>`;
+export const svg = (name, cls) => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</g></svg>`;
 
 /* 큰 카드 2개: 한 페이지 안의 화면 (data-tab으로 React 화면에서는 새로고침 없이 바꿈) */
 const MAIN = [
