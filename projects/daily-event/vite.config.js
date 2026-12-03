@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { FAQ } from './src/data/faq.js';
+import { FAQ, FAQ_MAIN, FAQ_GROUPS } from './src/data/faq.js';
 import { SITE } from './src/config.js';
 
 /* index.html에 구조화 데이터(JSON-LD)를 넣고, 주소가 필요한 줄을 채움 */
@@ -31,7 +31,7 @@ function seoPlugin() {
       const faq = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: FAQ.map((item) => ({
+        mainEntity: FAQ_MAIN.map((item) => ({
           '@type': 'Question',
           name: item.q,
           acceptedAnswer: { '@type': 'Answer', text: item.a }
@@ -64,7 +64,7 @@ function swPlugin() {
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        const built = Object.keys(bundle).filter((f) => f.startsWith('assets/') || ['index.html', 'guide.html', 'events.html', 'about.html', 'privacy.html'].includes(f));
+        const built = Object.keys(bundle).filter((f) => f.startsWith('assets/') || ['index.html', 'guide.html', 'events.html', 'about.html', 'faq.html', 'privacy.html'].includes(f));
         const pub = walk(resolve(import.meta.dirname, 'public')).filter((f) => PUBLIC_KEEP.test(f));
         const files = ['./', ...[...built, ...pub].sort().map((f) => `./${f}`)];
         const hash = createHash('sha256');
@@ -86,29 +86,92 @@ function siteInfoPlugin() {
     name: 'daily-event-site-info',
     transformIndexHtml(html) {
       if (!html.includes('<!-- SITE_INFO -->')) return html;
-      const faq = FAQ.map((item) => `        <details class="faq__item">
-          <summary class="faq__q">${esc(item.q)}</summary>
-          <p class="faq__a">${esc(item.a)}</p>
-        </details>`).join('\n');
+      const faq = FAQ_MAIN.map((item) => `          <details class="faq__item">
+            <summary class="faq__q">${esc(item.q)}</summary>
+            <p class="faq__a">${esc(item.a)}</p>
+          </details>`).join('\n');
+      /* 안내 카드: 아이콘은 index.html 아이콘 묶음(sprite)을 씀 */
+      const cards = [
+        { href: './guide.html', icon: 'i-open', title: '이용 방법', desc: '봉투 열기부터 소인 찍기까지' },
+        { href: './events.html', icon: 'i-mail', title: '이벤트 75가지', desc: '어떤 초대장이 오는지 미리 구경' },
+        { href: './faq.html', icon: 'i-info', title: '자주 묻는 질문', desc: `기록 · 설치 · 비용 궁금증 ${FAQ.length}가지` },
+        { href: './about.html', icon: 'i-edit', title: '만든 이유', desc: '반복되는 하루에서 시작된 이야기' }
+      ].map((c) => `          <li class="info-card">
+            <a class="info-card__link" href="${c.href}">
+              <svg class="ico info-card__ico" aria-hidden="true" focusable="false"><use href="#${c.icon}"/></svg>
+              <span class="info-card__title">${esc(c.title)}</span>
+              <span class="info-card__desc">${esc(c.desc)}</span>
+            </a>
+          </li>`).join('\n');
       const block = `<aside class="site-info" aria-label="서비스 소개와 자주 묻는 질문">
     <div class="container site-info__inner">
       <section class="site-info__about" aria-labelledby="aboutTitle">
-        <h2 class="site-info__title" id="aboutTitle">소소 우체국은 이런 곳이에요</h2>
-        <p class="site-info__text">소소 우체국은 반복되는 하루에 작은 변화를 건네는 무료 웹 서비스예요. 학생 · 직장인 · 자유인 중에서 내 하루를 고르면, 매일 5~10분이면 할 수 있는 작은 이벤트가 초대장 한 통으로 도착해요. 한 정거장 먼저 내려 걷기, 처음 보는 메뉴 골라 보기, 퇴근길 노을 한 장 찍기처럼 돈이 거의 들지 않는 일들이에요.</p>
-        <p class="site-info__text">해낸 날엔 완료 소인을 찍고 30자 한 줄 기록을 남길 수 있어요. 소인은 이벤트 달력에 차곡차곡 모여, 한 달을 다시 꺼내 보는 작은 추억이 돼요. 가입이나 설치 없이 쓰고, 기록은 이용자 기기에만 저장돼요.</p>
-        <ul class="site-info__links">
-          <li><a class="site-info__link" href="./guide.html">이용 방법 보기</a></li>
-          <li><a class="site-info__link" href="./events.html">이벤트 75가지 모아보기</a></li>
-          <li><a class="site-info__link" href="./about.html">만든 이유 읽기</a></li>
+        <div class="site-info__head">
+          <h2 class="site-info__title" id="aboutTitle">소소 우체국은 이런 곳이에요</h2>
+          <div class="site-info__body">
+            <p class="site-info__text">소소 우체국은 반복되는 하루에 작은 변화를 건네는 무료 웹 서비스예요. 학생 · 직장인 · 자유인 중에서 내 하루를 고르면, 매일 5~10분이면 할 수 있는 작은 이벤트가 초대장 한 통으로 도착해요. 한 정거장 먼저 내려 걷기, 처음 보는 메뉴 골라 보기, 퇴근길 노을 한 장 찍기처럼 돈이 거의 들지 않는 일들이에요.</p>
+            <p class="site-info__text">해낸 날엔 완료 소인을 찍고 30자 한 줄 기록을 남길 수 있어요. 소인은 이벤트 달력에 차곡차곡 모여, 한 달을 다시 꺼내 보는 작은 추억이 돼요. 가입이나 설치 없이 쓰고, 기록은 이용자 기기에만 저장돼요.</p>
+          </div>
+        </div>
+        <ul class="info-cards">
+${cards}
         </ul>
       </section>
       <section class="faq" aria-labelledby="faqTitle">
         <h2 class="faq__title" id="faqTitle">자주 묻는 질문</h2>
+        <div class="faq__list">
 ${faq}
+        </div>
+        <a class="faq__more" href="./faq.html">질문 ${FAQ.length}가지 모두 보기</a>
       </section>
     </div>
   </aside>`;
       return html.replace('<!-- SITE_INFO -->', block);
+    }
+  };
+}
+
+/* faq.html: src/data/faq.js로 질문 전체(짧은 답 + 자세히)와 FAQPage JSON-LD를 채움 */
+function faqPagePlugin() {
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return {
+    name: 'daily-event-faq-page',
+    transformIndexHtml(html) {
+      if (!html.includes('<!-- FAQ_PAGE -->')) return html;
+      const nav = FAQ_GROUPS.map((g) => `          <li><a class="faq-nav__link" href="#${g.id}">${esc(g.label)} <span class="faq-nav__count">${FAQ.filter((f) => f.group === g.id).length}</span></a></li>`).join('\n');
+      const sections = FAQ_GROUPS.map((g) => {
+        const items = FAQ.filter((f) => f.group === g.id).map((f) => `          <details class="faq__item" id="${f.id}">
+            <summary class="faq__q">${esc(f.q)}</summary>
+            <div class="faq__a">
+              <p>${esc(f.a)}</p>
+${(f.more || []).map((m) => `              <p>${esc(m)}</p>`).join('\n')}
+            </div>
+          </details>`).join('\n');
+        return `      <section class="doc__section faq-group" id="${g.id}" aria-labelledby="${g.id}Title">
+        <h2 class="doc__heading" id="${g.id}Title">${esc(g.label)}</h2>
+        <div class="faq__list">
+${items}
+        </div>
+      </section>`;
+      }).join('\n\n');
+      const ld = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: [f.a, ...(f.more || [])].join(' ') }
+        }))
+      };
+      return html
+        .replace('<!-- FAQ_NAV -->', `<nav class="faq-nav" aria-label="질문 분류">
+        <ul class="faq-nav__list">
+${nav}
+        </ul>
+      </nav>`)
+        .replace('<!-- FAQ_PAGE -->', sections)
+        .replace('<!-- FAQ_LD -->', `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n  </script>`)
+        .replaceAll('<!-- FAQ_COUNT -->', String(FAQ.length));
     }
   };
 }
@@ -171,7 +234,7 @@ function notFoundPathPlugin() {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), swPlugin(), siteInfoPlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
+  plugins: [react(), swPlugin(), siteInfoPlugin(), faqPagePlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
   build: {
     rollupOptions: {
       input: {
@@ -180,6 +243,7 @@ export default defineConfig({
         guide: resolve(import.meta.dirname, 'guide.html'),
         events: resolve(import.meta.dirname, 'events.html'),
         about: resolve(import.meta.dirname, 'about.html'),
+        faq: resolve(import.meta.dirname, 'faq.html'),
         notfound: resolve(import.meta.dirname, '404.html')
       }
     }

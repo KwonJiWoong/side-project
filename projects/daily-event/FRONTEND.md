@@ -31,7 +31,7 @@ npm run qr        # SITE.url로 public/images/qr.svg 만들기 (도메인 정한
 daily-event/
 ├─ index.html              뼈대: <head>(SEO · 공유 미리보기), 아이콘 모음(<symbol>), #root
 ├─ privacy.html            개인정보 처리방침 (React 없음, CSS만)
-├─ guide.html · about.html  이용 방법 · 만든 이유 (React 없음, 글 페이지)
+├─ guide.html · about.html · faq.html  이용 방법 · 만든 이유 · 자주 묻는 질문 (React 없음, 글 페이지. faq.html 질문은 빌드 때 faq.js로 채움)
 ├─ events.html             이벤트 모아보기 — 빌드할 때 events.json으로 목록을 채움 (vite.config.js eventsPagePlugin)
 ├─ 404.html                없는 주소 안내 (CloudFront 403·404 → 이 페이지)
 ├─ vite.config.js          빌드 설정 + JSON-LD 넣기, __SITE_URL__ 채우기
@@ -56,7 +56,7 @@ daily-event/
 │  │  ├─ AdSlot.jsx        광고 자리
 │  │  ├─ TestBar.jsx       테스트 모드 막대 (#test)
 │  │  ├─ Faq.jsx · Footer.jsx · Icon.jsx
-│  ├─ data/faq.js          자주 묻는 질문 (화면 + JSON-LD가 같이 씀)
+│  ├─ data/faq.js          자주 묻는 질문 (분류 · 짧은 답 · 자세히 · main 표시) → 메인 요약 4개 · faq.html 전체 · JSON-LD
 │  ├─ lib/
 │  │  ├─ date.js           날짜 키(YYYY-MM-DD), 달력 칸
 │  │  ├─ useMedia.js       미디어 쿼리 훅 (DESK_QUERY = 1024px 이상)
