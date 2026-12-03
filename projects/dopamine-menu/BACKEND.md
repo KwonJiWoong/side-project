@@ -27,7 +27,7 @@
 | 광고 설정 | `js/ads.js`, 사이트 루트 `ads.txt`(승인 후 만듦) | 파일 고쳐서 커밋 → 배포 스크립트 |
 
 - 운영자가 받는 데이터는 **없다.** 접속 기록(IP 등)은 AWS · jsDelivr 쪽에서만 처리된다 (`privacy.html` 3번)
-- 방문 통계는 구글 애널리틱스 GA4(`G-S2J75GM9RS`, `js/analytics.js`). localhost에서는 안 보낸다. 주소 끝 `?ga-test`를 붙이면 DebugView에 보인다. Google 신호 데이터 끔, 데이터 보관 14개월
+- 방문 통계는 구글 애널리틱스 GA4(`G-S2J75GM9RS`, `js/analytics.js`). GA 관리 화면 설정 · 보는 법은 ANALYTICS.md. localhost에서는 안 보낸다. 주소 끝 `?ga-test`를 붙이면 DebugView에 보인다. Google 신호 데이터 끔, 데이터 보관 14개월
 - 이벤트를 추가 · 변경하면 처리방침 4번 "모으는 것"과 FRONTEND.md 이벤트 표를 같이 고친다. 활동 이름 · 도장 목록 같은 내용은 보내지 않는다
 
 ---
