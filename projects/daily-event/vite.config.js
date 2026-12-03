@@ -93,19 +93,6 @@ function siteInfoPlugin() {
             <summary class="faq__q">${esc(item.q)}</summary>
             <p class="faq__a">${esc(item.a)}</p>
           </details>`).join('\n');
-      /* 안내 카드: 아이콘은 index.html 아이콘 묶음(sprite)을 씀 */
-      const cards = [
-        { href: './guide.html', icon: 'i-open', title: '이용 방법', desc: '봉투 열기부터 소인 찍기까지' },
-        { href: './events.html', icon: 'i-mail', title: '이벤트 75가지', desc: '어떤 초대장이 오는지 미리 구경' },
-        { href: './faq.html', icon: 'i-info', title: '자주 묻는 질문', desc: `기록 · 설치 · 비용 궁금증 ${FAQ.length}가지` },
-        { href: './about.html', icon: 'i-edit', title: '만든 이유', desc: '반복되는 하루에서 시작된 이야기' }
-      ].map((c) => `          <li class="info-card">
-            <a class="info-card__link" href="${c.href}">
-              <svg class="ico info-card__ico" aria-hidden="true" focusable="false"><use href="#${c.icon}"/></svg>
-              <span class="info-card__title">${esc(c.title)}</span>
-              <span class="info-card__desc">${esc(c.desc)}</span>
-            </a>
-          </li>`).join('\n');
       const block = `<aside class="site-info" aria-label="서비스 소개와 자주 묻는 질문">
     <div class="container site-info__inner">
       <section class="site-info__about" aria-labelledby="aboutTitle">
@@ -116,16 +103,13 @@ function siteInfoPlugin() {
             <p class="site-info__text">해낸 날엔 완료 소인을 찍고 30자 한 줄 기록을 남길 수 있어요. 소인은 이벤트 달력에 차곡차곡 모여, 한 달을 다시 꺼내 보는 작은 추억이 돼요. 가입이나 설치 없이 쓰고, 기록은 이용자 기기에만 저장돼요.</p>
           </div>
         </div>
-        <ul class="info-cards">
-${cards}
-        </ul>
       </section>
       <section class="faq" aria-labelledby="faqTitle">
         <h2 class="faq__title" id="faqTitle">자주 묻는 질문</h2>
         <div class="faq__list">
 ${faq}
         </div>
-        <a class="faq__more" href="./faq.html">질문 ${FAQ.length}가지 모두 보기</a>
+        <a class="faq__more" href="./faq.html"><span class="faq__more-text">질문 ${FAQ.length}가지 모두 보기</span><span class="faq__more-sub">기록 · 설치 · 비용까지 자세히</span></a>
       </section>
     </div>
   </aside>`;
