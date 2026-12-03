@@ -129,3 +129,4 @@
 ## 바꾼 기록
 
 - 2026-12-01: GA4 연결, 이벤트 7개, 데이터 보관 14개월, Google 신호 데이터 끔
+- 2026-12-04: 맞춤 측정기준 6개(timer_finished 포함), 주요 이벤트 stamp · start_activity, 향상된 측정 3개만 남김, 데이터 필터 Internal Traffic · Developer Traffic 활성, Search Console 연결 · 컬렉션 게시. share_board는 첫 공유 이벤트가 들어온 뒤 주요 이벤트로 표시할 것
