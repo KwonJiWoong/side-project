@@ -1,0 +1,413 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Header from './components/Header.jsx';
+import Tabs from './components/Tabs.jsx';
+import TypePicker from './components/TypePicker.jsx';
+import TodayPanel from './components/TodayPanel.jsx';
+import CalendarPanel from './components/CalendarPanel.jsx';
+import ImportPanel from './components/ImportPanel.jsx';
+import { track } from './lib/analytics.js';
+import { hasTransfer, readTransfer, clearTransferHash, mergeDays } from './lib/transfer.js';
+import HandoffCard from './components/HandoffCard.jsx';
+import { needsHomeTip } from './components/HomeTip.jsx';
+import AdSlot from './components/AdSlot.jsx';
+import Icon from './components/Icon.jsx';
+import TestBar from './components/TestBar.jsx';
+import WeekRail from './components/WeekRail.jsx';
+import MobileMenu from './components/MobileMenu.jsx';
+import LastMemo from './components/LastMemo.jsx';
+import useMedia, { DESK_QUERY } from './lib/useMedia.js';
+import Intro from './components/Intro.jsx';
+import { loadData, saveData, storageAvailable } from './lib/storage.js';
+import { THEME } from './config.js';
+import { pickEvent } from './lib/pick.js';
+import { addDays, toKey } from './lib/date.js';
+
+const canStore = storageAvailable();
+const TEST_KEY = 'daily-event-test-offset';
+const isTest = () => location.hash === '#test' || new URLSearchParams(location.search).has('test');
+const readOffset = () => {
+  try { return Number(localStorage.getItem(TEST_KEY)) || 0; } catch { return 0; }
+};
+
+export default function App() {
+  const [data, setData] = useState(loadData);
+  const [events, setEvents] = useState([]);
+  const [status, setStatus] = useState('loading'); /* loading | ready | error */
+  /* 테스트 모드: 가상 날짜(실제 + offset일) */
+  const [testMode, setTestMode] = useState(isTest);
+  const [offset, setOffset] = useState(() => (isTest() ? readOffset() : 0));
+  const offsetRef = useRef(offset);
+  const realToday = () => addDays(toKey(new Date()), offsetRef.current);
+  const [today, setToday] = useState(realToday);
+  /* 글 페이지 메뉴에서 ./?tab=calendar 로 들어오면 달력부터 */
+  const [tab, setTab] = useState(() => (new URLSearchParams(window.location.search).get('tab') === 'calendar' ? 'calendar' : 'today'));
+  const [picking, setPicking] = useState(!data.type);
+  const [preview, setPreview] = useState(null);
+  const [notice, setNotice] = useState('');
+  /* 기록 옮기기 링크(#import=)로 열었을 때 */
+  const [importing, setImporting] = useState(hasTransfer);
+  const [incoming, setIncoming] = useState(null);
+  const [importFailed, setImportFailed] = useState(false);
+  const [importDone, setImportDone] = useState('');
+  const headingRef = useRef(null);
+  const moved = useRef(false);
+  const desk = useMedia(DESK_QUERY);
+
+  /* 초대장 목록 불러오기 */
+  const loadEvents = useCallback(() => {
+    setStatus('loading');
+    fetch('./data/events.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      })
+      .then((json) => {
+        setEvents(json.events);
+        setStatus('ready');
+      })
+      .catch(() => setStatus('error'));
+  }, []);
+
+  useEffect(loadEvents, [loadEvents]);
+
+  useEffect(() => {
+    if (!importing) return;
+    readTransfer().then(setIncoming).catch(() => setImportFailed(true));
+  }, [importing]);
+
+  /* 이미 열린 탭에 링크를 붙여 넣은 경우 (# 뒤만 바뀜) */
+  useEffect(() => {
+    const on = () => { if (hasTransfer()) setImporting(true); };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+
+  /* 기록 저장 */
+  useEffect(() => {
+    if (canStore) saveData(data);
+  }, [data]);
+
+  /* 자정이 지나거나 다시 화면으로 돌아오면 날짜 다시 확인 */
+  useEffect(() => {
+    const check = () => setToday(realToday());
+    const timer = setInterval(check, 60000);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
+    };
+  }, []);
+
+  /* 테스트 모드 켜고 끄기 (#test) */
+  useEffect(() => {
+    const on = () => {
+      const t = isTest();
+      setTestMode(t);
+      offsetRef.current = t ? readOffset() : 0;
+      setOffset(offsetRef.current);
+      setToday(realToday());
+    };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+
+  const changeOffset = (n) => {
+    offsetRef.current = n;
+    try { localStorage.setItem(TEST_KEY, String(n)); } catch { /* 저장 못 해도 이번 화면에서는 동작 */ }
+    setOffset(n);
+    setToday(realToday());
+    setTab('today');
+  };
+
+  /* 화면 테마: html[data-theme] */
+  const theme = THEME.switchable && ['pastel', 'airmail'].includes(data.theme) ? data.theme : THEME.default;
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'pastel' ? '#f6e7e1' : '#24407a';
+  }, [theme]);
+  const chooseTheme = THEME.switchable ? (id) => setData((prev) => ({ ...prev, theme: id })) : null;
+
+  /* 유형 색: html[data-type] (고르는 중에는 미리보기 색) */
+  const shownType = picking ? preview ?? data.type : data.type;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (shownType) root.dataset.type = shownType;
+    else delete root.dataset.type;
+  }, [shownType]);
+
+  /* 주소 끝 ?intro: 소개 편지 다시 보기 (기록은 그대로) */
+  /* ?tab= 은 한 번 읽고 주소에서 지움 (새로고침하면 오늘 화면) */
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('tab')) return;
+    url.searchParams.delete('tab');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }, []);
+
+  const [replayIntro, setReplayIntro] = useState(() => new URLSearchParams(window.location.search).has('intro'));
+  const showIntro = replayIntro || (!data.type && !data.introSeen);
+
+  /* 화면이 바뀌면 그 화면 제목으로 포커스 */
+  useEffect(() => {
+    if (!moved.current) return;
+    headingRef.current?.focus();
+  }, [tab, picking, showIntro]);
+
+  const go = (next) => {
+    moved.current = true;
+    next();
+  };
+
+  /* 첫 방문: 소개 편지 → 유형 고르기 */
+  const startFromIntro = () => {
+    if (replayIntro) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('intro');
+      window.history.replaceState(null, '', url);
+      setReplayIntro(false);
+    }
+    setData((prev) => ({ ...prev, introSeen: true }));
+    go(() => {
+      if (!data.type) setPicking(true);
+      else setTab('today');
+    });
+  };
+
+  const record = data.days[today];
+  const updateToday = (patch) => {
+    setData((prev) => ({
+      ...prev,
+      days: { ...prev.days, [today]: { ...prev.days[today], ...patch } }
+    }));
+  };
+
+  /* 유형 고르기 */
+  const chooseType = (type) => {
+    setData((prev) => {
+      const rec = prev.days[today];
+      const days = { ...prev.days };
+      /* 소인을 안 찍은 오늘 초대장은 새 유형으로 다시 받음 */
+      if (rec && !rec.done && rec.type !== type) delete days[today];
+      return { ...prev, type, days };
+    });
+    track('choose_type', { user_type: type });
+    setPreview(null);
+    go(() => {
+      setPicking(false);
+      setTab('today');
+    });
+  };
+
+  /* 봉투 열기: 이때 오늘의 초대장이 정해짐 */
+  const openInvite = () => {
+    const ev = pickEvent(events, data.type, today, data.days);
+    if (!ev) return;
+    updateToday({ type: data.type, eventId: ev.id, opened: true });
+    track('open_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
+    setNotice(`오늘의 초대장을 열었어요. ${ev.title}`);
+  };
+
+  const swapInvite = () => {
+    if (!record || record.swapped) return;
+    const ev = pickEvent(events, data.type, today, data.days, [record.eventId]);
+    if (!ev) return;
+    updateToday({ firstId: record.eventId, eventId: ev.id, swapped: true });
+    track('swap_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
+    setNotice(`다른 초대장으로 바꿨어요. ${ev.title}`);
+  };
+
+  const acceptInvite = () => {
+    updateToday({ accepted: true });
+    track('accept_invite', { user_type: data.type, event_id: record?.eventId });
+    setNotice('도전을 시작했어요. 해내면 소인을 찍어 주세요.');
+  };
+
+  const toggleStamp = () => {
+    const done = !record?.done;
+    updateToday({ done });
+    track(done ? 'stamp_done' : 'stamp_cancel', { user_type: data.type, event_id: record?.eventId });
+    setNotice(done ? '오늘의 소인을 찍었어요.' : '소인을 취소했어요.');
+  };
+
+  const changeMemo = (memo) => updateToday({ memo });
+
+  const closeHandoff = () => setData((prev) => ({ ...prev, handoffClosed: true }));
+  const [iosTip] = useState(needsHomeTip);
+
+  const number = Object.values(data.days).filter((r) => r.opened).length || 1;
+  const todayEvent = record?.eventId ? events.find((ev) => ev.id === record.eventId) : null;
+
+  /* 첫 방문: 화면 전체를 덮는 소개 편지 */
+  /* 기록 가져오기 */
+  const finishImport = (mode) => {
+    clearTransferHash();
+    if (mode && incoming) {
+      const count = Object.keys(incoming.days).length;
+      const overwrite = mode === 'overwrite';
+      track('transfer_import', { mode, days: count });
+      setData((prev) => ({
+        ...prev,
+        type: overwrite ? (incoming.type || prev.type) : (prev.type || incoming.type),
+        introSeen: true,
+        days: overwrite ? { ...incoming.days } : mergeDays(prev.days, incoming.days)
+      }));
+      if (data.type || incoming.type) setPicking(false);
+      setTab('calendar');
+      setImportDone(overwrite ? `기록 ${count}일치로 덮어썼어요.` : `기록 ${count}일치를 합쳐서 가져왔어요.`);
+    }
+    setImporting(false);
+    setIncoming(null);
+    setImportFailed(false);
+  };
+
+  if (importing) {
+    return (
+      <>
+        <Header type={data.type} picking onChangeType={() => {}} />
+        <main id="main" className="main" tabIndex={-1}>
+          <div className="container">
+            <ImportPanel
+              incoming={incoming}
+              failed={importFailed}
+              myType={data.type}
+              myDays={data.days}
+              onConfirm={(mode) => finishImport(mode)}
+              onCancel={() => finishImport(null)}
+            />
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '초대장 보러 가기' : '내 하루 고르기'} />;
+
+  const showTabs = !picking && data.type;
+  const changeTab = (next) => go(() => setTab(next));
+  /* PC 오늘 화면: 왼쪽(이번 주) · 가운데(편지) · 오른쪽(휴대폰 · 지난 한 줄) */
+  const deskToday = desk && !picking && tab === 'today';
+  const showHandoff = !picking && !showIntro && !data.handoffClosed;
+  const containerClass = `container${deskToday ? ' container--desk' : desk && !picking ? ' container--mid' : ''}`;
+
+  const todayPanel = (
+    <TodayPanel
+      headingRef={headingRef}
+      today={today}
+      type={data.type}
+      status={status}
+      record={record}
+      event={todayEvent}
+      number={number}
+      onRetry={loadEvents}
+      onOpen={openInvite}
+      onSwap={swapInvite}
+      onAccept={acceptInvite}
+      onStamp={toggleStamp}
+      onMemo={changeMemo}
+      onCalendar={() => changeTab('calendar')}
+      showHomeTip={!data.homeTipClosed && iosTip}
+      onCloseHomeTip={() => setData((prev) => ({ ...prev, homeTipClosed: true }))}
+    />
+  );
+
+  return (
+    <>
+      <Header
+        type={data.type}
+        picking={picking}
+        onChangeType={() => go(() => setPicking(true))}
+        menu={showTabs && !desk ? <MobileMenu current={tab} onTab={changeTab} /> : null}
+      >
+        {showTabs && desk && <Tabs desk tab={tab} onChange={changeTab} />}
+      </Header>
+      {showTabs && !desk && <Tabs tab={tab} onChange={changeTab} />}
+
+      <main id="main" className="main" tabIndex={-1}>
+        <div className={containerClass}>
+          {importDone && (
+            <p className="notice notice--done" role="status">
+              <Icon name="i-check" />
+              <span>{importDone}</span>
+              <button type="button" className="btn btn--icon notice__close" onClick={() => setImportDone('')} aria-label="알림 닫기">
+                <Icon name="i-close" />
+              </button>
+            </p>
+          )}
+          {!canStore && (
+            <p className="notice notice--warn" role="status">
+              <Icon name="i-info" />
+              <span>이 브라우저에서는 기록이 저장되지 않아요. 초대장은 그대로 볼 수 있어요.</span>
+            </p>
+          )}
+
+          {testMode && (
+            <TestBar
+              today={today}
+              offset={offset}
+              onNextDay={() => changeOffset(offset + 1)}
+              onRealDay={() => changeOffset(0)}
+              onResetToday={() => {
+                setData((prev) => {
+                  const days = { ...prev.days };
+                  delete days[today];
+                  return { ...prev, days };
+                });
+                setTab('today');
+                setNotice('오늘 기록을 지웠어요. 봉투부터 다시 시작해요.');
+              }}
+              onResetAll={() => {
+                setData((prev) => ({ v: 1, type: null, days: {}, handoffClosed: false, introSeen: false, homeTipClosed: false, theme: prev.theme }));
+                changeOffset(0);
+                setPicking(true);
+                setNotice('모든 기록을 지웠어요.');
+              }}
+            />
+          )}
+
+          {showHandoff && !deskToday && <HandoffCard onClose={closeHandoff} />}
+
+          {picking ? (
+            <TypePicker
+              headingRef={headingRef}
+              current={data.type}
+              theme={theme}
+              onTheme={chooseTheme}
+              onPreview={setPreview}
+              onChoose={chooseType}
+              onCancel={() => {
+                setPreview(null);
+                go(() => setPicking(false));
+              }}
+            />
+          ) : deskToday ? (
+            <div className="desk">
+              <WeekRail today={today} number={number} days={data.days} onCalendar={() => changeTab('calendar')} />
+              <div className="desk__center">{todayPanel}</div>
+              <div className="desk__side">
+                {showHandoff && <HandoffCard onClose={closeHandoff} />}
+                <LastMemo today={today} days={data.days} events={events} />
+              </div>
+            </div>
+          ) : tab === 'today' ? (
+            todayPanel
+          ) : (
+            <CalendarPanel
+              headingRef={headingRef}
+              today={today}
+              days={data.days}
+              data={data}
+              events={events}
+              onToday={() => changeTab('today')}
+            />
+          )}
+
+          {!picking && !showIntro && <AdSlot name="bottom" />}
+          <p className="sr-only" role="status">{notice}</p>
+        </div>
+      </main>
+    </>
+  );
+}

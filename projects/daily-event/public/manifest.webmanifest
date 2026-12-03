@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "소소 우체국",
+  "short_name": "소소 우체국",
+  "description": "소중한 하루에 소소한 행복을 담아 보내는 초대장. 학생 · 직장인 · 자유인의 하루에 맞춘 작은 이벤트가 매일 한 통 도착해요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6e7e1",
+  "theme_color": "#f6e7e1",
+  "categories": ["lifestyle"],
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "images/screens/screen-1.png", "sizes": "1080x2199", "type": "image/png", "form_factor": "narrow", "label": "오늘 도착한 초대장 봉투" },
+    { "src": "images/screens/screen-2.png", "sizes": "1080x2199", "type": "image/png", "form_factor": "narrow", "label": "소인을 찍고 한 줄 기록 남기기" }
+  ]
+}
