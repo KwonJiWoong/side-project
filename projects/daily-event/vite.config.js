@@ -261,6 +261,9 @@ export default defineConfig({
         storyLook: resolve(import.meta.dirname, 'story-look.html'),
         storyTalk: resolve(import.meta.dirname, 'story-talk.html'),
         storyRecord: resolve(import.meta.dirname, 'story-record.html'),
+        storyStudent: resolve(import.meta.dirname, 'story-student.html'),
+        storyWorker: resolve(import.meta.dirname, 'story-worker.html'),
+        storyFree: resolve(import.meta.dirname, 'story-free.html'),
         notfound: resolve(import.meta.dirname, '404.html')
       }
     }

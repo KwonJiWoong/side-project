@@ -29,12 +29,15 @@
 | `events.html` 이벤트 모음 | 약 3,250 (4,500) | 갈래마다 읽을거리 링크 |
 | `faq.html` 자주 묻는 질문 | 약 2,400 (3,260) | 17문항 · 4분류, FAQPage JSON-LD |
 | `about.html` 만든 이유 | 약 1,450 (1,970) | 2026-12-04 늘림 (흐려지는 하루들 · 자유인 · 편지 모티프) |
-| `stories.html` 읽을거리 목록 | 약 470 (650) | 목록 페이지 (CollectionPage) |
+| `stories.html` 읽을거리 목록 | 약 730 (1,020) | 목록 페이지 (CollectionPage) · 갈래별 / 하루별 두 묶음 |
 | `story-road.html` 길 바꾸기 | 약 1,550 (2,130) | Article JSON-LD |
 | `story-taste.html` 먹어보기 | 약 1,390 (1,940) | Article JSON-LD |
 | `story-look.html` 관찰하기 | 약 1,390 (1,920) | Article JSON-LD |
 | `story-talk.html` 말 걸기 | 약 1,430 (1,960) | Article JSON-LD |
 | `story-record.html` 기록하기 | 약 1,420 (1,970) | Article JSON-LD |
+| `story-student.html` 학생의 하루 | 약 1,310 (1,810) | Article JSON-LD |
+| `story-worker.html` 직장인의 하루 | 약 1,380 (1,880) | Article JSON-LD |
+| `story-free.html` 자유인의 하루 | 약 1,410 (1,950) | Article JSON-LD |
 | `privacy.html` | 약 1,600 | 정책 페이지 (콘텐츠로는 안 셈) |
 
 글자 수는 `npm run build` 뒤 다시 잰다. 새 페이지를 만들면 이 표에 한 줄 더한다.
@@ -74,11 +77,11 @@
 | `faq.html` 자주 묻는 질문 전용 페이지 | 완료 (2026-12-03) |
 | `about.html` 만든 이야기 늘리기 | 완료 (2026-12-04) |
 | 이벤트 갈래별 글 5편 (`story-*.html`) + 목록 `stories.html` | 완료 (2026-12-04) |
-| 유형별 글 (학생 · 직장인 · 자유인의 작은 이벤트) 3편 | 할 일 |
+| 유형별 글 3편 (`story-student` · `story-worker` · `story-free`) | 완료 (2026-12-04) |
 | 직접 해 본 후기 글 (사진 · 한 줄 기록) | 할 일 |
 
 목표: 글 페이지 10개 이상, 각 1,500자 이상(공백 포함 기준은 충족) → 신청.
-지금(2026-12-04): 글 페이지 9개(이용 방법 · 이벤트 모음 · 질문 · 만든 이유 · 읽을거리 5편). 유형별 글 1~3편을 더하거나 1~2주 뒤 신청 검토.
+지금(2026-12-04): 글 페이지 12개(이용 방법 · 이벤트 모음 · 질문 · 만든 이유 · 읽을거리 갈래별 5편 · 하루별 3편) + 목록. 목표 개수는 채움 → 사이트가 조금 자리 잡으면(1주 안팎) 신청.
 
 ## 6. 신청할 때 넣는 값
 

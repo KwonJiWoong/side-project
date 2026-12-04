@@ -31,7 +31,7 @@ const MAIN = [
 const PAGES = [
   { id: 'guide', label: '이용 방법', desc: '봉투 열기부터 소인 찍기까지', href: './guide.html', icon: 'guide' },
   { id: 'events', label: '이벤트 모음', desc: '75가지 초대장 미리 보기', href: './events.html', icon: 'list' },
-  { id: 'stories', label: '읽을거리', desc: '다섯 갈래 초대장 이야기', href: './stories.html', icon: 'book' },
+  { id: 'stories', label: '읽을거리', desc: '갈래별 · 하루별 초대장 이야기', href: './stories.html', icon: 'book' },
   { id: 'faq', label: '자주 묻는 질문', desc: '기록 · 설치 · 비용', href: './faq.html', icon: 'faq' },
   { id: 'about', label: '만든 이유', desc: '반복되는 하루에서 시작된 이야기', href: './about.html', icon: 'heart' },
   { id: 'intro', label: '소개 편지 다시 보기', desc: '처음 받은 편지 다시 열기', href: './?intro', icon: 'replay' }
