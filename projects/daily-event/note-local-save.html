@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="pastel">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="가입 없이 이 기기에만 저장하는 이유와, 아이폰 7일 규칙 · 기록 옮기기를 만들며 한 고민을 적었어요.">
+  <meta name="theme-color" content="#f6e7e1">
+  <title>회원가입 없이 기록을 지키는 법 - 개발자 노트 | 소소 우체국</title>
+  <link rel="canonical" href="__SITE_URL__note-local-save.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="소소 우체국">
+  <meta property="og:title" content="회원가입 없이 기록을 지키는 법 - 개발자 노트 | 소소 우체국">
+  <meta property="og:description" content="가입 없이 이 기기에만 저장하는 이유와, 아이폰 7일 규칙 · 기록 옮기기를 만들며 한 고민을 적었어요.">
+  <meta property="og:url" content="__SITE_URL__note-local-save.html">
+  <meta property="og:image" content="__SITE_URL__images/og-image.png?v=2">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/icon-180.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+  <link rel="stylesheet" href="/src/styles/reset.css">
+  <link rel="stylesheet" href="/src/styles/common.css">
+  <link rel="stylesheet" href="/src/styles/style.css">
+  <!-- 방문자 통계 (Cloudflare Web Analytics, 쿠키 없음) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "080017bd7f29440eb9ea05ad88a6a151"}'></script>
+  <script type="module" src="/src/static-page.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "회원가입 없이 기록을 지키는 법",
+  "description": "가입 없이 이 기기에만 저장하는 이유와, 아이폰 7일 규칙 · 기록 옮기기를 만들며 한 고민을 적었어요.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "mainEntityOfPage": "__SITE_URL__note-local-save.html",
+  "image": "__SITE_URL__images/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "소소 우체국"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "소소 우체국",
+    "url": "__SITE_URL__"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__title" href="./">
+        <svg class="ico header__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7 12 13.5 20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        소소 우체국
+      </a>
+      <!-- SITE_NAV:news -->
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <article class="container doc story" aria-labelledby="docTitle">
+      <nav class="story__crumb" aria-label="현재 위치"><a class="doc__link" href="./news.html">우체국 소식</a> › 개발자 노트</nav>
+      <h1 class="doc__title" id="docTitle">회원가입 없이 기록을 지키는 법</h1>
+      <p class="doc__meta"><time datetime="2026-12-04">2026년 12월 4일</time> · 만든 사람</p>
+      <p class="doc__lead">소소 우체국에는 회원가입도 로그인도 없어요. 소인과 한 줄 기록은 지금 쓰는 기기의 브라우저에만 저장돼요. 편한 만큼 걱정도 따라오는 방식이라, 어떻게 기록을 지킬지 오래 고민했어요. 그 과정을 정리해 둬요.</p>
+      <section class="doc__section" aria-labelledby="s1">
+        <h2 class="doc__heading" id="s1">왜 가입을 받지 않았을까요</h2>
+        <p class="doc__text">처음 들어온 사람이 가장 먼저 만나는 화면이 가입 창이면, 많은 사람이 거기서 돌아가요. 하루 5분짜리 작은 초대를 받으려고 이메일과 비밀번호를 만드는 건 너무 큰 문턱이에요.</p>
+        <p class="doc__text">또 하나의 이유는 한 줄 기록이에요. “오늘 처음 본 골목”, “동료에게 건넨 인사” 같은 기록은 작지만 꽤 사적인 이야기예요. 이런 글을 서버에 모아 두지 않으면, 지킬 개인정보 자체가 줄어들어요. 그래서 기록은 기기 안에만 두고, 운영자에게도 보내지 않기로 했어요. 방문 통계를 붙인 뒤에도 한 줄 기록의 내용은 통계로 보내지 않아요.</p>
+      </section>
+      <section class="doc__section" aria-labelledby="s2">
+        <h2 class="doc__heading" id="s2">대신 생긴 걱정</h2>
+        <p class="doc__text">기기에만 저장한다는 건, 그 기기가 바뀌거나 브라우저 데이터를 지우면 기록도 사라진다는 뜻이에요. 휴대폰과 컴퓨터의 기록도 서로 따로예요. 가입이 없으니 “다른 데서 로그인하면 돌아와요”라고 말할 수도 없어요.</p>
+        <p class="doc__text">여기에 예상하지 못한 문제가 하나 더 있었어요. 아이폰 · 아이패드의 Safari는 사이트를 7일 동안 열지 않으면, 그 사이트가 기기에 저장한 기록을 지울 수 있어요. 일주일 바빠서 못 열었을 뿐인데 한 달 치 소인이 사라진다면 너무 속상하겠죠.</p>
+      </section>
+      <section class="doc__section" aria-labelledby="s3">
+        <h2 class="doc__heading" id="s3">세 겹으로 지키기</h2>
+        <p class="doc__text">그래서 기록을 지키는 방법을 세 가지로 겹쳐 두었어요.</p>
+        <ul class="doc__list">
+          <li class="doc__item"><strong>홈 화면에 추가 안내</strong>: 아이폰에서 홈 화면에 추가해 앱처럼 쓰면 7일 규칙이 적용되지 않아요. 그래서 첫 소인을 찍은 뒤, 아이폰에서만 홈 화면에 추가하는 방법을 조용히 한 번 알려 줘요. 메뉴의 ‘앱으로 설치하기’에서도 언제든 다시 볼 수 있어요.</li>
+          <li class="doc__item"><strong>기록 옮기기 링크</strong>: 이벤트 달력 아래에서 지금까지의 기록을 링크 하나로 복사할 수 있어요. 다른 브라우저에서 그 링크를 열면 기록이 옮겨져요. 서버를 거치지 않고 링크 안에 기록이 담기는 방식이에요.</li>
+          <li class="doc__item"><strong>합치기와 덮어쓰기</strong>: 옮길 곳에 이미 기록이 있으면 두 기록을 합칠지, 새 기록으로 덮을지 직접 골라요. 실수로 한쪽 기록을 날리지 않도록 고르기 전에 무엇이 바뀌는지 먼저 보여 줘요.</li>
+        </ul>
+      </section>
+      <section class="doc__section" aria-labelledby="s4">
+        <h2 class="doc__heading" id="s4">링크에 담는다는 것</h2>
+        <p class="doc__text">링크 방식은 간단하지만 조심할 점이 있어요. 링크 안에 한 줄 기록이 그대로 들어 있어서, 누군가에게 보내면 그 사람도 내 기록을 볼 수 있어요. 그래서 복사 버튼 바로 아래에 “다른 사람에게 보내지 말고 나만 열어 주세요”라는 안내를 붙였어요.</p>
+        <p class="doc__text">나만 쓰는 메모장에 붙여 두거나, 나에게 보내는 메시지로 옮겨 두면 가장 안전해요.</p>
+      </section>
+      <section class="doc__section" aria-labelledby="s5">
+        <h2 class="doc__heading" id="s5">앞으로</h2>
+        <p class="doc__text">지금 방식이 완벽하다고 생각하지는 않아요. 기기를 바꾸는 날 미리 링크를 만들어 두지 않으면 기록을 잃을 수 있다는 점은 여전히 아쉬워요. 가입 없이도 더 쉽게 기록을 지킬 방법이 있는지 계속 찾아볼게요.</p>
+        <p class="doc__text">그때까지는 이 두 가지만 기억해 주세요. 아이폰이라면 홈 화면에 추가해서 쓰기, 기기를 바꾸기 전에는 기록 옮기기 링크 만들어 두기. 더 궁금한 점은 <a class="doc__link" href="./faq.html">자주 묻는 질문</a>의 기록 · 저장 항목에 모아 두었어요.</p>
+      </section>
+
+      <nav class="story-pager" aria-label="다른 노트">
+        <ul class="story-pager__list">
+          <li><a class="story-pager__link" href="./note-invitation.html"><span class="story-pager__dir">이전 노트</span>미션 대신 초대장</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary btn--block doc__back" href="./">오늘의 초대장 받으러 가기</a>
+    </article>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <!-- SITE_FOOTER:news -->
+    </div>
+  </footer>
+</body>
+</html>

@@ -7,12 +7,13 @@ const LINKS = [
   { id: 'stories', label: '읽을거리', href: './stories.html', icon: 'book' },
   { id: 'faq', label: '자주 묻는 질문', href: './faq.html', icon: 'faq' },
   { id: 'about', label: '만든 이유', href: './about.html', icon: 'heart' },
-  { id: 'privacy', label: '개인정보 처리방침', href: './privacy.html', icon: 'lock' }
+  { id: 'privacy', label: '개인정보 처리방침', href: './privacy.html', icon: 'lock' },
+  { id: 'news', label: '우체국 소식', href: './news.html', icon: 'news', wide: true }
 ];
 
 /* current: 지금 페이지 id (없으면 표시 안 함) */
 export function footerNavHtml(current) {
-  const tiles = LINKS.map((l) => `<li class="post-tile"><a class="post-tile__link" href="${l.href}"${l.id === current ? ' aria-current="page"' : ''}>${svg(l.icon, 'post-tile__ico')}<span class="post-tile__label">${l.label}</span>${svg('arrow', 'post-tile__go')}</a></li>`).join('');
+  const tiles = LINKS.map((l) => `<li class="post-tile${l.wide ? ' post-tile--wide' : ''}"><a class="post-tile__link" href="${l.href}"${l.id === current ? ' aria-current="page"' : ''}>${svg(l.icon, 'post-tile__ico')}<span class="post-tile__label">${l.label}</span>${svg('arrow', 'post-tile__go')}</a></li>`).join('');
   return `<nav class="footer__nav" aria-labelledby="footerNavTitle">
   <h2 class="footer__title" id="footerNavTitle">우체국 안내 창구</h2>
   <ul class="post-tiles">${tiles}</ul>

@@ -59,6 +59,7 @@ daily-event/
 │  │  ├─ TestBar.jsx       테스트 모드 막대 (#test)
 │  │  ├─ Faq.jsx · Footer.jsx · Icon.jsx
 │  ├─ data/faq.js          자주 묻는 질문 (분류 · 짧은 답 · 자세히 · main 표시) → 메인 요약 4개 · faq.html 전체 · JSON-LD
+│  ├─ data/updates.js      우체국 소식 업데이트 이력 → news.html 이력 · 메인 '최근 소식' 한 줄 (규칙 UPDATES.md)
 │  ├─ lib/
 │  │  ├─ date.js           날짜 키(YYYY-MM-DD), 달력 칸
 │  │  ├─ useMedia.js       미디어 쿼리 훅 (DESK_QUERY = 1024px 이상)
@@ -167,6 +168,7 @@ daily-event/
 ## 8. 함께 고치기
 
 - 자주 묻는 질문은 `src/data/faq.js` 하나만 고치면 화면과 JSON-LD가 같이 바뀐다
+- 업데이트 이력은 `src/data/updates.js` 맨 위에 추가하면 news.html과 메인 '최근 소식'이 같이 바뀐다 (`news.html` · `note-*.html` 틀은 gen/news.py로 생성)
 - 규칙(교체 횟수, 7일, 이벤트 수)이 바뀌면 `faq.js` · `public/llms.txt` · `index.html` description · `vite.config.js` featureList를 함께 고친다
 - 저장 항목이 바뀌면 `privacy.html` 2장 표도 고친다
 - 글 페이지를 더하면 `vite.config.js` input, 푸터 링크(`Footer.jsx`와 각 정적 페이지), `public/sitemap.xml`, `public/llms.txt`를 같이 고친다

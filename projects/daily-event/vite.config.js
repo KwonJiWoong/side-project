@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { FAQ, FAQ_MAIN, FAQ_GROUPS } from './src/data/faq.js';
 import { SITE } from './src/config.js';
 import { NAV } from './src/data/nav.js';
+import { UPDATES, updateDate } from './src/data/updates.js';
 import { menuHtml } from './src/lib/menu.js';
 import { footerNavHtml, FOOTER_COPY } from './src/lib/footer.js';
 
@@ -95,6 +96,7 @@ function siteInfoPlugin() {
           </details>`).join('\n');
       const block = `<aside class="site-info" aria-label="서비스 소개와 자주 묻는 질문">
     <div class="container site-info__inner">
+${recentNewsHtml()}
       <section class="site-info__about" aria-labelledby="aboutTitle">
         <div class="site-info__head">
           <h2 class="site-info__title" id="aboutTitle">소소 우체국은 이런 곳이에요</h2>
@@ -114,6 +116,36 @@ ${faq}
     </div>
   </aside>`;
       return html.replace('<!-- SITE_INFO -->', block);
+    }
+  };
+}
+
+/* 우체국 소식: 메인 '최근 소식' 한 줄 + news.html 업데이트 이력 (src/data/updates.js) */
+const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function recentNewsHtml() {
+  const day = UPDATES[0];
+  const item = day.items[0];
+  return `      <a class="news-line" href="./news.html">
+        <span class="news-line__tag">최근 소식</span>
+        <span class="news-line__text"><time class="news-line__date" datetime="${day.date}">${updateDate(day.date)}</time> ${escHtml(item.text.split('. ')[0].replace(/\.$/, ''))}</span>
+        <span class="news-line__go" aria-hidden="true">→</span>
+      </a>`;
+}
+function newsPagePlugin() {
+  return {
+    name: 'daily-event-news-page',
+    transformIndexHtml(html) {
+      if (!html.includes('<!-- UPDATES_LIST -->')) return html;
+      const days = UPDATES.map((day) => {
+        const items = day.items.map((it) => `            <li class="updates__item">${escHtml(it.text)}${it.href ? ` <a class="doc__link" href="${it.href}">${it.link} →</a>` : ''}</li>`).join('\n');
+        return `        <li class="updates__day">
+          <h3 class="updates__date"><time datetime="${day.date}">${updateDate(day.date)}</time></h3>
+          <ul class="updates__list">
+${items}
+          </ul>
+        </li>`;
+      }).join('\n');
+      return html.replace('<!-- UPDATES_LIST -->', `<ol class="updates">\n${days}\n      </ol>`);
     }
   };
 }
@@ -245,7 +277,7 @@ function notFoundPathPlugin() {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), swPlugin(), siteInfoPlugin(), siteNavPlugin(), faqPagePlugin(), eventsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
+  plugins: [react(), swPlugin(), siteInfoPlugin(), siteNavPlugin(), faqPagePlugin(), eventsPagePlugin(), newsPagePlugin(), seoPlugin(), notFoundPathPlugin()],
   build: {
     rollupOptions: {
       input: {
@@ -264,6 +296,9 @@ export default defineConfig({
         storyStudent: resolve(import.meta.dirname, 'story-student.html'),
         storyWorker: resolve(import.meta.dirname, 'story-worker.html'),
         storyFree: resolve(import.meta.dirname, 'story-free.html'),
+        news: resolve(import.meta.dirname, 'news.html'),
+        noteInvitation: resolve(import.meta.dirname, 'note-invitation.html'),
+        noteLocalSave: resolve(import.meta.dirname, 'note-local-save.html'),
         notfound: resolve(import.meta.dirname, '404.html')
       }
     }

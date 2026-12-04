@@ -722,6 +722,9 @@ html[data-theme="pastel"] .envelope__stamp-edge { stroke: #d9b3b6; }
 .footer__nav { display: grid; gap: var(--space-sm); }
 .footer__title { font-family: var(--font-deco); font-size: var(--fs-lg); font-weight: 700; }
 .post-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+/* 7번째 타일(우체국 소식)은 휴대폰에서 한 줄 가득 */
+.post-tile--wide { grid-column: 1 / -1; }
+.post-tile--wide .post-tile__link { flex-direction: row; min-height: var(--touch); }
 .post-tile__link {
   position: relative;
   display: flex;
@@ -1017,7 +1020,9 @@ body:has(.intro) #footer-root > * { display: none; }
   .header .container,
   .site-info .container,
   .footer .container { max-width: 75rem; padding-inline: 2.5rem; }
-  .post-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-sm); }
+  .post-tiles { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-sm); }
+  .post-tile--wide { grid-column: auto; }
+  .post-tile--wide .post-tile__link { flex-direction: column; min-height: 6rem; }
   .footer__notice { justify-self: start; }
   .header__inner { gap: var(--space-lg); min-height: 4.5rem; }
   .header__title { font-size: var(--fs-lg); }
@@ -1248,6 +1253,45 @@ html.is-menu-open { overflow: hidden; }
 .story-card__title { font-family: var(--font-deco); font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; word-break: keep-all; }
 .story-card__desc { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
 .story-pager { margin-top: var(--space-lg); }
+
+/* 우체국 소식: 글 날짜 · 업데이트 이력 */
+.doc__meta { margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--color-text-sub); }
+.updates { display: grid; gap: var(--space-md); margin-top: var(--space-md); padding-left: var(--space-md); border-left: 0.1875rem solid var(--color-divider); }
+.updates__day { position: relative; }
+/* 날짜 앞 소인 점 */
+.updates__day::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: calc(-1 * var(--space-md) - 0.53125rem);
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0.125rem solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+.updates__date { font-size: var(--fs-md); font-weight: 700; color: var(--color-accent); }
+.updates__list { display: grid; gap: 0.375rem; margin-top: 0.25rem; padding-left: 1.25rem; list-style: disc; }
+.updates__item { word-break: keep-all; }
+
+/* 메인 '최근 소식' 한 줄 */
+.news-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--touch);
+  padding: 0.625rem var(--space-md);
+  border: var(--border-w) dashed var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.news-line:hover { border-style: solid; border-color: var(--color-primary); }
+.news-line__tag { flex: none; padding: 0.125rem 0.625rem; border-radius: var(--radius-pill); background: var(--color-soft); font-size: 0.875rem; font-weight: 700; color: var(--color-primary); }
+.news-line__text { flex: 1; min-width: 0; font-size: var(--fs-sm); font-weight: 500; word-break: keep-all; }
+.news-line__date { margin-right: 0.25rem; font-weight: 700; color: var(--color-accent); }
+.news-line__go { flex: none; font-weight: 700; color: var(--color-primary); }
 .story-pager__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
 .story-pager__link {
   display: grid;

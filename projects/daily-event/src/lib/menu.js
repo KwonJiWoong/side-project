@@ -18,6 +18,7 @@ const ICON = {
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   next: '<path d="m9 6 6 6-6 6"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  news: '<path d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 export const svg = (name, cls) => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</g></svg>`;
@@ -33,6 +34,7 @@ const PAGES = [
   { id: 'events', label: '이벤트 모음', desc: '75가지 초대장 미리 보기', href: './events.html', icon: 'list' },
   { id: 'stories', label: '읽을거리', desc: '갈래별 · 하루별 초대장 이야기', href: './stories.html', icon: 'book' },
   { id: 'faq', label: '자주 묻는 질문', desc: '기록 · 설치 · 비용', href: './faq.html', icon: 'faq' },
+  { id: 'news', label: '우체국 소식', desc: '업데이트 이력 · 개발자 노트', href: './news.html', icon: 'news' },
   { id: 'about', label: '만든 이유', desc: '반복되는 하루에서 시작된 이야기', href: './about.html', icon: 'heart' },
   { id: 'intro', label: '소개 편지 다시 보기', desc: '처음 받은 편지 다시 열기', href: './?intro', icon: 'replay' }
 ];
