@@ -7,7 +7,7 @@
   'use strict';
   const ADS = {
     client: '',          /* 예: 'ca-pub-1234567890123456' */
-    domain: '',          /* 예: 'dopaminemenu.com' (www 포함 여부 상관없음) */
+    domain: '',          /* 예: 'phonedownplz.com' (www 포함 여부 상관없음) */
     slots: {             /* 애드센스에서 만든 '디스플레이 광고' 단위 ID */
       bottom: '',        /* 메인 화면 도장판 아래 */
       list: '',          /* 딴짓 목록 페이지 맨 아래 */

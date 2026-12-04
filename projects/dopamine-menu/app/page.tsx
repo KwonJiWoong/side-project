@@ -1,0 +1,60 @@
+import Header from '@/components/Header';
+import JsonLd from '@/components/JsonLd';
+import MenuApp from '@/components/menu/MenuApp';
+import { COUNTS } from '@/lib/activities';
+import { FAQ } from '@/lib/faq';
+import { pageMeta } from '@/lib/meta';
+import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
+
+const DESC = `심심할 때 숏폼 열기 전에 딱 1번만 뽑아 보세요. 5분·15분·30분, 집에서 또는 밖에서 폰 없이 할 딴짓 ${COUNTS.total}가지를 골라 드리고, 다 하면 주간 도장판에 도장을 찍어 드려요.`;
+
+export const metadata = {
+  ...pageMeta({
+    path: '/',
+    title: '도파민 메뉴판 - 숏폼 대신 고르는 도파민 디톡스 딴짓 추천',
+    description: DESC,
+    ogTitle: '도파민 메뉴판 - 숏폼 열기 전에 딱 1번만 뽑아 보세요'
+  }),
+  verification: { other: { 'naver-site-verification': '0b96470e2bdfcd23d63344a5823158167f5de6b7' } }
+};
+
+/* 메인 화면 → out/index.html */
+export default function HomePage() {
+  const faq = (
+    <section className="faq" aria-labelledby="faqTitle">
+      <h2 className="section-title" id="faqTitle">자주 묻는 질문</h2>
+      {FAQ.map((item) => (
+        <details key={item.q} className="faq__item">
+          <summary className="faq__q">{item.q}</summary>
+          <p className="faq__a">{item.a}</p>
+        </details>
+      ))}
+    </section>
+  );
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          {
+            '@context': 'https://schema.org', '@type': 'WebApplication', name: SITE_NAME, alternateName: ['도파민 메뉴', '딴짓 메뉴'],
+            url: SITE_URL,
+            description: '숏폼 열기 전에 휴대폰 없이 할 짧은 딴짓 하나를 5분·15분·30분 메뉴판처럼 골라 주고, 다 하면 주간 도장판에 도장을 찍어 주는 웹 서비스.',
+            applicationCategory: 'LifestyleApplication', operatingSystem: '웹 브라우저 (iOS, Android, Windows, macOS)', inLanguage: 'ko',
+            isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, image: OG_IMAGE,
+            featureList: [
+              '5분·15분·30분 쉬는 시간 고르기', `휴대폰 없이 하는 딴짓 ${COUNTS.total}가지 추천`, '집 안에서 · 밖에 나가서 장소 고르기',
+              '하루 3번까지 다른 메뉴로 바꾸기', '딴짓 타이머', '주간 도장판', '가입 없이 기기에만 기록 저장', '기기 다크 모드 지원'
+            ]
+          },
+          {
+            '@context': 'https://schema.org', '@type': 'FAQPage',
+            mainEntity: FAQ.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } }))
+          }
+        ]}
+      />
+      <Header isHome />
+      <MenuApp faq={faq} />
+    </>
+  );
+}

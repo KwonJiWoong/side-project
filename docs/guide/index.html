@@ -99,7 +99,7 @@ CSS 세부 규칙은 <a class="doc__link" href="css.html">CSS 가이드</a>에 �
 <li class="doc__item"><strong class="doc__strong">즉시 알려 준다.</strong> 누르거나 제출하면 결과를 바로 보여 준다.</li>
 <li class="doc__item"><strong class="doc__strong">되돌릴 수 없는 일은 한 번 더 묻는다.</strong></li>
 <li class="doc__item"><strong class="doc__strong">표준을 먼저 쓴다.</strong> 직접 만들기 전에 HTML 기본 요소(<code class="doc__inline-code">button</code>, <code class="doc__inline-code">details</code>, <code class="doc__inline-code">dialog</code>, <code class="doc__inline-code">form</code>)로 되는지 확인한다.</li>
-<li class="doc__item"><strong class="doc__strong">프레임워크 없이.</strong> HTML5 / CSS3 / Vanilla JS. 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다.</li>
+<li class="doc__item"><strong class="doc__strong">프레임워크 없이.</strong> HTML5 / CSS3 / Vanilla JS (예외: 도파민 메뉴판은 Next.js — 0-1 표). 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다.</li>
 </ol>
 <h3 class="doc__h3" id="사이트-유형" tabindex="-1">0-1. 사이트 유형</h3>
 <p class="doc__text">사이트마다 <strong class="doc__strong">대상</strong>과 <strong class="doc__strong">운영 방식</strong>을 정하고, 아래 표와 <code class="doc__inline-code">CLAUDE.md</code> 폴더 구조에 적는다.</p>
@@ -191,7 +191,12 @@ CSS 세부 규칙은 <a class="doc__link" href="css.html">CSS 가이드</a>에 �
 </tbody>
 </table></div>
 <ul class="doc__list">
-<li class="doc__item">대상이 애매하면 <strong class="doc__strong">시니어</strong>로 정한다.</li>
+<li class="doc__item">
+<p class="doc__text">기술 예외: <strong class="doc__strong">도파민 메뉴판만 Next.js 16 + React 19 + TypeScript</strong>(정적 내보내기, <code class="doc__inline-code">out/</code>을 S3에 올림). 다른 사이트는 HTML · CSS · Vanilla JS 그대로</p>
+</li>
+<li class="doc__item">
+<p class="doc__text">대상이 애매하면 <strong class="doc__strong">시니어</strong>로 정한다.</p>
+</li>
 <li class="doc__item">두 대상을 다 받는 사이트(핏루틴)는 첫 화면에서 고르게 하고, 고른 쪽 기준을 화면 전체에 적용한다.</li>
 </ul>
 <p class="doc__top"><a class="doc__top-link" href="#top"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up"></use></svg> 맨 위로</a></p>
@@ -208,7 +213,7 @@ CSS 세부 규칙은 <a class="doc__link" href="css.html">CSS 가이드</a>에 �
 │  ├─ easy-phone/                쉬운 폰 배우기 (+ guides/)
 │  ├─ pill-check/                아 맞다 약! (실서비스, + privacy·terms·sw.js)
 │  ├─ workout-planner/           핏루틴 (페이지 여러 개)
-│  ├─ dopamine-menu/             도파민 메뉴판 (실서비스, + privacy.html, data/)
+│  ├─ dopamine-menu/             도파민 메뉴판 (실서비스, Next.js — app/ · components/ · lib/ · public/, 구조는 FRONTEND.md)
 │  └─ phone-timer/               자라는 시간 (실서비스, JS 역할별 파일)
 ├─ services/                     서버 쪽 코드 (pill-push: 웹 푸시 알림, AWS)
 ├─ docs/                         작업 규칙 문서와 가이드 뷰어
