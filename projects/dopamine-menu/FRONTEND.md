@@ -19,7 +19,10 @@ dopamine-menu/
 │  ├─ list/page.tsx           딴짓 전체 목록 (list.html). activities.json으로 빌드할 때 HTML을 만듦
 │  ├─ guides/page.tsx         읽을거리 모음 (guides.html)
 │  ├─ [slug]/page.tsx         읽을거리 글 한 편 (before-sleep.html 등). 내용은 lib/articles.ts
-│  ├─ about/page.tsx          소개 (about.html)
+│  ├─ guide/page.tsx          이용 방법 (guide.html)
+│  ├─ faq/page.tsx            자주 묻는 질문 모음 (faq.html, 갈래별 + FAQPage JSON-LD)
+│  ├─ news/page.tsx           메뉴판 소식 (news.html, 내용은 lib/news.ts)
+│  ├─ about/page.tsx          소개 · 만든 이유 (about.html)
 │  ├─ privacy/page.tsx        개인정보 처리방침 (privacy.html)
 │  └─ not-found.tsx           없는 주소 (404.html)
 ├─ components/
@@ -34,7 +37,9 @@ dopamine-menu/
 │  ├─ date.ts                 날짜 · 시계 표시
 │  ├─ shareImage.ts           도장판 공유 이미지(canvas)
 │  ├─ track.ts                통계 이벤트 보내기, 광고에 화면 바뀜 알리기
-│  ├─ articles.ts · faq.ts    읽을거리 글 · 자주 묻는 질문 (화면과 JSON-LD가 같이 씀)
+│  ├─ articles.ts             읽을거리 글
+│  ├─ faq.ts                  자주 묻는 질문 (갈래별. home: true 4개는 메인에도)
+│  ├─ news.ts                 메뉴판 소식 (새 소식은 맨 위에 — 메인 '최근 소식' 줄이 첫 항목을 보여 줌)
 │  ├─ meta.ts · site.ts       페이지 메타 태그 · 주소 · 사이트 이름
 ├─ data/activities.json       활동 목록 (활동은 여기서만 고침)
 ├─ styles/                    reset.css → common.css → style.css (예전 정적 버전 그대로, BEM)
@@ -51,6 +56,8 @@ dopamine-menu/
 - 확장자 없이 들어와도(`/list`) CloudFront 함수가 `.html`로 보낸다
 
 **새 페이지 · 글**
+- 푸터 '메뉴판 안내 창구' 타일 7개는 `components/Footer.tsx`의 `DESK`에서 고친다. 지금 페이지는 `aria-current`로 테두리 강조
+- 큰 변화가 생기면 `lib/news.ts` 맨 위에 소식을 추가한다 (메인 '최근 소식' 줄이 자동으로 바뀜)
 - 새 글: `lib/articles.ts`에 추가하면 페이지 · 읽을거리 목록 · "다른 읽을거리"가 자동으로 생긴다. `public/sitemap.xml` · `public/llms.txt`에는 손으로 추가
 - 페이지 내용을 고치면 `public/sitemap.xml`의 그 주소 `lastmod`를 그날 날짜로 바꾼다 (배포 때 IndexNow가 이 날짜로 바뀐 주소를 골라 보냄)
 - 활동 수는 `COUNTS`로 화면 · 메타 · JSON-LD에 자동 반영된다. `public/llms.txt`의 숫자만 손으로 고친다
@@ -203,7 +210,7 @@ dopamine-menu/
 
 - 페이지마다 `lib/meta.ts`의 `pageMeta()`로 설명 · canonical · 공유 미리보기를 만든다
 - JSON-LD: 메인 `WebApplication` + `FAQPage`, 목록 `ItemList`, 읽을거리 `CollectionPage`, 글 `Article` + `BreadcrumbList`, 소개 `AboutPage`
-- 자주 묻는 질문은 `lib/faq.ts` 하나에서 화면과 JSON-LD가 같이 쓴다
+- 자주 묻는 질문은 `lib/faq.ts` 하나에서 화면과 JSON-LD가 같이 쓴다. `FAQPage` JSON-LD는 질문이 전부 보이는 `faq.html`에만 넣고, 메인에는 4개만 보여 주고 [질문 N가지 모두 보기]로 보낸다
 - 네이버 소유 확인 태그는 `app/page.tsx`의 `verification`
 
 ---

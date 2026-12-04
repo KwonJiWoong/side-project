@@ -27,7 +27,7 @@ const PAGE_TITLE = '도파민 메뉴판 - 숏폼 대신 고르는 도파민 디�
 
 /* 메인 화면: 시간 · 장소 고르기 → 뽑기 → 타이머 → 도장판.
  * 빌드된 HTML은 기본 화면(5분 · 아직 안 뽑음)이고, 브라우저에서 저장값을 읽은 뒤 이어서 보여 줌 */
-export default function MenuApp({ faq }: { faq: React.ReactNode }) {
+export default function MenuApp({ info }: { info: React.ReactNode }) {
   /* 상태 */
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInstant, setIsInstant] = useState(true);
@@ -334,7 +334,7 @@ export default function MenuApp({ faq }: { faq: React.ReactNode }) {
             )}
           </StampBoard>
 
-          {faq}
+          {info}
 
           <AdSlot name="bottom" />
           <p className="sr-only" role="status">{notice}</p>
