@@ -9,6 +9,9 @@ export const PATHS = {
   home: '/',
   list: '/list.html',
   guides: '/guides.html',
+  guide: '/guide.html',
+  faq: '/faq.html',
+  news: '/news.html',
   about: '/about.html',
   privacy: '/privacy.html'
 } as const;
