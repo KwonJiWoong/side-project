@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import Icon from './Icon.jsx';
 import TransferBox from './TransferBox.jsx';
-import { WEEKDAYS, fromKey, monthWeeks } from '../lib/date.js';
+import StampMark from './StampMark.jsx';
+import { WEEKDAYS, formatDot, formatLong, fromKey, monthWeeks } from '../lib/date.js';
 
 /* 월간 이벤트 달력 */
 export default function CalendarPanel({ headingRef, today, days, data, events, onToday }) {
@@ -30,12 +31,26 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
     setView({ y: d.getFullYear(), m: d.getMonth() });
   };
 
+  /* 소인 찍은 날끼리 앞뒤로 넘기기 (달이 바뀌면 달력도 함께) */
+  const allDone = useMemo(() => Object.keys(days).filter((key) => days[key]?.done).sort(), [days]);
+  const prevDone = [...allDone].reverse().find((key) => key < sel);
+  const nextDone = allDone.find((key) => key > sel);
+  const goDay = (key) => {
+    const d = fromKey(key);
+    setView({ y: d.getFullYear(), m: d.getMonth() });
+    setSel(key);
+  };
+  const shortDate = (key) => {
+    const d = fromKey(key);
+    return `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  };
+
   /* 고른 날 상세 */
   const selRec = days[sel];
   const selEv = eventOf(selRec);
   const selDate = fromKey(sel);
   let detail;
-  if (selRec?.done && selEv) detail = { title: `${selDate.getMonth() + 1}월 ${selDate.getDate()}일 · 완료`, ev: selEv.title, memo: selRec.memo ? `“${selRec.memo}”` : '한 줄 기록 없음', done: true };
+  if (selRec?.done && selEv) detail = { title: formatLong(sel), ev: selEv.title, memo: selRec.memo ? `한 줄 기록 · “${selRec.memo}”` : '한 줄 기록 없음', done: true };
   else if (sel === today) detail = { title: `${selDate.getMonth() + 1}월 ${selDate.getDate()}일 · 오늘`, ev: selEv ? selEv.title : '아직 초대장을 열지 않았어요', memo: selEv ? '소인을 찍으면 달력에 표시돼요' : '' };
   else if (sel > today) detail = { title: `${selDate.getMonth() + 1}월 ${selDate.getDate()}일`, ev: '아직 오지 않은 날이에요', memo: '' };
   else detail = { title: `${selDate.getMonth() + 1}월 ${selDate.getDate()}일`, ev: selEv ? selEv.title : '이날은 기록이 없어요', memo: selEv ? '이날은 소인이 없어요' : '' };
@@ -116,9 +131,31 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
         </div>
       ) : (
         <section className="day-detail" aria-labelledby="dayTitle" aria-live="polite">
-          <h3 className={`day-detail__title${detail.done ? ' day-detail__title--done' : ''}`} id="dayTitle">{detail.title}</h3>
-          <p className="day-detail__event">{detail.ev}</p>
+          <div className={`day-detail__body${detail.done ? ' day-detail__body--stamp' : ''}`}>
+            {detail.done && <StampMark done dateText={formatDot(sel)} small />}
+            <div className="day-detail__text">
+              <h3 className={`day-detail__title${detail.done ? ' day-detail__title--done' : ''}`} id="dayTitle">
+                {detail.title}
+                {detail.done && <span className="sr-only"> · 소인 찍은 날</span>}
+              </h3>
+              <p className="day-detail__event">{detail.ev}</p>
+            </div>
+          </div>
           {detail.memo && <p className="day-detail__memo">{detail.memo}</p>}
+          {(prevDone || nextDone) && (
+            <nav className="day-detail__nav" aria-label="소인 찍은 날 넘기기">
+              {prevDone && (
+                <button type="button" className="day-detail__move" onClick={() => goDay(prevDone)} aria-label={`이전 소인, ${shortDate(prevDone)}`}>
+                  <Icon name="i-prev" />{shortDate(prevDone)}
+                </button>
+              )}
+              {nextDone && (
+                <button type="button" className="day-detail__move day-detail__move--next" onClick={() => goDay(nextDone)} aria-label={`다음 소인, ${shortDate(nextDone)}`}>
+                  {shortDate(nextDone)}<Icon name="i-next" />
+                </button>
+              )}
+            </nav>
+          )}
         </section>
       )}
 

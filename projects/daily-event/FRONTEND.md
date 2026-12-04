@@ -53,7 +53,7 @@ daily-event/
 │  │  ├─ Envelope.jsx      봉투 그림
 │  │  ├─ InviteCard.jsx    초대장 카드
 │  │  ├─ StampMark.jsx     완료 소인
-│  │  ├─ CalendarPanel.jsx 월간 달력 + 고른 날 상세
+│  │  ├─ CalendarPanel.jsx 월간 달력(소인 찍은 날은 이중 테두리 작은 소인) + 고른 날 상세(그날 소인 · 이전/다음 소인으로 넘기기)
 │  │  ├─ HandoffCard.jsx   PC 전용 휴대폰 안내 (QR · 링크 복사)
 │  │  ├─ AdSlot.jsx        광고 자리
 │  │  ├─ TestBar.jsx       테스트 모드 막대 (#test)
