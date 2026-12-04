@@ -5,7 +5,7 @@ export const NAV = [
   { id: 'guide', label: '이용 방법', href: './guide.html' },
   { id: 'events', label: '이벤트 모음', href: './events.html' },
   { id: 'faq', label: '자주 묻는 질문', href: './faq.html' },
-  { id: 'about', label: '만든 이유', href: './about.html' }
+  { id: 'stories', label: '읽을거리', href: './stories.html' }
 ];
 
 /* 한 페이지 안에서 화면만 바꾸는 탭 (오늘 · 달력) */

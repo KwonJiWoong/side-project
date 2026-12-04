@@ -10,6 +10,7 @@ const ICON = {
   guide: '<path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/>',
   list: '<path d="M4 6h16M4 12h16M4 18h10"/>',
   faq: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20M8 7h8M8 11h6"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   replay: '<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -30,6 +31,7 @@ const MAIN = [
 const PAGES = [
   { id: 'guide', label: '이용 방법', desc: '봉투 열기부터 소인 찍기까지', href: './guide.html', icon: 'guide' },
   { id: 'events', label: '이벤트 모음', desc: '75가지 초대장 미리 보기', href: './events.html', icon: 'list' },
+  { id: 'stories', label: '읽을거리', desc: '다섯 갈래 초대장 이야기', href: './stories.html', icon: 'book' },
   { id: 'faq', label: '자주 묻는 질문', desc: '기록 · 설치 · 비용', href: './faq.html', icon: 'faq' },
   { id: 'about', label: '만든 이유', desc: '반복되는 하루에서 시작된 이야기', href: './about.html', icon: 'heart' },
   { id: 'intro', label: '소개 편지 다시 보기', desc: '처음 받은 편지 다시 열기', href: './?intro', icon: 'replay' }

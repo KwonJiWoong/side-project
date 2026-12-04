@@ -190,6 +190,8 @@ function eventsPagePlugin() {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const GENERIC = { morning: '아침', day: '낮', evening: '저녁' };
   /* 갈래마다 한 줄 소개 (검색에 쓰일 말을 자연스럽게) */
+  /* 갈래별 읽을거리 페이지 */
+  const STORY = { '길 바꾸기': 'story-road.html', '먹어보기': 'story-taste.html', '관찰하기': 'story-look.html', '말 걸기': 'story-talk.html', '기록하기': 'story-record.html' };
   const INTRO = {
     '길 바꾸기': '매일 같은 출근길 · 등굣길이 지겨울 때. 한 정거장 먼저 내려 걷기, 처음 보는 골목으로 돌아가기 같은 작은 모험이에요.',
     '먹어보기': '늘 먹던 점심 메뉴 대신 한 번도 안 먹어 본 것 하나. 돈이 거의 들지 않는 소확행이에요.',
@@ -217,7 +219,7 @@ function eventsPagePlugin() {
         const count = events.filter((e) => e.category === cat).length;
         return `      <section class="doc__section" aria-labelledby="cat${i}">
         <h2 class="doc__heading" id="cat${i}">${esc(cat)} <span class="doc__count">${count}가지</span></h2>
-${INTRO[cat] ? `        <p class="doc__text event-list__intro">${esc(INTRO[cat])}</p>\n` : ''}        <ul class="event-list">
+${INTRO[cat] ? `        <p class="doc__text event-list__intro">${esc(INTRO[cat])}</p>\n` : ''}${STORY[cat] ? `        <p class="doc__text event-list__story"><a class="doc__link" href="./${STORY[cat]}">${esc(cat)} 이야기 읽기 →</a></p>\n` : ''}        <ul class="event-list">
 ${items}
         </ul>
       </section>`;
@@ -253,6 +255,12 @@ export default defineConfig({
         events: resolve(import.meta.dirname, 'events.html'),
         about: resolve(import.meta.dirname, 'about.html'),
         faq: resolve(import.meta.dirname, 'faq.html'),
+        stories: resolve(import.meta.dirname, 'stories.html'),
+        storyRoad: resolve(import.meta.dirname, 'story-road.html'),
+        storyTaste: resolve(import.meta.dirname, 'story-taste.html'),
+        storyLook: resolve(import.meta.dirname, 'story-look.html'),
+        storyTalk: resolve(import.meta.dirname, 'story-talk.html'),
+        storyRecord: resolve(import.meta.dirname, 'story-record.html'),
         notfound: resolve(import.meta.dirname, '404.html')
       }
     }

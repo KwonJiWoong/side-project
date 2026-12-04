@@ -4,9 +4,9 @@ import { svg } from './menu.js';
 const LINKS = [
   { id: 'guide', label: '이용 방법', href: './guide.html', icon: 'guide' },
   { id: 'events', label: '이벤트 모음', href: './events.html', icon: 'list' },
+  { id: 'stories', label: '읽을거리', href: './stories.html', icon: 'book' },
   { id: 'faq', label: '자주 묻는 질문', href: './faq.html', icon: 'faq' },
   { id: 'about', label: '만든 이유', href: './about.html', icon: 'heart' },
-  { id: 'intro', label: '소개 편지 다시 보기', href: './?intro', icon: 'replay' },
   { id: 'privacy', label: '개인정보 처리방침', href: './privacy.html', icon: 'lock' }
 ];
 
