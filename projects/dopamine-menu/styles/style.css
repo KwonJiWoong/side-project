@@ -168,6 +168,7 @@ main:focus { outline: none; }
   transition: transform 0.6s;
 }
 .ticket[data-flipped="true"] .ticket__inner { transform: rotateY(180deg); }
+.ticket[data-instant="true"] .ticket__inner { transition: none; }
 .ticket__inner--spin { animation: ticket-spin 0.6s ease-in-out; }
 @keyframes ticket-spin {
   from { transform: rotateY(180deg); }

@@ -62,7 +62,7 @@
 순서: 브랜치 → PR → `main` 병합 → 배포. 배포 방법은 둘 중 하나.
 
 **가) CodeBuild (기본)** — AWS 콘솔(시드니 리전) → CodeBuild → `phonedownplz-deploy` → **빌드 시작**.
-GitHub `main`을 받아서 아래 스크립트를 그대로 실행한다. 역할 `phonedownplz-deploy`는 이 버킷 올리기와 캐시 비우기만 할 수 있다. 로그는 CloudWatch `/codebuild/phonedownplz-deploy` (14일 보관).
+GitHub `main`을 받아서(Node.js 22) 아래 스크립트를 그대로 실행한다 — `npm ci` → `next build` → `out/` 올리기. 역할 `phonedownplz-deploy`는 이 버킷 올리기와 캐시 비우기만 할 수 있다. 로그는 CloudWatch `/codebuild/phonedownplz-deploy` (14일 보관).
 
 **나) 본인 컴퓨터에서**
 
@@ -84,13 +84,15 @@ AWS_PROFILE=phonedownplz BUCKET=phonedownplz-site-507974150416 DISTRIBUTION_ID=E
 
 | 파일 | 보관 |
 |---|---|
-| `*.html`, `data/*`, `*.txt`(ads · robots · llms), `sitemap.xml`, `manifest.webmanifest` | 매번 새로 (`no-cache`) |
-| `css/*`, `js/*` | 1년 — HTML의 `?v=dev`를 스크립트가 버전으로 바꿔서 새 파일로 받게 함 |
+| `_next/static/*` (파일 이름에 해시가 붙음) | 1년 (`immutable`) — 내용이 바뀌면 이름이 바뀜 |
 | `images/*` | 하루 |
+| 그 밖에 전부 (`*.html`, Next의 `*.txt`, `js/analytics.js` · `js/ads.js`, `sitemap.xml` · `robots.txt` · `llms.txt`, `manifest.webmanifest`) | 매번 새로 (`no-cache`) |
 
-- `.md` 문서는 올리지 않는다
-- 마지막에 **IndexNow**로 빙 · 네이버 등에 바뀐 주소를 알린다. `sitemap.xml`에서 `lastmod`가 오늘(한국 날짜)인 주소만 보낸다. 키 파일은 사이트 맨 위 `85da711d62d5d9365224de7618d129cc.txt` (지우거나 바꾸지 않기)
-- 그래서 **페이지 내용을 고치면 `sitemap.xml`의 그 주소 `lastmod`를 그날 날짜로 바꾼다** (구글도 lastmod를 참고한다)
+- 올리는 것은 빌드 결과 `out/`뿐이다 (소스 · 문서는 안 올라감)
+- 예전 정적 버전의 `css/` · `data/` · `js/main.js` · `js/list.js`는 스크립트가 지운다
+- 확장자 없는 주소(`/list`)는 CloudFront 함수 `phonedownplz-www-redirect`가 `.html`로 바꿔 준다
+- 마지막에 **IndexNow**로 빙 · 네이버 등에 바뀐 주소를 알린다. `sitemap.xml`에서 `lastmod`가 오늘(한국 날짜)인 주소만 보낸다. 키 파일은 `public/85da711d62d5d9365224de7618d129cc.txt` (지우거나 바꾸지 않기)
+- 그래서 **페이지 내용을 고치면 `public/sitemap.xml`의 그 주소 `lastmod`를 그날 날짜로 바꾼다** (구글도 lastmod를 참고한다)
 - 올린 뒤 캐시 비우기(`/*`)까지 스크립트가 한다
 
 ---
