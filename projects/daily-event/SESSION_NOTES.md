@@ -1,0 +1,82 @@
+# 소소 우체국 — 작업 이어받기 노트
+
+> 새 세션에서 소소 우체국(daily-event) 작업을 이어갈 때 **이 파일 → ADSENSE.md 순서로 먼저 읽는다.**
+> 자세한 규칙은 각 문서가 원본이고, 여기에는 "어디에 뭐가 있고, 지금 어디까지 왔고, 사용자가 어떻게 일하길 원하는지"만 모아 둔다.
+> 마지막 갱신: 2026-12-06
+
+## 1. 서비스 한눈에
+
+| 항목 | 내용 |
+|---|---|
+| 이름 · 주소 | 소소 우체국 · https://tinyevent.kr (11/28 공개, 11/29에 '소소한 일상의 이벤트'에서 이름 변경) |
+| 대상 | 일반(인스타를 쓰는 20~30대 F감성 여성) · 실서비스 · 메인 포트폴리오 카드 없음 |
+| 하는 일 | 학생/직장인/자유인 선택 → 매일 초대장 1통 → 해낸 날 소인 찍기 + 한 줄 기록(30자) → 달력에 소인이 쌓임 |
+| 초대장 | `public/data/events.json` 75개 (유형별 35개, 공통 c01~c15 포함). 갈래 5개: 길 바꾸기 18 · 관찰하기 16 · 기록하기 15 · 먹어보기 13 · 말 걸기 13 |
+| 말 원칙 | '미션' · '실패' 금지 → '초대장' · '소인'. 연속 기록 숫자 · 재촉 알림 없음. 지난날 몰아 찍기 불가. 다른 초대장 받기 하루 1번 |
+| 기록 저장 | 가입 없음, localStorage(`daily-event`)에만. 기록 옮기기 링크(합치기/덮어쓰기), 아이폰은 첫 소인 뒤 홈 화면 추가 안내 |
+
+## 2. 문서 지도 (원본은 각 문서)
+
+| 문서 | 내용 |
+|---|---|
+| `ADSENSE.md` | **작업 전 필수.** 애드센스 기준 · 페이지별 글자 수 표 · 지금 상태. 작업 끝나면 상태 표 갱신 |
+| `DESIGN.md` | 색 · 글꼴 · 컴포넌트 · 화면별 결정 |
+| `FRONTEND.md` | 폴더 구조 · 빌드 플러그인 · 데이터 파일 |
+| `BACKEND.md` | AWS 자원 · 배포 방법 |
+| `ANALYTICS.md` | GA4 이벤트 · 맞춤 측정기준 · 확인 방법 |
+| `UPDATES.md` | 우체국 소식(업데이트 이력 · 개발자 노트) 작성 규칙 |
+| `PLAN.md` | 처음 기획 |
+
+## 3. 구조 요점
+
+- **Vite 멀티 페이지.** React는 `index.html`(앱)만. 나머지 html은 정적 + `vite.config.js` 플러그인이 채움:
+  - `<!-- SITE_NAV:id -->` PC 탭 + 모바일 [메뉴], `<!-- SITE_FOOTER:id -->` 푸터 우표 타일 7개
+  - 메인 소개 영역(FAQ 요약 · '최근 소식' 한 줄), `faq.html`, `events.html`, `news.html` 이력
+- **한 곳만 고치면 되는 데이터**
+  - FAQ: `src/data/faq.js` (17개, main 표시 4개)
+  - 업데이트 이력: `src/data/updates.js` (맨 위에 추가 → news.html + 메인 최근 소식). 12월부터, 큰 변화만
+  - 메뉴: `src/data/nav.js`(PC 탭 6개), `src/lib/menu.js`(모바일 줄), `src/lib/footer.js`(타일)
+- **글 페이지 생성기** (html을 직접 고치지 말고 생성기 수정 → 다시 실행)
+  - `python3 scripts/gen-stories.py` → 읽을거리 8편(`story-*.html`) + `stories.html`
+  - `python3 scripts/gen-news.py` → `news.html` + 개발자 노트 2편(`note-*.html`)
+  - 새 페이지는 `vite.config.js` input, `public/sitemap.xml`, `public/llms.txt`, ADSENSE.md 표에 함께 추가
+- **PC(≥1024px)** 는 '책상 위 편지' 배치(1024~1279 2열, 1280↑ 3열). 달력 소인 칸은 이중 테두리, 날짜 누르면 그날 소인 + 이전/다음 소인
+
+## 4. 배포 · 계정
+
+| 항목 | 값 |
+|---|---|
+| 브랜치 | `feature/daily-event` (PR #56 머지 대기, 머지 뒤엔 main) |
+| AWS | 계정 `843012954327`, 시드니 `ap-southeast-2` (조직 SCP로 서울 불가 — **우회하지 않기**) |
+| 배포 | push → CodeBuild `tinyevent-kr-deploy` StartBuild → BatchGetBuilds로 SUCCEEDED 확인 (AWS MCP `run_script`, 먼저 GetCallerIdentity로 계정 확인) |
+| 금지 | GitHub Actions에 AWS 권한 주지 않기, 비용 드는 AWS 자원은 만들기 전에 사용자 확인 |
+| GA4 | `G-1VG5MVW0S7`, 계정 a417818524 · 속성 566484037. 주요 이벤트 `stamp_done`, `pwa_installed`. 내부 트래픽 필터 · 서치 콘솔 연결 완료 |
+| 서치 콘솔 | 도메인 속성 `sc-domain:tinyevent.kr`, sitemap 12/4 재제출 완료 |
+| 네이버 서치어드바이저 | `http://tinyevent.kr`로 등록(https 등록이 안 됨). 확인 메타 2개 index.html에 있음. **크롬 확장에서 차단돼 사용자가 직접** 제출 |
+
+- 크롬 확장(`claude-in-chrome`)으로 GA · 서치 콘솔 확인 가능. `browser_batch` 안에는 navigate를 넣지 않는다
+- AWS MCP 로그인이 자주 풀림 → 사용자에게 다시 연결해 달라고 하고 재시도
+
+## 5. 확인(테스트) 방법
+
+- `npm run build` → `npx vite preview --port 4180` → Playwright로 375/390px · 1440px 스크린샷, `scrollWidth == innerWidth`(가로 넘침 없음), pageerror 없음
+- 기록 있는 화면은 `localStorage.daily-event`에 `{v:1,type,introSeen:true,handoffClosed:true,homeTipClosed:true,days:{'YYYY-MM-DD':{type,eventId,opened,done,memo}}}`를 넣고 `?tab=calendar`로 연다
+- 결과 카드 이미지는 dev 서버에서 `import('/src/lib/shareCard.js')` → `makeShareCard({monthDay, dateDot:'12.03', slotName, title, desc, memo})`
+
+## 6. 지금 상태 (2026-12-06)
+
+- 글 페이지 14개(이용 방법 · 이벤트 모음 · 질문 · 만든 이유 · 읽을거리 8 · 개발자 노트 2) + 목록 2개 → 애드센스 목표 개수 채움. **신청은 아직**, 1주 안팎 뒤 신청 예정
+- 최근 반영: 달력 지난 소인 보기(B안), 우체국 소식 + 메인 최근 소식, 하루별 이야기 3편
+- 보류 결정: **영어 버전은 애드센스 승인 뒤** (기획서 PPT 있음: 앱 화면 + 초대장만 `/en/`, 초대장은 번역 아닌 다시 쓰기, 이름 후보 Tiny Post Office)
+- 홍보 진행 중: 네이트판 글 초안 · 디스콰이엇 프로덕트 등록 문구 작성함, 캡처 3장(초대장 · 달력 · 결과 카드) 만들어 둠
+- 사용자 할 일: 네이버 sitemap · 웹 페이지 수집 제출, PR #56 머지, 1주 뒤 GA 퍼널 보기
+- 생각해 볼 것: '소인'이라는 말이 20~30대에게 낯설 수 있음 → 디스콰이엇 피드백 보고 판단
+
+## 7. 사용자가 원하는 작업 방식
+
+- 한국어, **설명은 짧고 명료하게**. 끝나면 바뀐 파일 2~3줄 요약 + 대상 사용자 관점 근거 한 줄
+- 디자인 변경은 **시안 먼저**(여러 안 + 추천 1개) → 고른 뒤 구현 → 배포까지
+- 큰 변화를 배포하면 `src/data/updates.js`에 한 줄, 필요하면 ADSENSE.md 표 갱신
+- 블로그 글(네이버 블로그)은 글과 사진을 순서대로 넣은 아티팩트 페이지로 (전체 복사 · 태그 복사 버튼 + 사진 파일)
+- 계정 설정 변경(GA 등)은 채팅에서 먼저 허락받기
+- 홍보 글은 만든 사람임을 밝히고, 후기 · 사용자 목소리를 지어내지 않기

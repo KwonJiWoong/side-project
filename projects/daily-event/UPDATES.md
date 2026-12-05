@@ -15,7 +15,7 @@
 ## 2. 개발자 노트 (`note-*.html`)
 
 - 큰 변화 중 "왜 그렇게 만들었는지" 이야기할 거리가 있을 때만 쓴다. 1,200~1,500자(공백 제외) 안팎
-- 생성: `/home/claude/gen/news.py` (stories.py와 같은 틀 · Article JSON-LD) → 새 노트는 `vite.config.js` input, `public/sitemap.xml`, `public/llms.txt`, ADSENSE.md 표에 추가
+- 생성: `python3 scripts/gen-news.py` (gen-stories.py와 같은 틀 · Article JSON-LD) → 새 노트는 `vite.config.js` input, `public/sitemap.xml`, `public/llms.txt`, ADSENSE.md 표에 추가
 - 사실과 다른 말을 쓰지 않는다: 기능 설명은 코드 · FAQ와 맞춰 확인
 
 | 노트 | 상태 |
