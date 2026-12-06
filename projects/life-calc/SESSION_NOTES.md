@@ -18,8 +18,9 @@
 - S3 버킷 `life-calc-site-531146454651` (ap-southeast-2 시드니 — 조직 SCP가 서울 리전을 막음). 퍼블릭 차단, SSE-S3, CloudFront OAC(`E39KFFW1UFG8IU`)로만 읽기
 - CloudFront `E2I6Z60KGN0G5F`: 기본 문서 `index.html`, HTTP→HTTPS, 자동 압축, 관리형 CachingOptimized + 보안 헤더 정책, HTTP/2·3, PriceClass_All(종량제)
 - 캐시: html·css·js는 `no-cache`(매번 확인), `images/`는 하루. 파일에 버전이 없어서 css·js도 no-cache로 둠
-- 올리는 파일: `index.html`, `privacy.html`, `css/`, `js/`, `images/` (SESSION_NOTES.md는 안 올림)
-- 아직 없음: 404 페이지(없는 주소는 S3 403 XML이 보임), WAF, 정액 요금제(Free) — 도파민 메뉴판처럼 콘솔에서 Free 요금제로 바꾸면 월 0원(WAF 연결 필요)
+- 올리는 파일: `index.html`, `privacy.html`, `404.html`, `css/`, `js/`, `images/` (SESSION_NOTES.md는 안 올림)
+- 404: CloudFront 오류 응답 403·404 → `/404.html`(응답 코드 404, 오류 캐시 60초)
+- 아직 없음: WAF, 정액 요금제(Free) — 도파민 메뉴판처럼 콘솔에서 Free 요금제로 바꾸면 월 0원(WAF 연결 필요)
 - 다시 올릴 때: 본인 컴퓨터에서 `aws s3 sync projects/life-calc s3://life-calc-site-531146454651 --exclude "*.md" --cache-control no-cache` 뒤 `aws cloudfront create-invalidation --distribution-id E2I6Z60KGN0G5F --paths "/*"`
 
 ## 사이트 유형 (CLAUDE.md 기준)
@@ -34,6 +35,7 @@
 projects/life-calc/
 ├─ index.html          탭 4개 + 계산 카드 + 광고 2자리 + FAQ + JSON-LD
 ├─ privacy.html        개인정보 처리방침 (광고·쿠키, localStorage 탭 기억, 문의처)
+├─ 404.html            없는 화면 (제목·한 줄·버튼 하나, noindex, 경로는 / 로 시작)
 ├─ css/reset.css       공통 리셋 (fieldset 리셋 추가)
 ├─ css/common.css      디자인 토큰, 라이트/다크, 포커스, skip-link, sr-only
 ├─ css/style.css       헤더·탭·카드·입력·칩·결과·광고·FAQ·푸터·처리방침, 768/1024 분기
@@ -96,7 +98,8 @@ projects/life-calc/
 - [ ] Safari·Edge, 아이폰 Safari·안드로이드 Chrome 실기기 확인
 - [ ] 브라우저 글자 200% 확대 확인
 - [x] 호스팅: S3+CloudFront (계정 531146454651) — 위 "호스팅" 참고
-- [ ] 404 페이지 + CloudFront 오류 응답 연결, CloudFront 정액 요금제(Free)·WAF 검토
+- [x] 404 페이지 + CloudFront 오류 응답 연결 (가이드 8-1에 실서비스 기본 규칙으로 추가)
+- [ ] CloudFront 정액 요금제(Free)·WAF 검토
 - [ ] 도메인 결정 → ACM·Route 53·CloudFront 대체 도메인
 - [ ] (도메인 뒤) `og:image`, `og:url`, `canonical`, JSON-LD `url`·`image`, `sitemap.xml`, `robots.txt`, `llms.txt`
 - [ ] (도메인 뒤) 애드센스 승인 → `js/ads.js`에 `client`·`domain`·`slots` 채우기, 사이트 루트 `ads.txt`
