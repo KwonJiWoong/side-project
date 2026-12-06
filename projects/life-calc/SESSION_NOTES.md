@@ -12,6 +12,16 @@
 - claude.ai 프로젝트 문서에도 사본이 있음 (저장소가 원본)
 - 미리보기 아티팩트: https://claude.ai/artifact/Rx5n6YKyN2k8P9XyUKjRph (본인만 볼 수 있음, FAQ·처리방침 반영 전 버전)
 
+## 호스팅 (AWS, 2026-12-06 구성)
+- 계정: 조직 멤버 계정 `life-calc` (531146454651). 관리 계정에서 **역할 전환**(OrganizationAccountAccessRole)으로 들어감
+- 주소: https://dfz486cej0zap.cloudfront.net/ (도메인 정하면 ACM 인증서 us-east-1 + 대체 도메인 추가)
+- S3 버킷 `life-calc-site-531146454651` (ap-southeast-2 시드니 — 조직 SCP가 서울 리전을 막음). 퍼블릭 차단, SSE-S3, CloudFront OAC(`E39KFFW1UFG8IU`)로만 읽기
+- CloudFront `E2I6Z60KGN0G5F`: 기본 문서 `index.html`, HTTP→HTTPS, 자동 압축, 관리형 CachingOptimized + 보안 헤더 정책, HTTP/2·3, PriceClass_All(종량제)
+- 캐시: html·css·js는 `no-cache`(매번 확인), `images/`는 하루. 파일에 버전이 없어서 css·js도 no-cache로 둠
+- 올리는 파일: `index.html`, `privacy.html`, `css/`, `js/`, `images/` (SESSION_NOTES.md는 안 올림)
+- 아직 없음: 404 페이지(없는 주소는 S3 403 XML이 보임), WAF, 정액 요금제(Free) — 도파민 메뉴판처럼 콘솔에서 Free 요금제로 바꾸면 월 0원(WAF 연결 필요)
+- 다시 올릴 때: 본인 컴퓨터에서 `aws s3 sync projects/life-calc s3://life-calc-site-531146454651 --exclude "*.md" --cache-control no-cache` 뒤 `aws cloudfront create-invalidation --distribution-id E2I6Z60KGN0G5F --paths "/*"`
+
 ## 사이트 유형 (CLAUDE.md 기준)
 - **대상: 일반** (스마트폰에 익숙한 20~40대가 검색으로 들어옴)
   - 루트 글자 100%, 본문 17px(1.0625rem), 터치 3rem(48px)
@@ -85,7 +95,9 @@ projects/life-calc/
 - [ ] Lighthouse 접근성 95 / SEO 90 이상 확인
 - [ ] Safari·Edge, 아이폰 Safari·안드로이드 Chrome 실기기 확인
 - [ ] 브라우저 글자 200% 확대 확인
-- [ ] 호스팅 방식·도메인 결정 (GitHub Pages / S3+CloudFront)
+- [x] 호스팅: S3+CloudFront (계정 531146454651) — 위 "호스팅" 참고
+- [ ] 404 페이지 + CloudFront 오류 응답 연결, CloudFront 정액 요금제(Free)·WAF 검토
+- [ ] 도메인 결정 → ACM·Route 53·CloudFront 대체 도메인
 - [ ] (도메인 뒤) `og:image`, `og:url`, `canonical`, JSON-LD `url`·`image`, `sitemap.xml`, `robots.txt`, `llms.txt`
 - [ ] (도메인 뒤) 애드센스 승인 → `js/ads.js`에 `client`·`domain`·`slots` 채우기, 사이트 루트 `ads.txt`
 
