@@ -464,6 +464,20 @@ for i,s in enumerate(STORIES):
         <h2 class="doc__heading" id="sMore">갈래별 이야기도 읽어 보세요</h2>
         <p class="doc__text">초대장은 길 바꾸기 · 먹어보기 · 관찰하기 · 말 걸기 · 기록하기 다섯 갈래로 나뉘어요. 갈래마다 왜 그 일을 권하는지는 <a class="doc__link" href="./stories.html">읽을거리</a>에, 전체 초대장은 <a class="doc__link" href="./events.html">이벤트 모아보기</a>에 있어요.</p>
       </section>'''
+    # 글 끝 초대장 받기 카드 (글을 읽은 사람이 바로 써 보게)
+    if s.get('cat_idx') is not None:
+        cta_h=f"‘{s['cat']}’ 초대장, 오늘 한 통 받아 볼까요?"
+    elif s.get('group')=='type':
+        who=s['cat'].replace('의 하루','')
+        cta_h=f"{who}의 하루에 맞춘 초대장, 오늘 받아 볼까요?"
+    else:
+        cta_h="오늘의 초대장, 한 통 받아 볼까요?"
+    cta_html=f'''      <aside class="story-cta" aria-labelledby="sCta">
+        <p class="story-cta__eyebrow">소소 우체국</p>
+        <h2 class="story-cta__title" id="sCta">{cta_h}</h2>
+        <p class="story-cta__text">가입 없이 바로 열어요. 하루 5분이면 충분해요.</p>
+        <a class="btn btn--primary btn--block story-cta__btn" href="./" data-track="story_cta">오늘의 초대장 받기</a>
+      </aside>'''
     pager=[]
     if prev_s: pager.append(f'          <li><a class="story-pager__link" href="./{prev_s["slug"]}"><span class="story-pager__dir">이전 이야기</span>{prev_s["short"]}</a></li>')
     if next_s: pager.append(f'          <li><a class="story-pager__link story-pager__link--next" href="./{next_s["slug"]}"><span class="story-pager__dir">다음 이야기</span>{next_s["short"]}</a></li>')
@@ -474,6 +488,8 @@ for i,s in enumerate(STORIES):
       <p class="doc__lead">{s['lead']}</p>
 {chr(10).join(secs)}
 
+{cta_html}
+
 {more_html}
 
       <nav class="story-pager" aria-label="다른 이야기">
@@ -481,8 +497,6 @@ for i,s in enumerate(STORIES):
 {chr(10).join(pager)}
         </ul>
       </nav>
-
-      <a class="btn btn--primary btn--block doc__back" href="./">오늘의 초대장 받으러 가기</a>
     </article>
   </main>
 

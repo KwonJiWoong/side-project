@@ -1254,6 +1254,21 @@ html.is-menu-open { overflow: hidden; }
 .story-card__desc { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
 .story-pager { margin-top: var(--space-lg); }
 
+/* 글 끝 초대장 받기 카드: 편지지 느낌, 점선 테두리 */
+.story-cta {
+  display: grid;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border: var(--border-w) dashed var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.story-cta__eyebrow { font-size: 0.875rem; font-weight: 700; color: var(--color-accent); }
+.story-cta__title { font-family: var(--font-deco); font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; word-break: keep-all; }
+.story-cta__text { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+.story-cta__btn { margin-top: var(--space-xs); }
+
 /* 우체국 소식: 글 날짜 · 업데이트 이력 */
 .doc__meta { margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--color-text-sub); }
 .updates { display: grid; gap: var(--space-md); margin-top: var(--space-md); padding-left: var(--space-md); border-left: 0.1875rem solid var(--color-divider); }

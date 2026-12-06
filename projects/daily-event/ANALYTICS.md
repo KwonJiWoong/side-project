@@ -43,6 +43,7 @@
 | `install_guide_open` | 메뉴의 '앱으로 설치하기'에서 설치 방법을 펼침 (설치 창이 없을 때) | `os` (`ios` · `android`) | lib/menu.js |
 | `view_calendar` | 오늘 → 이벤트 달력 탭으로 바꿈 | — | App.jsx `changeTab` |
 | `intro_finish` | 소개 편지 마지막 장에서 시작 | `replay` (`yes` = 메뉴에서 다시 보기) | App.jsx `startFromIntro` |
+| `story_cta` | 읽을거리 글 끝 '오늘의 초대장 받기' 누름 | 없음 (어느 글인지는 페이지 경로로) | static-page.js `data-track` |
 | `faq_open` | 자주 묻는 질문을 펼침 (메인 · faq.html) | `faq_question` (질문 앞 60자), `page` | lib/analytics.js |
 
 모든 이벤트에 붙는 값: `display_mode` (`app` = 홈 화면 앱으로 열림, `browser` = 브라우저)
