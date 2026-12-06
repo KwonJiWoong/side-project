@@ -17,6 +17,9 @@ const UA = navigator.userAgent;
 const IN_APP = /KAKAOTALK|Instagram|NAVER\(inapp|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(UA);
 
 /* 결과 카드: 소인 찍은 초대장을 이미지로 공유 · 저장 */
+/* 카드 공유로 들어온 방문을 GA에서 구분 (utm_source=share_card) */
+const SHARE_URL = 'https://tinyevent.kr/?utm_source=share_card&utm_medium=share';
+
 export default function ShareCard({ today, slotName, event, memo }) {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState('');
@@ -67,7 +70,7 @@ export default function ShareCard({ today, slotName, event, memo }) {
     setStatus('');
     if (!canShare) { save(); return; }
     try {
-      await navigator.share({ files: [file], title: '소소 우체국', text: '오늘의 소인 💌 소소 우체국 tinyevent.kr' });
+      await navigator.share({ files: [file], title: '소소 우체국', text: `오늘의 소인 💌 소소 우체국 ${SHARE_URL}` });
       setStatus('카드를 보냈어요.');
       track('share_card', { method: 'share' });
     } catch (err) {

@@ -91,3 +91,11 @@
 - 2026-12-04 내부 트래픽 필터 사용 시작, 이 문서 작성
 - 2026-12-04 이벤트 4개(`install_guide_open` · `view_calendar` · `intro_finish` · `faq_open`)와 `display_mode` 추가, 주소 정리를 분석 전으로 옮김
 - 2026-12-04 데이터 보관 14개월, 맞춤 측정기준 4개 등록, 주요 이벤트 2개 확인
+
+
+## 유입 경로 표시 (utm)
+
+- 결과 카드 공유 글의 링크: `https://tinyevent.kr/?utm_source=share_card&utm_medium=share` (`ShareCard.jsx`의 `SHARE_URL`) → GA 획득 보고서에서 세션 소스 `share_card`로 확인
+- 다른 채널 링크도 `?utm_source=채널이름` 형식으로 쓴다 (예: `insta`, `threads`, `disquiet`). `?source=`는 GA로 보내지 않으니 쓰지 않는다
+- 인스타 이미지 속 주소는 눌리지 않아 '직접 방문'으로 잡힌다 → 인스타 효과는 `#소소우체국` 게시물 수로 본다
+- 결과 카드 아래쪽을 공유 유도 문구로 바꾸는 C안(소인 개수 · 캡션 복사)은 보류: 공유가 주 20회쯤 되면 다시 검토
