@@ -3,6 +3,12 @@
    빌드 때 news.html 이력과 메인 '최근 소식' 한 줄에 함께 들어간다 (vite.config.js newsPlugin) */
 export const UPDATES = [
   {
+    date: '2026-12-06',
+    items: [
+      { text: '읽을거리 3편이 더 생겼어요. 소인과 달력 쓰는 법, 겨울에 받기 좋은 초대장, 작은 변화를 오래 이어 가는 법이에요.', href: './stories.html', link: '읽을거리' }
+    ]
+  },
+  {
     date: '2026-12-04',
     items: [
       { text: '이벤트 달력에서 지난날 소인을 다시 볼 수 있어요. 소인 찍은 날은 달력 칸도 작은 소인 모양이 되고, 이전 · 다음 소인으로 넘겨 볼 수 있어요.', href: './?tab=calendar', link: '달력 보기' },
