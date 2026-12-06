@@ -66,6 +66,7 @@ projects/life-calc/
 - 2월 29일생: 평년엔 3월 1일에 나이가 바뀜 (월·일 비교로 자연스럽게 처리)
 - 탭: 화살표·Home·End 키 이동, 주소 `#discount|#area|#dday|#age`로 바로 열기, 마지막 탭 localStorage(`lifeCalcTab`) 기억 (try/catch)
 - **광고**: `<aside class="ad" data-ad="top|bottom" hidden>` + `.ad__label` + `.ad__box`. `js/ads.js`의 `client`·`domain`·`slots`가 비었거나 주소가 `domain`과 다르면 숨긴 채 아무것도 안 불러옴. 자동 광고는 코드에서 막음(애드센스 화면에서도 끌 것). 맞춤 광고 허용(`nonPersonalized: false`) — 처리방침 4항과 맞춰 둠
+- **버튼·링크 기호** (`.ico`, 인라인 SVG, `aria-hidden`): 다른 화면으로 가기 →, 돌아가기 ←, 바깥 사이트·메일 ↗(문장 안은 `.ico--inline`), 지우기 ↺. 탭·빠른 입력 칩·FAQ(+/−)에는 기호 없음 — 화살표가 "페이지 이동"으로 오해되지 않게
 - **FAQ**: 화면의 `details` 8개와 `<head>`의 JSON-LD `FAQPage` 문구가 같아야 함 (하나 고치면 둘 다)
 - JSON-LD: `WebApplication` + `FAQPage`. `url`·`image`는 도메인 정한 뒤 추가
 - 문의 메일은 다른 실서비스와 같은 `kjwworks92@naver.com`

@@ -97,6 +97,9 @@
 
 .card__reset {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   min-height: var(--touch);
   padding: 0 var(--space-md);
   font-weight: 700;
@@ -354,6 +357,7 @@
 .footer__link {
   display: inline-flex;
   align-items: center;
+  gap: 0.25rem;
   min-height: var(--touch);
   font-weight: 700;
   color: var(--color-text);
@@ -414,6 +418,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.375rem;
   min-height: var(--touch);
   margin-top: var(--space-md);
   padding: 0 var(--space-md);
@@ -422,6 +427,22 @@
   color: var(--color-on-primary);
   background: var(--color-primary);
   border-radius: var(--radius);
+}
+
+/* 아이콘: 이동 →, 돌아가기 ←, 바깥 링크 ↗, 지우기 ↺ (글자와 함께, 스크린리더는 읽지 않음) */
+.ico {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* 문장 안 링크용 작은 기호 */
+.ico--inline {
+  width: 1em;
+  height: 1em;
+  margin-left: 0.125em;
+  vertical-align: -0.15em;
 }
 
 /* 없는 화면 (404): 제목 + 한 줄 + 버튼 하나 */
