@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>생활 계산기 | 할인·퍼센트, 평수, D-day, 만 나이</title>
+  <meta name="description" content="할인가·퍼센트, 평↔㎡ 평수 변환, D-day·100일 계산, 만 나이 계산을 한곳에서 바로 해요. 숫자만 넣으면 바로 결과가 나와요.">
+  <meta name="theme-color" content="#0b5e52" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="생활 계산기">
+  <meta property="og:description" content="할인가, 평수, D-day, 만 나이를 숫자만 넣으면 바로 계산해요.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <!-- 구조화 데이터 (도메인 정한 뒤 url 추가) -->
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "생활 계산기",
+    "description": "할인가·퍼센트, 평↔㎡ 평수 변환, D-day·100일 계산, 만 나이 계산을 한 페이지에서 바로 하는 무료 웹 계산기.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "웹 브라우저 (iOS, Android, Windows, macOS)",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "할인가 계산과 퍼센트 계산",
+      "평과 제곱미터(㎡) 양방향 변환",
+      "D-day와 날짜 더하기(100일·기념일) 계산",
+      "만 나이·연 나이 계산과 다음 생일까지 남은 날"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "1평은 몇 제곱미터(㎡)인가요?", "acceptedAnswer": { "@type": "Answer", "text": "1평은 400/121㎡, 약 3.3058㎡예요. 거꾸로 ㎡를 평으로 바꾸려면 ㎡ 값에 0.3025를 곱하면 돼요." } },
+      { "@type": "Question", "name": "84㎡는 몇 평인가요?", "acceptedAnswer": { "@type": "Answer", "text": "84㎡는 약 25.41평이에요. 아파트 84㎡는 전용면적이라, 공용면적까지 더한 분양 평수(흔히 말하는 34평형)와 숫자가 달라요." } },
+      { "@type": "Question", "name": "할인가는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "원래 가격 × (1 − 할인율 ÷ 100)으로 계산해요. 예를 들어 39,000원을 20% 할인하면 7,800원이 빠져 31,200원이에요." } },
+      { "@type": "Question", "name": "D-day는 어떻게 세나요?", "acceptedAnswer": { "@type": "Answer", "text": "오늘부터 목표 날짜까지 남은 날 수를 세요. 목표 날짜가 오늘이면 D-Day, 이미 지났으면 D+로 지난 날 수를 보여 줘요." } },
+      { "@type": "Question", "name": "100일은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "기념일은 보통 시작한 날을 1일로 세서, 시작일에 99일을 더한 날이 100일이에요. 예를 들어 2026년 12월 1일에 시작했다면 100일은 2027년 3월 10일이에요." } },
+      { "@type": "Question", "name": "만 나이는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "기준 연도에서 태어난 연도를 빼고, 아직 올해 생일이 지나지 않았으면 1을 더 빼요. 2023년 6월 28일부터 법과 행정에서는 만 나이를 써요." } },
+      { "@type": "Question", "name": "넣은 숫자나 생년월일이 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 계산은 이 기기의 브라우저 안에서만 하고 운영자에게 보내지 않아요. 다음에 열 때를 위해 마지막으로 본 계산기 탭만 기억해요." } },
+      { "@type": "Question", "name": "돈이 드나요?", "acceptedAnswer": { "@type": "Answer", "text": "무료예요. 가입이나 설치 없이 바로 쓸 수 있어요." } }
+    ]
+  }
+]
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="wrap header__inner">
+      <h1 class="header__title"><a class="header__logo" href="./">생활 계산기</a></h1>
+      <p class="header__desc">숫자만 넣으면 바로 계산해요.</p>
+    </div>
+  </header>
+
+  <!-- 광고 영역 2 (상단 띠 배너, 낮게. 광고 ID가 없으면 숨김) -->
+  <div class="wrap">
+    <aside class="ad ad--top" data-ad="top" aria-label="광고" hidden>
+      <p class="ad__label">광고</p>
+      <div class="ad__box"></div>
+    </aside>
+  </div>
+
+  <!-- 계산기 탭 -->
+  <nav class="wrap tabs" aria-label="계산기 종류">
+    <ul class="tabs__list" role="tablist">
+      <li role="presentation"><button class="tabs__btn" type="button" role="tab" id="tab-discount" aria-controls="panel-discount" aria-selected="true" data-key="discount">할인·퍼센트</button></li>
+      <li role="presentation"><button class="tabs__btn" type="button" role="tab" id="tab-area" aria-controls="panel-area" aria-selected="false" tabindex="-1" data-key="area">평수 변환</button></li>
+      <li role="presentation"><button class="tabs__btn" type="button" role="tab" id="tab-dday" aria-controls="panel-dday" aria-selected="false" tabindex="-1" data-key="dday">D-day</button></li>
+      <li role="presentation"><button class="tabs__btn" type="button" role="tab" id="tab-age" aria-controls="panel-age" aria-selected="false" tabindex="-1" data-key="age">만 나이</button></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="wrap main" tabindex="-1">
+
+    <!-- 할인·퍼센트 -->
+    <section class="panel" id="panel-discount" role="tabpanel" aria-labelledby="tab-discount">
+      <h2 class="sr-only">할인·퍼센트 계산</h2>
+
+      <form class="card" id="form-discount" novalidate>
+        <h3 class="card__title">할인가 계산</h3>
+        <p class="field">
+          <label class="field__label" for="discount-price">원래 가격</label>
+          <span class="field__box">
+            <input class="field__input" id="discount-price" type="number" inputmode="numeric" min="0" placeholder="예: 39000">
+            <span class="field__unit" aria-hidden="true">원</span>
+          </span>
+        </p>
+        <p class="field">
+          <label class="field__label" for="discount-rate">할인율</label>
+          <span class="field__box">
+            <input class="field__input" id="discount-rate" type="number" inputmode="decimal" min="0" max="100" placeholder="예: 20">
+            <span class="field__unit" aria-hidden="true">%</span>
+          </span>
+        </p>
+        <fieldset class="chips">
+          <legend class="chips__legend">자주 쓰는 할인율</legend>
+          <button class="chips__btn" type="button" data-target="discount-rate" data-value="10">10%</button>
+          <button class="chips__btn" type="button" data-target="discount-rate" data-value="20">20%</button>
+          <button class="chips__btn" type="button" data-target="discount-rate" data-value="30">30%</button>
+          <button class="chips__btn" type="button" data-target="discount-rate" data-value="50">50%</button>
+        </fieldset>
+        <div class="result" id="discount-result" role="status"></div>
+        <button class="card__reset" type="reset">지우기</button>
+      </form>
+
+      <form class="card" id="form-percent" novalidate>
+        <h3 class="card__title">몇 퍼센트일까?</h3>
+        <p class="field">
+          <label class="field__label" for="percent-part">부분 값 (A)</label>
+          <span class="field__box">
+            <input class="field__input" id="percent-part" type="number" inputmode="decimal" placeholder="예: 30">
+          </span>
+        </p>
+        <p class="field">
+          <label class="field__label" for="percent-whole">전체 값 (B)</label>
+          <span class="field__box">
+            <input class="field__input" id="percent-whole" type="number" inputmode="decimal" placeholder="예: 120">
+          </span>
+        </p>
+        <div class="result" id="percent-result" role="status"></div>
+        <button class="card__reset" type="reset">지우기</button>
+      </form>
+    </section>
+
+    <!-- 평수 변환 -->
+    <section class="panel" id="panel-area" role="tabpanel" aria-labelledby="tab-area" hidden>
+      <h2 class="sr-only">평수 변환</h2>
+
+      <form class="card" id="form-area" novalidate>
+        <h3 class="card__title">평 ↔ ㎡ 바꾸기</h3>
+        <p class="card__desc">한쪽에 넣으면 다른 쪽이 바로 바뀌어요.</p>
+        <p class="field">
+          <label class="field__label" for="area-pyeong">평</label>
+          <span class="field__box">
+            <input class="field__input" id="area-pyeong" type="number" inputmode="decimal" min="0" placeholder="예: 32">
+            <span class="field__unit" aria-hidden="true">평</span>
+          </span>
+        </p>
+        <p class="field">
+          <label class="field__label" for="area-m2">제곱미터</label>
+          <span class="field__box">
+            <input class="field__input" id="area-m2" type="number" inputmode="decimal" min="0" placeholder="예: 84">
+            <span class="field__unit" aria-hidden="true">㎡</span>
+          </span>
+        </p>
+        <fieldset class="chips">
+          <legend class="chips__legend">자주 찾는 크기</legend>
+          <button class="chips__btn" type="button" data-target="area-m2" data-value="59">59㎡</button>
+          <button class="chips__btn" type="button" data-target="area-m2" data-value="84">84㎡</button>
+          <button class="chips__btn" type="button" data-target="area-pyeong" data-value="24">24평</button>
+          <button class="chips__btn" type="button" data-target="area-pyeong" data-value="32">32평</button>
+        </fieldset>
+        <div class="result" id="area-result" role="status"></div>
+        <p class="card__note">1평은 약 3.3058㎡예요. 아파트 59㎡·84㎡는 전용면적 기준이라 분양 평수와 달라요.</p>
+        <button class="card__reset" type="reset">지우기</button>
+      </form>
+    </section>
+
+    <!-- D-day -->
+    <section class="panel" id="panel-dday" role="tabpanel" aria-labelledby="tab-dday" hidden>
+      <h2 class="sr-only">D-day 계산</h2>
+
+      <form class="card" id="form-dday" novalidate>
+        <h3 class="card__title">며칠 남았을까?</h3>
+        <p class="card__desc">오늘을 기준으로 계산해요.</p>
+        <p class="field">
+          <label class="field__label" for="dday-target">목표 날짜</label>
+          <span class="field__box">
+            <input class="field__input" id="dday-target" type="date">
+          </span>
+        </p>
+        <div class="result" id="dday-result" role="status"></div>
+        <button class="card__reset" type="reset">지우기</button>
+      </form>
+
+      <form class="card" id="form-add" novalidate>
+        <h3 class="card__title">날짜 더하기 (100일·기념일)</h3>
+        <p class="field">
+          <label class="field__label" for="add-start">시작 날짜</label>
+          <span class="field__box">
+            <input class="field__input" id="add-start" type="date">
+          </span>
+        </p>
+        <p class="field">
+          <label class="field__label" for="add-days">더할 날 수</label>
+          <span class="field__box">
+            <input class="field__input" id="add-days" type="number" inputmode="numeric" min="0" placeholder="예: 100">
+            <span class="field__unit" aria-hidden="true">일</span>
+          </span>
+        </p>
+        <p class="check">
+          <input class="check__input" id="add-first" type="checkbox" checked>
+          <label class="check__label" for="add-first">시작일을 1일로 세기 (기념일 방식)</label>
+        </p>
+        <div class="result" id="add-result" role="status"></div>
+        <button class="card__reset" type="reset">지우기</button>
+      </form>
+    </section>
+
+    <!-- 만 나이 -->
+    <section class="panel" id="panel-age" role="tabpanel" aria-labelledby="tab-age" hidden>
+      <h2 class="sr-only">만 나이 계산</h2>
+
+      <form class="card" id="form-age" novalidate>
+        <h3 class="card__title">내 만 나이는?</h3>
+        <p class="field">
+          <label class="field__label" for="age-birth">생년월일</label>
+          <span class="field__box">
+            <input class="field__input" id="age-birth" type="date">
+          </span>
+        </p>
+        <p class="field">
+          <label class="field__label" for="age-base">기준 날짜</label>
+          <span class="field__box">
+            <input class="field__input" id="age-base" type="date">
+          </span>
+        </p>
+        <div class="result" id="age-result" role="status"></div>
+        <p class="card__note">2023년 6월 28일부터 법과 행정에서는 만 나이를 써요.</p>
+        <button class="card__reset" type="reset">지우기</button>
+      </form>
+    </section>
+
+    <!-- 광고 영역 1 (계산 카드 아래, 버튼과 떨어뜨림. 광고 ID가 없으면 숨김) -->
+    <aside class="ad" data-ad="bottom" aria-label="광고" hidden>
+      <p class="ad__label">광고</p>
+      <div class="ad__box"></div>
+    </aside>
+
+    <!-- 자주 묻는 질문 (JSON-LD FAQPage와 내용 같게 유지) -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 class="faq__title" id="faq-title">자주 묻는 질문</h2>
+      <details class="faq__item">
+        <summary class="faq__q">1평은 몇 제곱미터(㎡)인가요?</summary>
+        <p class="faq__a">1평은 400/121㎡, 약 3.3058㎡예요. 거꾸로 ㎡를 평으로 바꾸려면 ㎡ 값에 0.3025를 곱하면 돼요.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">84㎡는 몇 평인가요?</summary>
+        <p class="faq__a">84㎡는 약 25.41평이에요. 아파트 84㎡는 전용면적이라, 공용면적까지 더한 분양 평수(흔히 말하는 34평형)와 숫자가 달라요.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">할인가는 어떻게 계산하나요?</summary>
+        <p class="faq__a">원래 가격 × (1 − 할인율 ÷ 100)으로 계산해요. 예를 들어 39,000원을 20% 할인하면 7,800원이 빠져 31,200원이에요.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">D-day는 어떻게 세나요?</summary>
+        <p class="faq__a">오늘부터 목표 날짜까지 남은 날 수를 세요. 목표 날짜가 오늘이면 D-Day, 이미 지났으면 D+로 지난 날 수를 보여 줘요.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">100일은 어떻게 계산하나요?</summary>
+        <p class="faq__a">기념일은 보통 시작한 날을 1일로 세서, 시작일에 99일을 더한 날이 100일이에요. 예를 들어 2026년 12월 1일에 시작했다면 100일은 2027년 3월 10일이에요.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">만 나이는 어떻게 계산하나요?</summary>
+        <p class="faq__a">기준 연도에서 태어난 연도를 빼고, 아직 올해 생일이 지나지 않았으면 1을 더 빼요. 2023년 6월 28일부터 법과 행정에서는 만 나이를 써요.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">넣은 숫자나 생년월일이 저장되나요?</summary>
+        <p class="faq__a">아니요. 계산은 이 기기의 브라우저 안에서만 하고 운영자에게 보내지 않아요. 다음에 열 때를 위해 마지막으로 본 계산기 탭만 기억해요.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">돈이 드나요?</summary>
+        <p class="faq__a">무료예요. 가입이나 설치 없이 바로 쓸 수 있어요.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="wrap">
+      <p>계산 결과는 참고용이에요. 중요한 일에는 한 번 더 확인해 주세요.</p>
+      <p class="footer__links"><a class="footer__link" href="privacy.html">개인정보 처리방침</a><a class="footer__link" href="mailto:kjwworks92@naver.com">문의: kjwworks92@naver.com</a></p>
+      <p class="footer__copy">© 2026 생활 계산기</p>
+    </div>
+  </footer>
+</body>
+</html>

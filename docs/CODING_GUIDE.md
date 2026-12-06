@@ -43,6 +43,7 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 | 핏루틴 `workout-planner` | 일반 + 시니어 (첫 화면에서 고름) | 포트폴리오 | 있음 |
 | 도파민 메뉴판 `dopamine-menu` | 일반 | 실서비스 | 없음 |
 | 자라는 시간 `phone-timer` | 일반 | 실서비스 | 없음 |
+| 생활 계산기 `life-calc` | 일반 | 실서비스 | 없음 |
 
 - 기술 예외: **도파민 메뉴판만 Next.js 16 + React 19 + TypeScript**(정적 내보내기, `out/`을 S3에 올림). 다른 사이트는 HTML · CSS · Vanilla JS 그대로
 

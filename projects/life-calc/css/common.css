@@ -1,0 +1,114 @@
+/* 디자인 토큰 (일반 대상: 루트 100%, 기기 다크 모드 따름) */
+:root {
+  color-scheme: light dark;
+
+  --color-primary: #0b5e52;
+  --color-primary-dark: #084a41;
+  --color-on-primary: #ffffff;
+  --color-text: #16191d;
+  --color-sub: #4a525c;
+  --color-bg: #f6f7f8;
+  --color-surface: #ffffff;
+  --color-line: #c3c9d0;
+  --color-soft: #e8f3f1;
+  --color-error: #b3261e;
+  --color-error-bg: #fdecea;
+  --color-ad-bg: #ececec;
+  --color-ad-line: #b5b5b5;
+  --color-ad-text: #555555;
+
+  --font-base: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+  --fs-num: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+
+  --radius: 0.875rem;
+  --border: 0.125rem;
+  --focus: 0.1875rem solid var(--color-text);
+  --wrap-max: 64rem;
+  --touch: 3rem;
+}
+
+/* 다크 모드 (토큰 값만 교체, 대비 기준 동일) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #6fd6c3;
+    --color-primary-dark: #9be4d6;
+    --color-on-primary: #0b1d1a;
+    --color-text: #eef1f4;
+    --color-sub: #b9c1ca;
+    --color-bg: #121417;
+    --color-surface: #1c1f24;
+    --color-line: #4a525c;
+    --color-soft: #17302c;
+    --color-error: #ffb4ab;
+    --color-error-bg: #3a1a17;
+    --color-ad-bg: #26292e;
+    --color-ad-line: #4a525c;
+    --color-ad-text: #b9c1ca;
+  }
+}
+
+html { font-size: 100%; }
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 공통 레이아웃 */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4%, 2rem);
+}
+
+/* 키보드 포커스 */
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 0.1875rem;
+}
+
+/* 본문 바로가기 */
+.skip-link {
+  position: absolute;
+  left: var(--space-sm);
+  top: -10rem;
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus { top: var(--space-sm); }
+
+/* 스크린리더 전용 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 효과 최소화 */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
