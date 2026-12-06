@@ -102,7 +102,7 @@
 - `docs/guide/*.html`은 직접 고치지 않는다. 가이드 내용은 md 파일이 원본이고, 페이지 모양은 `docs/guide/css/`, `docs/guide/js/`, `docs/guide/build.py`의 틀에서 고친다
 
 # 작업 방식
-- `projects/daily-event/` 작업은 시작 전에 `projects/daily-event/SESSION_NOTES.md`(지금 상태 · 계정 · 작업 방식)와 `ADSENSE.md`(애드센스 기준)를 반드시 읽는다. 큰 결정이나 상태가 바뀌면 SESSION_NOTES.md도 고친다
+- `projects/daily-event/` 작업은 시작 전에 `projects/daily-event/SESSION_NOTES.md`(지금 상태 · 계정 · 작업 방식)와 `ADSENSE.md`(애드센스 기준)를 반드시 읽는다. 큰 결정이나 상태가 바뀌면 SESSION_NOTES.md도 고친다. SESSION_NOTES.md를 고치면 claude.ai 프로젝트의 사본 `claude/daily-event-session-notes.md`도 같은 내용으로 덮어쓴다(Projects 도구가 있을 때)
 - 수정 전 기존 파일과 스타일을 먼저 확인하고 톤을 맞출 것
 - 요청한 것만 수정하고, 관련 없는 파일은 건드리지 않기
 - 디자인 제안 시 그 사이트 대상(시니어 / 일반)의 사용성 관점에서 왜 그렇게 했는지 한 줄로 근거 설명
