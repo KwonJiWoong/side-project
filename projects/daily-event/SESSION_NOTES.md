@@ -39,7 +39,7 @@
   - 업데이트 이력: `src/data/updates.js` (맨 위에 추가 → news.html + 메인 최근 소식). 12월부터, 큰 변화만
   - 메뉴: `src/data/nav.js`(PC 탭 6개), `src/lib/menu.js`(모바일 줄), `src/lib/footer.js`(타일)
 - **글 페이지 생성기** (html을 직접 고치지 말고 생성기 수정 → 다시 실행)
-  - `python3 scripts/gen-stories.py` → 읽을거리 8편(`story-*.html`) + `stories.html`
+  - `python3 scripts/gen-stories.py` → 읽을거리 11편(`story-*.html`, 갈래별 5 · 하루별 3 · 오래 쓰는 법 3) + `stories.html`
   - `python3 scripts/gen-news.py` → `news.html` + 개발자 노트 2편(`note-*.html`)
   - 새 페이지는 `vite.config.js` input, `public/sitemap.xml`, `public/llms.txt`, ADSENSE.md 표에 함께 추가
 - **PC(≥1024px)** 는 '책상 위 편지' 배치(1024~1279 2열, 1280↑ 3열). 달력 소인 칸은 이중 테두리, 날짜 누르면 그날 소인 + 이전/다음 소인
