@@ -200,3 +200,5 @@ Vite + React로 만들었고, 접근성과 반응형에 신경 썼어요.
 | `marketing/card-mockup/` | 결과 카드 C안 시안 · 검토 비교 |
 
 - 캡처 다시 만드는 법: `SESSION_NOTES.md` 5장 (localStorage에 예시 기록 넣고 390px · 2배로 촬영, 결과 카드는 dev 서버에서 `makeShareCard`)
+
+- **스티커 이미지 프롬프트**: `marketing/STICKER_PROMPTS.md` (ChatGPT 이미지 생성용, 공통 스타일 → 스티커 11종 → 시트)
