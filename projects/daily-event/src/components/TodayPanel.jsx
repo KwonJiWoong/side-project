@@ -17,7 +17,7 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 export default function TodayPanel({
   headingRef, today, type, status, record, event, number,
   onRetry, onOpen, onSwap, onAccept, onStamp, onMemo, onCalendar,
-  showHomeTip, onCloseHomeTip, special
+  showHomeTip, onCloseHomeTip, special, keyNudge
 }) {
   const [opening, setOpening] = useState(false);
   const [entering, setEntering] = useState(false);
@@ -209,6 +209,18 @@ export default function TodayPanel({
             <Icon name="i-calendar" />
             달력에서 보기
           </button>
+
+          {keyNudge && (
+            <section className="key-nudge" aria-labelledby="keyNudgeTitle">
+              <h3 className="key-nudge__title" id="keyNudgeTitle">오늘의 기록, 잃어버리지 않게 열쇠를 저장해 둘까요?</h3>
+              <p className="key-nudge__text">열쇠가 있으면 폰을 바꾸거나 브라우저 기록이 지워져도 이어서 쓸 수 있어요.</p>
+              <button type="button" className="btn btn--primary btn--block" onClick={keyNudge.onSave}>
+                <Icon name="i-link" />
+                열쇠 저장하기
+              </button>
+              <button type="button" className="btn btn--block" onClick={keyNudge.onLater}>나중에 할게요</button>
+            </section>
+          )}
 
           {record.done && <SiteShare />}
         </>

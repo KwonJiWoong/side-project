@@ -8,7 +8,7 @@ const md = (key) => {
 };
 
 /* 주간 우체국 편지: 지난주 소인을 우표 한 장(7칸)으로 */
-export default function WeeklyLetter({ letter, onClose }) {
+export default function WeeklyLetter({ letter, onClose, onKey }) {
   const { title, body } = weeklyText(letter.count);
   const full = letter.count >= 7;
   return (
@@ -33,6 +33,12 @@ export default function WeeklyLetter({ letter, onClose }) {
         </ol>
       </div>
       <p className="weekly__body">{body}</p>
+      {onKey && (
+        <p className="weekly__key">
+          모은 소인을 지키는 열쇠, 아직 저장 전이에요.
+          <button type="button" className="weekly__key-btn" onClick={onKey}>열쇠 저장하기</button>
+        </p>
+      )}
       <button type="button" className="btn btn--block" onClick={onClose}>
         <Icon name="i-check" />
         편지 잘 받았어요

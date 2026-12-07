@@ -88,7 +88,12 @@ export function mergeDays(mine, incoming) {
     if (!cur) { out[date] = { ...inc }; return; }
     const [keep, other] = progress(inc) > progress(cur) ? [inc, cur] : [cur, inc];
     const merged = { ...keep };
-    if (!merged.memo && other.memo && other.eventId === keep.eventId) merged.memo = other.memo;
+    if (other.eventId === keep.eventId && (cur.memoAt || inc.memoAt)) {
+      /* 같은 초대장이면 더 나중에 고친 한 줄 기록을 남김 (지운 것도 전해짐) */
+      const newer = (inc.memoAt || 0) > (cur.memoAt || 0) ? inc : cur;
+      merged.memo = newer.memo || '';
+      merged.memoAt = newer.memoAt;
+    } else if (!merged.memo && other.memo && other.eventId === keep.eventId) merged.memo = other.memo;
     merged.swapped = Boolean(cur.swapped || inc.swapped);
     if (cur.letterRead || inc.letterRead) merged.letterRead = true;
     out[date] = merged;

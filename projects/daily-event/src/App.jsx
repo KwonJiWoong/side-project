@@ -233,7 +233,8 @@ export default function App() {
     setNotice(done ? '오늘의 소인을 찍었어요.' : '소인을 취소했어요.');
   };
 
-  const changeMemo = (memo) => updateToday({ memo });
+  /* memoAt: 다른 기기와 합칠 때 더 나중에 고친 한 줄 기록(지운 것 포함)을 남기려고 */
+  const changeMemo = (memo) => updateToday({ memo, memoAt: Date.now() });
 
   const closeHandoff = () => setData((prev) => ({ ...prev, handoffClosed: true }));
   const [iosTip] = useState(needsHomeTip);
@@ -246,6 +247,17 @@ export default function App() {
 
   /* 30일 전 '미래의 나에게 편지'가 도착했으면 오늘 화면 위에 */
   const letterKey = arrivedLetter(data.days, today);
+  /* 열쇠 저장하러 가기: 달력 탭의 사서함 카드에서 열쇠 보기를 펼침 */
+  const goKey = () => {
+    setTab('calendar');
+    sync.requestKey();
+  };
+  /* 소인 찍은 뒤 열쇠 저장 권유 (한 번, 아직 저장 안 했을 때만) */
+  const introVisible = sync.on && !data.boxIntroSeen && Object.keys(data.days).length > 0;
+  const keyNudge = sync.on && !introVisible && !data.boxKeySaved && !data.boxNudgeStamp && record?.done
+    ? { onSave: () => { setData((prev) => ({ ...prev, boxNudgeStamp: true })); goKey(); }, onLater: () => setData((prev) => ({ ...prev, boxNudgeStamp: true })) }
+    : null;
+
   /* 새 주에 처음 열면 지난주 소인을 모은 주간 편지 */
   const weekly = data.type ? weeklyLetter(data.days, today, data.weeklySeen) : null;
   const closeWeekly = () => {
@@ -318,12 +330,19 @@ export default function App() {
   const todayPanel = (
     <>
     {letterKey && <LetterArrived dateKey={letterKey} memo={data.days[letterKey].memo} onClose={readLetter} />}
-    {weekly && <WeeklyLetter letter={weekly} onClose={closeWeekly} />}
+    {sync.clearedElsewhere && (
+      <section className="box-intro" aria-labelledby="clearedTitle">
+        <h2 className="box-intro__title" id="clearedTitle">기록을 모두 지웠어요</h2>
+        <p className="box-intro__text">같은 사서함을 쓰는 다른 기기에서 [기록 모두 지우기]를 해서, 이 기기의 기록도 함께 지웠어요. 새 사서함으로 다시 시작해요.</p>
+        <button type="button" className="btn btn--block" onClick={sync.closeClearedNotice}>확인했어요</button>
+      </section>
+    )}
+    {weekly && <WeeklyLetter letter={weekly} onClose={closeWeekly} onKey={sync.on && !data.boxKeySaved ? goKey : null} />}
     {sync.on && !data.boxIntroSeen && Object.keys(data.days).length > 0 && (
       <section className="box-intro" aria-labelledby="boxIntroTitle">
         <h2 className="box-intro__title" id="boxIntroTitle">이제 기록이 사서함에 보관돼요</h2>
-        <p className="box-intro__text">기록은 열쇠로 잠겨서 보관돼서 소소 우체국도 읽을 수 없어요. 폰을 바꿔도 이어 쓸 수 있게 열쇠를 저장해 두세요.</p>
-        <button type="button" className="btn btn--primary btn--block" onClick={() => { setData((prev) => ({ ...prev, boxIntroSeen: true })); setTab('calendar'); }}>
+        <p className="box-intro__text">기록은 열쇠로 잠겨서 보관돼서 소소 우체국도 읽을 수 없어요. <strong>열쇠를 저장해 두면</strong> 폰을 바꿔도 이어서 쓸 수 있어요.</p>
+        <button type="button" className="btn btn--primary btn--block" onClick={() => { setData((prev) => ({ ...prev, boxIntroSeen: true })); goKey(); }}>
           <Icon name="i-link" />
           열쇠 저장하러 가기
         </button>
@@ -348,6 +367,7 @@ export default function App() {
       showHomeTip={!data.homeTipClosed && iosTip}
       onCloseHomeTip={() => setData((prev) => ({ ...prev, homeTipClosed: true }))}
       special={specialToday}
+      keyNudge={keyNudge}
     />
     </>
   );

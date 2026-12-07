@@ -1,5 +1,5 @@
 // 소소 우체국 사서함 API: 잠긴 기록(blob)만 보관. 열쇠·내용은 받지 않음
-const { DynamoDBClient, GetItemCommand, PutItemCommand, DeleteItemCommand } = require('@aws-sdk/client-dynamodb');
+const { DynamoDBClient, GetItemCommand, PutItemCommand } = require('@aws-sdk/client-dynamodb');
 const { createHash } = require('node:crypto');
 const db = new DynamoDBClient({});
 const T = process.env.TABLE_NAME;
@@ -9,7 +9,8 @@ const hits = new Map();
 const res = (code, body) => ({ statusCode: code, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }, body: JSON.stringify(body) });
 const get = async (pk) => {
   const r = await db.send(new GetItemCommand({ TableName: T, Key: { pk: { S: pk } }, ConsistentRead: true }));
-  return r.Item ? { blob: r.Item.blob.S, version: Number(r.Item.version.N) } : null;
+  if (!r.Item) return null;
+  return r.Item.cleared ? { cleared: true } : { blob: r.Item.blob.S, version: Number(r.Item.version.N) };
 };
 exports.handler = async (event) => {
   if (event.requestContext?.http?.method !== 'POST') return res(405, { error: 'method' });
@@ -40,7 +41,7 @@ exports.handler = async (event) => {
         await db.send(new PutItemCommand({
           TableName: T,
           Item: { pk: { S: pk }, blob: { S: b.blob }, version: { N: String(v + 1) }, ttl: { N: String(Math.floor(now / 1000) + TTL) } },
-          ConditionExpression: v === 0 ? 'attribute_not_exists(pk)' : 'version = :v',
+          ConditionExpression: v === 0 ? 'attribute_not_exists(pk)' : 'version = :v AND attribute_not_exists(cleared)',
           ExpressionAttributeValues: v === 0 ? undefined : { ':v': { N: String(v) } }
         }));
         return res(200, { version: v + 1 });
@@ -50,7 +51,8 @@ exports.handler = async (event) => {
       }
     }
     if (b.op === 'delete') {
-      await db.send(new DeleteItemCommand({ TableName: T, Key: { pk: { S: pk } } }));
+      // 내용은 지우고 '지움' 표시만 남겨서, 같은 사서함을 쓰는 다른 기기도 지우게 함
+      await db.send(new PutItemCommand({ TableName: T, Item: { pk: { S: pk }, cleared: { BOOL: true }, version: { N: '0' }, ttl: { N: String(Math.floor(now / 1000) + TTL) } } }));
       return res(200, { ok: true });
     }
     return res(400, { error: 'op' });

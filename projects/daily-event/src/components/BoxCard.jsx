@@ -15,7 +15,7 @@ const ago = (at) => {
 
 /* 달력 탭: 내 사서함 (보관 상태 · 열쇠 보기 · 다른 사서함 열기 · 기록 모두 지우기) */
 export default function BoxCard({ sync, count }) {
-  const { box, state, message, setMessage, openOther, clearAll } = sync;
+  const { box, state, message, setMessage, openOther, clearAll, markKeySaved, keyRequested, keyShown } = sync;
   const [view, setView] = useState(''); /* '' | key | open | clear */
   const [words, setWords] = useState([]);
   const [qr, setQr] = useState('');
@@ -24,6 +24,15 @@ export default function BoxCard({ sync, count }) {
   const [copied, setCopied] = useState('');
   const [busy, setBusy] = useState(false);
   const firstInput = useRef(null);
+  const rootRef = useRef(null);
+
+  /* 안내 카드에서 [열쇠 저장하기]로 왔으면 열쇠 보기를 펼쳐서 보여 줌 */
+  useEffect(() => {
+    if (!keyRequested) return;
+    setView('key');
+    keyShown();
+    rootRef.current?.scrollIntoView({ block: 'start' });
+  }, [keyRequested, keyShown]);
 
   /* 열쇠 보기: 단어 · QR 만들기 (QR 라이브러리는 이때만 불러옴) */
   useEffect(() => {
@@ -53,6 +62,7 @@ export default function BoxCard({ sync, count }) {
       await navigator.clipboard.writeText(words.join(' '));
       setCopied('열쇠 문구를 복사했어요. 메모장 같은 안전한 곳에 붙여 넣어 두세요.');
       track('box_key_save', { method: 'copy' });
+      markKeySaved();
     } catch {
       setCopied('복사하지 못했어요. 단어 8개를 직접 적어 두세요.');
     }
@@ -99,7 +109,7 @@ export default function BoxCard({ sync, count }) {
   }[state];
 
   return (
-    <section className="box" aria-labelledby="boxTitle">
+    <section className="box" aria-labelledby="boxTitle" ref={rootRef} tabIndex={-1}>
       <div className="box__head">
         <span className="box__icon" aria-hidden="true"><Icon name="i-mail" /></span>
         <h3 className="box__title" id="boxTitle">내 사서함</h3>
@@ -108,7 +118,7 @@ export default function BoxCard({ sync, count }) {
         <Icon name={state === 'offline' ? 'i-info' : 'i-check'} />
         {stateText}
       </p>
-      <p className="box__desc">기록은 열쇠로 잠겨서 보관돼요. 소소 우체국도 읽을 수 없어요. 폰을 바꾸거나 다른 기기에서 열 때 열쇠가 필요해요.</p>
+      <p className="box__desc">기록은 열쇠로 잠겨서 보관돼요. 소소 우체국도 읽을 수 없어요. <strong>열쇠를 저장해 두면</strong> 폰을 바꾸거나 브라우저 기록이 지워져도 이어서 쓸 수 있어요.</p>
       {message && <p className="box__message" role="status">{message}</p>}
 
       <button type="button" className="btn btn--primary btn--block" aria-expanded={view === 'key'} aria-controls="boxKey" onClick={() => toggle('key')}>
@@ -126,7 +136,7 @@ export default function BoxCard({ sync, count }) {
           </ol>
           <p className="box-key__warn"><Icon name="i-info" /><span>열쇠를 잃어버리면 우리도 찾아 줄 수 없어요. QR 이미지를 사진첩에 저장해 두세요. 열쇠를 다른 사람에게 보여 주면 그 사람도 기록을 볼 수 있어요.</span></p>
           {qr && (
-            <a className="btn btn--primary btn--block" href={qr} download="소소우체국-사서함-열쇠.png" onClick={() => track('box_key_save', { method: 'qr' })}>
+            <a className="btn btn--primary btn--block" href={qr} download="소소우체국-사서함-열쇠.png" onClick={() => { track('box_key_save', { method: 'qr' }); markKeySaved(); }}>
               <Icon name="i-download" />
               QR 이미지 저장하기
             </a>
@@ -179,7 +189,7 @@ export default function BoxCard({ sync, count }) {
       </button>
       {view === 'clear' && (
         <div className="box__panel" id="boxClear">
-          <p className="box__desc"><strong>이 기기와 사서함의 기록이 모두 지워져요.</strong> 지운 기록은 우리도 되살릴 수 없어요. 다른 기기에서 같은 사서함을 쓰고 있었다면, 그 기기에는 기록이 남아 있어요.</p>
+          <p className="box__desc"><strong>이 기기와 사서함의 기록이 모두 지워지고, 새 사서함으로 다시 시작해요.</strong> 지운 기록은 우리도 되살릴 수 없어요. 같은 사서함을 쓰는 다른 기기의 기록도 그 기기를 다음에 열 때 지워져요.</p>
           {error && <p className="box__error" role="alert">{error}</p>}
           <button type="button" className="btn btn--danger btn--block" onClick={clear} disabled={busy}>
             <Icon name="i-trash" />

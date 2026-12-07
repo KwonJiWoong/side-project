@@ -3,6 +3,31 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { boxEnabled, ensureBox, saveBox, loadBox, pullBox, pushBox, deleteBox, readBoxHash, clearBoxHash, keyToB64Url } from './box.js';
 import { track } from './analytics.js';
 
+/* 다른 기기에서 [기록 모두 지우기]를 했으면 이 기기도 지우고 새로 시작 */
+const CLEARED_FLAG = 'box-cleared';
+/* 기록만 비우고 설정(고른 하루 · 테마 등)은 남김. 열쇠는 새로 */
+function resetLocal() {
+  try {
+    const d = JSON.parse(localStorage.getItem('daily-event') || '{}');
+    localStorage.setItem('daily-event', JSON.stringify({ ...d, days: {}, boxKeySaved: false, boxNudgeStamp: false, boxIntroSeen: true }));
+    localStorage.removeItem('daily-event-box');
+  } catch { /* 없음 */ }
+}
+function wipeAndReload() {
+  resetLocal();
+  try { sessionStorage.setItem(CLEARED_FLAG, '1'); } catch { /* 없음 */ }
+  location.replace(location.pathname + location.search);
+}
+const readClearedFlag = () => {
+  try {
+    const v = sessionStorage.getItem(CLEARED_FLAG) === '1';
+    sessionStorage.removeItem(CLEARED_FLAG);
+    return v;
+  } catch {
+    return false;
+  }
+};
+
 const snap = (data) => JSON.stringify({ type: data.type || null, days: data.days || {} });
 
 export default function useBox(data, setData) {
@@ -10,6 +35,9 @@ export default function useBox(data, setData) {
   const [box, setBox] = useState(() => (on ? ensureBox() : null));
   const [state, setState] = useState(on ? 'syncing' : 'off'); /* off | syncing | saved | offline */
   const [message, setMessage] = useState('');
+  const [clearedElsewhere, setClearedElsewhere] = useState(readClearedFlag);
+  /* 열쇠 보기를 다른 화면(안내 카드)에서 요청 */
+  const [keyRequested, setKeyRequested] = useState(false);
   const ready = useRef(false);
   const lastSent = useRef('');
   const timer = useRef(null);
@@ -25,6 +53,7 @@ export default function useBox(data, setData) {
     setState('syncing');
     try {
       const r = await pushBox(b, cur);
+      if (r.cleared) { wipeAndReload(); return; }
       if (snap(r.data) !== snap(cur)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days }));
       lastSent.current = snap(r.data);
       keep({ ...b, v: r.version, at: Date.now() });
@@ -39,6 +68,11 @@ export default function useBox(data, setData) {
     setState('syncing');
     try {
       const r = await pullBox(b, dataRef.current);
+      if (r.cleared) {
+        if (label) { setMessage('이미 지워진 사서함이에요. 열쇠를 다시 확인해 주세요.'); setState('saved'); return false; }
+        wipeAndReload();
+        return false;
+      }
       const nb = { ...b, v: r.version };
       keep(nb);
       if (snap(r.data) !== snap(dataRef.current)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days, introSeen: prev.introSeen || Boolean(r.data.type) }));
@@ -93,13 +127,17 @@ export default function useBox(data, setData) {
       return false;
     }
     track('box_clear');
-    try {
-      localStorage.removeItem('daily-event-box');
-      localStorage.removeItem('daily-event');
-    } catch { /* 없음 */ }
-    location.replace(location.pathname);
+    resetLocal();
+    location.replace(location.pathname + location.search);
     return true;
   }, [box]);
 
-  return { on, box, state, message, setMessage, openOther, clearAll };
+  /* 열쇠를 저장했는지 (QR 저장 · 문구 복사) — 저장 권유를 그만 보이게 */
+  const markKeySaved = useCallback(() => setData((prev) => ({ ...prev, boxKeySaved: true })), [setData]);
+
+  return {
+    on, box, state, message, setMessage, openOther, clearAll, markKeySaved,
+    keyRequested, requestKey: () => setKeyRequested(true), keyShown: () => setKeyRequested(false),
+    clearedElsewhere, closeClearedNotice: () => setClearedElsewhere(false)
+  };
 }

@@ -1594,3 +1594,38 @@ body:has(.share-gift) .share-band { display: none; }
 @media (max-width: 22rem) {
   .box-key__words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 열쇠 저장 권유: 소인 뒤 · 주간 편지 */
+.key-nudge {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-note);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius);
+}
+.key-nudge__title { font-family: var(--font-deco); font-size: var(--fs-lg); line-height: 1.5; word-break: keep-all; }
+.key-nudge__text { font-size: var(--fs-sm); word-break: keep-all; }
+.weekly__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  font-size: var(--fs-sm);
+  background: var(--color-note);
+  border-radius: 0.5rem;
+  word-break: keep-all;
+}
+.weekly__key-btn {
+  min-height: var(--touch);
+  padding: 0 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

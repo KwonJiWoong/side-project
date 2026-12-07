@@ -66,8 +66,16 @@
 - CloudFront: 경로 `/api/*` → Lambda 함수 URL 원본(OAC), 캐시 끔, POST 허용. 브라우저가 `x-amz-content-sha256`(본문 해시)을 보냄 (OAC + 함수 URL POST 필수)
 - 다른 사서함을 열면 기기의 예전 사서함은 그대로 남고 400일 뒤 지워짐
 
+## 기획 검토 반영 (12/8)
+- **열쇠를 저장해야 의미가 있음** — 열쇠도 기기에만 있어서, 저장 안 하면 기기 분실 · 아이폰 사파리 저장 공간 정리 때 같이 사라짐. 문구는 "열쇠를 저장해 두면 이어져요"로 (과장 금지)
+- 열쇠 저장 권유: ① 기존 사용자 첫 안내 카드 ② 소인 찍은 뒤 1번(`boxNudgeStamp`) ③ 주간 편지 아래 한 줄. QR 저장 · 문구 복사를 하면 `boxKeySaved` → 권유 멈춤. [열쇠 저장하기]는 달력 탭 사서함 카드의 열쇠 보기를 펼쳐 줌
+- **지우기 전파**: 서버 `delete`는 내용을 지우고 '지움' 표시(`cleared`)만 400일 남김 → 같은 사서함을 쓰는 다른 기기가 열면 그 기기 기록도 비우고 새 사서함으로("기록을 모두 지웠어요" 안내). 고른 하루 · 테마 같은 설정은 남김
+- **한 줄 기록 지우기 전파**: 기록에 `memoAt`(고친 시각) → 같은 초대장이면 더 나중에 고친 쪽(빈 칸 포함)을 남김
+- 성공 기준: 공개 4주 뒤 활성 사용자 중 열쇠 저장(`box_key_save`) 20% 이상, `box_open_other`가 실제로 쓰이는지
+
 ## 서버 상태 (12/8 확인)
 - 스택 `tinyevent-box` CREATE_COMPLETE (생성 시각 2026-12-07 15:48 UTC), 예산 `tinyevent-monthly-1usd`(kjwworks92@naver.com), CloudFront `/api/*` → 원본 `box-api`(OAC `tinyevent-box-lambda-oac`, 캐시 끔, 요청 정책 AllViewerExceptHostHeader), WAF `tinyevent` 그대로
+- 12/8 스택 업데이트(지움 표시) UPDATE_COMPLETE
 - 시험: Lambda 직접 호출 get/put/409/delete 정상, `https://tinyevent.kr/api/box` 경유 get/put/get/delete 정상. 본문 해시 헤더가 없으면 거부(404 화면)
 - 화면은 배포됨(6fa8200)이지만 `BOX.enabled: false` → 주소 끝 `?box`일 때만 동작
 

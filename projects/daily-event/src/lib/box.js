@@ -160,6 +160,7 @@ const pick = (data) => ({ type: data.type || null, days: data.days || {} });
 export async function pullBox(box, data) {
   const { id, aes } = await derive(box);
   const r = await api({ op: 'get', id });
+  if (r.cleared) return { cleared: true };
   if (r.empty) return { data, changed: Object.keys(data.days || {}).length > 0, empty: true, version: 0 };
   const remote = await unlock(aes, r.blob);
   const days = mergeDays(data.days || {}, remote.days || {});
@@ -176,6 +177,7 @@ export async function pushBox(box, data) {
   for (let i = 0; i < 2; i += 1) {
     const r = await api({ op: 'put', id, blob: await lock(aes, pick(cur)), version });
     if (r.status !== 409) return { version: r.version, data: cur };
+    if (r.cleared) return { cleared: true };
     if (r.empty) { version = 0; continue; }
     const remote = await unlock(aes, r.blob);
     cur = { ...cur, type: cur.type || remote.type, days: mergeDays(cur.days || {}, remote.days || {}) };
