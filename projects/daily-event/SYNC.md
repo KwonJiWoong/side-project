@@ -66,6 +66,11 @@
 - CloudFront: 경로 `/api/*` → Lambda 함수 URL 원본(OAC), 캐시 끔, POST 허용. 브라우저가 `x-amz-content-sha256`(본문 해시)을 보냄 (OAC + 함수 URL POST 필수)
 - 다른 사서함을 열면 기기의 예전 사서함은 그대로 남고 400일 뒤 지워짐
 
+## 서버 상태 (12/8 확인)
+- 스택 `tinyevent-box` CREATE_COMPLETE (생성 시각 2026-12-07 15:48 UTC), 예산 `tinyevent-monthly-1usd`(kjwworks92@naver.com), CloudFront `/api/*` → 원본 `box-api`(OAC `tinyevent-box-lambda-oac`, 캐시 끔, 요청 정책 AllViewerExceptHostHeader), WAF `tinyevent` 그대로
+- 시험: Lambda 직접 호출 get/put/409/delete 정상, `https://tinyevent.kr/api/box` 경유 get/put/get/delete 정상. 본문 해시 헤더가 없으면 거부(404 화면)
+- 화면은 배포됨(6fa8200)이지만 `BOX.enabled: false` → 주소 끝 `?box`일 때만 동작
+
 ## 9. 순서
 1. 화면 시안 → 확인
 2. 서버(`services/tinyevent-box`) 작성 → **AWS 자원 만들기 전 사용자 확인** → 배포
