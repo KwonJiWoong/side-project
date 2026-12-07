@@ -1758,6 +1758,10 @@ body:has(.share-gift) .share-band { display: none; }
 
 /* 스티커 크게 보기 */
 .sticker-dlg {
+  /* reset.css가 margin을 0으로 만들어서 가운데 정렬을 되살림 */
+  margin: auto;
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
   width: min(24rem, calc(100% - 2rem));
   padding: var(--space-md);
   text-align: center;
