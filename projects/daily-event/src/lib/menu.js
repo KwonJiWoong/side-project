@@ -1,6 +1,6 @@
 import { canInstall, promptInstall } from './pwa.js';
 import { track } from './analytics.js';
-import { LANG, tr, otherLangPath } from '../i18n/index.js';
+import { LANG, tr } from '../i18n/index.js';
 
 /* 모바일 전체 메뉴 — 마크업(빌드 때 글 페이지에 넣음 + React 화면이 같이 씀)과 열고 닫기 동작
    PC(1024px 이상)에서는 CSS로 숨기고 헤더 탭을 씀 */
@@ -81,7 +81,7 @@ export function menuHtml(current, lang = LANG) {
     <p class="menu__install-msg" role="status"></p>
     <ul class="menu__rows">${pages}</ul>
     <p class="menu__contact">${T('궁금한 점은')} <a href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>
-    <a class="menu__lang" href="${lang === 'en' ? '/' : '/en/'}" lang="${lang === 'en' ? 'ko' : 'en'}" hreflang="${lang === 'en' ? 'ko' : 'en'}">${svg('globe', 'menu__lang-ico')}${lang === 'en' ? '한국어로 보기' : 'View in English'}</a>
+    <a class="menu__lang" data-lang-switch href="${lang === 'en' ? '/' : '/en/'}" lang="${lang === 'en' ? 'ko' : 'en'}" hreflang="${lang === 'en' ? 'ko' : 'en'}">${svg('globe', 'menu__lang-ico')}${lang === 'en' ? '한국어로 보기' : 'View in English'}</a>
   </nav>
 </dialog>`;
 }
@@ -136,8 +136,6 @@ export function initMenu(root, onTab) {
   installBtn.addEventListener('click', onInstall);
 
   /* 언어 바꾸기: 지금 보는 페이지의 다른 언어판으로 */
-  const langLink = dlg.querySelector('.menu__lang');
-  if (langLink) langLink.href = otherLangPath() + location.search;
 
   btn.addEventListener('click', open);
   dlg.addEventListener('click', onClick);

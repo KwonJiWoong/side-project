@@ -20,3 +20,8 @@ export const ROOT = '/';
 export function otherLangPath(path = typeof location !== 'undefined' ? location.pathname : '/') {
   return path.startsWith('/en/') ? path.replace(/^\/en\//, '/') : `/en${path === '/' ? '/' : path}`;
 }
+
+/* 언어 바꾸기 링크(data-lang-switch)를 지금 페이지의 다른 언어판 주소로 */
+export function fixLangLinks(root = document) {
+  root.querySelectorAll('[data-lang-switch]').forEach((a) => { a.href = otherLangPath() + location.search; });
+}

@@ -74,7 +74,9 @@
 - 네이버 블로그: 공식 자동 발행 방법 없음(글쓰기 API 2020년 종료) → 글은 아티팩트로 만들어 사용자가 직접 올림
   - 1편 만든 이유 · 2편 사용법 · 3편 다섯 갈래(https://claude.ai/artifact/TJ7Z9uDYW5aqr1eswmXdub) · 4편 소인과 달력(https://claude.ai/artifact/Vgr35mYm8cozwc6Qyhiyaw)
   - 블로그 사진은 이 브랜치를 빌드해 Playwright로 캡처(390px · 3배) → 1100×1100 연분홍 바탕에 얹음. 한 줄 기록은 예시라고 밝힘
-- 보류 결정: **영어 버전은 애드센스 승인 뒤** (기획서 PPT 있음: 앱 화면 + 초대장만 `/en/`, 초대장은 번역 아닌 다시 쓰기, 이름 후보 Tiny Post Office)
+- **영어 버전(Tiny Post Office) 작업 완료 · 공개 대기** — 브랜치 `feature/daily-event-en` (12/7). 사용자 결정: 글까지 전부 · 작업은 지금 · **공개는 애드센스 신청 뒤** · 이름 Tiny Post Office · 초대장은 영어권에 맞게 다시 쓰기. 구조는 FRONTEND.md '영어 버전'
+  - 공개할 때: ① 애드센스 신청 먼저 ② `feature/daily-event-en`을 `feature/daily-event`에 합치고 배포 ③ `src/data/updates.en.js` 맨 위 날짜 · `scripts/gen-en.py`의 DATE를 공개일로 ④ 서치 콘솔 sitemap 다시 제출 ⑤ 실기기(아이폰 Safari · 안드로이드 Chrome)로 /en/ 확인
+  - 남은 것: 영어 공유 이미지(og-image) 없음(한국어 그림 그대로), 영어 문장 원어민 감수 안 됨
 - 홍보 진행 중: 디스콰이엇 프로덕트 등록함(12/7 기준 승인 대기). 네이트판은 사용자가 하루 1편씩 올릴 계획 — 판은 본문 주소를 자동으로 지움(사진 속 주소로 안내). 캡처 3장 + 합친 1장 있음
 - 사용자 할 일: PR #56 머지, 1주 뒤 GA 퍼널 보기, Meta 개발자 가입 재시도
 - 결과 카드 공유 유도 C안("12월 소인 N개째 모으는 중" + 캡션 복사 버튼)은 보류. 공유 링크에 `utm_source=share_card`만 넣음(12/6). GA 공유가 주 20회쯤 되면 다시 검토. 다른 채널 링크도 `?utm_source=` 사용 (`?source=`는 GA로 안 감)

@@ -1,9 +1,11 @@
 /* 글 페이지(이용 방법 · 이벤트 모아보기 · 자주 묻는 질문 · 만든 이유 · 처리방침) 방문 분석 */
 import { initAnalytics, track } from './lib/analytics.js';
 import { initMenu } from './lib/menu.js';
+import { fixLangLinks } from './i18n/index.js';
 import { initPwa } from './lib/pwa.js';
 
 initAnalytics();
+fixLangLinks();
 initPwa();
 
 /* 글 끝 '초대장 받기' 같은 링크 클릭 기록 (data-track="이벤트이름") */

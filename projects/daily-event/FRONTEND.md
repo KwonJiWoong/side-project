@@ -204,3 +204,16 @@ daily-event/
   - 바깥 주소(글꼴 · 통계)는 건드리지 않음 (CSP connect-src 때문)
 - `lib/pwa.js`: 서비스 워커 등록(배포 빌드에서만), 설치 가능한 브라우저(안드로이드 Chrome 등)에서는 푸터에 [앱으로 설치하기] 버튼. 아이폰은 기존 홈 화면 안내(HomeTip)
 - public에 미리 담을 파일을 늘리려면 `swPlugin`의 `PUBLIC_KEEP` 정규식을 고친다
+
+## 영어 버전 (`/en/`, 브랜치 `feature/daily-event-en`에서 작업 · 2026-12-07)
+
+- **주소**: 같은 페이지를 `en/` 아래에 둠 (`/en/`, `/en/guide.html` …). `<html lang="en">`이면 영어
+- **화면 문구**: `src/i18n/index.js`의 `t('한국어 원문', { n })` → `src/i18n/en.js` 사전(키 = 한국어 원문). 빌드 때 쓰는 메뉴 · 푸터는 `tr(lang, …)`
+  - 새 문구를 넣으면 `node scripts/check-i18n.mjs`로 사전에 빠진 문구 확인 (빠지면 한국어가 그대로 보임)
+  - 굵게가 섞인 문장은 `**` 표시 + `<Rich>` 컴포넌트, 날짜는 `lib/date.js`의 `formatMonthDay` · `formatMonth` · `weekdayLong`
+- **데이터**: 초대장 `public/data/events.en.json`(같은 id · 분류와 난이도는 한국어 키 그대로, 화면에서 번역), FAQ `src/data/faq.en.js`, 소식 `src/data/updates.en.js`
+- **글 페이지**: `python3 scripts/gen-en.py` (읽을거리 내용은 `scripts/en_stories.py`) → `en/*.html`. 이벤트 목록 · FAQ · 소식 목록은 빌드 플러그인이 언어별로 채움
+- **빌드 플러그인**: `langOf(ctx)`로 언어 판단. hreflang(ko · en · x-default)은 canonical 줄 뒤에 자동으로 들어감 (`PAIR_PAGES`)
+- **언어 바꾸기**: 메뉴 맨 아래 · 푸터 맨 아래 `data-lang-switch` 링크 → `fixLangLinks()`가 지금 페이지의 다른 언어판으로 주소를 맞춤
+- **기록**: 두 언어가 같은 localStorage를 씀 (초대장 id가 같아서 달력 · 소인이 이어짐). 한 줄 기록은 한국어 30자 · 영어 60자
+- 영어에서 다른 점: 헤더 유형 이름을 짧게(Worker 등), QR 안 보임(한국어 첫 화면 주소라), 처리방침 변경 예고 띠 없음

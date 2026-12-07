@@ -149,7 +149,8 @@ export async function makeShareCard({ monthDay, dateDot, slotName, title, desc, 
   if (memo) {
     ctx.fillStyle = text;
     ctx.font = '400 60px "Nanum Pen Script", cursive';
-    wrap(ctx, `“${memo}”`, tw - 250).slice(0, 2).forEach((l, i) => ctx.fillText(l, tx, lineY + 95 + i * 66));
+    /* 영어 한 줄은 60자라 3줄까지 */
+    wrap(ctx, `“${memo}”`, tw - 250).slice(0, 3).forEach((l, i) => ctx.fillText(l, tx, lineY + 95 + i * 66));
   } else {
     ctx.fillStyle = sub;
     ctx.font = '500 36px Pretendard, sans-serif';

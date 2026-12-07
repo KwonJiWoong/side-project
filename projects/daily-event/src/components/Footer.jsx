@@ -1,6 +1,7 @@
 import Icon from './Icon.jsx';
 import { footerNavHtml, FOOTER_COPY } from '../lib/footer.js';
-import { t, IS_EN } from '../i18n/index.js';
+import { useEffect } from 'react';
+import { t, IS_EN, fixLangLinks } from '../i18n/index.js';
 
 /* 처리방침 변경 예고: 이 날짜 전까지만 보여 줌 */
 const NOTICE_UNTIL = '2026-12-15';
@@ -11,6 +12,7 @@ const showNotice = () => {
 };
 
 export default function Footer() {
+  useEffect(() => fixLangLinks(), []);
   return (
     <footer className="footer">
       <div className="container footer__inner">

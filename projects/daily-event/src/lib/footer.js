@@ -22,5 +22,7 @@ export function footerNavHtml(current, lang = LANG) {
 </nav>`;
 }
 
-export const footerCopy = (lang = LANG) => `<p class="footer__copy">© 2026 ${tr(lang, '소소 우체국')} · ${tr(lang, '문의')} <a class="footer__mail" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>`;
+/* 아래 줄: 저작권 · 문의 + 다른 언어로 보기 (주소는 페이지에서 data-lang-switch로 같은 페이지의 다른 언어판으로 바꿈) */
+export const footerCopy = (lang = LANG) => `<p class="footer__copy">© 2026 ${tr(lang, '소소 우체국')} · ${tr(lang, '문의')} <a class="footer__mail" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>
+      <p class="footer__lang-wrap"><a class="footer__lang" data-lang-switch href="${lang === 'en' ? '/' : '/en/'}" lang="${lang === 'en' ? 'ko' : 'en'}" hreflang="${lang === 'en' ? 'ko' : 'en'}">${svg('globe', 'footer__lang-ico')}${lang === 'en' ? '한국어로 보기' : 'View in English'}</a></p>`;
 export const FOOTER_COPY = footerCopy();

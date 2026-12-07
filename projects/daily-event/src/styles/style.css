@@ -774,6 +774,22 @@ html[data-theme="pastel"] .envelope__stamp-edge { stroke: #d9b3b6; }
 .footer__notice::after { content: '→' / ''; color: var(--color-primary); }
 .footer__copy { font-size: 0.875rem; color: var(--color-text-sub); }
 .footer__mail { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+/* 다른 언어로 보기 (푸터 · 메뉴) */
+.footer__lang,
+.menu__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--touch);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.footer__lang .ico,
+.menu__lang .ico { width: 1.125rem; height: 1.125rem; }
+.menu__lang { margin-top: var(--space-xs); }
 
 /* 개인정보 처리방침 */
 .policy { padding-block: var(--space-sm) var(--space-lg); }

@@ -36,7 +36,10 @@ function seoPlugin() {
   return {
     name: 'daily-event-seo',
     transformIndexHtml(html, ctx) {
-      html = html.replace('<!-- HREFLANG -->', hreflangHtml(ctx));
+      const alt = hreflangHtml(ctx);
+      html = html.includes('<!-- HREFLANG -->')
+        ? html.replace('<!-- HREFLANG -->', alt)
+        : html.replace(/(<link rel="canonical"[^>]*>)/, alt ? `$1\n  ${alt}` : '$1');
       if (!html.includes('<!-- JSON-LD -->')) {
         return SITE.url ? html.replaceAll('__SITE_URL__', SITE.url) : html.split('\n').filter((line) => !line.includes('__SITE_URL__')).join('\n');
       }
@@ -362,6 +365,26 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         enMain: resolve(import.meta.dirname, 'en/index.html'),
+        en_guide: resolve(import.meta.dirname, 'en/guide.html'),
+        en_events: resolve(import.meta.dirname, 'en/events.html'),
+        en_about: resolve(import.meta.dirname, 'en/about.html'),
+        en_faq: resolve(import.meta.dirname, 'en/faq.html'),
+        en_privacy: resolve(import.meta.dirname, 'en/privacy.html'),
+        en_stories: resolve(import.meta.dirname, 'en/stories.html'),
+        en_news: resolve(import.meta.dirname, 'en/news.html'),
+        en_story_road: resolve(import.meta.dirname, 'en/story-road.html'),
+        en_story_taste: resolve(import.meta.dirname, 'en/story-taste.html'),
+        en_story_look: resolve(import.meta.dirname, 'en/story-look.html'),
+        en_story_talk: resolve(import.meta.dirname, 'en/story-talk.html'),
+        en_story_record: resolve(import.meta.dirname, 'en/story-record.html'),
+        en_story_student: resolve(import.meta.dirname, 'en/story-student.html'),
+        en_story_worker: resolve(import.meta.dirname, 'en/story-worker.html'),
+        en_story_free: resolve(import.meta.dirname, 'en/story-free.html'),
+        en_story_stamp: resolve(import.meta.dirname, 'en/story-stamp.html'),
+        en_story_winter: resolve(import.meta.dirname, 'en/story-winter.html'),
+        en_story_small: resolve(import.meta.dirname, 'en/story-small.html'),
+        en_note_invitation: resolve(import.meta.dirname, 'en/note-invitation.html'),
+        en_note_local_save: resolve(import.meta.dirname, 'en/note-local-save.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         guide: resolve(import.meta.dirname, 'guide.html'),
         events: resolve(import.meta.dirname, 'events.html'),
