@@ -7,7 +7,7 @@
   - Google 인증 플랫폼: 외부 · **프로덕션 게시**(테스트 상태면 토큰 7일 만료) · 검수 안 받음(본인만 사용)
   - 범위 `https://www.googleapis.com/auth/youtube.upload`
   - 브랜딩: 홈 https://tinyevent.kr, 처리방침 https://tinyevent.kr/privacy.html, 승인된 도메인 tinyevent.kr
-  - OAuth 클라이언트: 데스크톱 앱 `sosopost-uploader` (JSON은 사용자 PC에만 보관)
+  - OAuth 클라이언트: 데스크톱 앱 `tinyevent-uploader` (JSON은 사용자 PC에만 보관)
 
 ## 토큰 받기 (한 번만)
 ```bash
