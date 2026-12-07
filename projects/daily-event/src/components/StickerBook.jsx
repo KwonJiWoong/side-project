@@ -59,9 +59,16 @@ export default function StickerBook({ data, earned, boxOn, openRequest, onShared
     setBusy(false);
   };
 
+  /* 크게 보기를 닫으면 누른 스티커로 포커스를 돌려줌 */
+  const lastFocus = useRef(null);
   const openDetail = (id) => {
     track('sticker_view', { id });
+    lastFocus.current = document.activeElement;
     setDetail(id);
+  };
+  const closeDetail = () => {
+    setDetail(null);
+    requestAnimationFrame(() => lastFocus.current?.focus?.());
   };
 
   return (
@@ -121,7 +128,7 @@ export default function StickerBook({ data, earned, boxOn, openRequest, onShared
       </button>
 
       {detail && (
-        <StickerDialog sticker={stickerById(detail)} date={earned[detail]} onClose={() => setDetail(null)} onShared={onShared} />
+        <StickerDialog sticker={stickerById(detail)} date={earned[detail]} onClose={closeDetail} onShared={onShared} />
       )}
     </section>
   );
