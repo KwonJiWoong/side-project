@@ -37,6 +37,9 @@
   transition: background-color 0.15s;
 }
 .header__type:hover { background: var(--color-soft); }
+/* 영어 이름은 길어서 좁은 휴대폰에서는 두 줄로 */
+:lang(en) .header__title { min-width: 0; white-space: normal; }
+:lang(en) .header__home { min-width: 0; line-height: 1.15; }
 .header__type .ico { width: 1.125rem; height: 1.125rem; }
 
 /* 탭 */

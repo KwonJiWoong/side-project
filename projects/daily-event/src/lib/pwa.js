@@ -8,7 +8,7 @@ const notify = () => listeners.forEach((fn) => fn(Boolean(deferred)));
 export function initPwa() {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => { /* 등록 실패해도 사이트는 그대로 동작 */ });
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => { /* 등록 실패해도 사이트는 그대로 동작 */ });
   });
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();

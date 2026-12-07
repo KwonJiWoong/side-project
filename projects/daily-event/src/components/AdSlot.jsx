@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ADS } from '../config.js';
+import { t } from '../i18n/index.js';
 
 /* 광고 자리 (구글 애드센스)
    - 화면 아래 한 곳에만. 주요 버튼 근처에는 넣지 않음
@@ -39,8 +40,8 @@ export default function AdSlot({ name }) {
 
   if (!on) return null;
   return (
-    <aside className="ad" aria-label="광고">
-      <p className="ad__label">광고</p>
+    <aside className="ad" aria-label={t('광고')}>
+      <p className="ad__label">{t('광고')}</p>
       <div className="ad__box" ref={boxRef} />
     </aside>
   );

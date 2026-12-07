@@ -1,7 +1,8 @@
 import Icon from './Icon.jsx';
-import { addDays, formatDot, formatLong, fromKey, WEEKDAYS } from '../lib/date.js';
+import { addDays, formatDot, formatLong, fromKey, WEEKDAYS, weekdayLong } from '../lib/date.js';
+import { t } from '../i18n/index.js';
 
-const STATE_TEXT = { done: '완료', today: '오늘', past: '지난 날', future: '다가올 날' };
+const STATE_TEXT = { done: t('완료'), today: t('오늘'), past: t('지난 날'), future: t('다가올 날') };
 
 /* PC 왼쪽 단: 오늘 날짜 + 이번 주(월~일) 소인 */
 export default function WeekRail({ today, number, days, onCalendar }) {
@@ -15,13 +16,13 @@ export default function WeekRail({ today, number, days, onCalendar }) {
   const count = week.filter((w) => w.state === 'done').length;
 
   return (
-    <aside className="week" aria-label="오늘 날짜와 이번 주 기록">
+    <aside className="week" aria-label={t('오늘 날짜와 이번 주 기록')}>
       <p className="week__date">
         <span className="week__dot">{formatDot(today)}</span>
-        <span className="week__sub">{WEEKDAYS[d.getDay()]}요일 · 제 {number}호</span>
+        <span className="week__sub">{weekdayLong(d)} · {t('제 {n}호', { n: number })}</span>
       </p>
       <section className="week__box" aria-labelledby="weekTitle">
-        <h2 className="week__title" id="weekTitle">이번 주 소인 <span className="week__count">{count}개</span></h2>
+        <h2 className="week__title" id="weekTitle">{t('이번 주 소인')} <span className="week__count">{t('{n}개', { n: count })}</span></h2>
         <ol className="week__list">
           {week.map((w) => (
             <li key={w.key} className="week__item">
@@ -38,7 +39,7 @@ export default function WeekRail({ today, number, days, onCalendar }) {
         </ol>
         <button type="button" className="week__more" onClick={onCalendar}>
           <Icon name="i-calendar" />
-          달력에서 모두 보기
+          {t('달력에서 모두 보기')}
         </button>
       </section>
     </aside>

@@ -1,5 +1,6 @@
 /* 푸터 '우체국 안내 창구' 타일 — React 화면과 글 페이지(빌드 때)가 같은 마크업을 씀 */
 import { svg } from './menu.js';
+import { LANG, tr } from '../i18n/index.js';
 
 const LINKS = [
   { id: 'guide', label: '이용 방법', href: './guide.html', icon: 'guide' },
@@ -12,12 +13,14 @@ const LINKS = [
 ];
 
 /* current: 지금 페이지 id (없으면 표시 안 함) */
-export function footerNavHtml(current) {
-  const tiles = LINKS.map((l) => `<li class="post-tile${l.wide ? ' post-tile--wide' : ''}"><a class="post-tile__link" href="${l.href}"${l.id === current ? ' aria-current="page"' : ''}>${svg(l.icon, 'post-tile__ico')}<span class="post-tile__label">${l.label}</span>${svg('arrow', 'post-tile__go')}</a></li>`).join('');
+export function footerNavHtml(current, lang = LANG) {
+  const T = (s) => tr(lang, s);
+  const tiles = LINKS.map((l) => `<li class="post-tile${l.wide ? ' post-tile--wide' : ''}"><a class="post-tile__link" href="${l.href}"${l.id === current ? ' aria-current="page"' : ''}>${svg(l.icon, 'post-tile__ico')}<span class="post-tile__label">${T(l.label)}</span>${svg('arrow', 'post-tile__go')}</a></li>`).join('');
   return `<nav class="footer__nav" aria-labelledby="footerNavTitle">
-  <h2 class="footer__title" id="footerNavTitle">우체국 안내 창구</h2>
+  <h2 class="footer__title" id="footerNavTitle">${T('우체국 안내 창구')}</h2>
   <ul class="post-tiles">${tiles}</ul>
 </nav>`;
 }
 
-export const FOOTER_COPY = '<p class="footer__copy">© 2026 소소 우체국 · 문의 <a class="footer__mail" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>';
+export const footerCopy = (lang = LANG) => `<p class="footer__copy">© 2026 ${tr(lang, '소소 우체국')} · ${tr(lang, '문의')} <a class="footer__mail" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>`;
+export const FOOTER_COPY = footerCopy();

@@ -3,30 +3,60 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { FAQ, FAQ_MAIN, FAQ_GROUPS } from './src/data/faq.js';
+import { FAQ as FAQ_KO, FAQ_MAIN as FAQ_MAIN_KO, FAQ_GROUPS as FAQ_GROUPS_KO } from './src/data/faq.js';
+import { FAQ as FAQ_EN, FAQ_MAIN as FAQ_MAIN_EN, FAQ_GROUPS as FAQ_GROUPS_EN } from './src/data/faq.en.js';
 import { SITE } from './src/config.js';
 import { NAV } from './src/data/nav.js';
-import { UPDATES, updateDate } from './src/data/updates.js';
+import { UPDATES as UPDATES_KO, updateDate } from './src/data/updates.js';
+import { UPDATES as UPDATES_EN, updateDateEn } from './src/data/updates.en.js';
+import { tr } from './src/i18n/index.js';
 import { menuHtml } from './src/lib/menu.js';
-import { footerNavHtml, FOOTER_COPY } from './src/lib/footer.js';
+import { footerNavHtml, footerCopy } from './src/lib/footer.js';
+
+/* 페이지 언어: /en/ 아래 페이지는 영어 */
+const langOf = (ctx) => ((ctx?.path || ctx?.filename || '').replace(/\\/g, '/').includes('/en/') ? 'en' : 'ko');
+const DATA = {
+  ko: { FAQ: FAQ_KO, FAQ_MAIN: FAQ_MAIN_KO, FAQ_GROUPS: FAQ_GROUPS_KO, UPDATES: UPDATES_KO, date: updateDate, events: 'public/data/events.json' },
+  en: { FAQ: FAQ_EN, FAQ_MAIN: FAQ_MAIN_EN, FAQ_GROUPS: FAQ_GROUPS_EN, UPDATES: UPDATES_EN, date: updateDateEn, events: 'public/data/events.en.json' }
+};
+/* 같은 페이지의 한국어 · 영어 주소 (hreflang) */
+const PAIR_PAGES = new Set(['index', 'guide', 'events', 'faq', 'about', 'privacy', 'stories', 'news', 'story-road', 'story-taste', 'story-look', 'story-talk', 'story-record', 'story-student', 'story-worker', 'story-free', 'story-stamp', 'story-winter', 'story-small', 'note-invitation', 'note-local-save']);
+function hreflangHtml(ctx) {
+  if (!SITE.url) return '';
+  const file = (ctx?.path || '').replace(/^\/(en\/)?/, '').replace(/\.html$/, '') || 'index';
+  if (!PAIR_PAGES.has(file)) return '';
+  const tail = file === 'index' ? '' : `${file}.html`;
+  const ko = `${SITE.url}${tail}`;
+  const en = `${SITE.url}en/${tail}`;
+  return `<link rel="alternate" hreflang="ko" href="${ko}">\n  <link rel="alternate" hreflang="en" href="${en}">\n  <link rel="alternate" hreflang="x-default" href="${ko}">`;
+}
 
 /* index.html에 구조화 데이터(JSON-LD)를 넣고, 주소가 필요한 줄을 채움 */
 function seoPlugin() {
   return {
     name: 'daily-event-seo',
-    transformIndexHtml(html) {
-      const url = SITE.url;
+    transformIndexHtml(html, ctx) {
+      html = html.replace('<!-- HREFLANG -->', hreflangHtml(ctx));
+      if (!html.includes('<!-- JSON-LD -->')) {
+        return SITE.url ? html.replaceAll('__SITE_URL__', SITE.url) : html.split('\n').filter((line) => !line.includes('__SITE_URL__')).join('\n');
+      }
+      const lang = langOf(ctx);
+      const en = lang === 'en';
+      const { FAQ_MAIN } = DATA[lang];
+      const url = SITE.url ? SITE.url + (en ? 'en/' : '') : '';
       const app = {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
-        name: SITE.name,
-        description: '학생 · 직장인 · 자유인의 하루에 맞춰, 평소와 조금 다른 행동 하나를 매일 초대장으로 보내 주는 웹 서비스.',
+        name: en ? 'Tiny Post Office' : SITE.name,
+        description: en ? 'A free web app that sends you one small invitation a day: one thing to do a little differently, matched to your day as a student, office worker, or free spirit.' : '학생 · 직장인 · 자유인의 하루에 맞춰, 평소와 조금 다른 행동 하나를 매일 초대장으로 보내 주는 웹 서비스.',
         applicationCategory: 'LifestyleApplication',
-        operatingSystem: '웹 브라우저 (iOS, Android, Windows, macOS)',
-        inLanguage: 'ko',
+        operatingSystem: en ? 'Web browser (iOS, Android, Windows, macOS)' : '웹 브라우저 (iOS, Android, Windows, macOS)',
+        inLanguage: lang,
         isAccessibleForFree: true,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
-        featureList: ['학생 · 직장인 · 자유인 유형 고르기', '하루 한 통 이벤트 초대장', '하루 1번 다른 초대장 받기', '완료 소인과 한 줄 기록', '월간 이벤트 달력', '가입 없이 기기에만 기록 저장']
+        offers: { '@type': 'Offer', price: '0', priceCurrency: en ? 'USD' : 'KRW' },
+        featureList: en
+          ? ['Choose student, office worker, or free spirit', 'One small invitation a day', 'Swap for a different invitation once a day', 'Postmark and a one-line note', 'Monthly postmark calendar', 'No sign-up; records stay on your device']
+          : ['학생 · 직장인 · 자유인 유형 고르기', '하루 한 통 이벤트 초대장', '하루 1번 다른 초대장 받기', '완료 소인과 한 줄 기록', '월간 이벤트 달력', '가입 없이 기기에만 기록 저장']
       };
       if (url) {
         app.url = url;
@@ -42,13 +72,13 @@ function seoPlugin() {
         }))
       };
       /* 검색 결과에 주소 대신 사이트 이름이 보이도록 */
-      const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['소소우체국', '소소한 일상의 이벤트', 'tinyevent'] };
+      const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: en ? 'Tiny Post Office' : SITE.name, alternateName: en ? ['소소 우체국', 'tinyevent'] : ['소소우체국', '소소한 일상의 이벤트', 'tinyevent', 'Tiny Post Office'], inLanguage: lang };
       if (url) site.url = url;
       const ld = `<script type="application/ld+json">\n${JSON.stringify([site, app, faq], null, 2)}\n  </script>`;
       let out = html.replace('<!-- JSON-LD -->', ld);
       /* 주소가 비어 있으면 __SITE_URL__ 이 들어간 줄을 지움 */
-      out = url
-        ? out.replaceAll('__SITE_URL__', url)
+      out = SITE.url
+        ? out.replaceAll('__SITE_URL__', SITE.url)
         : out.split('\n').filter((line) => !line.includes('__SITE_URL__')).join('\n');
       return out;
     }
@@ -57,7 +87,7 @@ function seoPlugin() {
 
 /* 서비스 워커(sw.js): 빌드 결과 파일 목록으로 미리 담을 파일을 정함 */
 function swPlugin() {
-  const PUBLIC_KEEP = /^(data\/events\.json|manifest\.webmanifest|favicon\.ico|images\/(favicon\.svg|icon-.*\.png|qr\.svg))$/;
+  const PUBLIC_KEEP = /^(data\/events(\.en)?\.json|manifest\.webmanifest|favicon\.ico|images\/(favicon\.svg|icon-.*\.png|qr\.svg))$/;
   const walk = (dir, base = '') => readdirSync(dir).flatMap((name) => {
     const rel = base ? `${base}/${name}` : name;
     return statSync(resolve(dir, name)).isDirectory() ? walk(resolve(dir, name), rel) : [rel];
@@ -68,7 +98,7 @@ function swPlugin() {
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        const built = Object.keys(bundle).filter((f) => f.startsWith('assets/') || ['index.html', 'guide.html', 'events.html', 'about.html', 'faq.html', 'privacy.html'].includes(f));
+        const built = Object.keys(bundle).filter((f) => f.startsWith('assets/') || ['index.html', 'guide.html', 'events.html', 'about.html', 'faq.html', 'privacy.html', 'en/index.html'].includes(f));
         const pub = walk(resolve(import.meta.dirname, 'public')).filter((f) => PUBLIC_KEEP.test(f));
         const files = ['./', ...[...built, ...pub].sort().map((f) => `./${f}`)];
         const hash = createHash('sha256');
@@ -88,15 +118,18 @@ function siteInfoPlugin() {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   return {
     name: 'daily-event-site-info',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
       if (!html.includes('<!-- SITE_INFO -->')) return html;
+      const lang = langOf(ctx);
+      const { FAQ, FAQ_MAIN } = DATA[lang];
+      if (lang === 'en') return html.replace('<!-- SITE_INFO -->', siteInfoEn(FAQ, FAQ_MAIN, esc));
       const faq = FAQ_MAIN.map((item) => `          <details class="faq__item">
             <summary class="faq__q">${esc(item.q)}</summary>
             <p class="faq__a">${esc(item.a)}</p>
           </details>`).join('\n');
       const block = `<aside class="site-info" aria-label="서비스 소개와 자주 묻는 질문">
     <div class="container site-info__inner">
-${recentNewsHtml()}
+${recentNewsHtml('ko')}
       <section class="site-info__about" aria-labelledby="aboutTitle">
         <div class="site-info__head">
           <h2 class="site-info__title" id="aboutTitle">소소 우체국은 이런 곳이에요</h2>
@@ -120,22 +153,52 @@ ${faq}
   };
 }
 
+/* 영어 첫 화면의 소개 · 질문 */
+function siteInfoEn(FAQ, FAQ_MAIN, esc) {
+  const faq = FAQ_MAIN.map((item) => `          <details class="faq__item">
+            <summary class="faq__q">${esc(item.q)}</summary>
+            <p class="faq__a">${esc(item.a)}</p>
+          </details>`).join('\n');
+  return `<aside class="site-info" aria-label="About the service and FAQ">
+    <div class="container site-info__inner">
+${recentNewsHtml('en')}
+      <section class="site-info__about" aria-labelledby="aboutTitle">
+        <div class="site-info__head">
+          <h2 class="site-info__title" id="aboutTitle">What is Tiny Post Office?</h2>
+          <div class="site-info__body">
+            <p class="site-info__text">Tiny Post Office is a free web app that brings one small change to days that feel the same. Choose whether your days look like a student’s, an office worker’s, or a free spirit’s, and each day a little invitation arrives: something that takes five to ten minutes. Get off one stop early and walk, try a menu item you’ve never ordered, take one photo of the sunset on your way home. Things that cost next to nothing.</p>
+            <p class="site-info__text">When you’ve done it, press a postmark and leave a one-line note. Your postmarks gather on a monthly calendar, a small collection of days you did one thing differently. No sign-up or download, and your records stay only on your device.</p>
+          </div>
+        </div>
+      </section>
+      <section class="faq" aria-labelledby="faqTitle">
+        <h2 class="faq__title" id="faqTitle">FAQ</h2>
+        <div class="faq__list">
+${faq}
+        </div>
+        <a class="faq__more" href="./faq.html"><span class="faq__more-text">See all ${FAQ.length} questions</span><span class="faq__more-sub">Records, installing, cost and more</span></a>
+      </section>
+    </div>
+  </aside>`;
+}
+
 /* 우체국 소식: 메인 '최근 소식' 한 줄 + news.html 업데이트 이력 (src/data/updates.js) */
 const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-function recentNewsHtml() {
-  const day = UPDATES[0];
+function recentNewsHtml(lang) {
+  const day = DATA[lang].UPDATES[0];
   const item = day.items[0];
   return `      <a class="news-line" href="./news.html">
-        <span class="news-line__tag">최근 소식</span>
-        <span class="news-line__text"><time class="news-line__date" datetime="${day.date}">${updateDate(day.date)}</time> ${escHtml(item.text.split('. ')[0].replace(/\.$/, ''))}</span>
+        <span class="news-line__tag">${tr(lang, '최근 소식')}</span>
+        <span class="news-line__text"><time class="news-line__date" datetime="${day.date}">${DATA[lang].date(day.date)}</time> ${escHtml(item.text.split('. ')[0].replace(/\.$/, ''))}</span>
         <span class="news-line__go" aria-hidden="true">→</span>
       </a>`;
 }
 function newsPagePlugin() {
   return {
     name: 'daily-event-news-page',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
       if (!html.includes('<!-- UPDATES_LIST -->')) return html;
+      const { UPDATES, date: updateDate } = DATA[langOf(ctx)];
       const days = UPDATES.map((day) => {
         const items = day.items.map((it) => `            <li class="updates__item">${escHtml(it.text)}${it.href ? ` <a class="doc__link" href="${it.href}">${it.link} →</a>` : ''}</li>`).join('\n');
         return `        <li class="updates__day">
@@ -154,19 +217,20 @@ ${items}
 function siteNavPlugin() {
   return {
     name: 'daily-event-site-nav',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      const lang = langOf(ctx);
       const f = html.match(/<!-- SITE_FOOTER:(\w+) -->/);
-      if (f) html = html.replace(f[0], `${footerNavHtml(f[1])}\n      ${FOOTER_COPY}`);
+      if (f) html = html.replace(f[0], `${footerNavHtml(f[1], lang)}\n      ${footerCopy(lang)}`);
       const m = html.match(/<!-- SITE_NAV:(\w+) -->/);
       if (!m) return html;
-      const items = NAV.map((item) => `          <li class="tabs__item"><a class="tabs__btn" href="${item.href}"${item.id === m[1] ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('\n');
-      return html.replace(m[0], `<nav class="tabs tabs--desk site-nav" aria-label="주요 메뉴">
+      const items = NAV.map((item) => `          <li class="tabs__item"><a class="tabs__btn" href="${item.href}"${item.id === m[1] ? ' aria-current="page"' : ''}>${tr(lang, item.label)}</a></li>`).join('\n');
+      return html.replace(m[0], `<nav class="tabs tabs--desk site-nav" aria-label="${tr(lang, '주요 메뉴')}">
         <ul class="tabs__list">
 ${items}
         </ul>
       </nav>
       <div class="menu-root">
-${menuHtml(m[1])}
+${menuHtml(m[1], lang)}
       </div>`);
     }
   };
@@ -177,8 +241,10 @@ function faqPagePlugin() {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   return {
     name: 'daily-event-faq-page',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
       if (!html.includes('<!-- FAQ_PAGE -->')) return html;
+      const lang = langOf(ctx);
+      const { FAQ, FAQ_GROUPS } = DATA[lang];
       const nav = FAQ_GROUPS.map((g) => `          <li><a class="faq-nav__link" href="#${g.id}">${esc(g.label)} <span class="faq-nav__count">${FAQ.filter((f) => f.group === g.id).length}</span></a></li>`).join('\n');
       const sections = FAQ_GROUPS.map((g) => {
         const items = FAQ.filter((f) => f.group === g.id).map((f) => `          <details class="faq__item" id="${f.id}">
@@ -205,7 +271,7 @@ ${items}
         }))
       };
       return html
-        .replace('<!-- FAQ_NAV -->', `<nav class="faq-nav" aria-label="질문 분류">
+        .replace('<!-- FAQ_NAV -->', `<nav class="faq-nav" aria-label="${lang === 'en' ? 'Question topics' : '질문 분류'}">
         <ul class="faq-nav__list">
 ${nav}
         </ul>
@@ -231,27 +297,40 @@ function eventsPagePlugin() {
     '말 걸기': '먼저 건네는 인사, 동료에게 짧은 감사, 단골 가게 사장님께 한마디. 살짝 용기가 필요하지만 하루가 따뜻해져요.',
     '기록하기': '퇴근길 노을 한 장, 오늘 좋았던 순간 한 줄. 혼자서도 해 볼 만한 작은 기록이에요.'
   };
+  const GENERIC_EN = { morning: 'Morning', day: 'Daytime', evening: 'Evening' };
+  const INTRO_EN = {
+    '길 바꾸기': 'For when the same commute or walk to school gets old. Small adventures like getting off one stop early or taking a street you’ve never turned down.',
+    '먹어보기': 'Instead of the usual lunch, one thing you’ve never tried. A little joy that costs next to nothing.',
+    '관찰하기': 'Taking a second look at signs, the sky, and flowers you usually walk past. A familiar route starts to feel new.',
+    '말 걸기': 'Saying hello first, a short thank-you to a coworker, a word with the owner of your regular spot. It takes a little courage, but it warms the day.',
+    '기록하기': 'One photo of the sunset on your way home, one line about a good moment today. Small records you can keep on your own.'
+  };
   return {
     name: 'daily-event-events-page',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
       if (!html.includes('<!-- EVENTS_LIST -->')) return html;
-      const data = JSON.parse(readFileSync(resolve(import.meta.dirname, 'public/data/events.json'), 'utf-8'));
+      const lang = langOf(ctx);
+      const en = lang === 'en';
+      const T = (s) => tr(lang, s);
+      const generic = en ? GENERIC_EN : GENERIC;
+      const intro = en ? INTRO_EN : INTRO;
+      const data = JSON.parse(readFileSync(resolve(import.meta.dirname, DATA[lang].events), 'utf-8'));
       const { events, meta } = data;
       const sections = meta.categories.map((cat, i) => {
         const items = events.filter((e) => e.category === cat).map((e) => {
           const all = e.types.length === Object.keys(meta.types).length;
-          const who = all ? '모든 하루' : e.types.map((t) => meta.types[t]).join(' · ');
-          const when = all ? GENERIC[e.slot] : meta.slots[e.types[0]][e.slot];
+          const who = all ? (en ? 'Any day' : '모든 하루') : e.types.map((t) => meta.types[t]).join(' · ');
+          const when = all ? generic[e.slot] : meta.slots[e.types[0]][e.slot];
           return `          <li class="event-list__item">
             <h3 class="event-list__title">${esc(e.title)}</h3>
             <p class="event-list__desc">${esc(e.desc)}</p>
-            <p class="event-list__tags"><span class="event-list__tag">${esc(who)}</span><span class="event-list__tag">${esc(when)}</span><span class="event-list__tag">${esc(e.level)}</span></p>
+            <p class="event-list__tags"><span class="event-list__tag">${esc(who)}</span><span class="event-list__tag">${esc(when)}</span><span class="event-list__tag">${esc(T(e.level))}</span></p>
           </li>`;
         }).join('\n');
         const count = events.filter((e) => e.category === cat).length;
         return `      <section class="doc__section" aria-labelledby="cat${i}">
-        <h2 class="doc__heading" id="cat${i}">${esc(cat)} <span class="doc__count">${count}가지</span></h2>
-${INTRO[cat] ? `        <p class="doc__text event-list__intro">${esc(INTRO[cat])}</p>\n` : ''}${STORY[cat] ? `        <p class="doc__text event-list__story"><a class="doc__link" href="./${STORY[cat]}">${esc(cat)} 이야기 읽기 →</a></p>\n` : ''}        <ul class="event-list">
+        <h2 class="doc__heading" id="cat${i}">${esc(T(cat))} <span class="doc__count">${en ? count : `${count}가지`}</span></h2>
+${intro[cat] ? `        <p class="doc__text event-list__intro">${esc(intro[cat])}</p>\n` : ''}${STORY[cat] ? `        <p class="doc__text event-list__story"><a class="doc__link" href="./${STORY[cat]}">${en ? `Read the story behind ${esc(T(cat))} →` : `${esc(cat)} 이야기 읽기 →`}</a></p>\n` : ''}        <ul class="event-list">
 ${items}
         </ul>
       </section>`;
@@ -282,6 +361,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        enMain: resolve(import.meta.dirname, 'en/index.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         guide: resolve(import.meta.dirname, 'guide.html'),
         events: resolve(import.meta.dirname, 'events.html'),

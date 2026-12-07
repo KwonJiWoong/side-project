@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import ThemeSwitch from './ThemeSwitch.jsx';
+import { t } from '../i18n/index.js';
 
 /* 첫 방문 소개: 소소 우체국에서 온 편지 (여러 장)
    - 한 장씩 큰 글씨로 한 글자씩 써지고, 다 써지면 [다음 장]
@@ -9,24 +10,24 @@ import ThemeSwitch from './ThemeSwitch.jsx';
    - 움직임 줄이기 설정이면 글이 처음부터 다 보임, 반복 · 깜빡임 없음 */
 const PAGES = [
   {
-    head: '오늘 하루, 어땠어요?',
-    body: '어제랑 비슷했다면 괜찮아요. 우리 대부분이 그렇게 하루를 보내고 있으니까요.'
+    head: t('오늘 하루, 어땠어요?'),
+    body: t('어제랑 비슷했다면 괜찮아요. 우리 대부분이 그렇게 하루를 보내고 있으니까요.')
   },
   {
-    head: '매일 같은 길, 같은 창밖',
-    body: '익숙한 건 편하지만, 가끔은 하루가 조금 아깝게 느껴지기도 하죠.'
+    head: t('매일 같은 길, 같은 창밖'),
+    body: t('익숙한 건 편하지만, 가끔은 하루가 조금 아깝게 느껴지기도 하죠.')
   },
   {
-    head: '그래서 작은 초대장을 준비했어요',
-    body: '한 정거장 먼저 내려 걸어 보기, 안 가본 식당 문 열어 보기. 5분이면 되는 아주 사소한 일들이에요.'
+    head: t('그래서 작은 초대장을 준비했어요'),
+    body: t('한 정거장 먼저 내려 걸어 보기, 안 가본 식당 문 열어 보기. 5분이면 되는 아주 사소한 일들이에요.')
   },
   {
-    head: '하루에 딱 한 통',
-    body: '해냈다면 소인을 꾹 찍어 주세요. 하나씩 모인 소인은 당신만의 작은 기억이 될 거예요.'
+    head: t('하루에 딱 한 통'),
+    body: t('해냈다면 소인을 꾹 찍어 주세요. 하나씩 모인 소인은 당신만의 작은 기억이 될 거예요.')
   },
   {
-    head: '오늘은 어제와 딱 하나만 다르게',
-    body: '가입도 설치도 필요 없어요. 기록은 이 기기에만 조용히 남아요. 우리, 같이 해 볼까요?'
+    head: t('오늘은 어제와 딱 하나만 다르게'),
+    body: t('가입도 설치도 필요 없어요. 기록은 이 기기에만 조용히 남아요. 우리, 같이 해 볼까요?')
   }
 ];
 const CHAR_MS = 55;
@@ -35,7 +36,7 @@ const HEAD_PAUSE_MS = 350;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lengthOf = (i) => PAGES[i].head.length + PAGES[i].body.length;
 
-export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel = '내 하루 고르기' }) {
+export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel = t('내 하루 고르기') }) {
   const [page, setPage] = useState(0);
   const { head, body } = PAGES[page];
   const total = lengthOf(page);
@@ -98,18 +99,18 @@ export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel
 
   return (
     <main className="intro" id="main" tabIndex={-1}>
-      <h1 className="sr-only" ref={headingRef} tabIndex={-1}>소소 우체국에서 온 편지</h1>
+      <h1 className="sr-only" ref={headingRef} tabIndex={-1}>{t('소소 우체국에서 온 편지')}</h1>
 
       <div className="intro__top">
         <p className="intro__brand">
           <Icon name="i-mail" />
-          소소 우체국
+          {t('소소 우체국')}
         </p>
         {onTheme && <ThemeSwitch theme={theme} onTheme={onTheme} className="intro__theme" />}
       </div>
 
-      <article className={`letter${done ? ' letter--ready' : ''}`} aria-label={`편지 ${page + 1}장`} onClick={onLetterTap}>
-        {page === 0 && <p className="letter__to">To. 오늘의 나</p>}
+      <article className={`letter${done ? ' letter--ready' : ''}`} aria-label={t('편지 {n}장', { n: page + 1 })} onClick={onLetterTap}>
+        {page === 0 && <p className="letter__to">{t('To. 오늘의 나')}</p>}
 
         {/* 낭독기용 전체 글 */}
         <h2 className="sr-only" ref={pageRef} tabIndex={-1}>{head}</h2>
@@ -129,7 +130,7 @@ export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel
           </p>
         </div>
 
-        {last && <p className={`letter__from${done ? ' letter__from--show' : ''}`}>From. 소소 우체국</p>}
+        {last && <p className={`letter__from${done ? ' letter__from--show' : ''}`}>{t('From. 소소 우체국')}</p>}
         {theme === 'pastel' ? (
           <>
             <span className="letter__tape letter__tape--left" aria-hidden="true" />
@@ -162,9 +163,9 @@ export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel
           ))}
         </ol>
         <p className="intro__count">
-          <span className="sr-only">편지 </span>
+          <span className="sr-only">{t('편지')} </span>
           {page + 1} / {PAGES.length}
-          <span className="sr-only">장</span>
+          <span className="sr-only">{t('장')}</span>
         </p>
       </div>
 
@@ -172,11 +173,11 @@ export default function Intro({ headingRef, onStart, theme, onTheme, finishLabel
         {page > 0 && (
           <button type="button" className="btn intro__prev" onClick={() => go(page - 1)}>
             <Icon name="i-prev" />
-            이전
+            {t('이전')}
           </button>
         )}
         <button type="button" className="btn intro__next" onClick={onNext}>
-          {!done ? '글 모두 보기' : last ? finishLabel : '다음 장'}
+          {!done ? t('글 모두 보기') : last ? finishLabel : t('다음 장')}
           <Icon name="i-next" />
         </button>
       </div>

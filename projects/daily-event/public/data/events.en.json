@@ -1,0 +1,896 @@
+{
+  "meta": {
+    "version": 1,
+    "types": {
+      "student": "Student",
+      "worker": "Office worker",
+      "free": "Free spirit"
+    },
+    "slots": {
+      "student": {
+        "morning": "Way to school",
+        "day": "Break time",
+        "evening": "Way home"
+      },
+      "worker": {
+        "morning": "Commute in",
+        "day": "Lunch break",
+        "evening": "Commute home"
+      },
+      "free": {
+        "morning": "Morning walk",
+        "day": "Daytime",
+        "evening": "Evening"
+      }
+    },
+    "categories": [
+      "길 바꾸기",
+      "먹어보기",
+      "관찰하기",
+      "말 걸기",
+      "기록하기"
+    ],
+    "levels": [
+      "가벼움",
+      "살짝 용기"
+    ],
+    "note": "category · level stay in Korean as keys; the app translates them (src/i18n/en.js)"
+  },
+  "events": [
+    {
+      "id": "s01",
+      "types": [
+        "student"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Take a side street to school",
+      "desc": "Stick to bright streets that connect to the main road. Leave five minutes early!",
+      "level": "가벼움"
+    },
+    {
+      "id": "s02",
+      "types": [
+        "student"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Use a different school entrance",
+      "desc": "If there’s a back or side door, walk in that way today.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s03",
+      "types": [
+        "student"
+      ],
+      "slot": "morning",
+      "category": "관찰하기",
+      "title": "Spot 3 signs you’ve never noticed",
+      "desc": "You pass this way every day. There may be a shop you never knew was there.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s04",
+      "types": [
+        "student"
+      ],
+      "slot": "morning",
+      "category": "먹어보기",
+      "title": "Pick a drink you’ve never tried",
+      "desc": "At the store, skip your usual and grab a flavor you’ve never seen.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s05",
+      "types": [
+        "student"
+      ],
+      "slot": "morning",
+      "category": "기록하기",
+      "title": "Take 1 photo of the sky on the way",
+      "desc": "Before you walk through the gate, look up and take just one.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s06",
+      "types": [
+        "student"
+      ],
+      "slot": "morning",
+      "category": "말 걸기",
+      "title": "Say hi first",
+      "desc": "Greet a crossing guard, the front office, or your homeroom teacher before they greet you.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s07",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "Walk a hallway you never use",
+      "desc": "At break, wander past another grade’s floor or the special classrooms.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s08",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Ask one question to someone new",
+      "desc": "Pick a classmate you haven’t talked to. “What did you do yesterday?” is plenty.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "s09",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "먹어보기",
+      "title": "Try one bite of what you always leave",
+      "desc": "Just one bite. It might be better than you remember.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "s10",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "길 바꾸기",
+      "title": "Take the other stairs",
+      "desc": "On the way to lunch, use the staircase on the opposite side.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s11",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "기록하기",
+      "title": "Write down one line from class",
+      "desc": "Something a teacher or friend said today. Just one line.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s12",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "Find 3 things moving outside",
+      "desc": "Birds, leaves, clouds… one minute at the window is enough.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s13",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Ask the librarian for a book tip",
+      "desc": "Stop by the library and ask, “Read anything good lately?”",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "s14",
+      "types": [
+        "student"
+      ],
+      "slot": "day",
+      "category": "기록하기",
+      "title": "Take notes in a new color",
+      "desc": "Write just one page of notes in a color you never use.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s15",
+      "types": [
+        "student"
+      ],
+      "slot": "evening",
+      "category": "길 바꾸기",
+      "title": "Get off one stop early and walk",
+      "desc": "Only where there’s a bright, busy street the whole way.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "s16",
+      "types": [
+        "student"
+      ],
+      "slot": "evening",
+      "category": "길 바꾸기",
+      "title": "Walk home on the other sidewalk",
+      "desc": "Same street, but the view from the other side is different.",
+      "level": "가벼움"
+    },
+    {
+      "id": "s17",
+      "types": [
+        "student"
+      ],
+      "slot": "evening",
+      "category": "관찰하기",
+      "title": "Spot an animal on the way home",
+      "desc": "A cat, a dog, or a bird. Finding just one counts!",
+      "level": "가벼움"
+    },
+    {
+      "id": "s18",
+      "types": [
+        "student"
+      ],
+      "slot": "evening",
+      "category": "먹어보기",
+      "title": "Try a new snack place",
+      "desc": "Order one thing from a spot near school you’ve never been to.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "s19",
+      "types": [
+        "student"
+      ],
+      "slot": "evening",
+      "category": "말 걸기",
+      "title": "Ask a friend to take a different way",
+      "desc": "“Want to go that way today?” It’s more fun together.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "s20",
+      "types": [
+        "student"
+      ],
+      "slot": "evening",
+      "category": "기록하기",
+      "title": "Write down a first for today",
+      "desc": "However small. One line in your notes app.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w01",
+      "types": [
+        "worker"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Get off one stop early and walk",
+      "desc": "Leave five minutes early, and only walk along bright, busy streets.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "w02",
+      "types": [
+        "worker"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Leave the station by a different exit",
+      "desc": "Pick a different exit than usual and find your way to work from there.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w03",
+      "types": [
+        "worker"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Commute a different way",
+      "desc": "Bus instead of train, or the other way around. Only when it takes about the same time.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "w04",
+      "types": [
+        "worker"
+      ],
+      "slot": "morning",
+      "category": "관찰하기",
+      "title": "Find one new shop",
+      "desc": "Look out for a sign you haven’t seen before on your way in.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w05",
+      "types": [
+        "worker"
+      ],
+      "slot": "morning",
+      "category": "먹어보기",
+      "title": "Get coffee somewhere new",
+      "desc": "Skip your usual spot and try another café nearby.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w06",
+      "types": [
+        "worker"
+      ],
+      "slot": "morning",
+      "category": "관찰하기",
+      "title": "Walk 5 minutes without earbuds",
+      "desc": "Listen for three sounds on your way in.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w07",
+      "types": [
+        "worker"
+      ],
+      "slot": "morning",
+      "category": "먹어보기",
+      "title": "Try a tea instead of coffee",
+      "desc": "Pick a tea on the menu you’ve never ordered.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w08",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Let a coworker pick your lunch",
+      "desc": "Hand today’s lunch decision to someone else.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w09",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "길 바꾸기",
+      "title": "Walk one block the other way after lunch",
+      "desc": "Before heading back, loop around somewhere you don’t usually go.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w10",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "먹어보기",
+      "title": "Eat at a place you’ve never tried",
+      "desc": "That spot you’ve always wondered about. Today’s the day.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "w11",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Have lunch with someone you rarely talk to",
+      "desc": "No pressure. Just, “Want to grab lunch?”",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "w12",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "Explore a corner of your workplace",
+      "desc": "If there’s a break room on another floor or a rooftop, drop by.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w13",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "기록하기",
+      "title": "Write down one thing you did well",
+      "desc": "Even something small. One line is enough.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w14",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Send a coworker a quick thank-you",
+      "desc": "If someone helped you lately, one line in chat.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w15",
+      "types": [
+        "worker"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "Look out the window for 1 minute",
+      "desc": "Take your eyes off the screen and find something far away.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w16",
+      "types": [
+        "worker"
+      ],
+      "slot": "evening",
+      "category": "길 바꾸기",
+      "title": "Take one extra block on the way home",
+      "desc": "Walk one more block along a main street you don’t usually take.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w17",
+      "types": [
+        "worker"
+      ],
+      "slot": "evening",
+      "category": "먹어보기",
+      "title": "Grab one new snack on the way home",
+      "desc": "A small reward for the day. Pick something you’ve never seen.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w18",
+      "types": [
+        "worker"
+      ],
+      "slot": "evening",
+      "category": "기록하기",
+      "title": "One photo of sunset or city lights",
+      "desc": "As soon as you step outside, look up and take one.",
+      "level": "가벼움"
+    },
+    {
+      "id": "w19",
+      "types": [
+        "worker"
+      ],
+      "slot": "evening",
+      "category": "말 걸기",
+      "title": "Say a word to your regular spot",
+      "desc": "“Thanks, that was great as always” is plenty.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "w20",
+      "types": [
+        "worker"
+      ],
+      "slot": "evening",
+      "category": "기록하기",
+      "title": "Sum up today in three words",
+      "desc": "Write your day in just three words.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f01",
+      "types": [
+        "free"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Walk your usual route in reverse",
+      "desc": "Same path, other direction, and a whole new view.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f02",
+      "types": [
+        "free"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Head out 30 minutes early for morning air",
+      "desc": "Your neighborhood feels different when it’s quiet.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "f03",
+      "types": [
+        "free"
+      ],
+      "slot": "morning",
+      "category": "관찰하기",
+      "title": "Find a flower or tree in bloom",
+      "desc": "Look for one sign that the season is changing.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f04",
+      "types": [
+        "free"
+      ],
+      "slot": "morning",
+      "category": "먹어보기",
+      "title": "Buy breakfast at a local bakery",
+      "desc": "Pick one thing you’ve never tried.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f05",
+      "types": [
+        "free"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Visit a nearby park you’ve never been to",
+      "desc": "Find a park close by on the map and walk there.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "f06",
+      "types": [
+        "free"
+      ],
+      "slot": "morning",
+      "category": "기록하기",
+      "title": "Photograph a color you like",
+      "desc": "Take a picture of a color that catches your eye on your walk.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f07",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "길 바꾸기",
+      "title": "Get off at a stop you’ve never used",
+      "desc": "Choose one on a busy main street and walk around.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "f08",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "Open a book from an unfamiliar shelf",
+      "desc": "At the library, flip through one book from a section you never visit.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f09",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "먹어보기",
+      "title": "Try food from a country you haven’t",
+      "desc": "Find a restaurant nearby serving a cuisine that’s new to you.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "f10",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "기록하기",
+      "title": "Write down 3 things you’re curious about",
+      "desc": "Nothing big. Just things you wonder about lately.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f11",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Check in with an old friend",
+      "desc": "Send one line: “Hey, how have you been?”",
+      "level": "가벼움"
+    },
+    {
+      "id": "f12",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "People-watch from a café window for 10 minutes",
+      "desc": "Slowly watch the street and the people passing by.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f13",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "길 바꾸기",
+      "title": "Shop at a different market",
+      "desc": "Skip your usual store and try one a little farther away.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f14",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Ask a vendor what’s in season",
+      "desc": "Start with, “What’s good right now?”",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "f15",
+      "types": [
+        "free"
+      ],
+      "slot": "day",
+      "category": "기록하기",
+      "title": "Plate one meal with care and take a photo",
+      "desc": "Put it on a nice dish and snap one picture.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f16",
+      "types": [
+        "free"
+      ],
+      "slot": "evening",
+      "category": "길 바꾸기",
+      "title": "Add one new street to your evening walk",
+      "desc": "Pick only streets with bright lights.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f17",
+      "types": [
+        "free"
+      ],
+      "slot": "evening",
+      "category": "관찰하기",
+      "title": "Look for the moon or a star",
+      "desc": "Check what shape the moon is tonight.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f18",
+      "types": [
+        "free"
+      ],
+      "slot": "evening",
+      "category": "먹어보기",
+      "title": "Cook something you’ve never made",
+      "desc": "One simple recipe is plenty.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "f19",
+      "types": [
+        "free"
+      ],
+      "slot": "evening",
+      "category": "말 걸기",
+      "title": "Tell family about your day first",
+      "desc": "Bring up one thing you saw or ate before they ask.",
+      "level": "가벼움"
+    },
+    {
+      "id": "f20",
+      "types": [
+        "free"
+      ],
+      "slot": "evening",
+      "category": "기록하기",
+      "title": "Write one line about today’s best moment",
+      "desc": "Before bed, think of just one and write it down.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c01",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "morning",
+      "category": "관찰하기",
+      "title": "Give a cloud a name",
+      "desc": "Look up and find a shape it reminds you of.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c02",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "morning",
+      "category": "기록하기",
+      "title": "Describe your morning mood as weather",
+      "desc": "One word, like “sunny” or “a few clouds.”",
+      "level": "가벼움"
+    },
+    {
+      "id": "c03",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "morning",
+      "category": "길 바꾸기",
+      "title": "Take the stairs instead of the elevator",
+      "desc": "Only as many floors as feels easy.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c04",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "morning",
+      "category": "먹어보기",
+      "title": "Start with a different morning drink",
+      "desc": "Water, milk, tea… start with something new today.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c05",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "Find a fun pattern on a wall or floor",
+      "desc": "There are hidden patterns in places you always pass.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c06",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "day",
+      "category": "먹어보기",
+      "title": "Order the third item on the menu",
+      "desc": "Don’t overthink it. Leave it to luck.",
+      "level": "살짝 용기"
+    },
+    {
+      "id": "c07",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "day",
+      "category": "말 걸기",
+      "title": "Add a few kind words at checkout",
+      "desc": "“Thank you, have a great day!”",
+      "level": "가벼움"
+    },
+    {
+      "id": "c08",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "day",
+      "category": "기록하기",
+      "title": "Note down a good song you heard today",
+      "desc": "One you heard on the street or in a shop counts too.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c09",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "day",
+      "category": "관찰하기",
+      "title": "Find the prettiest color you saw today",
+      "desc": "A sign, clothes, the sky. Just one.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c10",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "day",
+      "category": "길 바꾸기",
+      "title": "Try a different convenience store",
+      "desc": "Walk a little farther than your usual one.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c11",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "evening",
+      "category": "관찰하기",
+      "title": "Watch the evening sky change color",
+      "desc": "Around sunset, stop and look for just one minute.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c12",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "evening",
+      "category": "기록하기",
+      "title": "Write down someone you’re thankful for",
+      "desc": "A name, or just “the bus driver.”",
+      "level": "가벼움"
+    },
+    {
+      "id": "c13",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "evening",
+      "category": "먹어보기",
+      "title": "Switch up dinner",
+      "desc": "If you’re usually a noodles person, go for rice. If it’s always pasta, try something else.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c14",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "evening",
+      "category": "말 걸기",
+      "title": "Ask about someone else’s day first",
+      "desc": "“How was your day?” to family or a friend.",
+      "level": "가벼움"
+    },
+    {
+      "id": "c15",
+      "types": [
+        "student",
+        "worker",
+        "free"
+      ],
+      "slot": "evening",
+      "category": "기록하기",
+      "title": "Write one small change to try tomorrow",
+      "desc": "Imagine it before tomorrow’s invitation even arrives.",
+      "level": "가벼움"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 /* 날짜 도구 — 모두 이 기기의 현지 시간 기준 */
-const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+import { IS_EN } from '../i18n/index.js';
+
+const WEEK = IS_EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'];
+const WEEK_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export function toKey(date) {
   const y = date.getFullYear();
@@ -19,10 +24,32 @@ export function addDays(key, n) {
   return toKey(date);
 }
 
-/* 11월 24일 화요일 */
+/* 11월 24일 화요일 / Tuesday, Nov 24 */
 export function formatLong(key) {
   const d = fromKey(key);
+  if (IS_EN) return `${WEEK_LONG[d.getDay()]}, ${MONTH[d.getMonth()]} ${d.getDate()}`;
   return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEK[d.getDay()]}요일`;
+}
+
+/* 12월 3일 / Dec 3 */
+export function formatMonthDay(key) {
+  const d = typeof key === 'string' ? fromKey(key) : key;
+  return IS_EN ? `${MONTH[d.getMonth()]} ${d.getDate()}` : `${d.getMonth() + 1}월 ${d.getDate()}일`;
+}
+
+/* 2026년 12월 / December 2026 */
+export function formatMonth(y, m) {
+  return IS_EN ? `${MONTH_LONG[m]} ${y}` : `${y}년 ${m + 1}월`;
+}
+
+/* 12월 / December */
+export function monthName(m) {
+  return IS_EN ? MONTH_LONG[m] : `${m + 1}월`;
+}
+
+/* 화요일 / Tuesday */
+export function weekdayLong(d) {
+  return IS_EN ? WEEK_LONG[d.getDay()] : `${WEEK[d.getDay()]}요일`;
 }
 
 /* 11.24 */

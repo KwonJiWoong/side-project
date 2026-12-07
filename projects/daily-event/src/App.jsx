@@ -22,6 +22,7 @@ import { loadData, saveData, storageAvailable } from './lib/storage.js';
 import { THEME } from './config.js';
 import { pickEvent } from './lib/pick.js';
 import { addDays, toKey } from './lib/date.js';
+import { t, IS_EN } from './i18n/index.js';
 
 const canStore = storageAvailable();
 const TEST_KEY = 'daily-event-test-offset';
@@ -57,7 +58,7 @@ export default function App() {
   /* 초대장 목록 불러오기 */
   const loadEvents = useCallback(() => {
     setStatus('loading');
-    fetch('./data/events.json')
+    fetch(IS_EN ? '/data/events.en.json' : './data/events.json')
       .then((res) => {
         if (!res.ok) throw new Error(res.status);
         return res.json();
@@ -196,7 +197,7 @@ export default function App() {
     if (!ev) return;
     updateToday({ type: data.type, eventId: ev.id, opened: true });
     track('open_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
-    setNotice(`오늘의 초대장을 열었어요. ${ev.title}`);
+    setNotice(t('오늘의 초대장을 열었어요. {title}', { title: ev.title }));
   };
 
   const swapInvite = () => {
@@ -205,20 +206,20 @@ export default function App() {
     if (!ev) return;
     updateToday({ firstId: record.eventId, eventId: ev.id, swapped: true });
     track('swap_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
-    setNotice(`다른 초대장으로 바꿨어요. ${ev.title}`);
+    setNotice(t('다른 초대장으로 바꿨어요. {title}', { title: ev.title }));
   };
 
   const acceptInvite = () => {
     updateToday({ accepted: true });
     track('accept_invite', { user_type: data.type, event_id: record?.eventId });
-    setNotice('도전을 시작했어요. 해내면 소인을 찍어 주세요.');
+    setNotice(t('도전을 시작했어요. 해내면 소인을 찍어 주세요.'));
   };
 
   const toggleStamp = () => {
     const done = !record?.done;
     updateToday({ done });
     track(done ? 'stamp_done' : 'stamp_cancel', { user_type: data.type, event_id: record?.eventId });
-    setNotice(done ? '오늘의 소인을 찍었어요.' : '소인을 취소했어요.');
+    setNotice(done ? t('오늘의 소인을 찍었어요.') : t('소인을 취소했어요.'));
   };
 
   const changeMemo = (memo) => updateToday({ memo });
@@ -245,7 +246,7 @@ export default function App() {
       }));
       if (data.type || incoming.type) setPicking(false);
       setTab('calendar');
-      setImportDone(overwrite ? `기록 ${count}일치로 덮어썼어요.` : `기록 ${count}일치를 합쳐서 가져왔어요.`);
+      setImportDone(overwrite ? t('기록 {n}일치로 덮어썼어요.', { n: count }) : t('기록 {n}일치를 합쳐서 가져왔어요.', { n: count }));
     }
     setImporting(false);
     setIncoming(null);
@@ -272,7 +273,7 @@ export default function App() {
     );
   }
 
-  if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? '초대장 보러 가기' : '내 하루 고르기'} />;
+  if (showIntro) return <Intro headingRef={headingRef} onStart={startFromIntro} theme={theme} onTheme={chooseTheme} finishLabel={data.type ? t('초대장 보러 가기') : t('내 하루 고르기')} />;
 
   const showTabs = !picking && data.type;
   const changeTab = (next) => {
@@ -323,7 +324,7 @@ export default function App() {
             <p className="notice notice--done" role="status">
               <Icon name="i-check" />
               <span>{importDone}</span>
-              <button type="button" className="btn btn--icon notice__close" onClick={() => setImportDone('')} aria-label="알림 닫기">
+              <button type="button" className="btn btn--icon notice__close" onClick={() => setImportDone('')} aria-label={t('알림 닫기')}>
                 <Icon name="i-close" />
               </button>
             </p>
@@ -331,7 +332,7 @@ export default function App() {
           {!canStore && (
             <p className="notice notice--warn" role="status">
               <Icon name="i-info" />
-              <span>이 브라우저에서는 기록이 저장되지 않아요. 초대장은 그대로 볼 수 있어요.</span>
+              <span>{t('이 브라우저에서는 기록이 저장되지 않아요. 초대장은 그대로 볼 수 있어요.')}</span>
             </p>
           )}
 
@@ -348,13 +349,13 @@ export default function App() {
                   return { ...prev, days };
                 });
                 setTab('today');
-                setNotice('오늘 기록을 지웠어요. 봉투부터 다시 시작해요.');
+                setNotice(t('오늘 기록을 지웠어요. 봉투부터 다시 시작해요.'));
               }}
               onResetAll={() => {
                 setData((prev) => ({ v: 1, type: null, days: {}, handoffClosed: false, introSeen: false, homeTipClosed: false, theme: prev.theme }));
                 changeOffset(0);
                 setPicking(true);
-                setNotice('모든 기록을 지웠어요.');
+                setNotice(t('모든 기록을 지웠어요.'));
               }}
             />
           )}

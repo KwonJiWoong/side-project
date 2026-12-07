@@ -65,7 +65,7 @@ export async function readTransfer() {
       swapped: Boolean(flags & 2),
       accepted: Boolean(flags & 4),
       done: Boolean(flags & 8),
-      memo: typeof memo === 'string' ? memo.slice(0, 30) : ''
+      memo: typeof memo === 'string' ? memo.slice(0, 60) : ''
     };
   });
   return { type: TYPES.includes(obj.t) ? obj.t : null, days };

@@ -28,7 +28,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req).catch(async () => {
         const cache = await caches.open(CACHE);
-        return (await cache.match(url.pathname, { ignoreSearch: true, ignoreVary: true })) || cache.match('./index.html', { ignoreVary: true });
+        return (await cache.match(url.pathname, { ignoreSearch: true, ignoreVary: true })) || cache.match(url.pathname.startsWith('/en/') ? './en/index.html' : './index.html', { ignoreVary: true });
       })
     );
     return;

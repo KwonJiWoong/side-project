@@ -1,4 +1,5 @@
 /* 결과 카드 이미지: 소인 찍은 초대장을 인스타 비율(4:5) PNG로 그림 */
+import { t } from '../i18n/index.js';
 const W = 1080;
 const H = 1350;
 
@@ -60,21 +61,23 @@ function drawStamp(ctx, cx, cy, color, dateText) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '700 30px Pretendard, sans-serif';
-  ctx.fillText('소소 우체국', 0, -58);
+  ctx.fillText(t('소소 우체국 (소인)'), 0, -58);
   ctx.font = '800 66px Pretendard, sans-serif';
   ctx.fillText(dateText, 0, 6);
   ctx.font = '700 32px Pretendard, sans-serif';
-  ctx.fillText('완료', 0, 66);
+  ctx.fillText(t('완료 (소인)'), 0, 66);
   ctx.restore();
 }
 
 export async function makeShareCard({ monthDay, dateDot, slotName, title, desc, memo }) {
-  const head = `오늘의 초대장 · ${monthDay}${slotName ? ` · ${slotName}` : ''}`;
+  const head = `${t('오늘의 초대장')} · ${monthDay}${slotName ? ` · ${slotName}` : ''}`;
+  const office = t('소소 우체국');
+  const tagline = `${t('소중한 하루에 소소한 행복을 담아')} · tinyevent.kr`;
   await loadFonts([
-    ['700 72px "Gowun Batang"', `${title}소소 우체국`],
-    ['700 34px Pretendard', `${head}소소 우체국완료`],
+    ['700 72px "Gowun Batang"', `${title}${office}`],
+    ['700 34px Pretendard', `${head}${t('소소 우체국 (소인)')}${t('완료 (소인)')}`],
     ['800 66px Pretendard', dateDot],
-    ['500 38px Pretendard', `${desc}발신: 소소 우체국수신: 오늘의 나소중한 하루에 소소한 행복을 담아 · tinyevent.kr`],
+    ['500 38px Pretendard', `${desc}${t('발신: 소소 우체국')}${t('수신: 오늘의 나')}${tagline}`],
     ['400 60px "Nanum Pen Script"', memo ? `“${memo}”` : '']
   ]);
   const bg = css('--color-bg', '#f6e7e1');
@@ -150,8 +153,8 @@ export async function makeShareCard({ monthDay, dateDot, slotName, title, desc, 
   } else {
     ctx.fillStyle = sub;
     ctx.font = '500 36px Pretendard, sans-serif';
-    ctx.fillText('발신: 소소 우체국', tx, lineY + 95);
-    ctx.fillText('수신: 오늘의 나', tx, lineY + 150);
+    ctx.fillText(t('발신: 소소 우체국'), tx, lineY + 95);
+    ctx.fillText(t('수신: 오늘의 나'), tx, lineY + 150);
   }
 
   /* 소인 */
@@ -161,10 +164,10 @@ export async function makeShareCard({ monthDay, dateDot, slotName, title, desc, 
   ctx.textAlign = 'center';
   ctx.fillStyle = primary;
   ctx.font = '700 46px "Gowun Batang", serif';
-  ctx.fillText('소소 우체국', W / 2, 1180);
+  ctx.fillText(office, W / 2, 1180);
   ctx.fillStyle = sub;
   ctx.font = '500 30px Pretendard, sans-serif';
-  ctx.fillText('소중한 하루에 소소한 행복을 담아 · tinyevent.kr', W / 2, 1236);
+  ctx.fillText(tagline, W / 2, 1236);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('이미지를 만들지 못했어요'))), 'image/png');

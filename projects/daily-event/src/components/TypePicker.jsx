@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Icon from './Icon.jsx';
 import ThemeSwitch from './ThemeSwitch.jsx';
 import { TYPES } from '../lib/meta.js';
+import { t } from '../i18n/index.js';
 
 /* 유형 고르기 (첫 방문 · 헤더의 바꾸기) */
 export default function TypePicker({ headingRef, current, theme, onTheme, onPreview, onChoose, onCancel }) {
@@ -25,15 +26,15 @@ export default function TypePicker({ headingRef, current, theme, onTheme, onPrev
 
   return (
     <section className="picker" aria-labelledby="pickerTitle">
-      <p className="picker__eyebrow">{current ? '내 하루 바꾸기' : '처음 오셨네요'}</p>
+      <p className="picker__eyebrow">{current ? t('내 하루 바꾸기') : t('처음 오셨네요')}</p>
       <h2 className="picker__title" id="pickerTitle" ref={headingRef} tabIndex={-1}>
-        당신의 하루는<br />어떤 모습인가요?
+        {t('당신의 하루는')}<br />{t('어떤 모습인가요?')}
       </h2>
-      <p className="picker__desc">고른 하루에 맞춰 매일 초대장을 보내 드릴게요. 나중에 언제든 바꿀 수 있어요.</p>
+      <p className="picker__desc">{t('고른 하루에 맞춰 매일 초대장을 보내 드릴게요. 나중에 언제든 바꿀 수 있어요.')}</p>
 
       <form className="picker__form" onSubmit={submit} noValidate>
         <fieldset className="picker__group" aria-describedby={error ? 'pickerError' : undefined}>
-          <legend className="picker__legend">나의 하루 고르기</legend>
+          <legend className="picker__legend">{t('나의 하루 고르기')}</legend>
           {TYPES.map((t) => (
             <label key={t.id} className="type-card" data-type={t.id}>
               <input
@@ -61,7 +62,7 @@ export default function TypePicker({ headingRef, current, theme, onTheme, onPrev
 
         {onTheme && (
           <div className="picker__theme">
-            <p className="picker__legend" id="themeLabel">편지지 테마</p>
+            <p className="picker__legend" id="themeLabel">{t('편지지 테마')}</p>
             <ThemeSwitch theme={theme} onTheme={onTheme} />
           </div>
         )}
@@ -69,25 +70,25 @@ export default function TypePicker({ headingRef, current, theme, onTheme, onPrev
         {error && (
           <p className="notice notice--warn" id="pickerError" role="alert">
             <Icon name="i-info" />
-            <span>학생, 직장인, 자유인 중 하나를 골라 주세요.</span>
+            <span>{t('학생, 직장인, 자유인 중 하나를 골라 주세요.')}</span>
           </p>
         )}
         {current && picked && picked !== current && (
           <p className="notice">
             <Icon name="i-info" />
-            <span>오늘 소인을 아직 안 찍었다면, 오늘 초대장도 새 하루에 맞게 다시 와요.</span>
+            <span>{t('오늘 소인을 아직 안 찍었다면, 오늘 초대장도 새 하루에 맞게 다시 와요.')}</span>
           </p>
         )}
 
         <div className="picker__actions">
           <button type="submit" className="btn btn--primary btn--block">
             <Icon name="i-check" />
-            {current ? '이 하루로 바꾸기' : '시작하기'}
+            {current ? t('이 하루로 바꾸기') : t('시작하기')}
           </button>
           {current && (
             <button type="button" className="btn btn--block" onClick={onCancel}>
               <Icon name="i-undo" />
-              그대로 두기
+              {t('그대로 두기')}
             </button>
           )}
         </div>

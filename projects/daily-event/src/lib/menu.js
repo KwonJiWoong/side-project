@@ -1,5 +1,6 @@
 import { canInstall, promptInstall } from './pwa.js';
 import { track } from './analytics.js';
+import { LANG, tr, otherLangPath } from '../i18n/index.js';
 
 /* 모바일 전체 메뉴 — 마크업(빌드 때 글 페이지에 넣음 + React 화면이 같이 씀)과 열고 닫기 동작
    PC(1024px 이상)에서는 CSS로 숨기고 헤더 탭을 씀 */
@@ -19,6 +20,7 @@ const ICON = {
   next: '<path d="m9 6 6 6-6 6"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   news: '<path d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 export const svg = (name, cls) => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</g></svg>`;
@@ -40,44 +42,46 @@ const PAGES = [
 ];
 
 /* current: 지금 페이지 id (today · calendar · guide · events · faq · about · privacy · none) */
-export function menuHtml(current) {
+export function menuHtml(current, lang = LANG) {
+  const T = (s) => tr(lang, s);
   const cur = (id) => (id === current ? ' aria-current="page"' : '');
-  const main = MAIN.map((m) => `<li><a class="menu__card" href="${m.href}" data-tab="${m.id}"${cur(m.id)}>${svg(m.icon, 'menu__card-ico')}${m.label}</a></li>`).join('');
-  const pages = PAGES.map((p) => `<li><a class="menu__row" href="${p.href}"${cur(p.id)}><span class="menu__row-ico">${svg(p.icon, '')}</span><span class="menu__row-text"><span class="menu__row-label">${p.label}</span><span class="menu__row-desc">${p.desc}</span></span>${svg('next', 'menu__row-next')}</a></li>`).join('');
-  return `<button type="button" class="menu-btn" aria-haspopup="dialog" aria-controls="siteMenu">${svg('menu', 'menu-btn__ico')}메뉴</button>
+  const main = MAIN.map((m) => `<li><a class="menu__card" href="${m.href}" data-tab="${m.id}"${cur(m.id)}>${svg(m.icon, 'menu__card-ico')}${T(m.label)}</a></li>`).join('');
+  const pages = PAGES.map((p) => `<li><a class="menu__row" href="${p.href}"${cur(p.id)}><span class="menu__row-ico">${svg(p.icon, '')}</span><span class="menu__row-text"><span class="menu__row-label">${T(p.label)}</span><span class="menu__row-desc">${T(p.desc)}</span></span>${svg('next', 'menu__row-next')}</a></li>`).join('');
+  return `<button type="button" class="menu-btn" aria-haspopup="dialog" aria-controls="siteMenu">${svg('menu', 'menu-btn__ico')}${T('메뉴')}</button>
 <dialog class="menu" id="siteMenu" aria-labelledby="siteMenuTitle">
   <div class="menu__head">
-    <h2 class="menu__title" id="siteMenuTitle">전체 메뉴</h2>
-    <button type="button" class="menu__close menu-btn">${svg('close', 'menu-btn__ico')}닫기</button>
+    <h2 class="menu__title" id="siteMenuTitle">${T('전체 메뉴')}</h2>
+    <button type="button" class="menu__close menu-btn">${svg('close', 'menu-btn__ico')}${T('닫기')}</button>
   </div>
-  <nav class="menu__body" aria-label="전체 메뉴">
+  <nav class="menu__body" aria-label="${T('전체 메뉴')}">
     <ul class="menu__cards">${main}</ul>
     <div class="menu__install" hidden>
-      <button type="button" class="menu__row menu__install-btn" aria-controls="menuIos"><span class="menu__row-ico menu__install-ico">${svg('install', '')}</span><span class="menu__row-text"><span class="menu__row-label">앱으로 설치하기</span><span class="menu__row-desc">홈 화면에 아이콘을 두고 앱처럼 열어요</span></span>${svg('next', 'menu__row-next')}</button>
+      <button type="button" class="menu__row menu__install-btn" aria-controls="menuIos"><span class="menu__row-ico menu__install-ico">${svg('install', '')}</span><span class="menu__row-text"><span class="menu__row-label">${T('앱으로 설치하기')}</span><span class="menu__row-desc">${T('홈 화면에 아이콘을 두고 앱처럼 열어요')}</span></span>${svg('next', 'menu__row-next')}</button>
       <div class="menu__ios" id="menuIos" hidden>
         <div class="menu__guide" data-os="ios">
-          <p class="menu__ios-title">아이폰은 Safari에서 이렇게 설치해요</p>
+          <p class="menu__ios-title">${T('아이폰은 Safari에서 이렇게 설치해요')}</p>
           <ol class="menu__ios-steps">
-            <li>화면 아래쪽 <strong>공유 버튼</strong>(네모에 위쪽 화살표)을 눌러요</li>
-            <li>목록을 내려 <strong>‘홈 화면에 추가’</strong>를 골라요</li>
-            <li>오른쪽 위 <strong>‘추가’</strong>를 누르면 끝이에요</li>
+            <li>${T('화면 아래쪽 <strong>공유 버튼</strong>(네모에 위쪽 화살표)을 눌러요')}</li>
+            <li>${T('목록을 내려 <strong>‘홈 화면에 추가’</strong>를 골라요')}</li>
+            <li>${T('오른쪽 위 <strong>‘추가’</strong>를 누르면 끝이에요')}</li>
           </ol>
-          <p class="menu__ios-note">설치해 두면 7일 동안 안 열어도 소인과 기록이 지워지지 않아요. 카카오톡 · 인스타그램 안에서 열었다면 먼저 Safari로 열어 주세요.</p>
+          <p class="menu__ios-note">${T('설치해 두면 7일 동안 안 열어도 소인과 기록이 지워지지 않아요. 카카오톡 · 인스타그램 안에서 열었다면 먼저 Safari로 열어 주세요.')}</p>
         </div>
         <div class="menu__guide" data-os="android">
-          <p class="menu__ios-title">브라우저 메뉴에서 설치해요</p>
+          <p class="menu__ios-title">${T('브라우저 메뉴에서 설치해요')}</p>
           <ol class="menu__ios-steps">
-            <li>Chrome은 주소창 오른쪽 <strong>점 세 개(⋮)</strong>, 삼성 인터넷은 아래쪽 <strong>메뉴(≡)</strong>를 눌러요</li>
-            <li><strong>‘앱 설치’</strong>나 <strong>‘홈 화면에 추가’</strong>를 골라요</li>
-            <li>메뉴에 <strong>‘앱 열기’</strong>가 보이면 이미 설치된 거예요. 홈 화면의 소소 우체국 아이콘으로 열어 주세요</li>
+            <li>${T('Chrome은 주소창 오른쪽 <strong>점 세 개(⋮)</strong>, 삼성 인터넷은 아래쪽 <strong>메뉴(≡)</strong>를 눌러요')}</li>
+            <li>${T('<strong>‘앱 설치’</strong>나 <strong>‘홈 화면에 추가’</strong>를 골라요')}</li>
+            <li>${T('메뉴에 <strong>‘앱 열기’</strong>가 보이면 이미 설치된 거예요. 홈 화면의 소소 우체국 아이콘으로 열어 주세요')}</li>
           </ol>
-          <p class="menu__ios-note">카카오톡 · 인스타그램 안에서 열었다면 먼저 Chrome으로 열어 주세요.</p>
+          <p class="menu__ios-note">${T('카카오톡 · 인스타그램 안에서 열었다면 먼저 Chrome으로 열어 주세요.')}</p>
         </div>
       </div>
     </div>
     <p class="menu__install-msg" role="status"></p>
     <ul class="menu__rows">${pages}</ul>
-    <p class="menu__contact">궁금한 점은 <a href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>
+    <p class="menu__contact">${T('궁금한 점은')} <a href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>
+    <a class="menu__lang" href="${lang === 'en' ? '/' : '/en/'}" lang="${lang === 'en' ? 'ko' : 'en'}" hreflang="${lang === 'en' ? 'ko' : 'en'}">${svg('globe', 'menu__lang-ico')}${lang === 'en' ? '한국어로 보기' : 'View in English'}</a>
   </nav>
 </dialog>`;
 }
@@ -121,7 +125,7 @@ export function initMenu(root, onTab) {
       const outcome = await promptInstall();
       if (outcome === 'accepted') {
         box.hidden = true;
-        dlg.querySelector('.menu__install-msg').textContent = '홈 화면에 소소 우체국을 설치했어요.';
+        dlg.querySelector('.menu__install-msg').textContent = tr(LANG, '홈 화면에 소소 우체국을 설치했어요.');
       }
       return;
     }
@@ -130,6 +134,10 @@ export function initMenu(root, onTab) {
     if (!guide.hidden) track('install_guide_open', { os: ios ? 'ios' : 'android' });
   };
   installBtn.addEventListener('click', onInstall);
+
+  /* 언어 바꾸기: 지금 보는 페이지의 다른 언어판으로 */
+  const langLink = dlg.querySelector('.menu__lang');
+  if (langLink) langLink.href = otherLangPath() + location.search;
 
   btn.addEventListener('click', open);
   dlg.addEventListener('click', onClick);

@@ -1,9 +1,10 @@
 import { THEMES } from '../lib/meta.js';
+import { t } from '../i18n/index.js';
 
 /* 화면 테마 고르기 (항공우편 / 파스텔) — 누르는 즉시 바뀌고 저장됨 */
 export default function ThemeSwitch({ theme, onTheme, className = '' }) {
   return (
-    <div className={`theme-switch ${className}`.trim()} role="group" aria-label="편지지 테마">
+    <div className={`theme-switch ${className}`.trim()} role="group" aria-label={t('편지지 테마')}>
       {THEMES.map((t) => (
         <button
           key={t.id}
