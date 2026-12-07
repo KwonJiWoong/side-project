@@ -72,7 +72,7 @@
 - 12/6 배포: 읽을거리 '소소하게 오래 쓰는 법' 3편(`story-stamp` · `story-winter` · `story-small`) + 우체국 소식 한 줄
 - 인스타: Lambda + API로 가기로 했지만 Meta 개발자 가입이 막혀 **앱 예약으로 수동 운영 중** → `INSTAGRAM.md`
 - 네이버 블로그: 공식 자동 발행 방법 없음(글쓰기 API 2020년 종료) → 글은 아티팩트로 만들어 사용자가 직접 올림
-  - 1편 만든 이유 · 2편 사용법 · 3편 다섯 갈래(https://claude.ai/artifact/TJ7Z9uDYW5aqr1eswmXdub) · 4편 소인과 달력(https://claude.ai/artifact/Vgr35mYm8cozwc6Qyhiyaw)
+  - 1편 만든 이유 · 2편 사용법 · 3편 다섯 갈래(https://claude.ai/artifact/TJ7Z9uDYW5aqr1eswmXdub) · 4편 소인과 달력(https://claude.ai/artifact/Vgr35mYm8cozwc6Qyhiyaw) · 5편 스티커 수첩(https://claude.ai/artifact/LGd4gfhf2kGVzSCUFA3ALz)
   - 블로그 사진은 이 브랜치를 빌드해 Playwright로 캡처(390px · 3배) → 1100×1100 연분홍 바탕에 얹음. 한 줄 기록은 예시라고 밝힘
 - **영어 버전(Tiny Post Office)은 별도 브랜치 `feature/daily-event-en`에 완성돼 있음 (12/7)** — 앱 · 초대장 75 · 글 20 페이지. **공개는 애드센스 신청 뒤** 이 브랜치를 합쳐서 배포. 공개 순서 · 구조는 그 브랜치의 SESSION_NOTES.md · FRONTEND.md '영어 버전'. **영어판에 반영할 변경은 `EN_SYNC.md`에 모음 — 사용자에게 보이는 변경을 하면 같은 작업 안에서 그 표에 한 줄 추가** (영어 브랜치는 공개 전까지 따로 고치지 않음)
 - **사이트 공유 버튼(12/7)**: 소인 찍은 뒤 'P.S.' 쪽지(`SiteShare.jsx`) + 모든 페이지 푸터 위 띠(`lib/siteShare.js` `shareBandHtml`, 소인 쪽지가 있는 화면에선 띠 숨김). 제목 '오늘의 소소한 행복, 다른 사람에게도 전해 볼까요?', 버튼 '소소 우체국 알려 주기'. 공유 시트 → 안 되면 주소 복사. GA `site_share`, utm_source=site_share. ⚠ 영어 브랜치 합칠 때 이 문구들도 `t()` 처리
