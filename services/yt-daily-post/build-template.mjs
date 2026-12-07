@@ -16,7 +16,7 @@ const t = {
         Role: 'arn:aws:iam::843012954327:role/tinyevent-yt-daily-post-role', Timeout: 180, MemorySize: 512,
         Environment: { Variables: {
           SHORTS_BASE: 'https://raw.githubusercontent.com/KwonJiWoong/side-project/yt-shorts/',
-          START_DATE: '2026-12-09',
+          START_DATE: '2026-12-08',
         } },
         Tags: [{ Key: 'project', Value: 'tinyevent' }],
         Code: { ZipFile: code },

@@ -26,7 +26,7 @@ node get-yt-token.mjs "C:\경로\client_secret_xxx.json"
 ## 영상
 - 생성: `projects/daily-event`에서 `node scripts/shorts/gen-shorts.mjs` (틀 `scripts/shorts/scene.html`, 인스타와 같은 순서) → `marketing/shorts/out/`
 - 보관: GitHub `yt-shorts` 브랜치 (mp4 75편 + manifest.json). Lambda가 raw 주소로 받음
-- 순서: START_DATE `2026-12-09`부터 하루 1편 → 75번째 2027-02-21. 그 뒤엔 영상이 없으면 그냥 건너뜀
+- 순서: START_DATE `2026-12-08`부터 하루 1편(1편은 12/8 08:1x 수동 실행으로 공개: https://youtube.com/shorts/BNolsqVS4C8) → 75번째 2027-02-20. 그 뒤엔 영상이 없으면 그냥 건너뜀
 - 공개 범위: 매일 모드는 공개, 직접 실행(`{videoUrl,title,...}`)은 기본 일부 공개
 
 ## 테스트 (2026-12-08)
