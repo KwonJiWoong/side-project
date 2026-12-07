@@ -1,6 +1,7 @@
-/* 사서함 동기화 훅: 처음 열 때 받아서 합치고, 기록이 바뀌면 3초 뒤 올림 */
+/* 사서함 동기화 훅: 처음 열 때 받아서 합치고, 기록이 바뀌면 3초 뒤 올림.
+   다른 사서함을 열면 이 기기 기록을 그 사서함 기록으로 완전히 바꿈 (확인 단계 뒤) */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { boxEnabled, ensureBox, saveBox, loadBox, pullBox, pushBox, deleteBox, readBoxHash, clearBoxHash, keyToB64Url } from './box.js';
+import { boxEnabled, ensureBox, saveBox, loadBox, pullBox, pushBox, peekBox, deleteBox, readBoxHash, clearBoxHash, keyToB64Url } from './box.js';
 import { track } from './analytics.js';
 
 /* 다른 기기에서 [기록 모두 지우기]를 했으면 이 기기도 지우고 새로 시작 */
@@ -38,6 +39,10 @@ export default function useBox(data, setData) {
   const [clearedElsewhere, setClearedElsewhere] = useState(readClearedFlag);
   /* 열쇠 보기를 다른 화면(안내 카드)에서 요청 */
   const [keyRequested, setKeyRequested] = useState(false);
+  /* 다른 사서함으로 바꾸기 확인 대기 { k, remote, version, method, count } · QR로 왔을 때 오류 안내 */
+  const [pending, setPending] = useState(null);
+  const [qrNotice, setQrNotice] = useState('');
+  const [appliedAt, setAppliedAt] = useState(0);
   const ready = useRef(false);
   const lastSent = useRef('');
   const timer = useRef(null);
@@ -63,42 +68,68 @@ export default function useBox(data, setData) {
     }
   }, [keep, setData]);
 
-  /* 받아서 합치기 (열쇠를 바꿀 때도) */
-  const pull = useCallback(async (b, label) => {
+  /* 받아서 합치기 (같은 사서함을 쓰는 다른 기기 기록) */
+  const pull = useCallback(async (b) => {
     setState('syncing');
     try {
       const r = await pullBox(b, dataRef.current);
-      if (r.cleared) {
-        if (label) { setMessage('이미 지워진 사서함이에요. 열쇠를 다시 확인해 주세요.'); setState('saved'); return false; }
-        wipeAndReload();
-        return false;
-      }
+      if (r.cleared) { wipeAndReload(); return; }
       const nb = { ...b, v: r.version };
       keep(nb);
-      if (snap(r.data) !== snap(dataRef.current)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days, introSeen: prev.introSeen || Boolean(r.data.type) }));
+      if (snap(r.data) !== snap(dataRef.current)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days }));
       ready.current = true;
-      if (label) setMessage(r.empty ? '빈 사서함이에요. 지금 기록을 이 사서함에 보관했어요.' : `기록 ${r.remoteDays}일치를 가져와서 지금 기록과 합쳤어요.`);
       dataRef.current = { ...dataRef.current, type: r.data.type, days: r.data.days };
       if (r.changed) await push(nb);
       else { lastSent.current = snap(r.data); keep({ ...nb, at: Date.now() }); setState('saved'); }
-      return true;
     } catch {
       ready.current = true;
       setState('offline');
-      if (label) setMessage('사서함을 열지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
-      return false;
     }
   }, [keep, push, setData]);
 
-  /* 처음: QR 링크(#box=)로 왔으면 그 열쇠로, 아니면 기기 열쇠로 */
+  /* 다른 사서함으로 완전히 바꾸기 */
+  const apply = useCallback((p) => {
+    track('box_open_other', { method: p.method, replaced_days: Object.keys(dataRef.current.days || {}).length });
+    const next = { type: p.remote.type || dataRef.current.type, days: p.remote.days || {} };
+    setData((prev) => ({ ...prev, ...next, introSeen: true, boxKeySaved: false, boxNudgeStamp: false }));
+    dataRef.current = { ...dataRef.current, ...next };
+    lastSent.current = snap(next);
+    keep({ k: p.k, v: p.version, at: Date.now() });
+    ready.current = true;
+    setState('saved');
+    setPending(null);
+    setAppliedAt(Date.now());
+    setMessage(`사서함 기록 ${p.count}일치로 바꿨어요. 이제 이 기기도 이 열쇠를 써요. 이 기기에서 쓰던 예전 열쇠는 더 쓰지 않아요.`);
+  }, [keep, setData]);
+
+  /* 다른 사서함 열기 준비: 미리 받아 보고, 이 기기에 기록이 있으면 확인을 받음 → { error } | { pending } | { applied } */
+  const prepareOther = useCallback(async (k, method) => {
+    if (box && k === box.k) return { error: '지금 쓰고 있는 사서함이에요.' };
+    try {
+      const r = await peekBox({ k, v: 0, at: 0 });
+      if (r.cleared) return { error: '이미 지워진 사서함이에요. 열쇠를 다시 확인해 주세요.' };
+      if (r.empty) return { error: '빈 사서함이에요. 열쇠를 다시 확인해 주세요. 이 기기 기록은 그대로예요.' };
+      const p = { k, remote: r.remote, version: r.version, method, count: Object.keys(r.remote.days || {}).length };
+      if (!Object.keys(dataRef.current.days || {}).length) { apply(p); return { applied: true }; }
+      setPending(p);
+      return { pending: true };
+    } catch {
+      return { error: '사서함을 열지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.' };
+    }
+  }, [box, apply]);
+
+  /* 처음: 기기 열쇠로 받아서 합치고, QR 링크(#box=)로 왔으면 그 사서함으로 바꿀지 물음 */
   useEffect(() => {
-    if (!on) return;
+    if (!on) return undefined;
     const fromQr = readBoxHash();
     clearBoxHash();
-    const b = fromQr ? { k: fromQr, v: 0, at: 0 } : loadBox() || ensureBox();
-    if (fromQr) track('box_open_other', { method: 'qr' });
-    pull(b, fromQr ? 'qr' : '');
-    const retry = () => pull(loadBox() || b, '');
+    const b = loadBox() || ensureBox();
+    pull(b).then(async () => {
+      if (!fromQr) return;
+      const r = await prepareOther(fromQr, 'qr');
+      if (r.error) setQrNotice(r.error);
+    });
+    const retry = () => pull(loadBox() || b);
     window.addEventListener('online', retry);
     return () => window.removeEventListener('online', retry);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -114,10 +145,7 @@ export default function useBox(data, setData) {
   }, [on, data.type, data.days, box, push]);
 
   /* 다른 사서함 열기 (단어 8개로 만든 열쇠) */
-  const openOther = useCallback(async (keyBytes) => {
-    track('box_open_other', { method: 'words' });
-    return pull({ k: keyToB64Url(keyBytes), v: 0, at: 0 }, 'words');
-  }, [pull]);
+  const openOther = useCallback((keyBytes) => prepareOther(keyToB64Url(keyBytes), 'words'), [prepareOther]);
 
   /* 기록 모두 지우기: 서버 · 기기 모두, 새 열쇠 */
   const clearAll = useCallback(async () => {
@@ -138,6 +166,8 @@ export default function useBox(data, setData) {
   return {
     on, box, state, message, setMessage, openOther, clearAll, markKeySaved,
     keyRequested, requestKey: () => setKeyRequested(true), keyShown: () => setKeyRequested(false),
-    clearedElsewhere, closeClearedNotice: () => setClearedElsewhere(false)
+    clearedElsewhere, closeClearedNotice: () => setClearedElsewhere(false),
+    pending, confirmOther: () => pending && apply(pending), cancelOther: () => setPending(null),
+    qrNotice, closeQrNotice: () => setQrNotice(''), appliedAt
   };
 }

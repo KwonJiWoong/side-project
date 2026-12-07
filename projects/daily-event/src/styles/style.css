@@ -1629,3 +1629,16 @@ body:has(.share-gift) .share-band { display: none; }
   border: 0;
   cursor: pointer;
 }
+
+/* 다른 사서함으로 바꾸기 확인 */
+.box-switch {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-note);
+  border: var(--border-w) solid var(--color-accent);
+  border-radius: var(--radius);
+}
+.box-switch__title { font-family: var(--font-deco); font-size: var(--fs-lg); line-height: 1.5; word-break: keep-all; }
+.box-switch__list { display: grid; gap: 0.375rem; padding-left: 1.25em; font-size: var(--fs-sm); list-style: disc; word-break: keep-all; }

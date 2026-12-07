@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { keyBytes, keyToWords, wordsToKey, boxLink, WORD_COUNT } from '../lib/box.js';
 import { track } from '../lib/analytics.js';
+import BoxSwitch from './BoxSwitch.jsx';
 
 /* 보관 시각을 쉬운 말로 */
 const ago = (at) => {
@@ -15,7 +16,7 @@ const ago = (at) => {
 
 /* 달력 탭: 내 사서함 (보관 상태 · 열쇠 보기 · 다른 사서함 열기 · 기록 모두 지우기) */
 export default function BoxCard({ sync, count }) {
-  const { box, state, message, setMessage, openOther, clearAll, markKeySaved, keyRequested, keyShown } = sync;
+  const { box, state, message, setMessage, openOther, clearAll, markKeySaved, keyRequested, keyShown, pending, confirmOther, cancelOther } = sync;
   const [view, setView] = useState(''); /* '' | key | open | clear */
   const [words, setWords] = useState([]);
   const [qr, setQr] = useState('');
@@ -87,12 +88,11 @@ export default function BoxCard({ sync, count }) {
       return;
     }
     setBusy(true);
-    const ok = await openOther(r.key);
+    const res = await openOther(r.key);
     setBusy(false);
-    if (ok) {
-      setInputs(Array(WORD_COUNT).fill(''));
-      setView('');
-    }
+    if (res.error) { setError(res.error); return; }
+    setInputs(Array(WORD_COUNT).fill(''));
+    if (res.applied) setView('');
   };
 
   const clear = async () => {
@@ -153,9 +153,17 @@ export default function BoxCard({ sync, count }) {
         <Icon name="i-open" />
         다른 사서함 열기
       </button>
-      {view === 'open' && (
+      {view === 'open' && pending?.method === 'words' && (
+        <BoxSwitch
+          pending={pending}
+          localCount={count}
+          onConfirm={() => { confirmOther(); setView(''); }}
+          onCancel={() => { cancelOther(); setView(''); }}
+        />
+      )}
+      {view === 'open' && !pending && (
         <form className="box__panel box-key" id="boxOpen" onSubmit={open} noValidate>
-          <p className="box__desc">다른 기기의 열쇠 단어 8개를 순서대로 입력해 주세요. 띄어쓰기로 한 번에 붙여 넣어도 돼요. 지금 기록과 합쳐져요.</p>
+          <p className="box__desc">다른 기기의 열쇠 단어 8개를 순서대로 입력해 주세요. 띄어쓰기로 한 번에 붙여 넣어도 돼요. 이 기기 기록은 그 사서함 기록으로 완전히 바뀌어요.</p>
           <ol className="box-key__words">
             {inputs.map((w, i) => (
               <li key={i} className="box-key__field">

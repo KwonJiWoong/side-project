@@ -24,6 +24,7 @@ import { pickEvent, pickSpecial, isSpecialDay, isSpecialId, arrivedLetter } from
 import LetterArrived from './components/LetterArrived.jsx';
 import WeeklyLetter from './components/WeeklyLetter.jsx';
 import useBox from './lib/useBox.js';
+import BoxSwitch from './components/BoxSwitch.jsx';
 import { weeklyLetter } from './lib/weekly.js';
 import { addDays, toKey } from './lib/date.js';
 
@@ -60,6 +61,12 @@ export default function App() {
   const desk = useMedia(DESK_QUERY);
   /* 사서함: 기록을 잠가서 보관 · 다른 기기와 이어 쓰기 */
   const sync = useBox(data, setData);
+  /* 다른 사서함으로 바꿨으면 유형 고르기를 건너뛰고 달력으로 */
+  useEffect(() => {
+    if (!sync.appliedAt) return;
+    setPicking(false);
+    setTab('calendar');
+  }, [sync.appliedAt]);
 
   /* 초대장 목록 불러오기 */
   const loadEvents = useCallback(() => {
@@ -330,6 +337,22 @@ export default function App() {
   const todayPanel = (
     <>
     {letterKey && <LetterArrived dateKey={letterKey} memo={data.days[letterKey].memo} onClose={readLetter} />}
+    {sync.pending?.method === 'qr' && (
+      <BoxSwitch
+        pending={sync.pending}
+        localCount={Object.keys(data.days).length}
+        onConfirm={sync.confirmOther}
+        onCancel={sync.cancelOther}
+        headingLevel={2}
+      />
+    )}
+    {sync.qrNotice && (
+      <section className="box-intro" aria-labelledby="qrNoticeTitle">
+        <h2 className="box-intro__title" id="qrNoticeTitle">사서함을 바꾸지 않았어요</h2>
+        <p className="box-intro__text">{sync.qrNotice}</p>
+        <button type="button" className="btn btn--block" onClick={sync.closeQrNotice}>확인했어요</button>
+      </section>
+    )}
     {sync.clearedElsewhere && (
       <section className="box-intro" aria-labelledby="clearedTitle">
         <h2 className="box-intro__title" id="clearedTitle">기록을 모두 지웠어요</h2>
@@ -338,7 +361,7 @@ export default function App() {
       </section>
     )}
     {weekly && <WeeklyLetter letter={weekly} onClose={closeWeekly} onKey={sync.on && !data.boxKeySaved ? goKey : null} />}
-    {sync.on && !data.boxIntroSeen && Object.keys(data.days).length > 0 && (
+    {sync.on && !sync.pending && !data.boxIntroSeen && Object.keys(data.days).length > 0 && (
       <section className="box-intro" aria-labelledby="boxIntroTitle">
         <h2 className="box-intro__title" id="boxIntroTitle">이제 기록이 사서함에 보관돼요</h2>
         <p className="box-intro__text">기록은 열쇠로 잠겨서 보관돼서 소소 우체국도 읽을 수 없어요. <strong>열쇠를 저장해 두면</strong> 폰을 바꿔도 이어서 쓸 수 있어요.</p>

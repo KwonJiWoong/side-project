@@ -156,6 +156,15 @@ async function api(payload) {
 /* 사서함에 보관하는 것: 고른 하루 + 날짜별 기록 */
 const pick = (data) => ({ type: data.type || null, days: data.days || {} });
 
+/* 다른 사서함 미리 보기 (아직 바꾸지 않음) → { empty } | { cleared } | { remote, version } */
+export async function peekBox(box) {
+  const { id, aes } = await derive(box);
+  const r = await api({ op: 'get', id });
+  if (r.cleared) return { cleared: true };
+  if (r.empty) return { empty: true };
+  return { remote: await unlock(aes, r.blob), version: r.version };
+}
+
 /* 서버 기록 받아서 지금 기록과 합침 → { data(합친 것), changed(서버에 다시 올릴지), empty } */
 export async function pullBox(box, data) {
   const { id, aes } = await derive(box);
