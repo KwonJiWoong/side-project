@@ -1,7 +1,7 @@
 /* 사서함 동기화 훅: 처음 열 때 받아서 합치고, 기록이 바뀌면 3초 뒤 올림.
    다른 사서함을 열면 이 기기 기록을 그 사서함 기록으로 완전히 바꿈 (확인 단계 뒤) */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { boxEnabled, ensureBox, saveBox, loadBox, pullBox, pushBox, peekBox, deleteBox, readBoxHash, clearBoxHash, keyToB64Url } from './box.js';
+import { boxEnabled, ensureBox, saveBox, loadBox, pullBox, pushBox, peekBox, deleteBox, savePrev, loadPrev, clearPrev, readBoxHash, clearBoxHash, keyToB64Url } from './box.js';
 import { track } from './analytics.js';
 
 /* 다른 기기에서 [기록 모두 지우기]를 했으면 이 기기도 지우고 새로 시작 */
@@ -43,6 +43,7 @@ export default function useBox(data, setData) {
   const [pending, setPending] = useState(null);
   const [qrNotice, setQrNotice] = useState('');
   const [appliedAt, setAppliedAt] = useState(0);
+  const [prev, setPrev] = useState(() => (on ? loadPrev() : null));
   const ready = useRef(false);
   const lastSent = useRef('');
   const timer = useRef(null);
@@ -91,6 +92,9 @@ export default function useBox(data, setData) {
   const apply = useCallback((p) => {
     track('box_open_other', { method: p.method, replaced_days: Object.keys(dataRef.current.days || {}).length });
     const next = { type: p.remote.type || dataRef.current.type, days: p.remote.days || {} };
+    /* 바꾸기 전 열쇠를 30일 보관 (되돌리기용) */
+    const before = loadBox();
+    if (before?.k && before.k !== p.k) { savePrev(before.k); setPrev(loadPrev()); }
     setData((prev) => ({ ...prev, ...next, introSeen: true, boxKeySaved: false, boxNudgeStamp: false }));
     dataRef.current = { ...dataRef.current, ...next };
     lastSent.current = snap(next);
@@ -99,7 +103,9 @@ export default function useBox(data, setData) {
     setState('saved');
     setPending(null);
     setAppliedAt(Date.now());
-    setMessage(`사서함 기록 ${p.count}일치로 바꿨어요. 이제 이 기기도 이 열쇠를 써요. 이 기기에서 쓰던 예전 열쇠는 더 쓰지 않아요.`);
+    setMessage(p.method === 'undo'
+      ? `예전 기록 ${p.count}일치로 되돌렸어요.`
+      : `사서함 기록 ${p.count}일치로 바꿨어요. 이제 이 기기도 이 열쇠를 써요. 잘못 바꿨다면 30일 동안 [예전 기록으로 되돌리기]를 누르면 돼요.`);
   }, [keep, setData]);
 
   /* 다른 사서함 열기 준비: 미리 받아 보고, 이 기기에 기록이 있으면 확인을 받음 → { error } | { pending } | { applied } */
@@ -110,6 +116,7 @@ export default function useBox(data, setData) {
       if (r.cleared) return { error: '이미 지워진 사서함이에요. 열쇠를 다시 확인해 주세요.' };
       if (r.empty) return { error: '빈 사서함이에요. 열쇠를 다시 확인해 주세요. 이 기기 기록은 그대로예요.' };
       const p = { k, remote: r.remote, version: r.version, method, count: Object.keys(r.remote.days || {}).length };
+      if (method === 'undo') { setPending(p); return { pending: true }; }
       if (!Object.keys(dataRef.current.days || {}).length) { apply(p); return { applied: true }; }
       setPending(p);
       return { pending: true };
@@ -144,6 +151,15 @@ export default function useBox(data, setData) {
     return () => clearTimeout(timer.current);
   }, [on, data.type, data.days, box, push]);
 
+  /* 30일 되돌리기: 바꾸기 전 사서함을 다시 열기 (확인 뒤) */
+  const undoOther = useCallback(async () => {
+    const pv = loadPrev();
+    if (!pv) { setPrev(null); return { error: '되돌릴 수 있는 기간(30일)이 지났어요.' }; }
+    const res = await prepareOther(pv.k, 'undo');
+    if (res.error) return { error: res.error.replace('열쇠를 다시 확인해 주세요. ', '') };
+    return res;
+  }, [prepareOther]);
+
   /* 다른 사서함 열기 (단어 8개로 만든 열쇠) */
   const openOther = useCallback((keyBytes) => prepareOther(keyToB64Url(keyBytes), 'words'), [prepareOther]);
 
@@ -151,9 +167,13 @@ export default function useBox(data, setData) {
   const clearAll = useCallback(async () => {
     try {
       await deleteBox(box);
+      /* 되돌리기용 예전 사서함도 함께 지움 */
+      const pv = loadPrev();
+      if (pv) await deleteBox({ k: pv.k, v: 0, at: 0 }).catch(() => {});
     } catch {
       return false;
     }
+    clearPrev();
     track('box_clear');
     resetLocal();
     location.replace(location.pathname + location.search);
@@ -168,6 +188,7 @@ export default function useBox(data, setData) {
     keyRequested, requestKey: () => setKeyRequested(true), keyShown: () => setKeyRequested(false),
     clearedElsewhere, closeClearedNotice: () => setClearedElsewhere(false),
     pending, confirmOther: () => pending && apply(pending), cancelOther: () => setPending(null),
-    qrNotice, closeQrNotice: () => setQrNotice(''), appliedAt
+    qrNotice, closeQrNotice: () => setQrNotice(''), appliedAt,
+    prev, undoOther
   };
 }

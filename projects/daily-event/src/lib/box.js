@@ -63,6 +63,26 @@ export function ensureBox() {
 }
 export const keyBytes = (box) => fromB64Url(box.k);
 
+/* 다른 사서함으로 바꾸기 전 열쇠 — 30일 동안 [예전 기록으로 되돌리기] */
+const PREV_STORE = 'daily-event-box-prev';
+const PREV_DAYS = 30;
+export function savePrev(k) {
+  try {
+    localStorage.setItem(PREV_STORE, JSON.stringify({ k, until: Date.now() + PREV_DAYS * 86400000 }));
+  } catch { /* 저장 실패는 무시 */ }
+}
+export function loadPrev() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREV_STORE) || 'null');
+    if (p?.k && p.until > Date.now()) return p;
+    localStorage.removeItem(PREV_STORE);
+  } catch { /* 없음 */ }
+  return null;
+}
+export function clearPrev() {
+  try { localStorage.removeItem(PREV_STORE); } catch { /* 없음 */ }
+}
+
 /* 열쇠 ↔ 단어 8개 */
 export async function keyToWords(bytes) {
   const { BOX_WORDS } = await import('../data/boxWords.js');

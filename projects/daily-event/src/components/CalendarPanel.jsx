@@ -171,7 +171,7 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
       )}
 
       {sync?.on ? (
-        <BoxCard sync={sync} count={Object.keys(data.days || {}).length} />
+        <BoxCard sync={sync} days={data.days || {}} />
       ) : (
         <>
           <p className="notice">

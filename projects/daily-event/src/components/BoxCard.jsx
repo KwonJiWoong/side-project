@@ -15,8 +15,9 @@ const ago = (at) => {
 };
 
 /* 달력 탭: 내 사서함 (보관 상태 · 열쇠 보기 · 다른 사서함 열기 · 기록 모두 지우기) */
-export default function BoxCard({ sync, count }) {
-  const { box, state, message, setMessage, openOther, clearAll, markKeySaved, keyRequested, keyShown, pending, confirmOther, cancelOther } = sync;
+export default function BoxCard({ sync, days }) {
+  const count = Object.keys(days).length;
+  const { box, state, message, setMessage, openOther, clearAll, markKeySaved, keyRequested, keyShown, pending, confirmOther, cancelOther, prev, undoOther } = sync;
   const [view, setView] = useState(''); /* '' | key | open | clear */
   const [words, setWords] = useState([]);
   const [qr, setQr] = useState('');
@@ -52,6 +53,7 @@ export default function BoxCard({ sync, count }) {
   }, [view]);
 
   const toggle = (v) => {
+    if (pending) cancelOther();
     setView((cur) => (cur === v ? '' : v));
     setError('');
     setCopied('');
@@ -93,6 +95,18 @@ export default function BoxCard({ sync, count }) {
     if (res.error) { setError(res.error); return; }
     setInputs(Array(WORD_COUNT).fill(''));
     if (res.applied) setView('');
+  };
+
+  /* 30일 되돌리기: 예전 사서함을 미리 받아서 확인 카드 */
+  const [undoError, setUndoError] = useState('');
+  const doUndo = async () => {
+    if (view === 'undo') { cancelOther(); setView(''); return; }
+    setView('undo');
+    setUndoError('');
+    setBusy(true);
+    const res = await undoOther();
+    setBusy(false);
+    if (res.error) setUndoError(res.error);
   };
 
   const clear = async () => {
@@ -156,14 +170,14 @@ export default function BoxCard({ sync, count }) {
       {view === 'open' && pending?.method === 'words' && (
         <BoxSwitch
           pending={pending}
-          localCount={count}
+          localDays={days}
           onConfirm={() => { confirmOther(); setView(''); }}
           onCancel={() => { cancelOther(); setView(''); }}
         />
       )}
       {view === 'open' && !pending && (
         <form className="box__panel box-key" id="boxOpen" onSubmit={open} noValidate>
-          <p className="box__desc">다른 기기의 열쇠 단어 8개를 순서대로 입력해 주세요. 띄어쓰기로 한 번에 붙여 넣어도 돼요. 이 기기 기록은 그 사서함 기록으로 완전히 바뀌어요.</p>
+          <p className="box__desc"><strong>기록이 더 많은 기기</strong>에서 [내 열쇠 보기]를 누르고, 그 단어 8개를 여기에 순서대로 입력해 주세요. 띄어쓰기로 한 번에 붙여 넣어도 돼요. 이 기기 기록은 그 사서함 기록으로 완전히 바뀌어요.</p>
           <ol className="box-key__words">
             {inputs.map((w, i) => (
               <li key={i} className="box-key__field">
@@ -190,6 +204,24 @@ export default function BoxCard({ sync, count }) {
           </button>
         </form>
       )}
+
+      {prev && (
+        <button type="button" className="btn btn--block" aria-expanded={view === 'undo'} aria-controls="boxUndo" onClick={doUndo} disabled={busy}>
+          <Icon name="i-open" />
+          예전 기록으로 되돌리기
+        </button>
+      )}
+      {view === 'undo' && pending?.method === 'undo' && (
+        <div id="boxUndo">
+          <BoxSwitch
+            pending={pending}
+            localDays={days}
+            onConfirm={() => { confirmOther(); setView(''); }}
+            onCancel={() => { cancelOther(); setView(''); }}
+          />
+        </div>
+      )}
+      {view === 'undo' && undoError && <p className="box__error" role="alert">{undoError}</p>}
 
       <button type="button" className="btn btn--block box__clear" aria-expanded={view === 'clear'} aria-controls="boxClear" onClick={() => toggle('clear')}>
         <Icon name="i-trash" />

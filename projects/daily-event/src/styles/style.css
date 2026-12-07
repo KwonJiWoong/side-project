@@ -1642,3 +1642,16 @@ body:has(.share-gift) .share-band { display: none; }
 }
 .box-switch__title { font-family: var(--font-deco); font-size: var(--fs-lg); line-height: 1.5; word-break: keep-all; }
 .box-switch__list { display: grid; gap: 0.375rem; padding-left: 1.25em; font-size: var(--fs-sm); list-style: disc; word-break: keep-all; }
+.box-switch__compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-xs);
+  align-items: center;
+  text-align: center;
+}
+.box-switch__side { display: grid; gap: 0.125rem; padding: 0.625rem 0.5rem; background: var(--color-surface); border: var(--border-w) solid var(--color-line); border-radius: 0.5rem; }
+.box-switch__side dt { font-size: 0.875rem; font-weight: 700; color: var(--color-text-sub); }
+.box-switch__side dd { display: grid; font-size: var(--fs-md); }
+.box-switch__side--to { border-color: var(--color-accent); }
+.box-switch__date { font-size: 0.875rem; color: var(--color-text-sub); }
+.box-switch__arrow { font-size: var(--fs-lg); font-weight: 700; color: var(--color-accent); }

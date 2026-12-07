@@ -340,7 +340,7 @@ export default function App() {
     {sync.pending?.method === 'qr' && (
       <BoxSwitch
         pending={sync.pending}
-        localCount={Object.keys(data.days).length}
+        localDays={data.days}
         onConfirm={sync.confirmOther}
         onCancel={sync.cancelOther}
         headingLevel={2}

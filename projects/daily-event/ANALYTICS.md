@@ -37,7 +37,7 @@
 | `stamp_cancel` | 소인 취소 | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `share_card` | 결과 카드 저장 · 공유 | `method` (`save` · `share`) | ShareCard.jsx |
 | `weekly_letter_close` | 주간 우체국 편지를 [편지 잘 받았어요]로 닫음 | `stamp_count` (지난주 소인 1~7) | App.jsx |
-| `box_open_other` | 다른 사서함으로 바꿈 (확인 뒤, 이 기기 기록은 덮어씀) | `method` (`qr` · `words`), `replaced_days` (지워진 이 기기 기록 수) | lib/useBox.js |
+| `box_open_other` | 다른 사서함으로 바꿈 (확인 뒤, 이 기기 기록은 덮어씀) | `method` (`qr` · `words` · `undo` 30일 되돌리기), `replaced_days` (지워진 이 기기 기록 수) | lib/useBox.js |
 | `box_key_view` | [내 열쇠 보기] | 없음 | BoxCard.jsx |
 | `box_key_save` | QR 이미지 저장 · 열쇠 문구 복사 | `method` (`qr` · `copy`) | BoxCard.jsx |
 | `box_clear` | [기록 모두 지우기] 확인 | 없음 | lib/useBox.js |
