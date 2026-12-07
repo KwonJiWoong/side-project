@@ -36,6 +36,7 @@
 | `stamp_done` | 완료 소인 찍기 ★ | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `stamp_cancel` | 소인 취소 | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `share_card` | 결과 카드 저장 · 공유 | `method` (`save` · `share`) | ShareCard.jsx |
+| `weekly_letter_close` | 주간 우체국 편지를 [편지 잘 받았어요]로 닫음 | `stamp_count` (지난주 소인 1~7) | App.jsx |
 | `letter_read` | 30일 전 '미래의 나에게 편지'를 [잘 읽었어요]로 닫음 | 없음 | App.jsx |
 | `site_share` | '소소 우체국 알려 주기' 누름 (공유 완료 또는 주소 복사) | `place` (`stamp` 소인 뒤 쪽지 · `footer` 푸터 위 띠), `method` (`share` · `copy`) | lib/siteShare.js |
 | `transfer_export` | 기록 옮기기 링크 만들기 | `method` (`copy` · `kakao`), `days` | TransferBox.jsx |

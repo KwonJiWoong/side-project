@@ -22,6 +22,8 @@ import { loadData, saveData, storageAvailable } from './lib/storage.js';
 import { THEME } from './config.js';
 import { pickEvent, pickSpecial, isSpecialDay, isSpecialId, arrivedLetter } from './lib/pick.js';
 import LetterArrived from './components/LetterArrived.jsx';
+import WeeklyLetter from './components/WeeklyLetter.jsx';
+import { weeklyLetter } from './lib/weekly.js';
 import { addDays, toKey } from './lib/date.js';
 
 const canStore = storageAvailable();
@@ -241,6 +243,12 @@ export default function App() {
 
   /* 30일 전 '미래의 나에게 편지'가 도착했으면 오늘 화면 위에 */
   const letterKey = arrivedLetter(data.days, today);
+  /* 새 주에 처음 열면 지난주 소인을 모은 주간 편지 */
+  const weekly = data.type ? weeklyLetter(data.days, today, data.weeklySeen) : null;
+  const closeWeekly = () => {
+    track('weekly_letter_close', { stamp_count: weekly.count });
+    setData((prev) => ({ ...prev, weeklySeen: weekly.start }));
+  };
   const readLetter = () => {
     track('letter_read');
     setData((prev) => ({
@@ -307,6 +315,7 @@ export default function App() {
   const todayPanel = (
     <>
     {letterKey && <LetterArrived dateKey={letterKey} memo={data.days[letterKey].memo} onClose={readLetter} />}
+    {weekly && <WeeklyLetter letter={weekly} onClose={closeWeekly} />}
     <TodayPanel
       headingRef={headingRef}
       today={today}
