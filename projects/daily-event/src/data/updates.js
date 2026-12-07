@@ -3,6 +3,12 @@
    빌드 때 news.html 이력과 메인 '최근 소식' 한 줄에 함께 들어간다 (vite.config.js newsPlugin) */
 export const UPDATES = [
   {
+    date: '2026-12-08',
+    items: [
+      { text: '12월 15일부터 기록을 사서함에 잠가서 보관할 수 있어요. 폰을 바꿔도 기록이 이어져요. 바뀌는 내용을 미리 확인해 주세요.', href: './privacy.html', link: '개인정보 처리방침' }
+    ]
+  },
+  {
     date: '2026-12-07',
     items: [
       { text: '새 주에 처음 들어오면 지난주 소인을 우표 한 장으로 모은 주간 우체국 편지가 와요.' },
