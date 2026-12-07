@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { boxEnabled, ensureBox, saveBox, loadBox, pullBox, pushBox, peekBox, deleteBox, savePrev, loadPrev, clearPrev, readBoxHash, clearBoxHash, keyToB64Url } from './box.js';
 import { track } from './analytics.js';
+import { withStk } from './stickers.js';
+import { toKey } from './date.js';
 
 /* 다른 기기에서 [기록 모두 지우기]를 했으면 이 기기도 지우고 새로 시작 */
 const CLEARED_FLAG = 'box-cleared';
@@ -29,7 +31,7 @@ const readClearedFlag = () => {
   }
 };
 
-const snap = (data) => JSON.stringify({ type: data.type || null, days: data.days || {} });
+const snap = (data) => JSON.stringify({ type: data.type || null, days: data.days || {}, stk: data.stk || {} });
 
 export default function useBox(data, setData) {
   const on = boxEnabled();
@@ -60,7 +62,7 @@ export default function useBox(data, setData) {
     try {
       const r = await pushBox(b, cur);
       if (r.cleared) { wipeAndReload(); return; }
-      if (snap(r.data) !== snap(cur)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days }));
+      if (snap(r.data) !== snap(cur)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days, stk: r.data.stk }));
       lastSent.current = snap(r.data);
       keep({ ...b, v: r.version, at: Date.now() });
       setState('saved');
@@ -77,9 +79,9 @@ export default function useBox(data, setData) {
       if (r.cleared) { wipeAndReload(); return; }
       const nb = { ...b, v: r.version };
       keep(nb);
-      if (snap(r.data) !== snap(dataRef.current)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days }));
+      if (snap(r.data) !== snap(dataRef.current)) setData((prev) => ({ ...prev, type: r.data.type, days: r.data.days, stk: r.data.stk }));
       ready.current = true;
-      dataRef.current = { ...dataRef.current, type: r.data.type, days: r.data.days };
+      dataRef.current = { ...dataRef.current, type: r.data.type, days: r.data.days, stk: r.data.stk };
       if (r.changed) await push(nb);
       else { lastSent.current = snap(r.data); keep({ ...nb, at: Date.now() }); setState('saved'); }
     } catch {
@@ -91,7 +93,7 @@ export default function useBox(data, setData) {
   /* 다른 사서함으로 완전히 바꾸기 */
   const apply = useCallback((p) => {
     track('box_open_other', { method: p.method, replaced_days: Object.keys(dataRef.current.days || {}).length });
-    const next = { type: p.remote.type || dataRef.current.type, days: p.remote.days || {} };
+    const next = { type: p.remote.type || dataRef.current.type, days: p.remote.days || {}, stk: p.remote.stk || {} };
     /* 바꾸기 전 열쇠를 30일 보관 (되돌리기용) */
     const before = loadBox();
     if (before?.k && before.k !== p.k) { savePrev(before.k); setPrev(loadPrev()); }
@@ -181,7 +183,7 @@ export default function useBox(data, setData) {
   }, [box]);
 
   /* 열쇠를 저장했는지 (QR 저장 · 문구 복사) — 저장 권유를 그만 보이게 */
-  const markKeySaved = useCallback(() => setData((prev) => ({ ...prev, boxKeySaved: true })), [setData]);
+  const markKeySaved = useCallback(() => setData((prev) => withStk({ ...prev, boxKeySaved: true }, 'key', toKey(new Date()))), [setData]);
 
   return {
     on, box, state, message, setMessage, openOther, clearAll, markKeySaved,

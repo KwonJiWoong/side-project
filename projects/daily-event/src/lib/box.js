@@ -174,7 +174,13 @@ async function api(payload) {
 }
 
 /* 사서함에 보관하는 것: 고른 하루 + 날짜별 기록 */
-const pick = (data) => ({ type: data.type || null, days: data.days || {} });
+const pick = (data) => ({ type: data.type || null, days: data.days || {}, stk: data.stk || {} });
+/* 스티커 받은 날(data.stk) 합치기: 같은 스티커면 이른 날 */
+const mergeStk = (a = {}, b = {}) => {
+  const out = { ...b, ...a };
+  Object.keys(b).forEach((k) => { if (a[k] && b[k] < a[k]) out[k] = b[k]; });
+  return out;
+};
 
 /* 다른 사서함 미리 보기 (아직 바꾸지 않음) → { empty } | { cleared } | { remote, version } */
 export async function peekBox(box) {
@@ -193,7 +199,7 @@ export async function pullBox(box, data) {
   if (r.empty) return { data, changed: Object.keys(data.days || {}).length > 0, empty: true, version: 0 };
   const remote = await unlock(aes, r.blob);
   const days = mergeDays(data.days || {}, remote.days || {});
-  const merged = { ...data, type: data.type || remote.type, days };
+  const merged = { ...data, type: data.type || remote.type, days, stk: mergeStk(data.stk, remote.stk) };
   const changed = JSON.stringify(pick(merged)) !== JSON.stringify(pick(remote));
   return { data: merged, changed, empty: false, version: r.version, remoteDays: Object.keys(remote.days || {}).length };
 }
@@ -209,7 +215,7 @@ export async function pushBox(box, data) {
     if (r.cleared) return { cleared: true };
     if (r.empty) { version = 0; continue; }
     const remote = await unlock(aes, r.blob);
-    cur = { ...cur, type: cur.type || remote.type, days: mergeDays(cur.days || {}, remote.days || {}) };
+    cur = { ...cur, type: cur.type || remote.type, days: mergeDays(cur.days || {}, remote.days || {}), stk: mergeStk(cur.stk, remote.stk) };
     version = r.version;
   }
   throw new Error('box conflict');

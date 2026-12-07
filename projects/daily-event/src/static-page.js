@@ -6,7 +6,7 @@ import { initShareBand } from './lib/siteShare.js';
 
 initAnalytics();
 initPwa();
-initShareBand();
+initShareBand({ persist: true });
 
 /* 글 끝 '초대장 받기' 같은 링크 클릭 기록 (data-track="이벤트이름") */
 document.addEventListener('click', (e) => {

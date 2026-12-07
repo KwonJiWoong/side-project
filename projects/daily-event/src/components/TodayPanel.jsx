@@ -17,7 +17,7 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 export default function TodayPanel({
   headingRef, today, type, status, record, event, number,
   onRetry, onOpen, onSwap, onAccept, onStamp, onMemo, onCalendar,
-  showHomeTip, onCloseHomeTip, special, keyNudge
+  showHomeTip, onCloseHomeTip, special, keyNudge, stickerCard
 }) {
   const [opening, setOpening] = useState(false);
   const [entering, setEntering] = useState(false);
@@ -210,7 +210,8 @@ export default function TodayPanel({
             달력에서 보기
           </button>
 
-          {keyNudge && (
+          {stickerCard}
+          {!stickerCard && keyNudge && (
             <section className="key-nudge" aria-labelledby="keyNudgeTitle">
               <h3 className="key-nudge__title" id="keyNudgeTitle">오늘의 기록, 잃어버리지 않게 열쇠를 저장해 둘까요?</h3>
               <p className="key-nudge__text">열쇠가 있으면 폰을 바꾸거나 브라우저 기록이 지워져도 이어서 쓸 수 있어요.</p>
@@ -222,7 +223,7 @@ export default function TodayPanel({
             </section>
           )}
 
-          {record.done && <SiteShare />}
+          {record.done && !stickerCard && !keyNudge && <SiteShare />}
         </>
       )}
     </section>

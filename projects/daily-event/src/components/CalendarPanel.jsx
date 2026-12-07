@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react';
 import Icon from './Icon.jsx';
 import TransferBox from './TransferBox.jsx';
 import BoxCard from './BoxCard.jsx';
+import StickerBook from './StickerBook.jsx';
 import StampMark from './StampMark.jsx';
 import { WEEKDAYS, addDays, formatDot, formatLong, fromKey, monthWeeks } from '../lib/date.js';
 import { isSpecialId, letterLocked, LETTER_DAYS } from '../lib/pick.js';
 
 /* 월간 이벤트 달력 */
-export default function CalendarPanel({ headingRef, today, days, data, events, onToday, sync }) {
+export default function CalendarPanel({ headingRef, today, days, data, events, onToday, sync, earned, bookRequest, onShared }) {
   const now = fromKey(today);
   const [view, setView] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const [sel, setSel] = useState(today);
@@ -169,6 +170,8 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
           )}
         </section>
       )}
+
+      <StickerBook data={data} earned={earned || {}} boxOn={Boolean(sync?.on)} openRequest={bookRequest} onShared={onShared} />
 
       {sync?.on ? (
         <BoxCard sync={sync} days={data.days || {}} />

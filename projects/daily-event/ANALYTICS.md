@@ -41,6 +41,10 @@
 | `box_key_view` | [내 열쇠 보기] | 없음 | BoxCard.jsx |
 | `box_key_save` | QR 이미지 저장 · 열쇠 문구 복사 | `method` (`qr` · `copy`) | BoxCard.jsx |
 | `box_clear` | [기록 모두 지우기] 확인 | 없음 | lib/useBox.js |
+| `sticker_earn` | 스티커를 받음 (처음 공개 때 기존 사용자는 한꺼번에) | `sticker_id`, `batch` (`yes` · `no`) | App.jsx |
+| `sticker_view` | 수첩에서 스티커 크게 보기 | `id` | StickerBook.jsx |
+| `sticker_save` | 스티커 그림 저장 | `id` | StickerDialog.jsx |
+| `sticker_share` | 자랑 카드 공유 · 저장 | `kind` (`one` 한 장 · `book` 수첩 · `sticker` 그림), `method` (`share` · `save`) | lib/stickerCard.js |
 | `letter_read` | 30일 전 '미래의 나에게 편지'를 [잘 읽었어요]로 닫음 | 없음 | App.jsx |
 | `site_share` | '소소 우체국 알려 주기' 누름 (공유 완료 또는 주소 복사) | `place` (`stamp` 소인 뒤 쪽지 · `footer` 푸터 위 띠), `method` (`share` · `copy`) | lib/siteShare.js |
 | `transfer_export` | 기록 옮기기 링크 만들기 | `method` (`copy` · `kakao`), `days` | TransferBox.jsx |
@@ -104,6 +108,7 @@
 ## 유입 경로 표시 (utm)
 
 - 결과 카드 공유 글의 링크: `https://tinyevent.kr/?utm_source=share_card&utm_medium=share` (`ShareCard.jsx`의 `SHARE_URL`) → GA 획득 보고서에서 세션 소스 `share_card`로 확인
+- 스티커 자랑 카드 링크: `utm_source=sticker_card&utm_medium=share`
 - 사이트 알려 주기 링크: `https://tinyevent.kr/?utm_source=site_share&utm_medium=share&utm_content=stamp|footer` (`lib/siteShare.js`) → 세션 소스 `site_share`, 어디서 눌렀는지는 `utm_content`
 - 다른 채널 링크도 `?utm_source=채널이름` 형식으로 쓴다 (예: `insta`, `threads`, `disquiet`). `?source=`는 GA로 보내지 않으니 쓰지 않는다
 - 인스타 이미지 속 주소는 눌리지 않아 '직접 방문'으로 잡힌다 → 인스타 효과는 `#소소우체국` 게시물 수로 본다

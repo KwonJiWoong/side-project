@@ -25,6 +25,9 @@ import LetterArrived from './components/LetterArrived.jsx';
 import WeeklyLetter from './components/WeeklyLetter.jsx';
 import useBox from './lib/useBox.js';
 import BoxSwitch from './components/BoxSwitch.jsx';
+import StickerGot from './components/StickerGot.jsx';
+import { earnedStickers, withStk } from './lib/stickers.js';
+import { SHARED_EVENT } from './lib/siteShare.js';
 import { weeklyLetter } from './lib/weekly.js';
 import { addDays, toKey } from './lib/date.js';
 
@@ -254,6 +257,41 @@ export default function App() {
 
   /* 30일 전 '미래의 나에게 편지'가 도착했으면 오늘 화면 위에 */
   const letterKey = arrivedLetter(data.days, today);
+  /* ---------- 스티커 수첩 ---------- */
+  const earned = earnedStickers(data, today, sync.on);
+  const earnedKey = Object.keys(earned).sort().join(',');
+  /* 이번에 새로 받은 스티커 (받은 표시는 바로 남기고, 카드는 이번 방문 동안 보여 줌) */
+  const [freshStickers, setFreshStickers] = useState([]);
+  const [bookRequest, setBookRequest] = useState(0);
+  useEffect(() => {
+    if (!data.type) return;
+    const seen = data.stkSeen || [];
+    const fresh = Object.keys(earned).filter((id) => !seen.includes(id));
+    if (!fresh.length) return;
+    fresh.forEach((id) => track('sticker_earn', { sticker_id: id, batch: fresh.length > 1 ? 'yes' : 'no' }));
+    setFreshStickers((prev) => [...prev, ...fresh.filter((id) => !prev.includes(id))]);
+    setData((prev) => {
+      let next = { ...prev, stkSeen: [...(prev.stkSeen || []), ...fresh] };
+      if (earned.welcome && !prev.stk?.welcome) next = withStk(next, 'welcome', earned.welcome);
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [earnedKey, data.type]);
+  /* 알려 주기 · 자랑하기에 성공하면 '소소한 행복 배달 중' */
+  const markShared = useCallback(() => setData((prev) => withStk(prev, 'share', toKey(new Date()))), []);
+  useEffect(() => {
+    window.addEventListener(SHARED_EVENT, markShared);
+    return () => window.removeEventListener(SHARED_EVENT, markShared);
+  }, [markShared]);
+  const openBook = () => {
+    setFreshStickers([]);
+    setTab('calendar');
+    setBookRequest((n) => n + 1);
+  };
+  const stickerCard = freshStickers.length > 0 ? (
+    <StickerGot ids={freshStickers} earned={earned} onOpenBook={openBook} onClose={() => setFreshStickers([])} onShared={markShared} />
+  ) : null;
+
   /* 열쇠 저장하러 가기: 달력 탭의 사서함 카드에서 열쇠 보기를 펼침 */
   const goKey = () => {
     setTab('calendar');
@@ -360,6 +398,7 @@ export default function App() {
         <button type="button" className="btn btn--block" onClick={sync.closeClearedNotice}>확인했어요</button>
       </section>
     )}
+    {!record?.done && stickerCard}
     {weekly && <WeeklyLetter letter={weekly} onClose={closeWeekly} onKey={sync.on && !data.boxKeySaved ? goKey : null} />}
     {sync.on && !sync.pending && !data.boxIntroSeen && Object.keys(data.days).length > 0 && (
       <section className="box-intro" aria-labelledby="boxIntroTitle">
@@ -390,7 +429,8 @@ export default function App() {
       showHomeTip={!data.homeTipClosed && iosTip}
       onCloseHomeTip={() => setData((prev) => ({ ...prev, homeTipClosed: true }))}
       special={specialToday}
-      keyNudge={keyNudge}
+      keyNudge={stickerCard ? null : keyNudge}
+      stickerCard={record?.done ? stickerCard : null}
     />
     </>
   );
@@ -483,6 +523,9 @@ export default function App() {
               data={data}
               events={allEvents}
               sync={sync}
+              earned={earned}
+              bookRequest={bookRequest}
+              onShared={markShared}
               onToday={() => changeTab('today')}
             />
           )}

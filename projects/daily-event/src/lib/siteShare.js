@@ -1,6 +1,12 @@
 /* 사이트 공유 — 소인 찍은 뒤 쪽지(A)와 푸터 위 띠(B)가 같은 동작을 씀 */
 import { track } from './analytics.js';
 import { SITE } from '../config.js';
+import { persistStk } from './stickers.js';
+import { toKey } from './date.js';
+
+/* 알려 주기에 성공하면 '소소한 행복 배달 중' 스티커 (앱은 이벤트로, 글 페이지는 저장소에 바로) */
+export const SHARED_EVENT = 'tinyevent:shared';
+const announce = () => window.dispatchEvent(new CustomEvent(SHARED_EVENT));
 
 export const SHARE_TITLE = '오늘의 소소한 행복, 다른 사람에게도 전해 볼까요?';
 export const SHARE_BUTTON = '소소 우체국 알려 주기';
@@ -22,6 +28,7 @@ export async function shareSite(place) {
     try {
       await navigator.share({ title: '소소 우체국', text, url });
       track('site_share', { place, method: 'share' });
+      announce();
       return '';
     } catch (err) {
       if (err && err.name === 'AbortError') return '';
@@ -30,6 +37,7 @@ export async function shareSite(place) {
   try {
     await navigator.clipboard.writeText(`${text}\n${url}`);
     track('site_share', { place, method: 'copy' });
+    announce();
     return '주소를 복사했어요. 카톡이나 메시지에 붙여 넣어 보내 주세요.';
   } catch {
     return `복사가 안 되는 브라우저예요. ${SITE.url.replace(/^https:\/\//, '').replace(/\/$/, '')} 를 직접 알려 주세요.`;
@@ -48,9 +56,10 @@ export function shareBandHtml() {
 
 /* 띠 버튼 클릭 (문서 전체에 한 번만 연결) */
 let bound = false;
-export function initShareBand() {
+export function initShareBand({ persist = false } = {}) {
   if (bound) return;
   bound = true;
+  if (persist) window.addEventListener(SHARED_EVENT, () => persistStk('share', toKey(new Date())));
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-site-share]');
     if (!btn) return;

@@ -1655,3 +1655,135 @@ body:has(.share-gift) .share-band { display: none; }
 .box-switch__side--to { border-color: var(--color-accent); }
 .box-switch__date { font-size: 0.875rem; color: var(--color-text-sub); }
 .box-switch__arrow { font-size: var(--fs-lg); font-weight: 700; color: var(--color-accent); }
+
+/* ---------- 스티커 수첩 ---------- */
+.book {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-divider);
+  border-radius: var(--radius);
+}
+.book__title { font-family: var(--font-deco); font-size: var(--fs-lg); }
+.book__sub,
+.book__empty { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+.book__status { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); word-break: keep-all; }
+.book__peek {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.375rem;
+  padding: 0.625rem;
+  background: color-mix(in srgb, var(--color-accent) 4%, var(--color-surface));
+  border-radius: 0.75rem;
+}
+.book__peek-btn,
+.book__tile--got {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0.25rem;
+  background: none;
+  border: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+.book__peek-btn img { width: 100%; height: auto; }
+.book__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.book__tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.25rem;
+  min-height: 7rem;
+  padding: 0.375rem;
+  text-align: center;
+  border-radius: 0.75rem;
+}
+.book__tile--got { background: color-mix(in srgb, var(--color-accent) 4%, var(--color-surface)); }
+.book__tile--got img { width: 100%; max-width: 6rem; height: auto; }
+.book__blank { width: 3.25rem; height: 3.25rem; }
+.book__stamp { fill: var(--color-surface); stroke: #c9a5a9; stroke-width: 2.5; stroke-dasharray: 4 4; }
+.book__stamp-in { fill: none; stroke: #e5cfd1; stroke-width: 2; }
+.book__seal { fill: #d9a3ab; }
+.book__seal-line { fill: none; stroke: var(--color-surface); stroke-width: 2.5; }
+.book__hint { font-size: 0.875rem; line-height: 1.35; color: var(--color-text-sub); word-break: keep-all; }
+.book__tile--secret .book__hint { font-family: var(--font-pen); font-size: 1.25rem; color: var(--color-primary); }
+.book__tile--soon .book__blank { opacity: 0.6; }
+.book:focus-visible { outline: 0.1875rem solid var(--color-focus); outline-offset: 0.25rem; }
+
+/* 스티커 받는 순간 */
+.got {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: center;
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  text-align: center;
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-divider);
+  border-radius: var(--radius);
+}
+.today .got { margin-bottom: 0; }
+.got__eyebrow { font-family: var(--font-pen); font-size: 1.625rem; line-height: 1; color: var(--color-accent); }
+.got__img { width: 10rem; height: 10rem; animation: got-pop 0.3s ease-out; }
+.got__title { font-family: var(--font-deco); font-size: var(--fs-lg); line-height: 1.5; word-break: keep-all; }
+.got__text { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+.got__row { display: flex; gap: 0.25rem; justify-content: center; }
+.got__row img { width: 4.5rem; height: 4.5rem; }
+.got__btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-xs); width: 100%; margin-top: var(--space-xs); }
+.got__later {
+  min-height: var(--touch);
+  padding: 0 1rem;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-text-sub);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.got__status { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); word-break: keep-all; }
+@keyframes got-pop {
+  0% { transform: scale(0.6) rotate(-12deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+.got__img { transform: rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) {
+  .got__img { animation: none; }
+}
+
+/* 스티커 크게 보기 */
+.sticker-dlg {
+  width: min(24rem, calc(100% - 2rem));
+  padding: var(--space-md);
+  text-align: center;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.625rem 2rem rgba(58, 42, 46, 0.25);
+}
+.sticker-dlg[open] { display: grid; gap: var(--space-xs); justify-items: center; }
+.sticker-dlg::backdrop { background: rgba(58, 42, 46, 0.45); }
+.sticker-dlg__close {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.sticker-dlg__img { width: min(15rem, 70vw); height: auto; }
+.sticker-dlg__title { font-family: var(--font-deco); font-size: var(--fs-lg); line-height: 1.5; word-break: keep-all; }
+.sticker-dlg__date { font-size: var(--fs-sm); color: var(--color-text-sub); }
+.sticker-dlg__btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); width: 100%; margin-top: var(--space-xs); }
+.sticker-dlg__status { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); word-break: keep-all; }
+.sticker-dlg__status:empty { display: none; }
