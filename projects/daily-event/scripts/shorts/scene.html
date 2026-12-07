@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 쇼츠 장면 틀: gen-shorts.mjs가 {{…}}를 채움 (봉투 → 초대장 → 소인 → 끝 화면, 11.4초) -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#f7f3ea;color:#23201b;font-family:'Pretendard',sans-serif;word-break:keep-all}
+.scene{position:absolute;inset:0}
+/* 장면 1: 그림 봉투 */
+#s1{background:#f7f3ea}
+.h1{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:'Gowun Batang',serif;font-weight:700;font-size:68px;line-height:1.4}
+.sub1{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:34px;color:#55504a}
+.env{position:absolute;left:150px;top:900px;width:780px;height:520px;perspective:1600px}
+.env .back{position:absolute;inset:0;background:#e3d8bf;border-radius:18px}
+.env .paper{position:absolute;left:60px;right:60px;top:40px;height:440px;background:#fffdf8;border-radius:8px;box-shadow:0 6px 20px rgba(35,32,27,.08);padding:48px 56px}
+.env .paper p{font-size:26px;font-weight:700;color:{{C}};letter-spacing:.04em}
+.env .paper b{display:block;margin-top:18px;font-family:'Gowun Batang',serif;font-size:{{PSIZE}}px;line-height:1.3}
+.env .front{position:absolute;inset:0;z-index:2;background:#efe6d2;border-radius:18px;clip-path:polygon(0 18%,50% 62%,100% 18%,100% 100%,0 100%)}
+.env .front:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.6%,#c9b998 49.8%,#c9b998 50.2%,transparent 50.4%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.6%,#c9b998 49.8%,#c9b998 50.2%,transparent 50.4%) right/50% 100% no-repeat;opacity:.6}
+.env .flap{position:absolute;left:0;right:0;top:0;height:330px;transform-origin:top;background:#f3ebda;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:18px 18px 0 0}
+.env .seal{position:absolute;z-index:4;left:340px;top:270px;width:100px;height:100px;border-radius:50%;background:#98211a;display:flex;align-items:center;justify-content:center}
+.env .seal span{width:64px;height:64px;border-radius:50%;border:3px solid #f7e9e4;color:#f7e9e4;font-family:'Gowun Batang',serif;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.env .stamp{position:absolute;right:40px;top:380px;width:96px;height:112px;background:#fffdf8;border:3px dashed {{C}};display:flex;align-items:center;justify-content:center}
+/* 장면 2: 초대장 카드 */
+.top{position:absolute;left:96px;right:96px;top:150px;display:flex;justify-content:space-between;font-size:34px;font-weight:700}
+.top span:last-child{font-weight:400;color:#55504a}
+.headline{position:absolute;left:96px;right:96px;top:300px;font-family:'Gowun Batang',serif;font-weight:700;font-size:64px;line-height:1.35}
+.wrap{position:absolute;left:84px;right:84px;top:600px}
+.edge{padding:14px;background:radial-gradient(circle at 14px 14px,#f7f3ea 8px,transparent 8.5px) -14px -14px/28px 28px,#fffdf8;box-shadow:0 20px 56px rgba(35,32,27,.10)}
+.card{position:relative;background:#fffdf8;padding:64px;display:flex;flex-direction:column;gap:28px}
+.stampbox{position:absolute;top:48px;right:48px;width:104px;height:124px;border:3px dashed {{C}};display:flex;align-items:center;justify-content:center}
+.label{font-size:30px;font-weight:700;color:{{C}};letter-spacing:.04em}
+h1{font-family:'Gowun Batang',serif;font-weight:700;font-size:{{TSIZE}}px;line-height:1.3;padding-right:120px}
+.desc{font-size:36px;line-height:1.6;color:#55504a}
+.tags{display:flex;gap:14px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:28px;padding:10px 24px;border-radius:999px;background:color-mix(in srgb,{{C}} 12%,#fffdf8)}
+.cut{border-top:3px dashed #8c857a;margin-top:12px}
+.foot{display:flex;justify-content:space-between;align-items:center}
+.foot p{font-size:32px;line-height:1.5;color:#55504a}
+.spot{position:relative;width:170px;height:170px;border-radius:50%;border:3px dashed #8c857a;display:flex;align-items:center;justify-content:center;font-size:26px;color:#55504a}
+.post{position:absolute;inset:-8px;border-radius:50%;border:6px solid #98211a;padding:8px;background:#fffdf8;opacity:0}
+.post i{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #98211a;color:#98211a;font-style:normal}
+.post b{font-size:22px}.post strong{font-size:34px;font-variant-numeric:tabular-nums;line-height:1.1}.post em{font-style:normal;font-size:22px;font-weight:700}
+.bottom{position:absolute;left:96px;right:96px;bottom:150px;display:flex;justify-content:space-between;align-items:flex-end;font-size:32px;color:#55504a;line-height:1.5}
+.bottom b{color:#23201b}
+/* 장면 3: 끝 화면 */
+.end{background:#f7f3ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center;opacity:0}
+.end .big{font-family:'Gowun Batang',serif;font-weight:700;font-size:76px;line-height:1.4}
+.end .sub{font-size:38px;color:#55504a;line-height:1.6}
+.end .url{margin-top:30px;font-size:52px;font-weight:700;color:#24407a}
+.end .seal{width:120px;height:120px;border-radius:50%;background:#98211a;display:flex;align-items:center;justify-content:center}
+.end .seal span{width:76px;height:76px;border-radius:50%;border:3px solid #f7e9e4;color:#f7e9e4;font-family:'Gowun Batang',serif;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<section class="scene" id="s1">
+  <p class="h1" id="h1">오늘 아침,<br>우체국에서 편지가 왔어요</p>
+  <p class="sub1" id="sub1">도착한 초대장 1통</p>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="paper" id="paper"><p>오늘의 초대장</p><b>{{TITLE}}</b></div>
+    <div class="front"><div class="stamp"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{C}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ICON}}</svg></div></div>
+    <div class="flap" id="flap"></div>
+    <div class="seal" id="seal"><span>소</span></div>
+  </div>
+</section>
+<section class="scene" id="s2">
+  <div class="top" id="top"><span>소소 우체국</span><span>No.{{NO}}</span></div>
+  <p class="headline" id="head">오늘 아침,<br>초대장이 도착했어요</p>
+  <div class="wrap" id="wrap"><div class="edge"><div class="card">
+    <div class="stampbox"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="{{C}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ICON}}</svg></div>
+    <p class="label">오늘의 초대장</p>
+    <h1>{{TITLE}}</h1>
+    <p class="desc">{{DESC}}</p>
+    <div class="tags">{{TAGS}}</div>
+    <div class="cut"></div>
+    <div class="foot"><p>해낸 날엔<br>소인 하나 쾅.</p>
+      <div class="spot" id="spot">소인 자리<div class="post" id="post"><i><b>소소 우체국</b><strong>No.{{NO}}</strong><em>완료</em></i></div></div></div>
+  </div></div></div>
+  <div class="bottom" id="bot"><span>오늘은 어제와<br>딱 하나만 다르게</span><b>tinyevent.kr</b></div>
+</section>
+<section class="scene end" id="s3">
+  <div class="seal"><span>소</span></div>
+  <p class="big">매일 아침<br>작은 초대장 한 통</p>
+  <p class="sub">가입 없이, 해낸 날엔 소인 하나</p>
+  <p class="url">tinyevent.kr</p>
+</section>
+<script>
+const clamp=(x)=>Math.max(0,Math.min(1,x));
+const ease=(x)=>1-Math.pow(1-clamp(x),3);
+const $=(id)=>document.getElementById(id);
+/* t: 장면 2~3 안에서의 초 (0~8) */
+const OFF=3.4;
+window.setT=(T)=>{
+  /* 장면 1 */
+  const a=ease(T/0.6);
+  $('h1').style.opacity=a; $('h1').style.transform=`translateY(${(1-a)*30}px)`;
+  $('sub1').style.opacity=ease((T-0.3)/0.6);
+  const d=ease((T-0.2)/0.7);
+  $('env').style.opacity=d; $('env').style.transform=`translateY(${(1-d)*-220}px)`;
+  const sl=clamp((T-1.0)/0.3);
+  $('seal').style.opacity=1-sl; $('seal').style.transform=`scale(${1+sl*0.3})`;
+  const f=ease((T-1.2)/0.6);
+  $('flap').style.transform=`rotateX(${f*180}deg)`;
+  $('flap').style.zIndex=f>0.5?0:3; $('flap').style.background=f>0.5?'#e9dfc9':'#f3ebda';
+  $('paper').style.zIndex=1; $('paper').style.opacity=T<1.35?0:1;
+  const pu=ease((T-1.8)/0.8);
+  $('paper').style.transform=`translateY(${-pu*330}px)`;
+  const out=ease((T-2.9)/0.5);
+  $('s1').style.opacity=1-out;
+  setT2(T-OFF);
+};
+window.setT2=(t)=>{
+  $('s2').style.opacity=t<-0.5?0:1;
+  const a=ease(t/0.6);                 /* 머리말 */
+  $('top').style.opacity=a; $('head').style.opacity=a; $('head').style.transform=`translateY(${(1-a)*30}px)`;
+  const c=ease((t-0.4)/0.8);           /* 카드 올라오기 */
+  $('wrap').style.opacity=c; $('wrap').style.transform=`translateY(${(1-c)*160}px)`;
+  $('bot').style.opacity=ease((t-1)/0.6);
+  const s=clamp((t-2.8)/0.35);         /* 소인 쾅 */
+  const sc=t<2.8?1.6:1+0.6*(1-ease(s));
+  $('post').style.opacity=t<2.8?0:Math.min(1,s*3)*0.92;
+  $('post').style.transform=`scale(${sc}) rotate(-8deg)`;
+  const shake=(t>=3.15&&t<3.35)?Math.sin((t-3.15)*90)*6*(1-(t-3.15)/0.2):0;
+  $('wrap').style.transform+=` translateX(${shake}px)`;
+  const e=ease((t-5)/0.6);             /* 끝 화면 */
+  $('s3').style.opacity=e;
+  $('s3').style.transform=`translateY(${(1-e)*20}px)`;
+};
+window.setT(0);
+</script>
+</body></html>
