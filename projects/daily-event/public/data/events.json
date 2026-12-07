@@ -89,5 +89,11 @@
     { "id": "c13", "types": ["student", "worker", "free"], "slot": "evening", "category": "먹어보기", "title": "저녁은 안 먹던 쪽으로", "desc": "한식파라면 양식, 면파라면 밥으로.", "level": "가벼움" },
     { "id": "c14", "types": ["student", "worker", "free"], "slot": "evening", "category": "말 걸기", "title": "누군가의 하루 먼저 물어보기", "desc": "\"오늘 어땠어?\" 가족이나 친구에게.", "level": "가벼움" },
     { "id": "c15", "types": ["student", "worker", "free"], "slot": "evening", "category": "기록하기", "title": "내일 해볼 작은 변화 적기", "desc": "내일 초대장을 열기 전 미리 상상해 봐요.", "level": "가벼움" }
+  ],
+  "special": [
+    { "id": "x01", "types": ["student", "worker", "free"], "slot": "any", "category": "특별", "title": "미래의 나에게 편지 쓰기", "desc": "한 달 뒤의 나에게 해 주고 싶은 말을 한 줄 남겨요. 30일 뒤, 오늘의 초대장 화면에서 이 편지가 열려요.", "level": "가벼움" },
+    { "id": "x02", "types": ["student", "worker", "free"], "slot": "any", "category": "특별", "title": "고마운 사람에게 짧은 엽서 보내기", "desc": "요즘 고마웠던 사람에게 메시지 한 통을 보내요. ‘그때 고마웠어’ 한마디면 충분해요.", "level": "살짝 용기" },
+    { "id": "x03", "types": ["student", "worker", "free"], "slot": "any", "category": "특별", "title": "나에게 작은 사치 선물하기", "desc": "평소보다 조금 좋은 커피 한 잔, 꽃 한 송이처럼 나를 위한 작은 선물을 하나 골라요.", "level": "가벼움" },
+    { "id": "x04", "types": ["student", "worker", "free"], "slot": "any", "category": "특별", "title": "오늘 배달된 행운 찾기", "desc": "오늘 ‘운이 좋았다’ 싶은 순간을 하나 찾아 한 줄로 남겨요. 신호등이 딱 맞춰 바뀐 것도 좋아요.", "level": "가벼움" }
   ]
 }

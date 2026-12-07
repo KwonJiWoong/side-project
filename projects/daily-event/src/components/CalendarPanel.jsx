@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import Icon from './Icon.jsx';
 import TransferBox from './TransferBox.jsx';
 import StampMark from './StampMark.jsx';
-import { WEEKDAYS, formatDot, formatLong, fromKey, monthWeeks } from '../lib/date.js';
+import { WEEKDAYS, addDays, formatDot, formatLong, fromKey, monthWeeks } from '../lib/date.js';
+import { isSpecialId, letterLocked, LETTER_DAYS } from '../lib/pick.js';
 
 /* 월간 이벤트 달력 */
 export default function CalendarPanel({ headingRef, today, days, data, events, onToday }) {
@@ -15,12 +16,13 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
   const eventOf = (rec) => (rec?.eventId ? events.find((ev) => ev.id === rec.eventId) : null);
 
   /* 이번 달 요약 */
+  const hasSpecial = weeks.flat().some((key) => key && days[key]?.done && isSpecialId(days[key].eventId));
   const doneKeys = weeks.flat().filter((key) => key && days[key]?.done);
   const topCategory = useMemo(() => {
     const count = {};
     doneKeys.forEach((key) => {
       const ev = eventOf(days[key]);
-      if (ev) count[ev.category] = (count[ev.category] || 0) + 1;
+      if (ev && !isSpecialId(ev.id)) count[ev.category] = (count[ev.category] || 0) + 1;
     });
     const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
     return top ? top[0] : '—';
@@ -50,7 +52,12 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
   const selEv = eventOf(selRec);
   const selDate = fromKey(sel);
   let detail;
-  if (selRec?.done && selEv) detail = { title: formatLong(sel), ev: selEv.title, memo: selRec.memo ? `한 줄 기록 · “${selRec.memo}”` : '한 줄 기록 없음', done: true };
+  const memoText = () => {
+    if (!selRec.memo) return '한 줄 기록 없음';
+    if (letterLocked(sel, selRec, today)) return `미래의 나에게 쓴 편지는 ${shortDate(addDays(sel, LETTER_DAYS))}에 열려요`;
+    return `한 줄 기록 · “${selRec.memo}”`;
+  };
+  if (selRec?.done && selEv) detail = { title: formatLong(sel), ev: selEv.title, memo: memoText(), done: true, special: isSpecialId(selEv.id) };
   else if (sel === today) detail = { title: `${selDate.getMonth() + 1}월 ${selDate.getDate()}일 · 오늘`, ev: selEv ? selEv.title : '아직 초대장을 열지 않았어요', memo: selEv ? '소인을 찍으면 달력에 표시돼요' : '' };
   else if (sel > today) detail = { title: `${selDate.getMonth() + 1}월 ${selDate.getDate()}일`, ev: '아직 오지 않은 날이에요', memo: '' };
   else detail = { title: `${selDate.getMonth() + 1}월 ${selDate.getDate()}일`, ev: selEv ? selEv.title : '이날은 기록이 없어요', memo: selEv ? '이날은 소인이 없어요' : '' };
@@ -99,8 +106,9 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
                   const done = !!rec?.done;
                   const isToday = key === today;
                   const n = fromKey(key).getDate();
-                  const label = `${view.m + 1}월 ${n}일${done ? ', 완료' : ''}${isToday ? ', 오늘' : ''}`;
-                  const cls = ['month__day', done && 'month__day--done', isToday && 'month__day--today'].filter(Boolean).join(' ');
+                  const special = done && isSpecialId(rec.eventId);
+                  const label = `${view.m + 1}월 ${n}일${done ? ', 완료' : ''}${special ? ', 반짝 소인' : ''}${isToday ? ', 오늘' : ''}`;
+                  const cls = ['month__day', done && 'month__day--done', special && 'month__day--special', isToday && 'month__day--today'].filter(Boolean).join(' ');
                   return (
                     <td key={j} className="month__cell">
                       <button type="button" className={cls} aria-label={label} aria-pressed={sel === key ? 'true' : 'false'} onClick={() => setSel(key)}>
@@ -117,6 +125,7 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
         <ul className="month__legend" aria-label="달력 표시">
           <li className="month__legend-item"><span className="month__legend-mark month__legend-mark--done" aria-hidden="true" />완료 소인</li>
           <li className="month__legend-item"><span className="month__legend-mark month__legend-mark--today" aria-hidden="true" />오늘</li>
+          {hasSpecial && <li className="month__legend-item month__legend-item--special"><span className="month__legend-star" aria-hidden="true">★</span>반짝 소인</li>}
         </ul>
       </div>
 
@@ -131,6 +140,7 @@ export default function CalendarPanel({ headingRef, today, days, data, events, o
         </div>
       ) : (
         <section className="day-detail" aria-labelledby="dayTitle" aria-live="polite">
+          {detail.special && <p className="special-banner special-banner--small">반짝 우표를 받은 날</p>}
           <div className={`day-detail__body${detail.done ? ' day-detail__body--stamp' : ''}`}>
             {detail.done && <StampMark done dateText={formatDot(sel)} small />}
             <div className="day-detail__text">

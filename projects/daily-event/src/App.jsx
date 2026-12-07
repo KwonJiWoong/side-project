@@ -20,7 +20,8 @@ import { ENTRY } from './lib/entry.js';
 import Intro from './components/Intro.jsx';
 import { loadData, saveData, storageAvailable } from './lib/storage.js';
 import { THEME } from './config.js';
-import { pickEvent } from './lib/pick.js';
+import { pickEvent, pickSpecial, isSpecialDay, isSpecialId, arrivedLetter } from './lib/pick.js';
+import LetterArrived from './components/LetterArrived.jsx';
 import { addDays, toKey } from './lib/date.js';
 
 const canStore = storageAvailable();
@@ -33,6 +34,7 @@ const readOffset = () => {
 export default function App() {
   const [data, setData] = useState(loadData);
   const [events, setEvents] = useState([]);
+  const [special, setSpecial] = useState([]);
   const [status, setStatus] = useState('loading'); /* loading | ready | error */
   /* 테스트 모드: 가상 날짜(실제 + offset일) */
   const [testMode, setTestMode] = useState(isTest);
@@ -64,6 +66,7 @@ export default function App() {
       })
       .then((json) => {
         setEvents(json.events);
+        setSpecial(json.special || []);
         setStatus('ready');
       })
       .catch(() => setStatus('error'));
@@ -192,16 +195,20 @@ export default function App() {
 
   /* 봉투 열기: 이때 오늘의 초대장이 정해짐 */
   const openInvite = () => {
-    const ev = pickEvent(events, data.type, today, data.days);
+    const sp = specialToday ? pickSpecial(special, today, data.days) : null;
+    const ev = sp || pickEvent(events, data.type, today, data.days);
     if (!ev) return;
     updateToday({ type: data.type, eventId: ev.id, opened: true });
-    track('open_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
-    setNotice(`오늘의 초대장을 열었어요. ${ev.title}`);
+    track('open_invite', { user_type: data.type, category: ev.category, event_id: ev.id, special: sp ? 'yes' : 'no' });
+    setNotice(sp ? `오늘은 특별한 반짝 우표 초대장이 왔어요. ${ev.title}` : `오늘의 초대장을 열었어요. ${ev.title}`);
   };
 
   const swapInvite = () => {
     if (!record || record.swapped) return;
-    const ev = pickEvent(events, data.type, today, data.days, [record.eventId]);
+    /* 반짝 초대장 날은 다른 반짝 초대장으로 바꿈 */
+    const ev = isSpecialId(record.eventId)
+      ? pickSpecial(special, today, data.days, [record.eventId])
+      : pickEvent(events, data.type, today, data.days, [record.eventId]);
     if (!ev) return;
     updateToday({ firstId: record.eventId, eventId: ev.id, swapped: true });
     track('swap_invite', { user_type: data.type, category: ev.category, event_id: ev.id });
@@ -227,7 +234,20 @@ export default function App() {
   const [iosTip] = useState(needsHomeTip);
 
   const number = Object.values(data.days).filter((r) => r.opened).length || 1;
-  const todayEvent = record?.eventId ? events.find((ev) => ev.id === record.eventId) : null;
+  /* 기록에서 찾을 때는 반짝 초대장까지 함께 */
+  const allEvents = special.length ? [...events, ...special] : events;
+  const todayEvent = record?.eventId ? allEvents.find((ev) => ev.id === record.eventId) : null;
+  const specialToday = isSpecialDay(today, data.type, data.days) && special.length > 0;
+
+  /* 30일 전 '미래의 나에게 편지'가 도착했으면 오늘 화면 위에 */
+  const letterKey = arrivedLetter(data.days, today);
+  const readLetter = () => {
+    track('letter_read');
+    setData((prev) => ({
+      ...prev,
+      days: { ...prev.days, [letterKey]: { ...prev.days[letterKey], letterRead: true } }
+    }));
+  };
 
   /* 첫 방문: 화면 전체를 덮는 소개 편지 */
   /* 기록 가져오기 */
@@ -285,6 +305,8 @@ export default function App() {
   const containerClass = `container${deskToday ? ' container--desk' : desk && !picking ? ' container--mid' : ''}`;
 
   const todayPanel = (
+    <>
+    {letterKey && <LetterArrived dateKey={letterKey} memo={data.days[letterKey].memo} onClose={readLetter} />}
     <TodayPanel
       headingRef={headingRef}
       today={today}
@@ -302,7 +324,9 @@ export default function App() {
       onCalendar={() => changeTab('calendar')}
       showHomeTip={!data.homeTipClosed && iosTip}
       onCloseHomeTip={() => setData((prev) => ({ ...prev, homeTipClosed: true }))}
+      special={specialToday}
     />
+    </>
   );
 
   return (
@@ -380,7 +404,7 @@ export default function App() {
               <div className="desk__center">{todayPanel}</div>
               <div className="desk__side">
                 {showHandoff && <HandoffCard onClose={closeHandoff} />}
-                <LastMemo today={today} days={data.days} events={events} />
+                <LastMemo today={today} days={data.days} events={allEvents} />
               </div>
             </div>
           ) : tab === 'today' ? (
@@ -391,7 +415,7 @@ export default function App() {
               today={today}
               days={data.days}
               data={data}
-              events={events}
+              events={allEvents}
               onToday={() => changeTab('today')}
             />
           )}

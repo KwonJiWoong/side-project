@@ -8,6 +8,7 @@ import ShareCard from './ShareCard.jsx';
 import SiteShare from './SiteShare.jsx';
 import { formatDot, formatLong } from '../lib/date.js';
 import { SLOT_NAMES } from '../lib/meta.js';
+import { isSpecialId, LETTER_ID, LETTER_DAYS } from '../lib/pick.js';
 
 const OPEN_MS = 650;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,13 +17,24 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 export default function TodayPanel({
   headingRef, today, type, status, record, event, number,
   onRetry, onOpen, onSwap, onAccept, onStamp, onMemo, onCalendar,
-  showHomeTip, onCloseHomeTip
+  showHomeTip, onCloseHomeTip, special
 }) {
   const [opening, setOpening] = useState(false);
   const [entering, setEntering] = useState(false);
   const [freshStamp, setFreshStamp] = useState(false);
+  const [burst, setBurst] = useState(false);
   const titleRef = useRef(null);
   const stage = !record?.opened || !event ? 'envelope' : record.accepted ? 'doing' : 'invite';
+  const specialEvent = isSpecialId(event?.id);
+
+  /* 반짝 초대장을 처음 열면 우표가 1초 동안 한 번 흩날림 (움직임 줄이기면 생략, 초대장마다 한 번만) */
+  const burstFor = useRef(null);
+  useEffect(() => {
+    if (!(entering && stage === 'invite' && specialEvent) || reduced() || burstFor.current === event.id) return;
+    burstFor.current = event.id;
+    setBurst(true);
+    setTimeout(() => setBurst(false), 1200);
+  }, [entering, stage, specialEvent, event?.id]);
 
   /* 봉투 열기 연출 뒤 초대장 */
   const open = () => {
@@ -82,10 +94,10 @@ export default function TodayPanel({
         <>
           <section className="mailbox" aria-labelledby="mailboxTitle">
             <h3 className="mailbox__title" id="mailboxTitle">
-              <span className="mailbox__badge">새 우편</span>
-              도착한 초대장 1통
+              <span className={`mailbox__badge${special ? ' mailbox__badge--special' : ''}`}>{special ? '반짝 우편' : '새 우편'}</span>
+              {special ? '특별한 초대장 1통' : '도착한 초대장 1통'}
             </h3>
-            <Envelope opening={opening} />
+            <Envelope opening={opening} special={special} />
             <p className="mailbox__from">발신: 소소 우체국 · 수신: 오늘의 나</p>
           </section>
           <div className="today__actions">
@@ -106,7 +118,15 @@ export default function TodayPanel({
 
       {stage === 'invite' && (
         <>
-          <InviteCard event={event} type={type} number={number} entering={entering} titleRef={titleRef} />
+          {specialEvent && <p className="special-banner">오늘은 특별한 초대장이 왔어요</p>}
+          <div className="invite-wrap">
+            <InviteCard event={event} type={type} number={number} entering={entering} titleRef={titleRef} />
+            {burst && (
+              <div className="stamp-burst" aria-hidden="true">
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <span key={n} className={`stamp-burst__piece stamp-burst__piece--${n}`} />)}
+              </div>
+            )}
+          </div>
           <div className="today__actions">
             <button type="button" className="btn btn--primary btn--block" onClick={onAccept}>
               <Icon name="i-check" />
@@ -164,7 +184,7 @@ export default function TodayPanel({
 
           <form className="memo" onSubmit={(e) => e.preventDefault()}>
             <label className="memo__label" htmlFor="memo">
-              한 줄 기록 <span className="memo__optional">(선택)</span>
+              {event.id === LETTER_ID ? '미래의 나에게 한 줄' : '한 줄 기록'} <span className="memo__optional">(선택)</span>
             </label>
             <input
               className="memo__input"
@@ -173,12 +193,12 @@ export default function TodayPanel({
               maxLength={30}
               value={memo}
               onChange={(e) => onMemo(e.target.value.slice(0, 30))}
-              placeholder="예) 몰랐던 빵집을 발견했다"
+              placeholder={event.id === LETTER_ID ? '예) 한 달 뒤의 나, 잘 지내고 있지?' : '예) 몰랐던 빵집을 발견했다'}
               aria-describedby="memoCount"
               autoComplete="off"
             />
             <p className={`memo__count${memo.length >= 30 ? ' memo__count--full' : ''}`} id="memoCount">
-              {memo.length >= 30 ? '30자까지 쓸 수 있어요 · ' : '쓰는 대로 저장돼요 · '}
+              {memo.length >= 30 ? '30자까지 쓸 수 있어요 · ' : event.id === LETTER_ID ? `${LETTER_DAYS}일 뒤에 열려요 · ` : '쓰는 대로 저장돼요 · '}
               {memo.length} / 30자
             </p>
           </form>

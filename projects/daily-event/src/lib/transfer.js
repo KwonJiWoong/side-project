@@ -4,8 +4,8 @@ const TYPES = ['student', 'worker', 'free'];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ID_RE = /^[a-z]{1,3}\d{1,4}$/;
 
-/* 진행 단계: 열기 1 · 다른 초대장 2 · 도전 4 · 완료 8 */
-const flagsOf = (r) => (r.opened ? 1 : 0) | (r.swapped ? 2 : 0) | (r.accepted ? 4 : 0) | (r.done ? 8 : 0);
+/* 진행 단계: 열기 1 · 다른 초대장 2 · 도전 4 · 완료 8 · 미래 편지 읽음 16 */
+const flagsOf = (r) => (r.opened ? 1 : 0) | (r.swapped ? 2 : 0) | (r.accepted ? 4 : 0) | (r.done ? 8 : 0) | (r.letterRead ? 16 : 0);
 
 const toB64 = (bytes) => {
   let s = '';
@@ -65,6 +65,7 @@ export async function readTransfer() {
       swapped: Boolean(flags & 2),
       accepted: Boolean(flags & 4),
       done: Boolean(flags & 8),
+      letterRead: Boolean(flags & 16),
       memo: typeof memo === 'string' ? memo.slice(0, 30) : ''
     };
   });

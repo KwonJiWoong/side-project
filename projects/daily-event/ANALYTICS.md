@@ -30,12 +30,13 @@
 | 이벤트 | 언제 | 값(매개변수) | 코드 위치 |
 |---|---|---|---|
 | `choose_type` | 유형 고르기 | `user_type` | App.jsx `chooseType` |
-| `open_invite` | 봉투 열기 | `user_type`, `category`, `event_id` | App.jsx `openInvite` |
+| `open_invite` | 봉투 열기 | `user_type`, `category`, `event_id`, `special` (`yes` 반짝 우표 초대장 · `no`) | App.jsx `openInvite` |
 | `swap_invite` | 다른 초대장 받기 | `user_type`, `category`, `event_id`(새 초대장) | App.jsx `swapInvite` |
 | `accept_invite` | 도전할게요 | `user_type`, `event_id` | App.jsx `acceptInvite` |
 | `stamp_done` | 완료 소인 찍기 ★ | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `stamp_cancel` | 소인 취소 | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `share_card` | 결과 카드 저장 · 공유 | `method` (`save` · `share`) | ShareCard.jsx |
+| `letter_read` | 30일 전 '미래의 나에게 편지'를 [잘 읽었어요]로 닫음 | 없음 | App.jsx |
 | `site_share` | '소소 우체국 알려 주기' 누름 (공유 완료 또는 주소 복사) | `place` (`stamp` 소인 뒤 쪽지 · `footer` 푸터 위 띠), `method` (`share` · `copy`) | lib/siteShare.js |
 | `transfer_export` | 기록 옮기기 링크 만들기 | `method` (`copy` · `kakao`), `days` | TransferBox.jsx |
 | `transfer_import` | 기록 옮기기 받기 | `mode` (`merge` · `overwrite`), `days` | App.jsx `finishImport` |

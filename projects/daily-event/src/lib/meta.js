@@ -6,9 +6,9 @@ export const TYPES = [
 ];
 
 export const SLOT_NAMES = {
-  student: { morning: '등굣길', day: '쉬는 시간', evening: '하굣길' },
-  worker: { morning: '출근길', day: '점심시간', evening: '퇴근길' },
-  free: { morning: '아침 산책', day: '낮 시간', evening: '저녁' }
+  student: { morning: '등굣길', day: '쉬는 시간', evening: '하굣길', any: '언제든' },
+  worker: { morning: '출근길', day: '점심시간', evening: '퇴근길', any: '언제든' },
+  free: { morning: '아침 산책', day: '낮 시간', evening: '저녁', any: '언제든' }
 };
 
 export const CATEGORY_ICON = {
@@ -16,7 +16,8 @@ export const CATEGORY_ICON = {
   '먹어보기': 'c-taste',
   '관찰하기': 'c-look',
   '말 걸기': 'c-talk',
-  '기록하기': 'c-note'
+  '기록하기': 'c-note',
+  '특별': 'c-special'
 };
 
 export function typeName(id) {

@@ -1,9 +1,10 @@
 import { formatLong } from '../lib/date.js';
+import { letterLocked } from '../lib/pick.js';
 
 /* PC 오른쪽 단: 가장 최근에 남긴 한 줄 기록 (오늘 제외) */
 export default function LastMemo({ today, days, events }) {
   const key = Object.keys(days)
-    .filter((k) => k < today && days[k]?.memo?.trim())
+    .filter((k) => k < today && days[k]?.memo?.trim() && !letterLocked(k, days[k], today))
     .sort()
     .pop();
   const rec = key ? days[key] : null;

@@ -10,6 +10,9 @@
   --color-line: #8c857a;        /* 테두리 (UI 요소 3.3:1) */
   --color-focus: var(--color-accent);
   --color-note: #fff6d9;         /* PC 메모지 (글자 대비 7:1 이상) */
+  --color-gold: #b8860b;         /* 반짝 우표 장식 (글자에는 쓰지 않음) */
+  --color-gold-text: #6b4e00;    /* 반짝 글자 · 배지, 금빛 종이 위 7.2:1 */
+  --color-gold-soft: #fff6dc;    /* 반짝 초대장 종이 */
 
   --font-sans: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-deco: 'Gowun Batang', 'Noto Serif KR', serif;

@@ -1,7 +1,7 @@
 /* 봉투 그림 (장식, 옆에 같은 글자가 있어 낭독기에서 숨김) */
-export default function Envelope({ opening }) {
+export default function Envelope({ opening, special }) {
   return (
-    <div className={`envelope${opening ? ' envelope--opening' : ''}`} aria-hidden="true">
+    <div className={`envelope${opening ? ' envelope--opening' : ''}${special ? ' envelope--special' : ''}`} aria-hidden="true">
       <svg className="envelope__svg" viewBox="0 0 300 210" focusable="false">
         <rect className="envelope__body" x="6" y="14" width="288" height="190" rx="10" />
         <path className="envelope__fold" d="M8 200 118 112M292 200 182 112" />
@@ -17,6 +17,11 @@ export default function Envelope({ opening }) {
         <path className="envelope__stamp-line" d="M236 76q10-14 16-6t16-4" />
         <path className="envelope__postmark" d="M196 40q8-6 16 0t16 0M196 52q8-6 16 0t16 0M196 64q8-6 16 0t16 0" />
       </svg>
+      {special && ['a', 'b', 'c', 'd'].map((k) => (
+        <svg key={k} className={`envelope__sparkle envelope__sparkle--${k}`} viewBox="0 0 24 24" focusable="false">
+          <path d="M12 2l2 7 7 3-7 2-2 8-2-8-7-2 7-3z" />
+        </svg>
+      ))}
     </div>
   );
 }
