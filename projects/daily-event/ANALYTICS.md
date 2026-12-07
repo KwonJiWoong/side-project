@@ -37,6 +37,10 @@
 | `stamp_cancel` | 소인 취소 | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `share_card` | 결과 카드 저장 · 공유 | `method` (`save` · `share`) | ShareCard.jsx |
 | `weekly_letter_close` | 주간 우체국 편지를 [편지 잘 받았어요]로 닫음 | `stamp_count` (지난주 소인 1~7) | App.jsx |
+| `box_open_other` | 다른 사서함 열기 (QR 링크 또는 단어 8개) | `method` (`qr` · `words`) | lib/useBox.js |
+| `box_key_view` | [내 열쇠 보기] | 없음 | BoxCard.jsx |
+| `box_key_save` | QR 이미지 저장 · 열쇠 문구 복사 | `method` (`qr` · `copy`) | BoxCard.jsx |
+| `box_clear` | [기록 모두 지우기] 확인 | 없음 | lib/useBox.js |
 | `letter_read` | 30일 전 '미래의 나에게 편지'를 [잘 읽었어요]로 닫음 | 없음 | App.jsx |
 | `site_share` | '소소 우체국 알려 주기' 누름 (공유 완료 또는 주소 복사) | `place` (`stamp` 소인 뒤 쪽지 · `footer` 푸터 위 띠), `method` (`share` · `copy`) | lib/siteShare.js |
 | `transfer_export` | 기록 옮기기 링크 만들기 | `method` (`copy` · `kakao`), `days` | TransferBox.jsx |

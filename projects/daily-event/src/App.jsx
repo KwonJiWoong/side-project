@@ -23,6 +23,7 @@ import { THEME } from './config.js';
 import { pickEvent, pickSpecial, isSpecialDay, isSpecialId, arrivedLetter } from './lib/pick.js';
 import LetterArrived from './components/LetterArrived.jsx';
 import WeeklyLetter from './components/WeeklyLetter.jsx';
+import useBox from './lib/useBox.js';
 import { weeklyLetter } from './lib/weekly.js';
 import { addDays, toKey } from './lib/date.js';
 
@@ -57,6 +58,8 @@ export default function App() {
   const headingRef = useRef(null);
   const moved = useRef(false);
   const desk = useMedia(DESK_QUERY);
+  /* 사서함: 기록을 잠가서 보관 · 다른 기기와 이어 쓰기 */
+  const sync = useBox(data, setData);
 
   /* 초대장 목록 불러오기 */
   const loadEvents = useCallback(() => {
@@ -316,6 +319,17 @@ export default function App() {
     <>
     {letterKey && <LetterArrived dateKey={letterKey} memo={data.days[letterKey].memo} onClose={readLetter} />}
     {weekly && <WeeklyLetter letter={weekly} onClose={closeWeekly} />}
+    {sync.on && !data.boxIntroSeen && Object.keys(data.days).length > 0 && (
+      <section className="box-intro" aria-labelledby="boxIntroTitle">
+        <h2 className="box-intro__title" id="boxIntroTitle">이제 기록이 사서함에 보관돼요</h2>
+        <p className="box-intro__text">기록은 열쇠로 잠겨서 보관돼서 소소 우체국도 읽을 수 없어요. 폰을 바꿔도 이어 쓸 수 있게 열쇠를 저장해 두세요.</p>
+        <button type="button" className="btn btn--primary btn--block" onClick={() => { setData((prev) => ({ ...prev, boxIntroSeen: true })); setTab('calendar'); }}>
+          <Icon name="i-link" />
+          열쇠 저장하러 가기
+        </button>
+        <button type="button" className="btn btn--block" onClick={() => setData((prev) => ({ ...prev, boxIntroSeen: true }))}>나중에 할게요</button>
+      </section>
+    )}
     <TodayPanel
       headingRef={headingRef}
       today={today}
@@ -425,6 +439,7 @@ export default function App() {
               days={data.days}
               data={data}
               events={allEvents}
+              sync={sync}
               onToday={() => changeTab('today')}
             />
           )}

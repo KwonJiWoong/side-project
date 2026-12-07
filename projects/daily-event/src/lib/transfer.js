@@ -90,6 +90,7 @@ export function mergeDays(mine, incoming) {
     const merged = { ...keep };
     if (!merged.memo && other.memo && other.eventId === keep.eventId) merged.memo = other.memo;
     merged.swapped = Boolean(cur.swapped || inc.swapped);
+    if (cur.letterRead || inc.letterRead) merged.letterRead = true;
     out[date] = merged;
   });
   return out;

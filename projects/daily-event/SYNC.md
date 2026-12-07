@@ -59,7 +59,14 @@
 - FAQ "기록은 어디에 저장되나요", 소개 '약속' 3번째 줄, `HandoffCard` · `TransferBox`
 - 영어 브랜치: 같은 문구 `t()` + 영어 처리방침
 
-## 8. 순서
+## 8. 구현 위치 (12/8)
+- 서버: `services/tinyevent-box/` — `src/index.js`(4KB 미만, 템플릿에 그대로 들어감), `make-template.py` → `template.json`(CloudFormation, 스택 `tinyevent-box`)
+- 화면: `src/lib/box.js`(열쇠 · 잠금 · API), `src/lib/useBox.js`(받아서 합치기 · 3초 뒤 올리기 · 다른 사서함 · 모두 지우기), `src/components/BoxCard.jsx`, `src/data/boxWords.js`(BIP-39 한국어 2048단어)
+- 켜기: `src/config.js` `BOX.enabled` (공개 전 `false`, 주소 끝 `?box`로만 시험). 켜지면 달력 탭의 '기록 옮기기'가 사서함 카드로 바뀌고, 기록이 있는 사람에게 '이제 기록이 사서함에 보관돼요' 안내 1번
+- CloudFront: 경로 `/api/*` → Lambda 함수 URL 원본(OAC), 캐시 끔, POST 허용. 브라우저가 `x-amz-content-sha256`(본문 해시)을 보냄 (OAC + 함수 URL POST 필수)
+- 다른 사서함을 열면 기기의 예전 사서함은 그대로 남고 400일 뒤 지워짐
+
+## 9. 순서
 1. 화면 시안 → 확인
 2. 서버(`services/tinyevent-box`) 작성 → **AWS 자원 만들기 전 사용자 확인** → 배포
 3. 화면 · 암호화 구현, 처리방침 변경 공지(7일)

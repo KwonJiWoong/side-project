@@ -25,3 +25,10 @@ export const THEME = {
   default: 'pastel',  /* 'pastel' | 'airmail' */
   switchable: false   /* true면 소개 편지 · 유형 고르기에 테마 고르기가 나타남 */
 };
+
+/* 사서함(기록 백업 · 동기화, SYNC.md) — 공개 날(처리방침 시행일) enabled: true.
+   그 전에는 주소 끝 ?box 로만 시험 */
+export const BOX = {
+  enabled: false,
+  api: '/api/box'
+};
