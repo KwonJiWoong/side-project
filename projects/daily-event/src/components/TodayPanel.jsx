@@ -5,6 +5,7 @@ import InviteCard from './InviteCard.jsx';
 import StampMark from './StampMark.jsx';
 import HomeTip from './HomeTip.jsx';
 import ShareCard from './ShareCard.jsx';
+import SiteShare from './SiteShare.jsx';
 import { formatDot, formatLong } from '../lib/date.js';
 import { SLOT_NAMES } from '../lib/meta.js';
 
@@ -188,6 +189,8 @@ export default function TodayPanel({
             <Icon name="i-calendar" />
             달력에서 보기
           </button>
+
+          {record.done && <SiteShare />}
         </>
       )}
     </section>

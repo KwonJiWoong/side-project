@@ -717,6 +717,7 @@ html[data-theme="pastel"] .envelope__stamp-edge { stroke: #d9b3b6; }
 /* 푸터: 우체국 안내 창구 (우표 타일) */
 .footer { padding-block: var(--space-lg); background: var(--color-surface); border-top: 0.0625rem solid var(--color-divider); }
 .footer__inner { display: grid; gap: var(--space-md); }
+.footer__share-wrap,
 .footer__nav-wrap,
 .footer__copy-wrap { display: contents; }
 .footer__nav { display: grid; gap: var(--space-sm); }
@@ -1325,3 +1326,37 @@ html.is-menu-open { overflow: hidden; }
 .story-pager__list li:has(.story-pager__link--next):only-child { grid-column: 2; }
 .story-pager__dir { font-size: 0.875rem; font-weight: 500; color: var(--color-text-sub); }
 .event-list__story { margin-top: 0.25rem; }
+
+/* ---------- 사이트 공유: 소인 뒤 쪽지(A) · 푸터 위 띠(B) ---------- */
+.share-gift {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: var(--border-w) dashed color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: var(--radius);
+}
+.share-gift__eyebrow { font-family: var(--font-pen); font-size: var(--fs-xl); line-height: 1; color: var(--color-accent); }
+.share-gift__title { font-family: var(--font-deco); font-size: var(--fs-lg); line-height: 1.5; word-break: keep-all; }
+.share-gift__desc { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+.share-gift__status,
+.share-band__status { font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary); word-break: keep-all; }
+.share-gift__status:empty,
+.share-band__status:empty { display: none; }
+
+.share-band {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  text-align: center;
+  background: var(--color-soft);
+  border-radius: var(--radius);
+}
+.share-band__title { font-family: var(--font-deco); font-size: var(--fs-lg); line-height: 1.5; word-break: keep-all; }
+.share-band__desc { font-size: var(--fs-sm); color: var(--color-text-sub); word-break: keep-all; }
+/* 같은 화면에 소인 뒤 쪽지가 있으면 띠는 숨김 (한 번만 권하기) */
+body:has(.share-gift) .share-band { display: none; }
+@media (min-width: 768px) {
+  .share-band { justify-items: center; }
+  .share-band .btn { width: auto; min-width: 18rem; }
+}

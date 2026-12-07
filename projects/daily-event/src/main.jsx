@@ -4,12 +4,14 @@ import App from './App.jsx';
 import Footer from './components/Footer.jsx';
 import { initAnalytics } from './lib/analytics.js';
 import { initPwa } from './lib/pwa.js';
+import { initShareBand } from './lib/siteShare.js';
 import './styles/reset.css';
 import './styles/common.css';
 import './styles/style.css';
 
 initAnalytics();
 initPwa();
+initShareBand();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

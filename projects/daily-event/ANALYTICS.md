@@ -36,6 +36,7 @@
 | `stamp_done` | 완료 소인 찍기 ★ | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `stamp_cancel` | 소인 취소 | `user_type`, `event_id` | App.jsx `toggleStamp` |
 | `share_card` | 결과 카드 저장 · 공유 | `method` (`save` · `share`) | ShareCard.jsx |
+| `site_share` | '소소 우체국 알려 주기' 누름 (공유 완료 또는 주소 복사) | `place` (`stamp` 소인 뒤 쪽지 · `footer` 푸터 위 띠), `method` (`share` · `copy`) | lib/siteShare.js |
 | `transfer_export` | 기록 옮기기 링크 만들기 | `method` (`copy` · `kakao`), `days` | TransferBox.jsx |
 | `transfer_import` | 기록 옮기기 받기 | `mode` (`merge` · `overwrite`), `days` | App.jsx `finishImport` |
 | `pwa_install_prompt` | 설치 창에서 고름 | `outcome` (`accepted` · `dismissed`) | lib/pwa.js |
@@ -97,6 +98,7 @@
 ## 유입 경로 표시 (utm)
 
 - 결과 카드 공유 글의 링크: `https://tinyevent.kr/?utm_source=share_card&utm_medium=share` (`ShareCard.jsx`의 `SHARE_URL`) → GA 획득 보고서에서 세션 소스 `share_card`로 확인
+- 사이트 알려 주기 링크: `https://tinyevent.kr/?utm_source=site_share&utm_medium=share&utm_content=stamp|footer` (`lib/siteShare.js`) → 세션 소스 `site_share`, 어디서 눌렀는지는 `utm_content`
 - 다른 채널 링크도 `?utm_source=채널이름` 형식으로 쓴다 (예: `insta`, `threads`, `disquiet`). `?source=`는 GA로 보내지 않으니 쓰지 않는다
 - 인스타 이미지 속 주소는 눌리지 않아 '직접 방문'으로 잡힌다 → 인스타 효과는 `#소소우체국` 게시물 수로 본다
 - 결과 카드 아래쪽을 공유 유도 문구로 바꾸는 C안(소인 개수 · 캡션 복사)은 보류: 공유가 주 20회쯤 되면 다시 검토

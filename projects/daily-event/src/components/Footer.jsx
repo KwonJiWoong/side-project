@@ -1,5 +1,6 @@
 import Icon from './Icon.jsx';
 import { footerNavHtml, FOOTER_COPY } from '../lib/footer.js';
+import { shareBandHtml } from '../lib/siteShare.js';
 
 /* 처리방침 변경 예고: 이 날짜 전까지만 보여 줌 */
 const NOTICE_UNTIL = '2026-12-15';
@@ -13,6 +14,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
+        <div className="footer__share-wrap" dangerouslySetInnerHTML={{ __html: shareBandHtml() }} />
         <div className="footer__nav-wrap" dangerouslySetInnerHTML={{ __html: footerNavHtml('') }} />
         {showNotice() && (
           <a className="footer__notice" href="./privacy.html#p4">

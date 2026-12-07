@@ -9,6 +9,7 @@ import { NAV } from './src/data/nav.js';
 import { UPDATES, updateDate } from './src/data/updates.js';
 import { menuHtml } from './src/lib/menu.js';
 import { footerNavHtml, FOOTER_COPY } from './src/lib/footer.js';
+import { shareBandHtml } from './src/lib/siteShare.js';
 
 /* index.html에 구조화 데이터(JSON-LD)를 넣고, 주소가 필요한 줄을 채움 */
 function seoPlugin() {
@@ -156,7 +157,7 @@ function siteNavPlugin() {
     name: 'daily-event-site-nav',
     transformIndexHtml(html) {
       const f = html.match(/<!-- SITE_FOOTER:(\w+) -->/);
-      if (f) html = html.replace(f[0], `${footerNavHtml(f[1])}\n      ${FOOTER_COPY}`);
+      if (f) html = html.replace(f[0], `${shareBandHtml()}\n      ${footerNavHtml(f[1])}\n      ${FOOTER_COPY}`);
       const m = html.match(/<!-- SITE_NAV:(\w+) -->/);
       if (!m) return html;
       const items = NAV.map((item) => `          <li class="tabs__item"><a class="tabs__btn" href="${item.href}"${item.id === m[1] ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('\n');
