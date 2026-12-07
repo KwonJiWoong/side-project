@@ -83,6 +83,12 @@
 - 열기 화면 안내: "기록이 더 많은 기기에서 [내 열쇠 보기]를 누르고, 그 단어를 여기에"
 - GA `box_open_other`의 `replaced_days`(덮어쓴 이 기기 기록 수)가 큰 경우가 잦으면 방향 실수가 많다는 신호
 
+## 스티커 수첩 공유 링크 (C, 12/15 함께 공개 — 12/8 결정)
+- 읽기 전용: 공유할 때 **공유 전용 열쇠**를 새로 만들어 스티커 목록 · 받은 날짜만 잠가서 올림. 링크 `tinyevent.kr/s/#번호.열쇠` — 열쇠는 `#` 뒤라 서버로 안 감 (운영자 못 읽음), 사서함 열쇠와 무관
+- **3일 동안 아무도 열지 않으면 자동 삭제**(열 때마다 3일 연장, DynamoDB TTL), [공유 그만하기]로 바로 삭제
+- 닉네임 · 한 줄 기록 같은 자유 문구는 넣지 않음, 공유 페이지는 noindex
+- 처리방침: 12/8 변경 예정 공지에 한 줄 추가함 (12/15 시행 본문에도)
+
 ## 서버 상태 (12/8 확인)
 - 스택 `tinyevent-box` CREATE_COMPLETE (생성 시각 2026-12-07 15:48 UTC), 예산 `tinyevent-monthly-1usd`(kjwworks92@naver.com), CloudFront `/api/*` → 원본 `box-api`(OAC `tinyevent-box-lambda-oac`, 캐시 끔, 요청 정책 AllViewerExceptHostHeader), WAF `tinyevent` 그대로
 - 12/8 스택 업데이트(지움 표시) UPDATE_COMPLETE
