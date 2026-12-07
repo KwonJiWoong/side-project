@@ -23,7 +23,7 @@
 | 12/7 | 주간 우체국 편지 | `lib/weekly.js`, `WeeklyLetter.jsx` | 문구 3종 · 요일 이름 · 날짜 범위 형식 `t()`, **주 시작 요일 결정**(영어권은 일요일 시작이 흔함 — 그대로 월요일로 둘지) |
 | 12/7 | 우체국 소식 12/7 (공유 버튼 · 특별한 이벤트 · 주간 편지) | `src/data/updates.js` | `updates.en.js`에 같은 항목 영어로 (특별한 이벤트는 내용 숨긴 표현 그대로: "Something special has been added. When it arrives is a secret.") |
 | 12/8 | 처리방침 변경 예정 공지(12/15 사서함) | `privacy.html` 맨 위 상자 | 영어 처리방침(`scripts/gen-en.py`)에 같은 공지 — **영어판 공개가 12/15 뒤면 공지 대신 시행된 본문(사서함 장)으로 바로** + GDPR 6장의 처리 근거 · 보관 항목과 맞추기 |
-| 12/8 | 우체국 소식 12/8 (사서함 예고) | `src/data/updates.js` | `updates.en.js` |
+| 12/8 | 우체국 소식 12/8 (스티커 수첩 · 사서함 예고) | `src/data/updates.js` | `updates.en.js` |
 | 12/8 | 사서함 (기록 백업 · 동기화) 전체 | `lib/box.js`, `lib/useBox.js`, `BoxCard.jsx`, `BoxSwitch.jsx`, `App.jsx`(첫 안내 · 지움 안내 · QR 확인), `TodayPanel.jsx`(열쇠 저장 권유), `WeeklyLetter.jsx`(열쇠 한 줄), `src/data/boxWords.js` | 모든 문구 `t()`(상태 · 열쇠 보기 · 열기 · 확인 카드 · 되돌리기 · 지우기 · 오류), QR 링크는 `/en/#box=`, **열쇠 단어 결정**: 영어 화면에서는 BIP-39 영어 단어 목록을 쓰고 같은 11바이트 열쇠를 영어 단어 8개로 보여 주기(한국어 ↔ 영어 화면 어느 쪽에서도 같은 열쇠로 열리게 — 입력은 두 목록 다 받기), FAQ에 사서함 항목 |
 | 12/8 | 스티커 수첩 · 자랑 카드 · 공유 링크(공유 링크는 12/15 이후) | `src/data/stickers.js`, `lib/stickers.js`, `lib/stickerCard.js`, `StickerBook.jsx` · `StickerDialog.jsx` · `StickerGot.jsx`, `public/stickers/`, 처리방침 공지 한 줄 | 스티커 그림에 한글 → 영어판은 글자 없는 버전이나 영어 버전 그림 필요, 수첩 문구 · 힌트 `t()`, 공유 페이지 `/en/s/`, 영어 처리방침에 공유 링크 항목 |
 | 12/8 | 처리방침 · FAQ · 소개의 '기기에만 저장' 문구 (12/15 시행 때 한국어 쪽이 바뀜) | `privacy.html`, `src/data/faq.js`, `about.html` | 영어 쪽 같은 문장 모두 (`gen-en.py`의 privacy · about, `faq.en.js`) |
