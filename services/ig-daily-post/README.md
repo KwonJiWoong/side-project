@@ -1,7 +1,7 @@
 # ig-daily-post — 인스타 매일 자동 게시 Lambda
 
 매일 07:30(KST) `tinyevent.kr/ig/manifest.json`에서 오늘 차례 이미지를 골라 인스타에 올린다.
-**아직 AWS에 만들지 않음** — 토큰 저장 뒤 사용자 확인을 받고 만든다.
+**12/9 만듦** — 스택 `tinyevent-ig-daily-post` (`template.json` ← `node build-template.mjs`, CAPABILITY_NAMED_IAM). 지금 상태는 `projects/daily-event/INSTAGRAM.md`
 
 ## 만들 AWS 자원 (시드니 `ap-southeast-2`, 예상 비용 ≈ 0원)
 

@@ -13,16 +13,15 @@
 | 시간 | 매일 07:30 (Asia/Seoul, 유튜브 쇼츠와 같은 시각) |
 | 시안 | 캔버스 https://claude.ai/artifact/U6BiAz7ND1jQHK7zgKrfjY (A 초대장 카드 · B 봉투 · C 엽서) |
 
-## 2. 지금 상태 (2026-12-09)
+## 2. 지금 상태 (2026-12-09 05:30)
 
-- 수동 예약으로 **No.04까지 게시함 (No.04 = 12/9)** → 첫 게시일을 12/6으로 본다. Lambda `START_DATE`도 `2026-12-06`(템플릿 반영) → 자동이 켜지는 날 번호가 그대로 이어짐
-- Meta 개발자 가입 완료(12/9, 페이스북 kjwworks92@gmail.com). 앱 사용 사례 'Instagram API' → **API setup with Unified login**(옛 'Instagram 로그인')은 비즈니스 포트폴리오가 필요 → 포트폴리오 `Tinyevent` 만듦(자산 0개)
-- **막힌 곳: 계정 추가 시 "Instagram 계정의 기존 소유권을 제거하지 못했습니다"** — 계정 센터 연결은 정상(페이스북 권지웅 + 인스타 kjwworks92 · littlewebdeve), 다른 포트폴리오 없음. 포트폴리오 설정 → Instagram 계정 직접 추가도 같은 오류
-  - 다음 시도: ① 하루 뒤 재시도(새 포트폴리오 제한 추정) ② 안 되면 B안 'Facebook 로그인이 포함된 API' — 페이스북 페이지 '소소 우체국'을 만들어 인스타와 연결 (Lambda 코드는 graph.facebook.com 쪽으로 조금 수정 필요) ③ 개발자 지원 문의
-- 그동안 **인스타 앱 '게시물 예약'으로 수동 운영** (PC 웹에는 예약 기능 없음 → 휴대폰 앱)
-  - 예약표 아티팩트: https://claude.ai/artifact/FoY6RfG8PUurpgd7bRfLBR (75장 이미지 + 캡션 복사 + 예약함 체크, 12/9에 첫 게시일 12/6 · 07:30 · No.01~04 체크로 고침)
-  - 게시할 때 'Facebook에 자동으로 공유'는 끄기, 대체 텍스트에 초대장 제목 넣기
-- 준비 완료: `public/ig/` 75장 + manifest 커밋(12/9, **배포는 아직** — AWS MCP가 다른 계정에 연결돼 있었음), Lambda `services/ig-daily-post/index.js` + `template.json`(07:30 KST, 재시도 0, 실패 메일은 유튜브와 같은 SNS)
+- **자동 게시 켜짐** — 스택 `tinyevent-ig-daily-post`(시드니): Lambda(인라인 코드) · EventBridge 매일 22:30 UTC = **07:30 KST** · 재시도 0 · 실패 시 SNS `tinyevent-yt-alerts` 메일
+- `START_DATE` 2026-12-06 (No.01~04는 수동 게시, No.04 = 12/9) → **12/10 07:30 No.05부터 자동**. `last-posted`를 2026-12-09로 넣어 오늘 중복 방지
+- 토큰: Meta 앱(사용 사례 Instagram API → **API setup with Unified login**) · 비즈니스 포트폴리오 `Tinyevent` · 구성 `tinyevent-publish`(시스템 사용자 토큰 **SUAT, 만료 없음** → 갱신 안 함) · 호출 주소 `graph.facebook.com/v25.0`. 확인: `{check:true}` → kjwworks92 (IG ID 17841475755424522)
+  - 겪은 일: 계정 추가 시 "기존 소유권 제거 실패", Instagram 테스터 추가 "Invalid id" → 1단계 '구성'을 만든 뒤 2단계에서 토큰이 나옴
+- 이미지: `public/ig/` 75장 + manifest, 12/9 배포됨
+- 예약표 아티팩트(https://claude.ai/artifact/FoY6RfG8PUurpgd7bRfLBR)는 이제 안 써도 됨 (수동 예약이 남아 있으면 지워서 두 번 올라가지 않게)
+- 확인 · 조작: Lambda 테스트 이벤트 `{"dryRun":true}`(오늘 번호), `{"check":true}`(토큰), `{"force":true}`(같은 날 다시)
 
 ## 3. 파일
 
