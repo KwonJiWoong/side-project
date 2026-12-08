@@ -4,9 +4,9 @@
 
 ## 1. 지금 상태 (2026-12-09)
 - **사이트**: https://d9nx7pi29d5f3.cloudfront.net (도메인 연결 전, 검색 등록은 도메인 연결 뒤에)
-- **코드**: `KwonJiWoong/side-project` 저장소 `feature/meongtime` 브랜치 → `projects/meongtime/` (아직 main에 머지 안 함)
+- **코드**: `KwonJiWoong/side-project` 저장소 `main` 브랜치 → `projects/meongtime/` (12/9 `feature/meongtime`에서 머지)
 - **기술**: Next.js 16 + React 19 + TypeScript, 정적 내보내기(`out/`). 한국어 `/`, 영어 `/en/`
-- **기능**: 풍경 3종(모닥불·비 오는 창문·눈 내리는 밤, Canvas), 소리(Web Audio, 볼륨 기본 5), 타이머(없음/5/10/20/30분/1시간), 전체 화면·화면 꺼짐 방지·단축키, 오늘/이번 주 기록, 소개·개인정보 처리방침·이용약관(한/영), 404, sitemap·robots
+- **기능**: llms.txt(`app/llms.txt/route.ts`, 주소는 SITE_URL 따라감), 풍경 3종(모닥불·비 오는 창문·눈 내리는 밤, Canvas), 소리(Web Audio, 볼륨 기본 5), 타이머(없음/5/10/20/30분/1시간), 전체 화면·화면 꺼짐 방지·단축키, 오늘/이번 주 기록, 소개·개인정보 처리방침·이용약관(한/영), 404, sitemap·robots
 - **기획·디자인 원본**: claude.ai 프로젝트 문서 `realsideproject/side-project/projects/meong/PLAN.md` · `DESIGN.md`
 
 ## 2. 파일 지도
@@ -30,7 +30,7 @@
 | MCP 연결 | 관리 계정 콘솔에서 **역할 전환**(계정 135336844440, 역할 `OrganizationAccountAccessRole`) → claude.ai에서 AWS MCP 다시 로그인. 작업 전 `GetCallerIdentity`로 135336844440인지 먼저 확인 |
 
 ## 4. 배포
-1. 바뀐 내용을 `feature/meongtime`(머지 뒤엔 `main`)에 push
+1. 바뀐 내용을 `main`에 push
 2. AWS MCP `run_script`로 `codebuild:StartBuild` (projectName `meongtime-deploy`, 리전 ap-southeast-2) → `BatchGetBuilds`로 `SUCCEEDED` 확인 (보통 2~3분)
    - 콘솔에서는 CodeBuild(시드니) → `meongtime-deploy` → 빌드 시작
 3. 스크립트 `scripts/deploy-meongtime.sh`가 빌드 → S3 업로드 → 캐시 비우기까지 함
@@ -42,15 +42,16 @@
 - [ ] 도메인 정하기 → 구매 → `.env.production` 주소 바꾸기 → ACM 인증서(**us-east-1**) → `meongtime-site` 스택에 `DomainName` · `CertificateArn` → DNS → 재배포 (DEPLOY.md 3단계)
 - [ ] 애드센스 신청(도메인 연결 뒤) → `public/ads.txt`, `RootShell.tsx` 스크립트, `Home.tsx` 광고 자리, 유럽 동의 메시지
 - [ ] Search Console · 네이버 서치어드바이저 등록 (도메인 연결 뒤)
-- [ ] `llms.txt` 추가 (저장소 실서비스 체크리스트)
+- [x] `llms.txt` 추가 (12/9)
 - [ ] 실기기 확인: 아이폰 Safari(무음 모드 소리, 전체 화면 없음), 안드로이드 Chrome
-- [ ] Lighthouse 접근성 95 · SEO 90 확인
+- [x] Lighthouse 확인 (12/9, 로컬 모바일 기준 /, /en/, /about/, /en/privacy/ 접근성·SEO·권장사항 100, 성능 94~100)
 - [ ] 후원 링크는 **아직 넣지 않기**로 함 (넣을 땐 처리방침·약관 문구도 같이)
-- [ ] `feature/meongtime` → `main` 머지 (사용자 확인 뒤)
+- [x] `feature/meongtime` → `main` 머지 (12/9)
+- [ ] CodeBuild 소스 브랜치를 `main`으로: 스택 `meongtime-deploy`의 `Branch` 파라미터 (AWS MCP 재로그인 필요)
 
 ## 6. 관리 계정 쪽 정리할 것 (관리 계정으로 MCP 연결했을 때)
 - [ ] CloudFormation StackSet `meongtime`(관리 리전 ap-northeast-2) — 실패 기록만 남음. 인스턴스 삭제 후 StackSet 삭제
-- [ ] 계정 `First Principles` 루트 메일 변경이 권한 거부됨(`account:StartPrimaryEmailUpdate`) — 원인 확인 또는 콘솔에서 직접
+- 계정 `First Principles` 루트 메일 변경은 **손대지 않기로 함** (12/9 사용자 결정)
 - 참고: 12/9 멤버 계정 메일을 kjwworks92+이름@gmail.com 으로 바꿈 (tinydetour · life-calc · phonedownplz · mulmung-aquarium-v2)
 
 ## 7. 결정 기록
