@@ -36,6 +36,10 @@ aws s3 sync "$OUT/" "s3://$BUCKET/" --region "$REGION" --delete \
   --exclude "_next/*" --exclude "images/*" --exclude "_deploy/*" \
   --cache-control "no-cache"
 
+# llms.txt는 한글이라 글자 깨짐 방지용 charset을 붙여 다시 올림
+aws s3 cp "$OUT/llms.txt" "s3://$BUCKET/llms.txt" --region "$REGION" \
+  --content-type "text/plain; charset=utf-8" --cache-control "no-cache"
+
 if [ -n "${DISTRIBUTION_ID:-}" ]; then
   echo "▶ CloudFront 캐시 비우기"
   aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query 'Invalidation.Id' --output text

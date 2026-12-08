@@ -42,7 +42,7 @@ BUCKET=버킷이름 npm run deploy   # 빌드 → S3 업로드 (→ DISTRIBUTION
 리전 기본값은 `ap-southeast-2`
 
 ## 3. 도메인 연결 (도메인 정한 뒤)
-1. **`.env.production`** 의 `NEXT_PUBLIC_SITE_URL`을 실제 주소로 바꾸기 (예 `https://meongtime.com`) → 검색용 주소(canonical, sitemap, 공유 이미지)가 모두 바뀜
+1. **`.env.production`** 의 `NEXT_PUBLIC_SITE_URL`을 실제 주소로 바꾸기 (예 `https://meongtime.com`) → 검색용 주소(canonical, sitemap, llms.txt, 공유 이미지)가 모두 바뀜
 2. **인증서 발급 — 반드시 us-east-1 리전**
    ```bash
    aws acm request-certificate --region us-east-1 \

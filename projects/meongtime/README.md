@@ -18,7 +18,7 @@ app/
 ├─ (ko)/            한국어: / · /about/ · /privacy/ · /terms/   (html lang="ko")
 ├─ (en)/en/         영어:   /en/ · /en/about/ · ...             (html lang="en")
 ├─ global-not-found.tsx   404 페이지
-├─ sitemap.ts · robots.ts
+├─ sitemap.ts · robots.ts · llms.txt/route.ts (AI 검색용 요약)
 src/
 ├─ components/
 │  ├─ Home.tsx       시작 화면 (설정 · 기록 · 풍경 카드)
