@@ -15,7 +15,7 @@ npm run build → out/ 폴더 → S3 (비공개) ← CloudFront (HTTPS, 캐시) 
   1. 바뀐 내용을 `feature/meongtime`(머지 뒤엔 `main`) 브랜치에 push
   2. AWS 콘솔 → CodeBuild(시드니) → `meongtime-deploy` → **빌드 시작** (또는 AWS MCP로 StartBuild)
   3. 1~3분 뒤 사이트 확인
-- **본인 컴퓨터 / CloudShell에서**: `BUCKET=meongtime-web-135336844440 ./scripts/deploy-meongtime.sh` (저장소 루트에서)
+- **본인 컴퓨터 / CloudShell에서**: `BUCKET=meongtime-site-135336844440 ./scripts/deploy-meongtime.sh` (저장소 루트에서)
 
 ## 0. 준비
 - AWS CLI 설치 후 로그인: `aws configure` (또는 `aws sso login`)

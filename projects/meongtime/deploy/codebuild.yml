@@ -4,7 +4,7 @@ Description: 멍타임 배포용 CodeBuild - 공개 저장소를 받아 scripts/
 Parameters:
   BucketName:
     Type: String
-    Default: meongtime-web-135336844440
+    Default: meongtime-site-135336844440
   DistributionId:
     Type: String
     Default: ''

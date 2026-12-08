@@ -5,7 +5,7 @@
 # - HTML이 매번 새로 받아지므로 캐시 비우기는 DISTRIBUTION_ID가 있을 때만
 #
 # 쓰는 법:
-#   BUCKET=meongtime-web-135336844440 [DISTRIBUTION_ID=E123ABC] ./scripts/deploy-meongtime.sh
+#   BUCKET=meongtime-site-135336844440 [DISTRIBUTION_ID=E123ABC] ./scripts/deploy-meongtime.sh
 #   (본인 컴퓨터에서는 먼저 aws configure 또는 aws sso login. Node.js 20.9 이상 필요)
 #   SKIP_BUILD=1 이면 이미 만들어진 out/을 그대로 올림
 set -euo pipefail
