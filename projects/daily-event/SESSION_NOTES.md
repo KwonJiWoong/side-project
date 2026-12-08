@@ -71,7 +71,7 @@
 - 글 페이지 17개(이용 방법 · 이벤트 모음 · 질문 · 만든 이유 · 읽을거리 11 · 개발자 노트 2) + 목록 2개. **애드센스 신청은 아직**, 1주 안팎 뒤
 - 12/6 배포: 읽을거리 '소소하게 오래 쓰는 법' 3편(`story-stamp` · `story-winter` · `story-small`) + 우체국 소식 한 줄
 - **유튜브 쇼츠 자동 업로드(12/8)**: 스택 `tinyevent-yt-daily-post`(Lambda 인라인 코드 · EventBridge 매일 22:30 UTC=07:30 KST · 재시도 0 · 실패 시 SNS 메일 `tinyevent-yt-alerts`). 영상 75편은 GitHub `yt-shorts` 브랜치(manifest 순서, START_DATE 2026-12-08(1편은 12/8 아침 수동 공개) → 2/20 마지막). 생성기 `scripts/shorts/gen-shorts.mjs`. 테스트 1편 일부 공개로 잠김 없음 확인. S3 `tinyevent-yt-videos`는 비어 있음(쓰지 않음). 자세히는 `services/yt-daily-post/README.md`
-- 인스타: Lambda + API로 가기로 했지만 Meta 개발자 가입이 막혀 **앱 예약으로 수동 운영 중** → `INSTAGRAM.md`
+- 인스타: Lambda + API로 가기로 함. 12/9 Meta 개발자 가입은 됐지만 계정 추가가 "기존 소유권 제거 실패"로 막힘 → **앱 예약으로 수동 운영 중(No.02까지)**. 이미지 75장 커밋(배포 전), Lambda 템플릿 준비 완료 → `INSTAGRAM.md`
 - 네이버 블로그: 공식 자동 발행 방법 없음(글쓰기 API 2020년 종료) → 글은 아티팩트로 만들어 사용자가 직접 올림
   - 1편 만든 이유 · 2편 사용법 · 3편 다섯 갈래(https://claude.ai/artifact/TJ7Z9uDYW5aqr1eswmXdub) · 4편 소인과 달력(https://claude.ai/artifact/Vgr35mYm8cozwc6Qyhiyaw) · 5편 스티커 수첩(https://claude.ai/artifact/LGd4gfhf2kGVzSCUFA3ALz)
   - 블로그 사진은 이 브랜치를 빌드해 Playwright로 캡처(390px · 3배) → 1100×1100 연분홍 바탕에 얹음. 한 줄 기록은 예시라고 밝힘
