@@ -9,7 +9,8 @@ npm run build → out/ 폴더 → S3 (비공개) ← CloudFront (HTTPS, 캐시) 
 ## 현재 구성 (2026-12-09)
 - **AWS 계정**: `meongtime` (135336844440), 조직 KwonOtter-Team 소속
 - **리전**: 시드니 `ap-southeast-2` — 조직 SCP상 일반 리소스는 이 리전만 허용됨 (서울 불가, 우회하지 않기)
-- **인프라**: 조직 관리 계정의 CloudFormation **StackSet `meongtime`**(서비스 관리형)으로 배포. 템플릿 `deploy/cloudfront-s3.yml`, `BucketName=meongtime-web-135336844440`, `UploaderAccountId=781415762648`(관리 계정)
+- **인프라**: meongtime 계정의 CloudFormation 스택 `meongtime-site` (템플릿 `deploy/cloudfront-s3.yml`, `UploaderAccountId=781415762648`로 관리 계정 업로드도 허용)
+- **AWS MCP 연결**: 관리 계정 콘솔에서 역할 전환(계정 135336844440, 역할 `OrganizationAccountAccessRole`) 후 MCP 로그인
 - **배포**: CodeBuild `meongtime-deploy`(시드니, 템플릿 `deploy/codebuild.yml`)가 공개 저장소를 받아 `scripts/deploy-meongtime.sh` 실행. GitHub Actions에는 AWS 권한을 주지 않음
   1. 바뀐 내용을 `feature/meongtime`(머지 뒤엔 `main`) 브랜치에 push
   2. AWS 콘솔 → CodeBuild(시드니) → `meongtime-deploy` → **빌드 시작** (또는 AWS MCP로 StartBuild)

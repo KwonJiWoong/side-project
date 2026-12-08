@@ -159,58 +159,6 @@ Resources:
               Resource: [!GetAtt SiteBucket.Arn, !Sub '${SiteBucket.Arn}/*']
             - !Ref 'AWS::NoValue'
 
-  # 다른 계정에서 배포할 때: CloudFront 주소·ID를 버킷의 _deploy/info.json 에 적어 둠
-  InfoWriterRole:
-    Type: AWS::IAM::Role
-    Condition: HasUploader
-    Properties:
-      AssumeRolePolicyDocument:
-        Version: '2012-10-17'
-        Statement:
-          - Effect: Allow
-            Principal: { Service: lambda.amazonaws.com }
-            Action: sts:AssumeRole
-      ManagedPolicyArns:
-        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
-      Policies:
-        - PolicyName: write-deploy-info
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Effect: Allow
-                Action: s3:PutObject
-                Resource: !Sub '${SiteBucket.Arn}/_deploy/*'
-
-  InfoWriterFunction:
-    Type: AWS::Lambda::Function
-    Condition: HasUploader
-    Properties:
-      Runtime: python3.13
-      Handler: index.handler
-      Timeout: 30
-      Role: !GetAtt InfoWriterRole.Arn
-      Code:
-        ZipFile: |
-          import json, boto3, cfnresponse
-          def handler(event, context):
-              try:
-                  if event['RequestType'] != 'Delete':
-                      p = event['ResourceProperties']
-                      body = json.dumps({'DistributionId': p['DistributionId'], 'DistributionDomain': p['DistributionDomain'], 'BucketName': p['Bucket']})
-                      boto3.client('s3').put_object(Bucket=p['Bucket'], Key='_deploy/info.json', Body=body, ContentType='application/json', CacheControl='no-store')
-                  cfnresponse.send(event, context, cfnresponse.SUCCESS, {})
-              except Exception as e:
-                  cfnresponse.send(event, context, cfnresponse.FAILED, {'Error': str(e)})
-
-  DeployInfo:
-    Type: Custom::DeployInfo
-    Condition: HasUploader
-    Properties:
-      ServiceToken: !GetAtt InfoWriterFunction.Arn
-      Bucket: !Ref SiteBucket
-      DistributionId: !Ref Distribution
-      DistributionDomain: !GetAtt Distribution.DomainName
-
 Outputs:
   BucketName:
     Description: 사이트 파일을 올릴 S3 버킷
