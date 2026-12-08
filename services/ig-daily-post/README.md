@@ -1,6 +1,6 @@
 # ig-daily-post — 인스타 매일 자동 게시 Lambda
 
-매일 08:00(KST) `tinyevent.kr/ig/manifest.json`에서 오늘 차례 이미지를 골라 인스타에 올린다.
+매일 07:30(KST) `tinyevent.kr/ig/manifest.json`에서 오늘 차례 이미지를 골라 인스타에 올린다.
 **아직 AWS에 만들지 않음** — 토큰 저장 뒤 사용자 확인을 받고 만든다.
 
 ## 만들 AWS 자원 (시드니 `ap-southeast-2`, 예상 비용 ≈ 0원)
@@ -15,7 +15,7 @@
 ### Lambda 환경 변수
 | 이름 | 값 | 설명 |
 |---|---|---|
-| `START_DATE` | 예: `2026-12-08` | No.01을 올리는 날(KST). 75일 뒤 No.01부터 다시 |
+| `START_DATE` | `2026-12-06` | No.01을 올리는 날(KST). 75일 뒤 No.01부터 다시 |
 | `SITE_URL` | `https://tinyevent.kr` | 기본값과 같으면 생략 |
 | `GRAPH_VERSION` | `v25.0` | API 버전 바뀌면 여기만 수정 |
 

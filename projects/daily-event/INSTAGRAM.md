@@ -10,17 +10,17 @@
 | 방식 | **AWS Lambda + Instagram API**(Instagram 로그인 방식, 페이스북 페이지 불필요) |
 | 이미지 | **A안 · 초대장 카드** 1080×1350 JPEG. 날짜 대신 `No.01` → 75일 뒤 처음부터 다시 |
 | 순서 | 같은 갈래가 이틀 연속 나오지 않게 섞음 (`scripts/gen-ig-images.mjs`가 매번 같은 순서로 만듦) |
-| 시간 | 매일 08:00 (Asia/Seoul) |
+| 시간 | 매일 07:30 (Asia/Seoul, 유튜브 쇼츠와 같은 시각) |
 | 시안 | 캔버스 https://claude.ai/artifact/U6BiAz7ND1jQHK7zgKrfjY (A 초대장 카드 · B 봉투 · C 엽서) |
 
 ## 2. 지금 상태 (2026-12-09)
 
-- 수동 예약으로 **No.02까지 게시함** (12/9 기준). 자동은 다음 차례 번호부터 이어지게 `START_DATE`를 맞춰서 시작
+- 수동 예약으로 **No.04까지 게시함 (No.04 = 12/9)** → 첫 게시일을 12/6으로 본다. Lambda `START_DATE`도 `2026-12-06`(템플릿 반영) → 자동이 켜지는 날 번호가 그대로 이어짐
 - Meta 개발자 가입 완료(12/9, 페이스북 kjwworks92@gmail.com). 앱 사용 사례 'Instagram API' → **API setup with Unified login**(옛 'Instagram 로그인')은 비즈니스 포트폴리오가 필요 → 포트폴리오 `Tinyevent` 만듦(자산 0개)
 - **막힌 곳: 계정 추가 시 "Instagram 계정의 기존 소유권을 제거하지 못했습니다"** — 계정 센터 연결은 정상(페이스북 권지웅 + 인스타 kjwworks92 · littlewebdeve), 다른 포트폴리오 없음. 포트폴리오 설정 → Instagram 계정 직접 추가도 같은 오류
   - 다음 시도: ① 하루 뒤 재시도(새 포트폴리오 제한 추정) ② 안 되면 B안 'Facebook 로그인이 포함된 API' — 페이스북 페이지 '소소 우체국'을 만들어 인스타와 연결 (Lambda 코드는 graph.facebook.com 쪽으로 조금 수정 필요) ③ 개발자 지원 문의
 - 그동안 **인스타 앱 '게시물 예약'으로 수동 운영** (PC 웹에는 예약 기능 없음 → 휴대폰 앱)
-  - 예약표 아티팩트: https://claude.ai/artifact/FoY6RfG8PUurpgd7bRfLBR (75장 이미지 + 캡션 복사 + 예약함 체크)
+  - 예약표 아티팩트: https://claude.ai/artifact/FoY6RfG8PUurpgd7bRfLBR (75장 이미지 + 캡션 복사 + 예약함 체크, 12/9에 첫 게시일 12/6 · 07:30 · No.01~04 체크로 고침)
   - 게시할 때 'Facebook에 자동으로 공유'는 끄기, 대체 텍스트에 초대장 제목 넣기
 - 준비 완료: `public/ig/` 75장 + manifest 커밋(12/9, **배포는 아직** — AWS MCP가 다른 계정에 연결돼 있었음), Lambda `services/ig-daily-post/index.js` + `template.json`(07:30 KST, 재시도 0, 실패 메일은 유튜브와 같은 SNS)
 
@@ -44,7 +44,7 @@ node scripts/gen-ig-images.mjs   # projects/daily-event 에서
 2. (사용자) 토큰 · 사용자 ID를 SSM(시드니)에 직접 저장 — 채팅에 붙여 넣지 않기
    - `/tinyevent/ig/access-token` (SecureString), `/tinyevent/ig/user-id` (String)
 3. 이미지 생성 → `public/ig/` 커밋 → 배포 → `https://tinyevent.kr/ig/001.jpg` 확인
-4. (확인받고) Lambda · Scheduler 생성 → `{"dryRun": true}` → 수동 1회 → 일정 켜기. `START_DATE`는 수동 예약이 끝나는 다음 날로 맞추기
+4. 스택 `tinyevent-ig-daily-post` 생성(`services/ig-daily-post/template.json`, CAPABILITY_NAMED_IAM) → `{"dryRun": true}`로 그날 번호 확인 → 수동 예약이 남아 있는 날과 겹치지 않게 켜기. `START_DATE`는 12/6 그대로(번호는 날짜로 계산)
 
 ## 5. API 조건 (2026-12 확인)
 

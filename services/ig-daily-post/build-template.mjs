@@ -26,7 +26,7 @@ const t = {
       Properties: {
         FunctionName: FN, Runtime: 'nodejs22.x', Handler: 'index.handler', Architectures: ['arm64'],
         Role: { 'Fn::GetAtt': ['Role', 'Arn'] }, Timeout: 120, MemorySize: 256,
-        Environment: { Variables: { START_DATE: '2026-12-09' } }, Tags: tag, Code: { ZipFile: code },
+        Environment: { Variables: { START_DATE: '2026-12-06' } }, Tags: tag, Code: { ZipFile: code },
       },
     },
     // 재시도 없음 (last-posted로도 막지만 이중 안전장치)
