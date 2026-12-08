@@ -21,7 +21,7 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 4. **즉시 알려 준다.** 누르거나 제출하면 결과를 바로 보여 준다.
 5. **되돌릴 수 없는 일은 한 번 더 묻는다.**
 6. **표준을 먼저 쓴다.** 직접 만들기 전에 HTML 기본 요소(`button`, `details`, `dialog`, `form`)로 되는지 확인한다.
-7. **프레임워크 없이.** HTML5 / CSS3 / Vanilla JS (예외: 도파민 메뉴판은 Next.js — 0-1 표). 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다.
+7. **프레임워크 없이.** HTML5 / CSS3 / Vanilla JS (예외: 도파민 메뉴판 · 멍타임은 Next.js — 0-1 표). 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다.
 
 ### 0-1. 사이트 유형
 
@@ -43,8 +43,9 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 | 핏루틴 `workout-planner` | 일반 + 시니어 (첫 화면에서 고름) | 포트폴리오 | 있음 |
 | 도파민 메뉴판 `dopamine-menu` | 일반 | 실서비스 | 없음 |
 | 자라는 시간 `phone-timer` | 일반 | 실서비스 | 없음 |
+| 멍타임 (Space Out) `meongtime` | 일반 (한국어 + 영어) | 실서비스 | 없음 |
 
-- 기술 예외: **도파민 메뉴판만 Next.js 16 + React 19 + TypeScript**(정적 내보내기, `out/`을 S3에 올림). 다른 사이트는 HTML · CSS · Vanilla JS 그대로
+- 기술 예외: **도파민 메뉴판 · 멍타임만 Next.js 16 + React 19 + TypeScript**(정적 내보내기, `out/`을 S3에 올림). 다른 사이트는 HTML · CSS · Vanilla JS 그대로
 
 - 대상이 애매하면 **시니어**로 정한다.
 - 두 대상을 다 받는 사이트(핏루틴)는 첫 화면에서 고르게 하고, 고른 쪽 기준을 화면 전체에 적용한다.

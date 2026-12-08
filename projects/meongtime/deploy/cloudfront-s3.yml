@@ -1,0 +1,223 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 멍타임(Space Out) 정적 사이트 - 비공개 S3 버킷 + CloudFront(OAC, HTTPS)
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: ''
+    Description: 연결할 도메인 (예 meongtime.com). 비워 두면 CloudFront 기본 주소만 사용
+  CertificateArn:
+    Type: String
+    Default: ''
+    Description: 도메인용 ACM 인증서 ARN. 반드시 us-east-1(버지니아) 리전에서 발급한 것
+  SiteName:
+    Type: String
+    Default: meongtime
+    AllowedPattern: '[a-z0-9-]{1,40}'
+    Description: CloudFront 함수·OAC 이름 앞에 붙는 짧은 이름
+  BucketName:
+    Type: String
+    Default: ''
+    Description: 버킷 이름을 직접 정할 때 (비우면 자동)
+  UploaderAccountId:
+    Type: String
+    Default: ''
+    Description: 다른 계정(예 조직 관리 계정)에서 파일을 올릴 때 그 계정 ID. 비우면 이 계정에서만 업로드
+  PriceClass:
+    Type: String
+    Default: PriceClass_200
+    AllowedValues: [PriceClass_100, PriceClass_200, PriceClass_All]
+    Description: PriceClass_200은 한국·일본을 포함하고 남미·호주 등 일부 지역을 뺀 등급
+
+Conditions:
+  HasBucketName: !Not [!Equals [!Ref BucketName, '']]
+  HasUploader: !Not [!Equals [!Ref UploaderAccountId, '']]
+  HasDomain: !And
+    - !Not [!Equals [!Ref DomainName, '']]
+    - !Not [!Equals [!Ref CertificateArn, '']]
+
+Resources:
+  # 사이트 파일을 담는 비공개 버킷 (CloudFront만 읽을 수 있음)
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !If [HasBucketName, !Ref BucketName, !Ref 'AWS::NoValue']
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${SiteName}-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # /about/ 처럼 폴더 주소를 /about/index.html 로 바꿔 줌
+  IndexRewriteFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${SiteName}-index-rewrite'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: 폴더 주소에 index.html 붙이기
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var req = event.request;
+          var uri = req.uri;
+          if (uri.endsWith('/')) {
+            req.uri = uri + 'index.html';
+          } else if (!uri.split('/').pop().includes('.')) {
+            req.uri = uri + '/index.html';
+          }
+          return req;
+        }
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub '${SiteName} 멍타임 / Space Out'
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: !Ref PriceClass
+        Aliases: !If [HasDomain, [!Ref DomainName], !Ref 'AWS::NoValue']
+        Origins:
+          - Id: site-bucket
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccessControl.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: site-bucket
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          # 관리형 정책: CachingOptimized, SecurityHeadersPolicy
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt IndexRewriteFunction.FunctionMetadata.FunctionARN
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+          - ErrorCode: 404
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+        ViewerCertificate: !If
+          - HasDomain
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+
+  # CloudFront(이 배포)만 버킷을 읽도록 허용
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${SiteBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+          - !If
+            - HasUploader
+            - Sid: AllowUploaderAccount
+              Effect: Allow
+              Principal:
+                AWS: !Sub 'arn:${AWS::Partition}:iam::${UploaderAccountId}:root'
+              Action: [s3:PutObject, s3:GetObject, s3:DeleteObject, s3:ListBucket]
+              Resource: [!GetAtt SiteBucket.Arn, !Sub '${SiteBucket.Arn}/*']
+            - !Ref 'AWS::NoValue'
+
+  # 다른 계정에서 배포할 때: CloudFront 주소·ID를 버킷의 _deploy/info.json 에 적어 둠
+  InfoWriterRole:
+    Type: AWS::IAM::Role
+    Condition: HasUploader
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: write-deploy-info
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub '${SiteBucket.Arn}/_deploy/*'
+
+  InfoWriterFunction:
+    Type: AWS::Lambda::Function
+    Condition: HasUploader
+    Properties:
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 30
+      Role: !GetAtt InfoWriterRole.Arn
+      Code:
+        ZipFile: |
+          import json, boto3, cfnresponse
+          def handler(event, context):
+              try:
+                  if event['RequestType'] != 'Delete':
+                      p = event['ResourceProperties']
+                      body = json.dumps({'DistributionId': p['DistributionId'], 'DistributionDomain': p['DistributionDomain'], 'BucketName': p['Bucket']})
+                      boto3.client('s3').put_object(Bucket=p['Bucket'], Key='_deploy/info.json', Body=body, ContentType='application/json', CacheControl='no-store')
+                  cfnresponse.send(event, context, cfnresponse.SUCCESS, {})
+              except Exception as e:
+                  cfnresponse.send(event, context, cfnresponse.FAILED, {'Error': str(e)})
+
+  DeployInfo:
+    Type: Custom::DeployInfo
+    Condition: HasUploader
+    Properties:
+      ServiceToken: !GetAtt InfoWriterFunction.Arn
+      Bucket: !Ref SiteBucket
+      DistributionId: !Ref Distribution
+      DistributionDomain: !GetAtt Distribution.DomainName
+
+Outputs:
+  BucketName:
+    Description: 사이트 파일을 올릴 S3 버킷
+    Value: !Ref SiteBucket
+  DistributionId:
+    Description: 캐시 비우기(invalidation)에 쓰는 CloudFront ID
+    Value: !Ref Distribution
+  DistributionDomain:
+    Description: CloudFront 주소 (도메인 DNS가 가리킬 곳)
+    Value: !GetAtt Distribution.DomainName

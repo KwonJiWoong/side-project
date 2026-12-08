@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 멍타임 배포용 CodeBuild - 공개 저장소를 받아 scripts/deploy-meongtime.sh 실행
+
+Parameters:
+  BucketName:
+    Type: String
+    Default: meongtime-web-135336844440
+  DistributionId:
+    Type: String
+    Default: ''
+    Description: 있으면 배포 뒤 CloudFront 캐시를 비움 (HTML은 no-cache라 없어도 곧 반영)
+  RepoUrl:
+    Type: String
+    Default: https://github.com/KwonJiWoong/side-project.git
+  Branch:
+    Type: String
+    Default: feature/meongtime
+    Description: 머지 뒤에는 main으로 바꾸기
+
+Conditions:
+  HasDistribution: !Not [!Equals [!Ref DistributionId, '']]
+
+Resources:
+  # 이 버킷 쓰기 + 캐시 비우기 + 로그만 허용
+  BuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: meongtime-codebuild-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: codebuild.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: meongtime-deploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject, s3:DeleteObject]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/*'
+              - Effect: Allow
+                Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/meongtime-deploy*'
+              - !If
+                - HasDistribution
+                - Effect: Allow
+                  Action: cloudfront:CreateInvalidation
+                  Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}'
+                - !Ref 'AWS::NoValue'
+
+  DeployProject:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: meongtime-deploy
+      Description: 멍타임 빌드 + S3 업로드
+      ServiceRole: !GetAtt BuildRole.Arn
+      TimeoutInMinutes: 15
+      Source:
+        Type: GITHUB
+        Location: !Ref RepoUrl
+        GitCloneDepth: 1
+        BuildSpec: |
+          version: 0.2
+          phases:
+            install:
+              runtime-versions:
+                nodejs: 22
+            build:
+              commands:
+                - bash scripts/deploy-meongtime.sh
+      SourceVersion: !Ref Branch
+      Artifacts:
+        Type: NO_ARTIFACTS
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/standard:7.0
+        EnvironmentVariables:
+          - Name: BUCKET
+            Value: !Ref BucketName
+          - Name: DISTRIBUTION_ID
+            Value: !Ref DistributionId
+          - Name: REGION
+            Value: !Ref 'AWS::Region'
+      LogsConfig:
+        CloudWatchLogs:
+          Status: ENABLED
+          GroupName: /aws/codebuild/meongtime-deploy
+
+  # 배포 대상 버킷에 이 역할의 쓰기를 허용하는 정책은 버킷 쪽(cloudfront-s3.yml)에 없어도 됨: 같은 계정 안이라 역할 정책으로 충분
+
+Outputs:
+  ProjectName:
+    Value: !Ref DeployProject
