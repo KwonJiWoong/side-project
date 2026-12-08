@@ -16,7 +16,7 @@
 ## 2. 지금 상태 (2026-12-09 05:30)
 
 - **자동 게시 켜짐** — 스택 `tinyevent-ig-daily-post`(시드니): Lambda(인라인 코드) · EventBridge 매일 22:30 UTC = **07:30 KST** · 재시도 0 · 실패 시 SNS `tinyevent-yt-alerts` 메일
-- `START_DATE` 2026-12-06 (No.01~04는 수동 게시, No.04 = 12/9) → **12/10 07:30 No.05부터 자동**. `last-posted`를 2026-12-09로 넣어 오늘 중복 방지
+- `START_DATE` 2026-12-05 (No.01~04 수동 게시, **No.05는 12/9 05:3x Lambda로 첫 API 게시 성공**) → **12/10 07:30 No.06부터 자동**
 - 토큰: Meta 앱(사용 사례 Instagram API → **API setup with Unified login**) · 비즈니스 포트폴리오 `Tinyevent` · 구성 `tinyevent-publish`(시스템 사용자 토큰 **SUAT, 만료 없음** → 갱신 안 함) · 호출 주소 `graph.facebook.com/v25.0`. 확인: `{check:true}` → kjwworks92 (IG ID 17841475755424522)
   - 겪은 일: 계정 추가 시 "기존 소유권 제거 실패", Instagram 테스터 추가 "Invalid id" → 1단계 '구성'을 만든 뒤 2단계에서 토큰이 나옴
 - 이미지: `public/ig/` 75장 + manifest, 12/9 배포됨
