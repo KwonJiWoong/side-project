@@ -50,7 +50,7 @@
 - [ ] CodeBuild 소스 브랜치를 `main`으로: 스택 `meongtime-deploy`의 `Branch` 파라미터 (AWS MCP 재로그인 필요)
 
 ## 6. 관리 계정 쪽 정리할 것 (관리 계정으로 MCP 연결했을 때)
-- [ ] CloudFormation StackSet `meongtime`(관리 리전 ap-northeast-2) — 12/9 멈춰 있던 CREATE 작업(839e3896…)에 중지 요청함(STOPPING). `STOPPED`가 되면 `DeleteStackInstances`(계정 135336844440, 리전 ap-southeast-2, RetainStacks=false) → `DeleteStackSet`. 실제 사이트(`meongtime-site` 스택)와는 별개
+- [ ] CloudFormation StackSet `meongtime`(관리 리전 ap-northeast-2) — 12/9 CREATE 작업 중지 완료 → `DeleteStackInstances` 작업 `eb395305-5284-453e-82dd-021dbd0a0ea5` 진행 중(15:00 시작, 20분 넘게 RUNNING). 끝나면 `DeleteStackSet`. 오래 걸리면 meongtime 계정 시드니의 `StackSet-meongtime-…` 스택 이벤트 확인. 실제 사이트(`meongtime-site` 스택)와는 별개
 - [ ] 그 뒤 meongtime 계정에 남는 빈 버킷 `meongtime-web-135336844440`(DeletionPolicy Retain) 확인 후 삭제
 - 계정 `First Principles` 루트 메일 변경은 **손대지 않기로 함** (12/9 사용자 결정)
 - 참고: 12/9 멤버 계정 메일을 kjwworks92+이름@gmail.com 으로 바꿈 (tinydetour · life-calc · phonedownplz · mulmung-aquarium-v2)
