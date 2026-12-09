@@ -29,6 +29,12 @@
 | 스택 `meongtime-deploy` | CodeBuild `meongtime-deploy` + 역할 `meongtime-codebuild-role`(이 버킷 쓰기 · 이 배포 캐시 비우기 · 로그만). 템플릿 `deploy/codebuild.yml` |
 | MCP 연결 | 관리 계정 콘솔에서 **역할 전환**(계정 135336844440, 역할 `OrganizationAccountAccessRole`) → claude.ai에서 AWS MCP 다시 로그인. 작업 전 `GetCallerIdentity`로 135336844440인지 먼저 확인 |
 
+### AWS 연결이 필요할 때 (Claude가 할 일)
+- AWS 작업 전에 `GetCallerIdentity`로 연결과 계정을 확인한다
+- 로그인이 끊겼거나 **다른 계정이 필요하면, 말로 설명만 하지 말고 바로 연결 카드를 띄운다**: `SuggestConnectors`에 AWS MCP(directoryUuid `0a14ad3c-54c3-4adf-8a43-90539a225509`). 사용자가 카드로 다시 연결한다
+- 카드와 함께 어느 계정으로 연결해야 하는지 한 줄로 알린다 (관리 781415762648 / meongtime 135336844440)
+- 연결했다고 하면 다시 `GetCallerIdentity`로 계정부터 확인한다
+
 ## 4. 배포
 1. 바뀐 내용을 `main`에 push
 2. AWS MCP `run_script`로 `codebuild:StartBuild` (projectName `meongtime-deploy`, 리전 ap-southeast-2) → `BatchGetBuilds`로 `SUCCEEDED` 확인 (보통 2~3분)
