@@ -42,7 +42,7 @@
 3. 스크립트 `scripts/deploy-meongtime.sh`가 빌드 → S3 업로드 → 캐시 비우기까지 함
 - 작업 환경(클라우드 세션)은 네트워크 허용 목록 때문에 **S3에 직접 올릴 수 없음** → 꼭 CodeBuild로
 - GitHub Actions에는 AWS 권한을 주지 않음
-- 머지하면 CodeBuild 소스 브랜치를 `main`으로 바꾸기: 스택 `meongtime-deploy`의 `Branch` 파라미터 업데이트
+- CodeBuild 소스 브랜치는 `main` (12/9 변경)
 
 ## 5. 남은 일
 - [ ] 도메인 정하기 → 구매 → `.env.production` 주소 바꾸기 → ACM 인증서(**us-east-1**) → `meongtime-site` 스택에 `DomainName` · `CertificateArn` → DNS → 재배포 (DEPLOY.md 3단계)
@@ -53,12 +53,12 @@
 - [x] Lighthouse 확인 (12/9, 로컬 모바일 기준 /, /en/, /about/, /en/privacy/ 접근성·SEO·권장사항 100, 성능 94~100)
 - [ ] 후원 링크는 **아직 넣지 않기**로 함 (넣을 땐 처리방침·약관 문구도 같이)
 - [x] `feature/meongtime` → `main` 머지 (12/9)
-- [ ] CodeBuild 소스 브랜치를 `main`으로: 스택 `meongtime-deploy`의 `Branch` 파라미터 (AWS MCP 재로그인 필요)
+- [x] CodeBuild 소스 브랜치 `main`으로 변경 + 재배포 성공 (12/9)
 
 ## 6. 관리 계정 쪽 정리할 것 (관리 계정으로 MCP 연결했을 때)
 - [x] CloudFormation StackSet `meongtime` 삭제 (12/9). 인스턴스 스택 삭제가 실패해서 스택은 남겨 두고(RetainStacks) StackSet만 지움
-- [ ] **meongtime 계정**(시드니)에 남은 스택 `StackSet-meongtime-c9099ae4-…` 정리: 이벤트에서 삭제 실패 원인 확인 → 삭제. 실제 사이트 스택 `meongtime-site`와 헷갈리지 않기
-- [ ] 같은 계정의 빈 버킷 `meongtime-web-135336844440`(DeletionPolicy Retain) 확인 후 삭제
+- [x] meongtime 계정에 남은 스택 `StackSet-meongtime-c9099ae4-…` 삭제 (12/9). 응답 없던 사용자 지정 리소스 DeployInfo만 남기고(실제 자원 없음) 쓰지 않던 CloudFront E27ZMOL0HLDZYN 등 모두 삭제
+- [x] 버킷 `meongtime-web-135336844440`은 이미 없음 (12/9 확인)
 - 계정 `First Principles` 루트 메일 변경은 **손대지 않기로 함** (12/9 사용자 결정)
 - 참고: 12/9 멤버 계정 메일을 kjwworks92+이름@gmail.com 으로 바꿈 (tinydetour · life-calc · phonedownplz · mulmung-aquarium-v2)
 
