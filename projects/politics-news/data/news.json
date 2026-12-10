@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:48:57+09:00",
+ "updated": "2026-12-10T19:04:09+09:00",
  "keepDays": 3,
  "sources": [
   {
@@ -78,253 +78,262 @@
  "topicHours": 24,
  "topics": [
   {
-   "title": "범여5당, 조희대 탄핵안 공동발의…초유의 대법원장 탄핵 초읽기",
-   "sourceCount": 10,
-   "latest": "2026-12-10T18:55:49+09:00",
-   "items": [
-    "168d20b22fae",
-    "ba2b12a859c1",
-    "2433633d0a30",
-    "e8a5d1324f51",
-    "f14b6abd86a3",
-    "237ac9df3944",
-    "de07be0d62c2",
-    "5cdafc4427c4",
-    "73be2936f946",
-    "69acf230ba29",
-    "faae584b74a4",
-    "342d4204b21c",
-    "188c7a7fb552",
-    "be6be07df569",
-    "f88968a25621",
-    "f4b26a50fc93",
-    "0484e75c7776",
-    "106252a2da1d",
-    "a9d8de36aa08",
-    "3afa95a3499f",
-    "b17e06b0160b",
-    "9bda8f8e2056",
-    "11d2f0113ad5",
-    "deed8a362544",
-    "20793051e2e0",
-    "ed8917d815f2",
-    "8c004e7c5900",
-    "c4dda648bb24",
-    "990612efe4f7",
-    "4bdbde452849",
-    "ac4a66096e24",
-    "05ea0d3cad6e",
-    "f79f96359036",
-    "4780af87e0ff",
-    "ead0d702ab5d",
-    "2818c181b0c4",
-    "b8ff83191ffb",
-    "bbe199fa8caa",
-    "904d010b0e78",
-    "a8ac2b608ae4",
-    "c490a78071a3",
-    "b4c6d148ec73",
-    "f2e25c6b6db5",
-    "f51b14fd7918",
-    "75a7638fb2bd",
-    "16422fecf20f",
-    "2ca28664b257",
-    "63d1909f7cfc",
-    "742796f4b8de",
-    "38c3b4947bb6",
-    "ca628a49fa91",
-    "eb9a88a5091d",
-    "b65f3b78533a",
-    "0a0e966cd6f8",
-    "e87c46b66e4f",
-    "a63eae9b8103",
-    "94732c8e6b16",
-    "9bd13cd6320d",
-    "96ba2a46e0cf",
-    "c71834f9463a",
-    "0a48915d46f4",
-    "c4d16a5b6f2c",
-    "c05f718d5868",
-    "6a1eff8d3812",
-    "5b9c7aeb1224",
-    "5a06945cf359",
-    "f73325ca74e0",
-    "417fe0904eac",
-    "2a903cd416ad",
-    "97551df91dac",
-    "362682a24767",
-    "4a338cdb1752",
-    "77bb6a9a0c04",
-    "6a0447da294a",
-    "ceb5272e1731",
-    "dee9ba9ae5b3",
-    "e5ebc74d05d9",
-    "e8ee1730069f",
-    "65f371f92e8a",
-    "5524ec665495",
-    "656ad5d44b4f",
-    "bdb718a43e39",
-    "c602f807006e",
-    "80f6c21201b9",
-    "7a15fce5c0dc",
-    "c7818701eb6f",
-    "5a844001e53f",
-    "b0c2d7edacd6",
-    "e0d8c0ff1598",
-    "bb868eb26c8c",
-    "406f070829f9",
-    "57473e2a4373",
-    "c39ec76ecd8a",
-    "947f34d40191",
-    "18a878478755",
-    "84037444dc08",
-    "81b485e14d02",
-    "f8848a853efa",
-    "903f0e310082",
-    "2a8f8c8d28d6",
-    "1920a929af95",
-    "bbd64aa877cb",
-    "3573db974b03",
-    "db80bf3bd7b6",
-    "77ca424d266f"
-   ]
-  },
-  {
-   "title": "청문회 하루 앞둔 한준호, 장관 임명 반대 53.9%…찬성 두 배 넘어",
+   "title": "조희대 대법원장 탄핵안 표결에 한준호 행안장관 후보자 청문회도 중단",
    "sourceCount": 9,
-   "latest": "2026-12-10T06:05:00+09:00",
+   "latest": "2026-12-10T19:03:22+09:00",
    "items": [
+    "393012d9a8f1",
+    "36709a6a6e6b",
+    "ba2b12a859c1",
+    "8ff62d177290",
+    "e176de89330c",
+    "8ae538c82121",
+    "6912512b7486",
+    "cf3fcdfb5d08",
+    "8237511c3676",
+    "d9fdb3519e74",
+    "358ad1cd840f",
+    "7f450bad297b",
+    "d605b1587b30",
+    "052a68a10b66",
+    "64f44fa58cd3",
+    "46f2943430cd",
+    "417d14b1ee88",
+    "89efe0b82855",
+    "b9be59ea86b3",
+    "f354ac4c6960",
+    "5c9d7bb4d4f8",
+    "c9edec560836",
+    "6852ec044639",
+    "fc5646afad9c",
+    "09a993575cb6",
+    "9197724ad8a6",
+    "d70a34de188c",
+    "fa6e8e2c5c0a",
+    "f4ca614a39fd",
+    "f36894ede7e2",
+    "0511e9a003e6",
+    "ca9de8ab1df4",
+    "3d45bed635b5",
+    "b0285526614f",
+    "0669933e7455",
+    "2909968193e2",
+    "990c0cfd11ff",
+    "c1d55f3da56c",
+    "14d749b413d8",
+    "5b4765d2b5fd",
+    "167724019487",
+    "212d6dccea48",
+    "17f75aca4431",
+    "ba1ca36e6bc3",
+    "94d09fc576d7",
+    "3b9c7f6789fd",
+    "ce3a46cd974d",
+    "4b6a4681dff8",
+    "1c877f266a22",
+    "1de4cb31703e",
+    "ea5dcaf46acc",
+    "942a08eb733d",
+    "8093b46394b5",
+    "3afaaeebd3aa",
+    "b94d171817fc",
+    "35f8d69b88e3",
+    "166954205021",
+    "b488bacb3d10",
+    "9204606758ba",
+    "3f701adb1917",
+    "3e34a384e98a",
+    "946d8aef78b0",
+    "52779b34e141",
+    "b38543272ebd",
+    "c36d74cbb360",
+    "81d94cd7a735",
+    "fadbcc2ecc37",
+    "cf0c841b41d1",
+    "cf9a45deb0de",
+    "58bdc3de248c",
+    "21a40be2ce95",
+    "4c98fbea93ba",
+    "1e8fe628e5bb",
+    "a3147e578b33",
+    "3acd48ae583b",
+    "ad3faaf9cdb9",
+    "e546209cac30",
+    "e6ffe5289f0a",
+    "648e3551e36a",
+    "614af72c1cc3",
+    "0703652ab22b",
+    "a9e4e152ebde",
+    "29d097538705",
+    "ca466d6069fd",
+    "5ce171e9b581",
+    "a334e374d21a",
+    "adf70458722c",
+    "7b6fa9f94e6b",
+    "f14b6abd86a3",
     "47121b25606c",
     "1524cfce010c",
+    "b6ad3510ddbb",
+    "4f3cd79ebf7f",
+    "95b3c5d02c70",
+    "5cdafc4427c4",
     "a281ac7c935e",
+    "73be2936f946",
     "d3f40b046c5c",
+    "342d4204b21c",
+    "188c7a7fb552",
+    "2f20d8c510ae",
     "9edf53299b6b",
+    "fc94e6b7ec99",
+    "f230c7b9c9f6",
+    "be6be07df569",
+    "b292e59a8446",
     "6b08657c616a",
     "dcd3d6e71513",
     "cb39afe86fdd",
+    "f74751a48f90",
     "81c7c6cad81c",
-    "295adeefe158",
-    "0b9d3e1ec9ce",
-    "c3d93aae539a",
-    "7c519a210a02",
-    "0ecb63e632c1",
-    "01eacee6b2d2",
-    "c87ed00d586f",
-    "e3c4c7bfbb4f",
-    "67e6d79b16dd",
-    "064b39ce2341",
-    "8ce3b54eb440",
-    "846180132769",
-    "9c803c1b34ce",
-    "0fd45dd28403",
-    "15deb44cf333",
-    "4c4fbe373f58",
-    "e902fe047ab0",
-    "3e6e605a6a48",
-    "356ddd825c8f",
-    "a97659d50dd9",
-    "cb67750c7518",
-    "8fb8155822f0",
-    "a620d1acf4bd"
+    "0b9d3e1ec9ce"
    ]
   },
   {
-   "title": "정청래, 李 중재 이틀 만에 김민석 또 저격 … \"신천지 해명, 소도 웃을 일\"",
-   "sourceCount": 7,
-   "latest": "2026-12-10T19:24:43+09:00",
+   "title": "北, 동해상으로 ‘극초음속 탄도미사일’ 발사…이틀 연속 도발",
+   "sourceCount": 8,
+   "latest": "2026-12-10T18:56:27+09:00",
    "items": [
-    "95791795ea46",
-    "161cbae3d71a",
-    "b0040414c428",
-    "a33019e35757",
-    "7fa3d0c91f1e",
-    "9253a1c320a3",
-    "19bc23f92684",
-    "e511a3c2a726",
-    "d4349c05aded",
-    "2abd5604de2c"
+    "ecc2e37e749d",
+    "60c64e2e60ec",
+    "920206d9b06e",
+    "f0caf48ed8b7",
+    "2af83a476041",
+    "c206c8427f18",
+    "f74fbeaf33fc",
+    "ed575dd87b4f",
+    "e349f42be633",
+    "68f8f3825b8f",
+    "fa8364ff1cd7",
+    "484c71f4dafd",
+    "e4029e96b95c",
+    "ede4ed44efdb",
+    "4626c772569f",
+    "d562bee96630",
+    "faae584b74a4",
+    "106252a2da1d"
    ]
   },
   {
-   "title": "한준호, 1500만원 후원 가족 아들 보좌진 채용…韓측 “대가성 없어”",
-   "sourceCount": 7,
-   "latest": "2026-12-10T18:54:41+09:00",
+   "title": "이 대통령, 13~19일 마이애미 G20 정상회의·페루 순방",
+   "sourceCount": 6,
+   "latest": "2026-12-10T18:12:37+09:00",
    "items": [
-    "29ef1cb2e889",
-    "0210af73dbc8",
-    "04db157587c2",
-    "c9f5f06de21a",
-    "2d169320f42f",
-    "bf3c5fff9606",
-    "b0d57ea40a6a"
+    "d9bb35663ab1",
+    "06974a023151",
+    "004e255d2211",
+    "38c6ad75ae35",
+    "164a87d8e30d",
+    "d1c25c1b8ec5",
+    "c4c3ec9dd451"
+   ]
+  },
+  {
+   "title": "한준호 “학력 콤플렉스 분명히 있었다”…이력 전체 허위·과장 지적엔 유감",
+   "sourceCount": 5,
+   "latest": "2026-12-10T18:38:11+09:00",
+   "items": [
+    "4bb35e59cb2c",
+    "eb5ea72dcd35",
+    "362863938ead",
+    "20c23fab9e18",
+    "686ed95ce08c",
+    "47a7af4f02b0"
+   ]
+  },
+  {
+   "title": "한미, NCG서 '北 비핵화' 공동 목표 재확인",
+   "sourceCount": 4,
+   "latest": "2026-12-10T17:29:04+09:00",
+   "items": [
+    "9dc1a6e51d4b",
+    "0d22b85c55a4",
+    "da959d3394e0",
+    "b5a8f8ef0058",
+    "602df37fd8bc"
+   ]
+  },
+  {
+   "title": "이 대통령, 방위사업청장에 김일동 차장 임명",
+   "sourceCount": 4,
+   "latest": "2026-12-10T17:28:35+09:00",
+   "items": [
+    "40b0f6315853",
+    "3b2040b8e373",
+    "abe5be29bc3a",
+    "2ef746acc0be",
+    "1b8fb65b424a"
+   ]
+  },
+  {
+   "title": "李 “강남 등 집값 하락세 확산... 시장 급격한 변동 유의해야”",
+   "sourceCount": 4,
+   "latest": "2026-12-10T10:52:56+09:00",
+   "items": [
+    "dbd2f8669c1a",
+    "97eaa5778c53",
+    "c01e8529130a",
+    "50901c0f055d"
    ]
   },
   {
    "title": "'盧 사위' 곽상언 \"曺 탄핵 찬성 의원들이 정치적 책임져야\"",
-   "sourceCount": 5,
+   "sourceCount": 4,
    "latest": "2026-12-10T07:25:41+09:00",
    "items": [
     "87a894b7e89c",
     "4b9f647daf7f",
     "9fa5e9e1abb7",
-    "c57cbc680462",
-    "6d1c0d0af27f"
+    "c57cbc680462"
    ]
   },
   {
-   "title": "\"국민 피로감 크다\"…조국혁신당 청년위, 한준호에 사퇴 촉구",
-   "sourceCount": 4,
-   "latest": "2026-12-09T22:57:33+09:00",
-   "items": [
-    "f230c7b9c9f6",
-    "f74751a48f90",
-    "f2487905831c",
-    "ddd52dab08ae"
-   ]
-  },
-  {
-   "title": "李 “개혁 방해하는 가짜 개혁·무책임한 극단주의 경계해야”",
-   "sourceCount": 4,
-   "latest": "2026-12-09T19:59:05+09:00",
-   "items": [
-    "08180cc76328",
-    "f03c616d3846",
-    "8d4c4504fd2f",
-    "850063d82b5d"
-   ]
-  },
-  {
-   "title": "정동영 “제2의 트럼프는 없어…北, 이 대통령 믿고 기회의 창 다시 열길”",
+   "title": "與 “한준호, 치열한 삶 살아...청년·미래세대 희망 증거 될 수도”",
    "sourceCount": 3,
-   "latest": "2026-12-09T19:09:54+09:00",
+   "latest": "2026-12-10T11:30:41+09:00",
    "items": [
-    "ead7e1bdf156",
-    "f5b7066a55f5",
-    "19acb9ce4ca1"
+    "fe0f08a3e201",
+    "a3d2bc8642a5",
+    "cfc53c102447"
    ]
   },
   {
-   "title": "배현진 \"강유정 교통법규 위반 26건…벌금 100만원 경위도 밝혀야\"",
+   "title": "한준호 “다녔던 회사들에서 열등감 느꼈다…학력·경력 더 정확히 말했어야, 심려끼친 점 사과”",
    "sourceCount": 3,
-   "latest": "2026-12-09T16:33:00+09:00",
+   "latest": "2026-12-10T11:12:29+09:00",
    "items": [
-    "bfebca83a6a0",
-    "863bc0e21554",
-    "20cdfcf80568"
-   ]
-  },
-  {
-   "title": "한준호 \"경선 영상 '고졸' 표기, 허위사실 공표 아냐\" … 박지원 \"결정적 한 방 없어\"",
-   "sourceCount": 2,
-   "latest": "2026-12-09T21:38:38+09:00",
-   "items": [
-    "b292e59a8446",
-    "1f3c460bc08b",
-    "db47dc690ce1"
+    "7205aef89f64",
+    "8365bdee3e2e",
+    "0c9413442358"
    ]
   }
  ],
  "items": [
+  {
+   "id": "45b46e3b6411",
+   "source": "kmib",
+   "title": "“이게 입법 내란” 의장실 복도 누운 국힘⋯ 탄핵 저지엔 역부족",
+   "link": "https://www.kmib.co.kr/article/20261210502039",
+   "published": "2026-12-11T18:45:19+09:00",
+   "people": []
+  },
+  {
+   "id": "aa4fdc150da8",
+   "source": "kmib",
+   "title": "曺 탄핵안 가결에 말 아끼는 靑⋯ 여론 민감한 사안에 ‘거리두기’",
+   "link": "https://www.kmib.co.kr/article/20261210501980",
+   "published": "2026-12-11T18:34:54+09:00",
+   "people": [
+    "president"
+   ]
+  },
   {
    "id": "92494486bb54",
    "source": "kmib",
@@ -376,6 +385,34 @@
    "people": []
   },
   {
+   "id": "393012d9a8f1",
+   "source": "donga",
+   "title": "靑, 조희대 탄핵 가결에 “헌법적 절차 존중…국정에 전념”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135180307/1",
+   "published": "2026-12-10T19:03:22+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "36709a6a6e6b",
+   "source": "chosun",
+   "title": "靑, 헌정 첫 대법원장 탄핵에 “헌법 절차 존중”",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/10/UZVEA765LJF55AZOWJY3XTACVE/",
+   "published": "2026-12-10T19:00:29+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "ecc2e37e749d",
+   "source": "munhwa",
+   "title": "北, 동해상으로 또 단거리탄도미사일 발사…연이틀 도발",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9obWF3a1FjZm9YY3FINzNURi0zVjhzRDNkZjA2cVg2TlFwcnlkci1tNnhvZmh6ZkNEWmtsNWJQaGFicE9YekRJVWxQZk94Vm5o?oc=5",
+   "published": "2026-12-10T18:56:27+09:00",
+   "people": []
+  },
+  {
    "id": "168d20b22fae",
    "source": "kmib",
    "title": "정점식 “조 탄핵은 광기의 폭주⋯ 국회 보이콧 검토”",
@@ -408,6 +445,2096 @@
    "people": []
   },
   {
+   "id": "396a30f0d4c2",
+   "source": "donga",
+   "title": "曺탄핵안 통과시킨 날, 李는 청주 먹자골목 깜짝 방문",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135180050/1",
+   "published": "2026-12-10T18:51:00+09:00",
+   "people": []
+  },
+  {
+   "id": "b394b60ff2b4",
+   "source": "donga",
+   "title": "외신도 “한국 대법원장 탄핵” 긴급 타전…美변협 “탄핵 재검토 촉구”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135180094/1",
+   "published": "2026-12-10T18:50:00+09:00",
+   "people": []
+  },
+  {
+   "id": "8ff62d177290",
+   "source": "kmib",
+   "title": "[속보] 靑 조희대 탄핵안 가결에 “헌법기관의 고유 권한 행사 존중”",
+   "link": "https://www.kmib.co.kr/article/20261210502038",
+   "published": "2026-12-10T18:45:02+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "456fed23174e",
+   "source": "donga",
+   "title": "[속보]조희대 “탄핵사유 사실과 다르고 부당…계엄 불응 지시했다”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135179866/1",
+   "published": "2026-12-10T18:45:00+09:00",
+   "people": []
+  },
+  {
+   "id": "e176de89330c",
+   "source": "chosun",
+   "title": "[속보] 국민의힘 “조희대 탄핵으로 민주주의 멈춰서...삼권분립 붕괴”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/CWQ6BBFDDJGHVA3LRSL4IJRNCQ/",
+   "published": "2026-12-10T18:42:31+09:00",
+   "people": []
+  },
+  {
+   "id": "4bb35e59cb2c",
+   "source": "munhwa",
+   "title": "한준호 “학력 콤플렉스 있었다…전체를 허위·과장이라는 건 유감”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1oT054R3N3VWRWYzhyc0tLUFlCLWRzelRjYUg5a2lUR085T3ZtRWZZZFQwWTBaejdDb3Uwb09mTkI1VTQ1MHFzVmZFN3RVSi1H?oc=5",
+   "published": "2026-12-10T18:38:11+09:00",
+   "people": []
+  },
+  {
+   "id": "8ae538c82121",
+   "source": "chosun",
+   "title": "김민석 “조희대 탄핵, 무거운 결단” 與 “역사적 소명과 사명에 의해 탄핵 의결”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/PM7PE6SMCFDDXNRGOXT46HCW64/",
+   "published": "2026-12-10T18:35:51+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "78820f17e7b8",
+   "source": "donga",
+   "title": "장동혁 “대통령 한사람 죄 지우려 사법부 숨통 끊었다”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135179626/1",
+   "published": "2026-12-10T18:23:00+09:00",
+   "people": [
+    "ppp"
+   ]
+  },
+  {
+   "id": "6912512b7486",
+   "source": "munhwa",
+   "title": "[속보]조희대 탄핵안 가결…헌정사 첫 대법원장 탄핵심판",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9nUXBKOF93ZlJXbXpVY0QyQXpueTBvbWFPeWVkVi1HWnRTd280WlB4WkplVlh3R25qVVJrYnI4Y1ZQbm90WkRTUFBCMmpqZmNC?oc=5",
+   "published": "2026-12-10T18:17:24+09:00",
+   "people": []
+  },
+  {
+   "id": "cf3fcdfb5d08",
+   "source": "hankyung",
+   "title": "[속보] 조희대 탄핵안 가결…초유의 사법수장 직무정지",
+   "link": "https://www.hankyung.com/article/2026121028401",
+   "published": "2026-12-10T18:13:07+09:00",
+   "people": []
+  },
+  {
+   "id": "d9bb35663ab1",
+   "source": "segye",
+   "title": "李대통령, 美 G20 참석차 13일 출국",
+   "link": "https://www.segye.com/newsView/20261210516335",
+   "published": "2026-12-10T18:12:37+09:00",
+   "people": []
+  },
+  {
+   "id": "d7115ae73c22",
+   "source": "segye",
+   "title": "인사 검증 보완했다더니… 또 못 거른 靑 [한준호 인사청문회]",
+   "link": "https://www.segye.com/newsView/20261210516128",
+   "published": "2026-12-10T18:11:55+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "8237511c3676",
+   "source": "segye",
+   "title": "경찰 계급 묻자… 한준호 “순경·경위·경장” 잘못 답해 [한준호 인사청문회]",
+   "link": "https://www.segye.com/newsView/20261210516131",
+   "published": "2026-12-10T18:11:14+09:00",
+   "people": []
+  },
+  {
+   "id": "9cf8fa438e82",
+   "source": "segye",
+   "title": "韓, 보도 무마 청탁 논란에 “연락은 인정… 후속요청은 안 해” [한준호 인사청문회]",
+   "link": "https://www.segye.com/newsView/20261210516127",
+   "published": "2026-12-10T18:09:59+09:00",
+   "people": []
+  },
+  {
+   "id": "d9fdb3519e74",
+   "source": "hankyung",
+   "title": "[속보] 탄핵 표결 180명 中 찬성 169표…반대 4표·기권 3표·무효 4표",
+   "link": "https://www.hankyung.com/article/2026121028567",
+   "published": "2026-12-10T18:09:43+09:00",
+   "people": []
+  },
+  {
+   "id": "053ce3aeef0f",
+   "source": "hankyung",
+   "title": "[속보] 조희대 대법원장, 곧 대법원 회견장서 대국민 입장 발표",
+   "link": "https://www.hankyung.com/article/2026121028537",
+   "published": "2026-12-10T18:09:24+09:00",
+   "people": []
+  },
+  {
+   "id": "358ad1cd840f",
+   "source": "joongang",
+   "title": "“조의장 경호관이 짓밟아”…‘농성’ 국힘 의원 9명, 구급차로 병원행",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE05QWdYbFRySE55NTVPOGgzWnI1ZDJtUjg5WnVfRTM4UTFEdEdjSFpMUGtTNmpsaEhJazN4alBLVUV6Nks1S29yaXVIY0swQXNlVm9aSlNn?oc=5",
+   "published": "2026-12-10T18:08:58+09:00",
+   "people": []
+  },
+  {
+   "id": "373646660232",
+   "source": "kmib",
+   "title": "조희대 탄핵에 李 대통령은 침묵⋯민감 사안에 ‘거리두기’",
+   "link": "https://www.kmib.co.kr/article/20261210501859",
+   "published": "2026-12-10T18:07:41+09:00",
+   "people": []
+  },
+  {
+   "id": "7f450bad297b",
+   "source": "segye",
+   "title": "[속보] '曺탄핵안' 국회 통과…사상 초유 대법원장 탄핵심판 절차 개시",
+   "link": "https://www.segye.com/newsView/20261210517731",
+   "published": "2026-12-10T18:06:24+09:00",
+   "people": []
+  },
+  {
+   "id": "c553473b0ea6",
+   "source": "munhwa",
+   "title": "李대통령 국정지지율 2주전과 같은 43%…부정은 48% [NBS]",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE83dlQ3dEQ1N1lUYmx5ODJtVngxLXBpb3FicTFqRlA3dUR4dlppaUVGa01haE81aWZweG1vSlJtUWhMcFZ3eENvTm5sc2plVHpa?oc=5",
+   "published": "2026-12-10T18:05:34+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "d605b1587b30",
+   "source": "hankyung",
+   "title": "[속보] 탄핵소추안, 與주도로 처리…조희대 대법원장 직무정지",
+   "link": "https://www.hankyung.com/article/2026121028357",
+   "published": "2026-12-10T18:03:26+09:00",
+   "people": []
+  },
+  {
+   "id": "052a68a10b66",
+   "source": "hankyung",
+   "title": "[속보] '曺탄핵안' 국회 통과…사상 초유 대법원장 탄핵심판 절차 개시",
+   "link": "https://www.hankyung.com/article/2026121028327",
+   "published": "2026-12-10T18:03:05+09:00",
+   "people": []
+  },
+  {
+   "id": "64f44fa58cd3",
+   "source": "chosun",
+   "title": "조희대 탄핵안 가결, 대법원장 직무정지…찬성 169표",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/10/J3IIOY45CVFGPPTPFGYV5IYXFI/",
+   "published": "2026-12-10T18:02:16+09:00",
+   "people": []
+  },
+  {
+   "id": "46f2943430cd",
+   "source": "donga",
+   "title": "[속보]조희대 탄핵안 가결…헌정사 초유의 대법원장 직무정지",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135178142/2",
+   "published": "2026-12-10T18:02:00+09:00",
+   "people": []
+  },
+  {
+   "id": "417d14b1ee88",
+   "source": "dailian",
+   "title": "[속보] 국회, '조희대 대법원장 탄핵소추안' 가결…찬성 169표·반대 4표",
+   "link": "https://www.dailian.co.kr/news/view/1725928/?sc=rss",
+   "published": "2026-12-10T18:02:00+09:00",
+   "people": []
+  },
+  {
+   "id": "60c64e2e60ec",
+   "source": "hankyung",
+   "title": "[속보] 안보실, 北 탄도미사일 발사 관련 긴급점검회의 개최",
+   "link": "https://www.hankyung.com/article/2026121028277",
+   "published": "2026-12-10T18:01:23+09:00",
+   "people": []
+  },
+  {
+   "id": "89efe0b82855",
+   "source": "hankyung",
+   "title": "'의장실 앞 저지 농성' 국힘 의원 9명 부상…일부 병원 이송",
+   "link": "https://www.hankyung.com/article/2026121025787",
+   "published": "2026-12-10T18:00:58+09:00",
+   "people": []
+  },
+  {
+   "id": "1be2adb0b5dc",
+   "source": "segye",
+   "title": "李 대통령 “급격한 부동산 침체는 경제 큰 충격… 상황별 대응을”",
+   "link": "https://www.segye.com/newsView/20261210516234",
+   "published": "2026-12-10T18:00:26+09:00",
+   "people": []
+  },
+  {
+   "id": "b9be59ea86b3",
+   "source": "dailian",
+   "title": "조희대 탄핵 표결 앞두고 격렬한 충돌…국민의힘 \"의원 9명 부상\"",
+   "link": "https://www.dailian.co.kr/news/view/1725941/?sc=rss",
+   "published": "2026-12-10T17:59:00+09:00",
+   "people": []
+  },
+  {
+   "id": "920206d9b06e",
+   "source": "hankyung",
+   "title": "[속보] 軍 \"北 발사 탄도미사일, 900㎞ 이상 비행…정밀분석중\"",
+   "link": "https://www.hankyung.com/article/2026121028117",
+   "published": "2026-12-10T17:58:07+09:00",
+   "people": []
+  },
+  {
+   "id": "f354ac4c6960",
+   "source": "hankyung",
+   "title": "[속보] 조희대 대법원장 탄핵소추안 투표 종료…국힘 표결 불참",
+   "link": "https://www.hankyung.com/article/2026121028057",
+   "published": "2026-12-10T17:56:42+09:00",
+   "people": []
+  },
+  {
+   "id": "d14c642a98ce",
+   "source": "dailian",
+   "title": "'AI 부정행위' 적발시 수능 10년 응시 제한, 국회 본회의 통과",
+   "link": "https://www.dailian.co.kr/news/view/1725936/?sc=rss",
+   "published": "2026-12-10T17:54:00+09:00",
+   "people": []
+  },
+  {
+   "id": "6030b86ac28e",
+   "source": "donga",
+   "title": "국힘 여성의원들 줄부상…“국회의장 경호관이 물리력 행사”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135179425/1",
+   "published": "2026-12-10T17:53:00+09:00",
+   "people": []
+  },
+  {
+   "id": "aaddd2bc64ed",
+   "source": "hankyung",
+   "title": "박원탁 前 국회의원 별세",
+   "link": "https://www.hankyung.com/article/2026121027471",
+   "published": "2026-12-10T17:52:54+09:00",
+   "people": []
+  },
+  {
+   "id": "5c9d7bb4d4f8",
+   "source": "kmib",
+   "title": "[속보] 초유의 대법원장 탄핵안⋯찬성 169표로 가결",
+   "link": "https://www.kmib.co.kr/article/20261210501798",
+   "published": "2026-12-10T17:52:36+09:00",
+   "people": []
+  },
+  {
+   "id": "c9edec560836",
+   "source": "segye",
+   "title": "[속보] '조희대 탄핵소추안' 본회의 상정…국회, 무기명투표 돌입",
+   "link": "https://www.segye.com/newsView/20261210516909",
+   "published": "2026-12-10T17:41:02+09:00",
+   "people": []
+  },
+  {
+   "id": "2884311084d0",
+   "source": "munhwa",
+   "title": "“실패하면 전청조, 성공하면 한준호…국가적 수치” 정점식의 말",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5Td1ZaeGJEOGw1ck5iS2wxcmdLOUxTbTJqdzlCRGpOZF9tYjZ0Y0NQdHBNTHBTUHB6NS1fR1RHcE02OTU1eVkwUklVVnEzNHZZ?oc=5",
+   "published": "2026-12-10T17:39:57+09:00",
+   "people": []
+  },
+  {
+   "id": "0938ed4b6c83",
+   "source": "kmib",
+   "title": "[속보] 삼권분립 허문 광기의 탄핵열차⋯헌정사 첫 대법원장 권한정지",
+   "link": "https://www.kmib.co.kr/article/20261210501763",
+   "published": "2026-12-10T17:37:42+09:00",
+   "people": []
+  },
+  {
+   "id": "6852ec044639",
+   "source": "newdaily",
+   "title": "[포토] 대법원장 탄핵 표결 항의하는 김태규 의원",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOHdDYzBOclZIOHN5ZzdrcTM1N0hNa2lSZ1dUY19uMlpyNnRfQkFfWFB2WEE0ZmlhN2dhcjVqd2w2S29fRmd5NHFvNmNueGRnWnVyY3BHaFNBOWVuNk1za0tVMkxXRk1WN1RzUEJYUERTU3RYeExTQXdlWWZwUmZoNNIBgAFBVV95cUxNOHdDYzBOclZIOHN5ZzdrcTM1N0hNa2lSZ1dUY19uMlpyNnRfQkFfWFB2WEE0ZmlhN2dhcjVqd2w2S29fRmd5NHFvNmNueGRnWnVyY3BHaFNBOWVuNk1za0tVMkxXRk1WN1RzUEJYUERTU3RYeExTQXdlWWZwUmZoNA?oc=5",
+   "published": "2026-12-10T17:36:57+09:00",
+   "people": []
+  },
+  {
+   "id": "9d67eff28fc3",
+   "source": "hankyung",
+   "title": "\"曺 탄핵안 공격 좌시 않겠다\"…與, 언론에 법적 대응 예고",
+   "link": "https://www.hankyung.com/article/202612102563H",
+   "published": "2026-12-10T17:34:46+09:00",
+   "people": []
+  },
+  {
+   "id": "6f23b4dc2f2e",
+   "source": "munhwa",
+   "title": "尹장모, 농지 불법 임대 혐의로 벌금 700만원 확정",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB6YVZxLWd5OUJvbHIzY2U4LURWR0JYbTRnTWRNbW1tdDBIcnptOHM4Yy0tcnBHVVdPc1A3bmZrNnBiU3JKSTZDXzg0Yl8yaTEz?oc=5",
+   "published": "2026-12-10T17:34:09+09:00",
+   "people": []
+  },
+  {
+   "id": "3750f7990c81",
+   "source": "joongang",
+   "title": "박상용 검사 ‘쌍방울 사건’ 징계…직무정지 8개월 만에 결론",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1VX3pQcE1JaTFHWjg3c2xZNExsWXloX0ZaYldwbW5OcWlnNUhUWXIzS3dDeFdoZVFjSUIxNXZ6R3dEZ1RsY0JKSnlLUWtOTTUzUW5Cc3JB?oc=5",
+   "published": "2026-12-10T17:33:34+09:00",
+   "people": []
+  },
+  {
+   "id": "78e7d4808a47",
+   "source": "joongang",
+   "title": "김예지, 한준호에 “긴장 푸셨냐” 웃으며 시작…“사과에 진심 안 느껴져” 지적",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5wNEZOQUZONUVaQWRaOENYRnZoR2FrZnRoU2tPN0wwWGZ6YmwteUwwcll4bm1jaVp0aWdnNTMxblV2Yjcxc3VfQzRKQzlleGpGRnVFQndn?oc=5",
+   "published": "2026-12-10T17:32:48+09:00",
+   "people": []
+  },
+  {
+   "id": "eb5ea72dcd35",
+   "source": "hankyung",
+   "title": "허위 이력 드러나자 '콤플렉스' 탓…변명 쏟아낸 한준호",
+   "link": "https://www.hankyung.com/article/2026121026731",
+   "published": "2026-12-10T17:31:18+09:00",
+   "people": []
+  },
+  {
+   "id": "6a61b7362345",
+   "source": "hankyung",
+   "title": "임웅순 \"대북제재 완화 유연하게 검토\"",
+   "link": "https://www.hankyung.com/article/2026121026741",
+   "published": "2026-12-10T17:30:20+09:00",
+   "people": []
+  },
+  {
+   "id": "fc5646afad9c",
+   "source": "dailian",
+   "title": "50대 남성, 국회 정문서 분신…SNS에 \"조희대 대법원장 탄핵 반대\"(종합) 등 [12/10(목) 데일리안 퇴근길뉴스]",
+   "link": "https://www.dailian.co.kr/news/view/1725919/?sc=rss",
+   "published": "2026-12-10T17:30:00+09:00",
+   "people": []
+  },
+  {
+   "id": "934682bbed73",
+   "source": "hankyung",
+   "title": "李 \"AI해킹 위협에 선제 대처…10대 전략기술 시설 보안 점검\"",
+   "link": "https://www.hankyung.com/article/2026121026791",
+   "published": "2026-12-10T17:29:42+09:00",
+   "people": []
+  },
+  {
+   "id": "9dc1a6e51d4b",
+   "source": "hankyung",
+   "title": "한미 핵협의그룹 \"北비핵화, 변함없는 공동 목표\"",
+   "link": "https://www.hankyung.com/article/2026121026781",
+   "published": "2026-12-10T17:29:04+09:00",
+   "people": []
+  },
+  {
+   "id": "f240fb0064ab",
+   "source": "donga",
+   "title": "임웅순 “북핵 막기 위해 제재완화 등 유연한 대응 여지 있어”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177737/1",
+   "published": "2026-12-10T17:29:00+09:00",
+   "people": []
+  },
+  {
+   "id": "19ba31afa180",
+   "source": "hankyung",
+   "title": "李, 내주 G20서 트럼프 만난다",
+   "link": "https://www.hankyung.com/article/2026121026771",
+   "published": "2026-12-10T17:28:42+09:00",
+   "people": []
+  },
+  {
+   "id": "40b0f6315853",
+   "source": "hankyung",
+   "title": "방사청장에 김일동 차장…\"20년 방산 정책 전문가\"",
+   "link": "https://www.hankyung.com/article/2026121026761",
+   "published": "2026-12-10T17:28:35+09:00",
+   "people": []
+  },
+  {
+   "id": "09a993575cb6",
+   "source": "hankyung",
+   "title": "[속보] '조희대 탄핵안' 무기명 투표 돌입…18시 30분 전후 개표",
+   "link": "https://www.hankyung.com/article/2026121026707",
+   "published": "2026-12-10T17:24:37+09:00",
+   "people": []
+  },
+  {
+   "id": "ca9857571896",
+   "source": "hankyung",
+   "title": "[속보] 'AI 커닝시 수능 10년 응시제한 법' 본회의 통과",
+   "link": "https://www.hankyung.com/article/2026121026617",
+   "published": "2026-12-10T17:23:26+09:00",
+   "people": []
+  },
+  {
+   "id": "9197724ad8a6",
+   "source": "kmib",
+   "title": "대법원장 탄핵 다음은 법원행정처 폐지⋯강경파 끌려가는 민주당",
+   "link": "https://www.kmib.co.kr/article/20261210501680",
+   "published": "2026-12-10T17:22:08+09:00",
+   "people": []
+  },
+  {
+   "id": "06974a023151",
+   "source": "donga",
+   "title": "李대통령, 13~19일 美 G20회의 참석-페루 공식 방문",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177500/1",
+   "published": "2026-12-10T17:22:00+09:00",
+   "people": []
+  },
+  {
+   "id": "f0caf48ed8b7",
+   "source": "hankyung",
+   "title": "[속보] 軍 \"北, 평양 일대서 동해상으로 단거리탄도미사일 수발 발사\"",
+   "link": "https://www.hankyung.com/article/2026121026237",
+   "published": "2026-12-10T17:19:37+09:00",
+   "people": []
+  },
+  {
+   "id": "2af83a476041",
+   "source": "dailian",
+   "title": "北, 이틀째 탄도미사일 도발…軍 \"단거리 탄도미사일 수 발 포착\"",
+   "link": "https://www.dailian.co.kr/news/view/1725910/?sc=rss",
+   "published": "2026-12-10T17:19:00+09:00",
+   "people": []
+  },
+  {
+   "id": "d70a34de188c",
+   "source": "hankyung",
+   "title": "[속보] 국회 본회의 개의…곧 '조희대 대법원장 탄핵소추안' 표결",
+   "link": "https://www.hankyung.com/article/2026121026187",
+   "published": "2026-12-10T17:18:35+09:00",
+   "people": []
+  },
+  {
+   "id": "fa6e8e2c5c0a",
+   "source": "dailian",
+   "title": "[속보] 국회, '조희대 대법원장 탄핵안' 상정…무기명 투표 시작",
+   "link": "https://www.dailian.co.kr/news/view/1725829/?sc=rss",
+   "published": "2026-12-10T17:18:00+09:00",
+   "people": []
+  },
+  {
+   "id": "f4ca614a39fd",
+   "source": "donga",
+   "title": "조정식 의장, 국힘 농성 뚫고 본회의 개의…탄핵 표결 임박",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135178854/2",
+   "published": "2026-12-10T17:14:00+09:00",
+   "people": []
+  },
+  {
+   "id": "f36894ede7e2",
+   "source": "donga",
+   "title": "[속보]조정식 의장, 국힘 연좌농성 뚫고 본회의장 착석",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135178727/1",
+   "published": "2026-12-10T17:09:00+09:00",
+   "people": []
+  },
+  {
+   "id": "c206c8427f18",
+   "source": "mk",
+   "title": "[속보] 軍 “北, 평양 일대서 동해상으로 단거리탄도미사일 수발 발사”",
+   "link": "https://www.mk.co.kr/news/politics/12231163",
+   "published": "2026-12-10T17:07:43+09:00",
+   "people": []
+  },
+  {
+   "id": "0511e9a003e6",
+   "source": "munhwa",
+   "title": "민주당 “경내 대기하라” vs 국민의힘 “거리 투쟁”…조희대 탄핵 전운 고조",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBwN0NfWGZEbEg5c3lPR2poQUxGSGJGYUMzM0lFZ0lZb3RwWHNXNEh0eEdyeDhhZlJIYVgwU1hJUUNtVHhzN2NTN1FTRW93dHls?oc=5",
+   "published": "2026-12-10T17:02:10+09:00",
+   "people": []
+  },
+  {
+   "id": "ca9de8ab1df4",
+   "source": "newdaily",
+   "title": "MBC 노조 출신 한준호, '김병기 보도 무마' 논란 … \"후속 요청은 안했다\"반박",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUWF6UVpYQTBJQUFDSUQxRU4tMlNIdEZ5MVRMRktsaDhuVzFVVnNrTU5ROVdFeVR4X2xUZ3JkNmhJNXowRkl5QTAzM2pPNVBMRmZKSjBhZlJvYjhEZFNRRnhOQTB0bm1oTnRmV3VpY0NYSUtSdlFHTS1jWnJUWDl4TNIBgAFBVV95cUxNUWF6UVpYQTBJQUFDSUQxRU4tMlNIdEZ5MVRMRktsaDhuVzFVVnNrTU5ROVdFeVR4X2xUZ3JkNmhJNXowRkl5QTAzM2pPNVBMRmZKSjBhZlJvYjhEZFNRRnhOQTB0bm1oTnRmV3VpY0NYSUtSdlFHTS1jWnJUWDl4TA?oc=5",
+   "published": "2026-12-10T17:01:55+09:00",
+   "people": []
+  },
+  {
+   "id": "1f1ac71c9a92",
+   "source": "joongang",
+   "title": "[단독]유엔 특별보고관, 曺 탄핵 '국제법 위반' 우려…‘법왜곡죄’에도 “사법 독립 위협”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE56YzlaN216SnBsUURad1RrRERNQW4xNUVEYms1czFNeTVqMER5aEhjMGZROWhoN0pjTExPTzBZYlJ5NXBFZlpTclR2WkVSbktfM1BncEZB?oc=5",
+   "published": "2026-12-10T16:58:40+09:00",
+   "people": []
+  },
+  {
+   "id": "9d72fbdea777",
+   "source": "donga",
+   "title": "현직 부장검사 “曺 탄핵은 사법독립 사망…‘연가 항의’로 조의 표할 것”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177788/1",
+   "published": "2026-12-10T16:50:00+09:00",
+   "people": []
+  },
+  {
+   "id": "3d45bed635b5",
+   "source": "chosun",
+   "title": "조정식, 국힘 연좌농성 뚫고 본회의 개의...국힘 “의원 9명 부상”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/3HTJ6L6EAFC3TPLKZ3S3LMRCNU/",
+   "published": "2026-12-10T16:48:27+09:00",
+   "people": []
+  },
+  {
+   "id": "fd19681fb942",
+   "source": "joongang",
+   "title": "‘반포124’ 기다리는 현금부자들…청약 끝나면 강남 집값 달라질까",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9BWC01dVdNdmw2Sm9mY0FuWWJ0ZUZYeFczMDFZTm0yVHJsd0lDUXJFUWd1U1ZvTDNPMllJeUhtMlVneGJrM3pYeTJ4VlRWNzBtWEpPZUpn?oc=5",
+   "published": "2026-12-10T16:47:41+09:00",
+   "people": []
+  },
+  {
+   "id": "381aa2d4b20b",
+   "source": "munhwa",
+   "title": "뉴스레터상세 | 아카이브상세 | 뉴스레터",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9yRXZMLV9DbjVwanJUVjB4MWxHUzJOc0JjdE4wTHVNcWY2dlJhdE8wQUZlcmJWNElhMjc2SWVnZmhZdG5ZUUh3QUx4Y1dVdVNtQVVtc3FKZ19kM0E?oc=5",
+   "published": "2026-12-10T16:45:43+09:00",
+   "people": []
+  },
+  {
+   "id": "b0285526614f",
+   "source": "hankyung",
+   "title": "초유의 대법원장 탄핵…與 \"인용 확신\" vs 野 \"100% 기각\"",
+   "link": "https://www.hankyung.com/article/202612102480H",
+   "published": "2026-12-10T16:43:34+09:00",
+   "people": []
+  },
+  {
+   "id": "0669933e7455",
+   "source": "munhwa",
+   "title": "최강욱 “내 후배 아녔어?” 한준호 초등교 이력 논란",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5GRXhQb29qaVBaRzF6SGFIVUsxVDFGN040YlFsLWVaX1dueTdzQzA2N3I4aDBnSXlKT3JIdEJ3MFZtR285MVFzSEpId1h5UVdE?oc=5",
+   "published": "2026-12-10T16:43:21+09:00",
+   "people": []
+  },
+  {
+   "id": "b07fd1e2e6e0",
+   "source": "kmib",
+   "title": "민주당 운명, ‘헌재’에 달렸다⋯정치적 후폭풍 거셀듯",
+   "link": "https://www.kmib.co.kr/article/20261210501507",
+   "published": "2026-12-10T16:43:13+09:00",
+   "people": []
+  },
+  {
+   "id": "a8be40d20b76",
+   "source": "donga",
+   "title": "국힘, 국회의장실 복도 점거…‘탄핵안 표결’ 본회의 지연",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135178243/2",
+   "published": "2026-12-10T16:41:00+09:00",
+   "people": []
+  },
+  {
+   "id": "5a94a6fd1149",
+   "source": "segye",
+   "title": "李, G20서 한·미 정상회담 추진…“부동산 급랭 땐 경제 충격” [오늘 뉴스 3컷]",
+   "link": "https://www.segye.com/newsView/20261210515631",
+   "published": "2026-12-10T16:36:21+09:00",
+   "people": []
+  },
+  {
+   "id": "916c22291eaa",
+   "source": "joongang",
+   "title": "與의원 얼굴 바닥 깔고 ‘대한민국 죽였다’…국힘 “탄핵은 미친짓”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14N3h4c2xJYnVVNmN2WXVkVGp5ZEdVQzhBaTA5LUFVR0xhclVIYk1xZVlqUGJmYUliQi05TEc2VkQ5M01QemR1OEE1WVRPZGhid1VESlVB?oc=5",
+   "published": "2026-12-10T16:36:13+09:00",
+   "people": []
+  },
+  {
+   "id": "f77edc6cb9ce",
+   "source": "hankyung",
+   "title": "국회의장실 앞에 드러누운 조은희 의원…무슨 일이",
+   "link": "https://www.hankyung.com/article/202612102423H",
+   "published": "2026-12-10T16:36:10+09:00",
+   "people": []
+  },
+  {
+   "id": "64a1d675c050",
+   "source": "donga",
+   "title": "[속보]국힘, 국회의장실 복도 점거…‘탄핵안 표결’ 본회의 지연",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135178173/1",
+   "published": "2026-12-10T16:36:00+09:00",
+   "people": []
+  },
+  {
+   "id": "f74fbeaf33fc",
+   "source": "kmib",
+   "title": "북한, 또 탄도미사일 발사⋯이틀째 도발",
+   "link": "https://www.kmib.co.kr/article/20261210501443",
+   "published": "2026-12-10T16:32:02+09:00",
+   "people": []
+  },
+  {
+   "id": "2909968193e2",
+   "source": "joongang",
+   "title": "조희대 대법원장 탄핵안 표결에 한준호 행안장관 후보자 청문회도 중단",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE90cU1fUUlVTTBPX1hhS2NaY2kxOHlJRlpEcTBtaExLU0EwMDVnWjh5YmNqU3ZXU3BxSEN2ZGVJRlVaMUIwZlExNm8wTUZnOThXb1o4WTNB?oc=5",
+   "published": "2026-12-10T16:29:46+09:00",
+   "people": []
+  },
+  {
+   "id": "f3295d017dd4",
+   "source": "donga",
+   "title": "정부, 曺탄핵 우려한 유엔 특별보고관에 “국회에 직접 전달하라”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177532/1",
+   "published": "2026-12-10T16:26:00+09:00",
+   "people": []
+  },
+  {
+   "id": "ed575dd87b4f",
+   "source": "donga",
+   "title": "北, 이틀 연속 도발…합참 “단거리 탄도미사일 여러발 발사”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177904/1",
+   "published": "2026-12-10T16:25:00+09:00",
+   "people": []
+  },
+  {
+   "id": "0d22b85c55a4",
+   "source": "donga",
+   "title": "한미, NCG서 “北 비핵화가 변함없는 공동목표” 재확인",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177035/1",
+   "published": "2026-12-10T16:25:00+09:00",
+   "people": []
+  },
+  {
+   "id": "e7278a8ef2f3",
+   "source": "hankyung",
+   "title": "靑 \"대북정보 공유 제한 해제 논의 진전…한미 긴밀 협의\"",
+   "link": "https://www.hankyung.com/article/2026121023567",
+   "published": "2026-12-10T16:22:46+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "530cca031b64",
+   "source": "newdaily",
+   "title": "[단독] 교통 과태료 19년 체납한 강유정, 국회 질의엔 \"성실 납부\" … 거짓 답변 논란",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQzNnQmF4R1Q5ZXA1VW41RDhMdGhDNTEtSWotVHN4NTktYWJnYVkzdDZ4dVNsTUQ1eFoycVdDUjg1eFpva1gyUHV1ZllOMXo0N04tVlB2cWNEZ0pOWmZ5VmFobVI2NlNHRC1RQW92TGhBWW1GLXluVjgtUzVoVHlnc9IBgAFBVV95cUxNQzNnQmF4R1Q5ZXA1VW41RDhMdGhDNTEtSWotVHN4NTktYWJnYVkzdDZ4dVNsTUQ1eFoycVdDUjg1eFpva1gyUHV1ZllOMXo0N04tVlB2cWNEZ0pOWmZ5VmFobVI2NlNHRC1RQW92TGhBWW1GLXluVjgtUzVoVHlncw?oc=5",
+   "published": "2026-12-10T16:18:39+09:00",
+   "people": []
+  },
+  {
+   "id": "e349f42be633",
+   "source": "dailian",
+   "title": "[속보] 합참 \"北, 동해상 미상 발사체 발사\"",
+   "link": "https://www.dailian.co.kr/news/view/1725874/?sc=rss",
+   "published": "2026-12-10T16:17:00+09:00",
+   "people": []
+  },
+  {
+   "id": "68f8f3825b8f",
+   "source": "mk",
+   "title": "[속보] 합참 “北, 동해상으로 미상 발사체 발사”",
+   "link": "https://www.mk.co.kr/news/politics/12231095",
+   "published": "2026-12-10T16:16:50+09:00",
+   "people": []
+  },
+  {
+   "id": "fa8364ff1cd7",
+   "source": "donga",
+   "title": "[속보]합참 “北, 동해상으로 미상 발사체 발사”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177908/1",
+   "published": "2026-12-10T16:16:00+09:00",
+   "people": []
+  },
+  {
+   "id": "484c71f4dafd",
+   "source": "hankyung",
+   "title": "[속보] 日 \"북한, 탄도미사일 가능성 물체 발사\" [NHK]",
+   "link": "https://www.hankyung.com/article/2026121023897",
+   "published": "2026-12-10T16:15:11+09:00",
+   "people": []
+  },
+  {
+   "id": "e4029e96b95c",
+   "source": "chosun",
+   "title": "北, 동해상으로 ‘극초음속 탄도미사일’ 발사…이틀 연속 도발",
+   "link": "https://www.chosun.com/politics/diplomacy-defense/2026/12/10/URMXPVND7ZAVDMCKCNCSLXTSZY/",
+   "published": "2026-12-10T16:14:51+09:00",
+   "people": []
+  },
+  {
+   "id": "ede4ed44efdb",
+   "source": "segye",
+   "title": "[속보] 합참 \"北, 동해상으로 미상 발사체 발사\"",
+   "link": "https://www.segye.com/newsView/20261210514886",
+   "published": "2026-12-10T16:14:50+09:00",
+   "people": []
+  },
+  {
+   "id": "4626c772569f",
+   "source": "hankyung",
+   "title": "[속보] 합참 \"北, 동해상으로 미상 발사체 발사\"",
+   "link": "https://www.hankyung.com/article/2026121023847",
+   "published": "2026-12-10T16:14:47+09:00",
+   "people": []
+  },
+  {
+   "id": "0ee3591ec89d",
+   "source": "hankyung",
+   "title": "국민 73% '국회 신뢰하지 않아'…법원보다 신뢰도 낮았다",
+   "link": "https://www.hankyung.com/article/202612102158H",
+   "published": "2026-12-10T16:12:53+09:00",
+   "people": []
+  },
+  {
+   "id": "a20f2d6356c8",
+   "source": "joongang",
+   "title": "[속보] 국회 정문서 차량 화재 “폭발음 났다”…내부엔 태극기·스피커",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5iamlYWjFPV0Nxc3QtdHNBMGNDR2FBd05QS2xibDRvTjU4X3Zfems5SGEtbmxjQ1ozRW1aazFaQV9ZZTRuUGEzZDNWYjhZdFlZU1Q5YkpB?oc=5",
+   "published": "2026-12-10T16:11:30+09:00",
+   "people": []
+  },
+  {
+   "id": "004e255d2211",
+   "source": "dailian",
+   "title": "李대통령 13~19일 마이애미 G20·페루 순방…트럼프 회담 미정",
+   "link": "https://www.dailian.co.kr/news/view/1725826/?sc=rss",
+   "published": "2026-12-10T16:10:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "fd72ea72da60",
+   "source": "dailian",
+   "title": "영덕군 '의료취약지 구급차 추가' 건의…경북시장군수협 채택",
+   "link": "https://www.dailian.co.kr/news/view/1725865/?sc=rss",
+   "published": "2026-12-10T16:07:00+09:00",
+   "people": []
+  },
+  {
+   "id": "38c6ad75ae35",
+   "source": "donga",
+   "title": "李, 13일부터 G20 참석차 방미…페루 방문해 광물 공급 논의도",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177671/1",
+   "published": "2026-12-10T16:02:00+09:00",
+   "people": []
+  },
+  {
+   "id": "164a87d8e30d",
+   "source": "newdaily",
+   "title": "이 대통령, 13~19일 마이애미 G20 정상회의·페루 순방",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOVpYdWpwcGd5MUhrMlRPY2tVeTF1ck1hRVVmN185emphOE1jRk5taEI3Nlo3emYzdTBYVHFEWmZoemRNRUUwNjF1VExraXVUR05OV0g5N0FEaUtUSzRiVG1ISEp6aDdVbEFmVGh1elAzZTJnd1BZZm43TWxncXRoZtIBgAFBVV95cUxNOVpYdWpwcGd5MUhrMlRPY2tVeTF1ck1hRVVmN185emphOE1jRk5taEI3Nlo3emYzdTBYVHFEWmZoemRNRUUwNjF1VExraXVUR05OV0g5N0FEaUtUSzRiVG1ISEp6aDdVbEFmVGh1elAzZTJnd1BZZm43TWxncXRoZg?oc=5",
+   "published": "2026-12-10T16:00:41+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "6cd077552870",
+   "source": "dailian",
+   "title": "與탄핵소추단 \"언론 '조희대 탄핵' 편파 보도는 재판개입…엄중 대응하겠다\"",
+   "link": "https://www.dailian.co.kr/news/view/1725850/?sc=rss",
+   "published": "2026-12-10T15:57:00+09:00",
+   "people": []
+  },
+  {
+   "id": "e90bc9b4f11c",
+   "source": "newdaily",
+   "title": "[포토] 본회의 표결 앞두고 로텐더홀 규탄대회서 구호 외치는 국민의힘",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQRl96bm5JZUI1bFpqYk5tQzNfbjI5bXJKOWlFRC1kTjFEUU5TUnRuRlNydzVGeVZOYzZ6SGxhb2Z5YUE4aDYwbzJ4Y3VfZUlCNnBkTDBLZVVZaldmSlJ6S1FSaXVoM3RDUTNtZFdvekZFY0lZTHZOdm1rbGhVQnZKMNIBgAFBVV95cUxQRl96bm5JZUI1bFpqYk5tQzNfbjI5bXJKOWlFRC1kTjFEUU5TUnRuRlNydzVGeVZOYzZ6SGxhb2Z5YUE4aDYwbzJ4Y3VfZUlCNnBkTDBLZVVZaldmSlJ6S1FSaXVoM3RDUTNtZFdvekZFY0lZTHZOdm1rbGhVQnZKMA?oc=5",
+   "published": "2026-12-10T15:55:57+09:00",
+   "people": []
+  },
+  {
+   "id": "0fa342c316e4",
+   "source": "kmib",
+   "title": "인터뷰에선 “오케스트라 있었다”…청문회선 “첼로학원서 연말 연주”",
+   "link": "https://www.kmib.co.kr/article/20261210501249",
+   "published": "2026-12-10T15:53:48+09:00",
+   "people": []
+  },
+  {
+   "id": "c59bdb2e4e27",
+   "source": "hankyung",
+   "title": "\"오케스트라 했다\"던 한준호…알고 보니 '학원 연주회' [영상]",
+   "link": "https://www.hankyung.com/article/202612102204H",
+   "published": "2026-12-10T15:49:11+09:00",
+   "people": []
+  },
+  {
+   "id": "990c0cfd11ff",
+   "source": "hankyung",
+   "title": "한준호, 골수 기증 이력까지 의혹…시기·병원 묻자 \"기억 못해\"",
+   "link": "https://www.hankyung.com/article/202612102123H",
+   "published": "2026-12-10T15:43:06+09:00",
+   "people": []
+  },
+  {
+   "id": "d1c25c1b8ec5",
+   "source": "chosun",
+   "title": "李 13~19일 미국 마이애미 G20 참석·페루 순방",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/10/MYX22KIJQNBFNCW6UPHHU2LNOM/",
+   "published": "2026-12-10T15:41:36+09:00",
+   "people": []
+  },
+  {
+   "id": "5e7169cc8a37",
+   "source": "segye",
+   "title": "李대통령, 美 G20참석차 13∼19일 순방길…트럼프 주최 만찬참석",
+   "link": "https://www.segye.com/newsView/20261210513712",
+   "published": "2026-12-10T15:40:44+09:00",
+   "people": []
+  },
+  {
+   "id": "c1d55f3da56c",
+   "source": "kmib",
+   "title": "“골수 기증했다”던 한준호⋯野 추궁에 “시기 정확히 기억 안 나”",
+   "link": "https://www.kmib.co.kr/article/20261210501173",
+   "published": "2026-12-10T15:34:57+09:00",
+   "people": []
+  },
+  {
+   "id": "e86fc89a2eb6",
+   "source": "hankyung",
+   "title": "[속보] 李대통령, 17일 韓-페루 정상회담…靑 \"방산협력 강화\"",
+   "link": "https://www.hankyung.com/article/2026121022197",
+   "published": "2026-12-10T15:30:09+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "9448ebc56da4",
+   "source": "hankyung",
+   "title": "[속보] 李대통령, G20서 성장·규제완화 메시지…트럼프 주최 만찬 참석",
+   "link": "https://www.hankyung.com/article/2026121022167",
+   "published": "2026-12-10T15:29:44+09:00",
+   "people": []
+  },
+  {
+   "id": "c4c3ec9dd451",
+   "source": "hankyung",
+   "title": "[속보] 李대통령, 13∼19 美·페루 등 순방…G20 정상회의 참석",
+   "link": "https://www.hankyung.com/article/2026121022127",
+   "published": "2026-12-10T15:29:06+09:00",
+   "people": []
+  },
+  {
+   "id": "55f8c9632cef",
+   "source": "newdaily",
+   "title": "김민석 \"86세대 오래 있었다\" … 與 세대교체론, '비석횡사'로 이어질까",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9sTnBZMG5PZ0JZZ1B2TkgycVp1UG02MTVJSmluU01Oa3lTUkN2ZTdzQmpPZm5BUC0xczRGbGo4NUhRUl81NzBzYmdMX1FSellibEI2Nl9YdEhZcWVmVXhWNnlfTWhhSEVaYWc2TGxUdFpXRGtuNWpHRzdBb9IBgAFBVV95cUxQYkl4a3FSTXh3Qzh1Wlg5NHdwQzV4ZUE0T1BCc0xQM1duTkN6RnJ6WWlBRkU1bUoyWHdkYVd0N3JIdi1EZVJldlVtX0JyNUNwYjZRU3JaWkhQQ2NnaF9rSDhjNElicHktdm5SSURjdmNybF94MVJKY2M2N2NnMExnYg?oc=5",
+   "published": "2026-12-10T15:27:39+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "df5d16e9625a",
+   "source": "munhwa",
+   "title": "한준호 감싸온 박지원도 “착각 장애가 있나 싶다…청문회보고 靑 결정내릴 듯”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBONm80d3JaWkw4UjhZVURveV9XZlV6WXR1MUtXek4tV3pPZGpsVVZicE04a0FHREw3NDVudnU5UHFNZG5NZnBfcG5SNUFnVndM?oc=5",
+   "published": "2026-12-10T15:21:19+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "27a88c13c021",
+   "source": "newdaily",
+   "title": "조국혁신당서도 한준호 사퇴 요구 … 정춘생 \"상식을 넘어서는 수준\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORjBJcWFXLTVYUWtvZXhkWWE3bmZ4dGpQOXJqMzBadnVaUm8zUFFHc1JMVWtVQ0k5U2tITmtFYXVnN2Z4eHZMblgzaTlFR3I3RDdCYWtmOWZEZ1F3MU9XUzJUcGdFTlE2V2ZJWTEzbnh3dUdHVE42dEdiUzJIVUUwVdIBgAFBVV95cUxORjBJcWFXLTVYUWtvZXhkWWE3bmZ4dGpQOXJqMzBadnVaUm8zUFFHc1JMVWtVQ0k5U2tITmtFYXVnN2Z4eHZMblgzaTlFR3I3RDdCYWtmOWZEZ1F3MU9XUzJUcGdFTlE2V2ZJWTEzbnh3dUdHVE42dEdiUzJIVUUwVQ?oc=5",
+   "published": "2026-12-10T15:08:26+09:00",
+   "people": []
+  },
+  {
+   "id": "4891597ecd1e",
+   "source": "donga",
+   "title": "청문회장에 울려퍼진 ‘거짓말하지 말자’…한준호 과거 다짐",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135177051/1",
+   "published": "2026-12-10T15:06:00+09:00",
+   "people": []
+  },
+  {
+   "id": "d553097f5119",
+   "source": "munhwa",
+   "title": "“지금은 이재명 정부…혁신당 힘싣는 文 탈당하라”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ON0stSnpLUTJINWU2UDJZV0RtTG5kSVhpdlctd2Q1RThlV3lyaWRpdGhNOXNFZDJoMTBESy1jVFdQTml1V1ZoYmVORWFlUldf?oc=5",
+   "published": "2026-12-10T15:03:24+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "d8f15fa5e3f5",
+   "source": "dailian",
+   "title": "李대통령 국정운영 긍정평가 43%…2주 전과 동일 [NBS]",
+   "link": "https://www.dailian.co.kr/news/view/1725760/?sc=rss",
+   "published": "2026-12-10T15:02:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "872560cae773",
+   "source": "hankyung",
+   "title": "청문회장 울려퍼진 \"거짓말하지 말자\"…무색해진 한준호 다짐 [영상]",
+   "link": "https://www.hankyung.com/article/202612102051H",
+   "published": "2026-12-10T15:00:10+09:00",
+   "people": []
+  },
+  {
+   "id": "14d749b413d8",
+   "source": "kmib",
+   "title": "한준호, 사퇴 일축⋯“대통령의 뜻⋯청문회 열심히 임할 것”",
+   "link": "https://www.kmib.co.kr/article/20261210500980",
+   "published": "2026-12-10T15:00:05+09:00",
+   "people": []
+  },
+  {
+   "id": "817da5b3a78b",
+   "source": "dailian",
+   "title": "李대통령 \"균형성장, 지방 배려 아닌 국가 생존 위한 핵심 전략\"",
+   "link": "https://www.dailian.co.kr/news/view/1725775/?sc=rss",
+   "published": "2026-12-10T15:00:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "2455f1595926",
+   "source": "joongang",
+   "title": "‘경력냥이 한청조’ 때렸다…청문회날도 쏟아진 ‘한준호 놀이’",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBvbkxaRUdqdy03QlhIODJYR0VnZTV1OUdZcUhYM1FhTDdUS1hDcWtJbGFnV3JaVWVhWmVyT0JXamFSbzd3djY4NzR6U1d4dHlXMHdqTmV3?oc=5",
+   "published": "2026-12-10T14:48:05+09:00",
+   "people": []
+  },
+  {
+   "id": "0422a888ef81",
+   "source": "newdaily",
+   "title": "중수청 지휘할 한준호, 與 의원 앞에서도 \"수사 전문성 없다\" 인정",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPLXAxTEpVbjVJQ25wWlFqd2d0VnJnSVpsMTNVb1hHMDNIZ2xBSldDQ2U3SWZScWZ6SFRIYzVlOVUySFdNbU9CWm5MQmpyT3ZnTTBoR3FmWU1SMUctdExVUkQxZlBGWUhiX1JuRUJjT2J0aXNwemtsNTJZV1FuZ0tlWtIBgAFBVV95cUxPLXAxTEpVbjVJQ25wWlFqd2d0VnJnSVpsMTNVb1hHMDNIZ2xBSldDQ2U3SWZScWZ6SFRIYzVlOVUySFdNbU9CWm5MQmpyT3ZnTTBoR3FmWU1SMUctdExVUkQxZlBGWUhiX1JuRUJjT2J0aXNwemtsNTJZV1FuZ0tlWg?oc=5",
+   "published": "2026-12-10T14:47:24+09:00",
+   "people": []
+  },
+  {
+   "id": "5b4765d2b5fd",
+   "source": "hankyung",
+   "title": "'조희대 탄핵안' 오늘 표결…與 내부서도 \"중대 위헌 논쟁 소지\"",
+   "link": "https://www.hankyung.com/article/202612101781H",
+   "published": "2026-12-10T14:47:23+09:00",
+   "people": []
+  },
+  {
+   "id": "73509f80b82a",
+   "source": "newdaily",
+   "title": "이 대통령 \"균형성장은 배려 아닌 국가 생존 위한 필수 전략\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPM0dSZWdHQlc4SXNDYjZOLWZmQW5ObUsxTE5NVGVvVk92RmJxNHlvQkNhT0dqVkZucnFQZklsTldkUV93bUtSQ3V0OE1rdDhBcXEtZ1ZRMm1BMlhORGVPX0h3YVpPX1E3TmZ5UHY2NWRKcnE3RVVST0JlcTY5a0xtetIBgAFBVV95cUxPM0dSZWdHQlc4SXNDYjZOLWZmQW5ObUsxTE5NVGVvVk92RmJxNHlvQkNhT0dqVkZucnFQZklsTldkUV93bUtSQ3V0OE1rdDhBcXEtZ1ZRMm1BMlhORGVPX0h3YVpPX1E3TmZ5UHY2NWRKcnE3RVVST0JlcTY5a0xteg?oc=5",
+   "published": "2026-12-10T14:46:59+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "de037f2e6304",
+   "source": "dailian",
+   "title": "강명구, 한준호 '골수기증 이력' 추궁…\"멘사가 언제·어느 병원인지도 몰라\"",
+   "link": "https://www.dailian.co.kr/news/view/1725763/?sc=rss",
+   "published": "2026-12-10T14:46:00+09:00",
+   "people": []
+  },
+  {
+   "id": "81d3c6efe867",
+   "source": "mk",
+   "title": "임웅순 “미북 대화로 물꼬 트는 게 유일한 대안”…대북 제재 완화 시사",
+   "link": "https://www.mk.co.kr/news/politics/12230958",
+   "published": "2026-12-10T14:44:22+09:00",
+   "people": []
+  },
+  {
+   "id": "167724019487",
+   "source": "segye",
+   "title": "한준호 \"장관 지명한 대통령 뜻 있을 것…국정철학 잘 이해\"",
+   "link": "https://www.segye.com/newsView/20261210512086",
+   "published": "2026-12-10T14:42:15+09:00",
+   "people": []
+  },
+  {
+   "id": "212d6dccea48",
+   "source": "kmib",
+   "title": "한준호 “투포환은 결선서 실격, 태권도 단증 없다”",
+   "link": "https://www.kmib.co.kr/article/20261210500823",
+   "published": "2026-12-10T14:37:40+09:00",
+   "people": []
+  },
+  {
+   "id": "17f75aca4431",
+   "source": "donga",
+   "title": "“왜 장관 되려하나” 묻자…한준호 “李대통령 뜻 있을 것”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135176695/1",
+   "published": "2026-12-10T14:36:00+09:00",
+   "people": []
+  },
+  {
+   "id": "2154bc8b75a0",
+   "source": "munhwa",
+   "title": "한준호 “투포환 예선서 1위한 것…결선 실격해 입상 못해”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WSFFodHdpN2J5VjBmSy1EdXRIdXpqZm9YOGNFa0V5cUFNQ3NpdWliaHpaRUxNMFpwLWdqTE1ySTRqQnUxT29pdmZPaEljcmhZ?oc=5",
+   "published": "2026-12-10T14:31:58+09:00",
+   "people": []
+  },
+  {
+   "id": "ba1ca36e6bc3",
+   "source": "dailian",
+   "title": "조국혁신당·정의당도 '청문회 망신' 한준호 향해 \"국민 신뢰 잃어…사퇴하라\"",
+   "link": "https://www.dailian.co.kr/news/view/1725748/?sc=rss",
+   "published": "2026-12-10T14:28:00+09:00",
+   "people": []
+  },
+  {
+   "id": "9e65c97ca11d",
+   "source": "kmib",
+   "title": "국회로 돌진한 차량 화재⋯분신 추정 50대는 민주당원 출신",
+   "link": "https://www.kmib.co.kr/article/20261210500771",
+   "published": "2026-12-10T14:22:19+09:00",
+   "people": []
+  },
+  {
+   "id": "ae720b4d6a0c",
+   "source": "munhwa",
+   "title": "“국민들이 학벌주의 찌들어 불쌍한 사람 괴롭히는 줄 알겠네” 금태섭의 말",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5eGJUX0JGMXhnZHFMYWpUNFJsdnR6ZlVKSmZrM2NMdk5TNDBDdm9xQXQ4c19jTWZjVXpORUpGbE9lQkFCd0h3TFVIRVI0dG5R?oc=5",
+   "published": "2026-12-10T14:20:15+09:00",
+   "people": []
+  },
+  {
+   "id": "ae974f371545",
+   "source": "joongang",
+   "title": "국회 앞 차량 폭발, 분신 추정…“민주당원들께 호소” 서한문 발견",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1LZ0Y5QkVXLTBuN09uclM4akktd0h0cXQxTk1ob3NQdWJPRjVEbzAtSjZybGp5eFBJdkZsZTdfWnJ1UEl6VHR0MEdEWGRfUEdwM3I2U0RR?oc=5",
+   "published": "2026-12-10T14:19:00+09:00",
+   "people": []
+  },
+  {
+   "id": "94d09fc576d7",
+   "source": "chosun",
+   "title": "‘김병기 비리 보도 무마’ 전화... 한준호 “후속 요청은 안했다”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/VBX7N65AOVH5BHJKED6CG6QYAA/",
+   "published": "2026-12-10T14:05:15+09:00",
+   "people": []
+  },
+  {
+   "id": "a0284e97bce1",
+   "source": "kmib",
+   "title": "“韓日 젊은이, 다정히 지내며 역사 공부를” 99세 맞는 이용수 할머니의 당부",
+   "link": "https://www.kmib.co.kr/article/20261210500696",
+   "published": "2026-12-10T13:55:04+09:00",
+   "people": []
+  },
+  {
+   "id": "00d11ce47d57",
+   "source": "donga",
+   "title": "野 “한준호, 장관실 아닌 병실 가야할 허언증 환자”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135176412/1",
+   "published": "2026-12-10T13:53:00+09:00",
+   "people": []
+  },
+  {
+   "id": "3b9c7f6789fd",
+   "source": "segye",
+   "title": "임웅순 청문회서 '대미외교 재정비' 격론…'한준호 논란' 지적도",
+   "link": "https://www.segye.com/newsView/20261210509631",
+   "published": "2026-12-10T13:44:32+09:00",
+   "people": []
+  },
+  {
+   "id": "ce3a46cd974d",
+   "source": "segye",
+   "title": "曺탄핵안, 오후 4시 표결…사상 초유 대법원장 탄핵심판 임박(종합)",
+   "link": "https://www.segye.com/newsView/20261210509714",
+   "published": "2026-12-10T13:40:43+09:00",
+   "people": []
+  },
+  {
+   "id": "12795dc5fea7",
+   "source": "joongang",
+   "title": "[단독] ‘심야소집 논란’ DL이앤씨, 공사 현장 사망사고 수사도 본격화",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1PRnFoWnNhbjVUclpnTGtaWDVjYlo3Tkwtek5WRlJYcWNFamNnXzBoRFZVRHBNWHd6LWM0SmJQUEZfc3ZPZk5jSllSNkNWM0lYSF96S2Jn?oc=5",
+   "published": "2026-12-10T13:29:36+09:00",
+   "people": []
+  },
+  {
+   "id": "4b6a4681dff8",
+   "source": "hankyung",
+   "title": "한준호, 이력 부풀리기 논란에 \"학력 열등감…사회 탓은 않겠다\"",
+   "link": "https://www.hankyung.com/article/202612101388i",
+   "published": "2026-12-10T13:17:34+09:00",
+   "people": []
+  },
+  {
+   "id": "60937460ebb6",
+   "source": "joongang",
+   "title": "칠면조 튀길 기름 사러 갔다가…잘못 넣은 100달러에 ‘잭팟’ 터진 男",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1BLTZRMC16QThPbVlMS3Y0UGt5Y19nOFlXZXhmaWRlc1g1cFdQdkhOX2drU1RsUGFwbUxUTFloRV9FZlBFWUstejI1RmNsbGVHNjE5TEt3?oc=5",
+   "published": "2026-12-10T13:03:09+09:00",
+   "people": []
+  },
+  {
+   "id": "1c877f266a22",
+   "source": "dailian",
+   "title": "악재는 원샷에?…한준호 청문회 와중에 조희대 탄핵안 오늘 오후 4시 표결",
+   "link": "https://www.dailian.co.kr/news/view/1725682/?sc=rss",
+   "published": "2026-12-10T13:00:00+09:00",
+   "people": []
+  },
+  {
+   "id": "1de4cb31703e",
+   "source": "chosun",
+   "title": "“순경 위는 경위, 경감…” 경찰 계급도 모르는 한준호",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/5WUOVGDY2BBUHNZOS27OBSJXAI/",
+   "published": "2026-12-10T12:39:07+09:00",
+   "people": []
+  },
+  {
+   "id": "ea5dcaf46acc",
+   "source": "segye",
+   "title": "한준호, 경찰 계급 묻자 ‘경장·경사’ 빠뜨려…주호영 “어지간하면 그만두라”",
+   "link": "https://www.segye.com/newsView/20261210509515",
+   "published": "2026-12-10T12:32:28+09:00",
+   "people": []
+  },
+  {
+   "id": "942a08eb733d",
+   "source": "kmib",
+   "title": "민주당, 오후 4시 탄핵안 표결⋯사상 초유 대법원장 탄핵 현실화",
+   "link": "https://www.kmib.co.kr/article/20261210500532",
+   "published": "2026-12-10T12:28:29+09:00",
+   "people": []
+  },
+  {
+   "id": "96b029e2145c",
+   "source": "dailian",
+   "title": "지방의원 가족 업체와 수의계약…위법 78곳·81억 규모 적발",
+   "link": "https://www.dailian.co.kr/news/view/1725668/?sc=rss",
+   "published": "2026-12-10T12:26:00+09:00",
+   "people": []
+  },
+  {
+   "id": "289bf5242e4e",
+   "source": "joongang",
+   "title": "80㎝ 폭설에 겨울 장마까지…비 그치면 체감 -7도 추위 온다",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XN3pfMmFCYUVmNjZMMVdtaU8tVEQwUWh6dVo4UDgzNXd5Y3lneHRHbGNvcWhpUUVwbVJKWkNxelM3bWZpVmwwN2VNTEJXeGttOFlSUlZn?oc=5",
+   "published": "2026-12-10T12:21:06+09:00",
+   "people": []
+  },
+  {
+   "id": "367dc8041315",
+   "source": "newdaily",
+   "title": "[포토] 최고위 향하는 국민의힘 지도부",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPemFVN0JVNWNOUHpiek9Fdl9fNTlWeVdhbnVUWW9VTjRPZHhZSzNYRDVLekkzRXUyQlJNbW15WDlwWFhSY2RjLTlsRll4QmFxUXh1VTg2WUNfX2ltWklWcWZDZzYza0daLTd1LVBIT3praW1iVlFSLXdIN05sOWI3VtIBgAFBVV95cUxPemFVN0JVNWNOUHpiek9Fdl9fNTlWeVdhbnVUWW9VTjRPZHhZSzNYRDVLekkzRXUyQlJNbW15WDlwWFhSY2RjLTlsRll4QmFxUXh1VTg2WUNfX2ltWklWcWZDZzYza0daLTd1LVBIT3praW1iVlFSLXdIN05sOWI3Vg?oc=5",
+   "published": "2026-12-10T12:19:01+09:00",
+   "people": []
+  },
+  {
+   "id": "8093b46394b5",
+   "source": "munhwa",
+   "title": "거여의 대법원장 탄핵 폭주… ‘삼권분립 사망’",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBaeThjRjA4cmMtSENaZVI1b1VuMXBpLWZoRV8wem5MZ0tfRFNnejcyS0s5Vm1HMjBhTDhTNnl2aTN5Vm03RUtvVFlaNTIxRkxu?oc=5",
+   "published": "2026-12-10T12:17:54+09:00",
+   "people": []
+  },
+  {
+   "id": "3afaaeebd3aa",
+   "source": "kmib",
+   "title": "“김병기 비리 보도 무마해달라 전화”⋯한준호 “후속 요청은 안했다”",
+   "link": "https://www.kmib.co.kr/article/20261210500521",
+   "published": "2026-12-10T12:17:24+09:00",
+   "people": []
+  },
+  {
+   "id": "b94d171817fc",
+   "source": "joongang",
+   "title": "[속보] 국회, 오늘 조희대 탄핵소추안 표결…오후 4시 본회의 연다",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9MOTVHb1E5azMwTjdhakZhUWw0bXZzNkY5SWpETDVydlp0WTctM3JoTXVBR0UtVERraG80MFhUUWNDQnd0eVJQdlg0N1NmV2RmZHFvUW9n?oc=5",
+   "published": "2026-12-10T12:16:10+09:00",
+   "people": []
+  },
+  {
+   "id": "35f8d69b88e3",
+   "source": "donga",
+   "title": "국회, 오후 4시 본회의…‘조희대 탄핵안’ 표결할듯",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175850/2",
+   "published": "2026-12-10T12:15:00+09:00",
+   "people": []
+  },
+  {
+   "id": "a892778a04bb",
+   "source": "munhwa",
+   "title": "임웅순 “韓 인종차별 발언, 의도는 좋은 취지로 이해”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5pcmRUWDNrNjFfUUNDSmpmM2VfbF9CeEU0cFhncGRld2ZxZnJPaTExNXB0SGlPVmhLT3JVNDJURHd1R2RFMmx6MEtyc1EwV01U?oc=5",
+   "published": "2026-12-10T12:14:08+09:00",
+   "people": []
+  },
+  {
+   "id": "166954205021",
+   "source": "dailian",
+   "title": "[속보] 국회 본회의 오후 4시 개최…조희대 탄핵소추안 표결 예정",
+   "link": "https://www.dailian.co.kr/news/view/1725679/?sc=rss",
+   "published": "2026-12-10T12:11:00+09:00",
+   "people": []
+  },
+  {
+   "id": "b45f131b598b",
+   "source": "munhwa",
+   "title": "지방의원 소유 회사와 수의계약… ‘일감 몰아주기’ 2864건 적발",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA3WkpTeFdUSHdGcWhBeDd0dzhEZHNNR29oaDVLNVh6VXRySFVBWTdVYjRxSGNEd29TS0RkZUNzVDFhZkg0d1BHeEU0ZWM0VERn?oc=5",
+   "published": "2026-12-10T12:08:23+09:00",
+   "people": []
+  },
+  {
+   "id": "b488bacb3d10",
+   "source": "donga",
+   "title": "[속보]국회 본회의 오후 4시…‘조희대 탄핵안’ 포함",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175822/1",
+   "published": "2026-12-10T12:08:00+09:00",
+   "people": []
+  },
+  {
+   "id": "0653e03043ef",
+   "source": "newdaily",
+   "title": "[포토] 관계자들과 대화 나누는 임웅순 외교부 장관 후보자",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQOEZzenU5cklhZllhWkk3ZFJlU3MtenE5aFUwQmtXOGNMWUNvNzh2dFl1VzIwelROSlg0WERsVVJRUjN2dDlUTXNoNnRYVlg5bjZHQW4ybHY5cF9KdkVQNHNwb0VETE13dzE2c3p1ZE11b3lkWlB6VmNVUUZSSS11RtIBgAFBVV95cUxQOEZzenU5cklhZllhWkk3ZFJlU3MtenE5aFUwQmtXOGNMWUNvNzh2dFl1VzIwelROSlg0WERsVVJRUjN2dDlUTXNoNnRYVlg5bjZHQW4ybHY5cF9KdkVQNHNwb0VETE13dzE2c3p1ZE11b3lkWlB6VmNVUUZSSS11Rg?oc=5",
+   "published": "2026-12-10T12:07:14+09:00",
+   "people": []
+  },
+  {
+   "id": "9204606758ba",
+   "source": "donga",
+   "title": "한준호 “투포환 예선 1위 했지만 결선 실격…태권도 단증 없어”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175814/2",
+   "published": "2026-12-10T12:07:00+09:00",
+   "people": []
+  },
+  {
+   "id": "3f701adb1917",
+   "source": "hankyung",
+   "title": "[속보] 국회 본회의 오후 4시 개최…'조희대 탄핵안' 처리 안건 포함",
+   "link": "https://www.hankyung.com/article/2026121016767",
+   "published": "2026-12-10T12:06:24+09:00",
+   "people": []
+  },
+  {
+   "id": "3e34a384e98a",
+   "source": "newdaily",
+   "title": "[포토] 인사말 하는 임웅순 외교부 장관 후보자",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZzhkdzNEQTJOUHF6WXh0RlU2MUJUSE4tUmJYUW1kaXJ5MGl5d3VRbXBDTGFlUzRVZ0RxUHNJa3BHX3N4aFcyQXN3YTdtMEQxQTdrRUlFZTdoRzBJZFZRZVRRZjFrX19NRDRHYTR4aENPal9fTDlZclAtTWdBeVhzONIBgAFBVV95cUxQZzhkdzNEQTJOUHF6WXh0RlU2MUJUSE4tUmJYUW1kaXJ5MGl5d3VRbXBDTGFlUzRVZ0RxUHNJa3BHX3N4aFcyQXN3YTdtMEQxQTdrRUlFZTdoRzBJZFZRZVRRZjFrX19NRDRHYTR4aENPal9fTDlZclAtTWdBeVhzOA?oc=5",
+   "published": "2026-12-10T12:06:00+09:00",
+   "people": []
+  },
+  {
+   "id": "946d8aef78b0",
+   "source": "chosun",
+   "title": "‘조희대 탄핵안’ 오늘 오후 4시 본회의 처리 예정",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/10/KEO7V7CMLZGEVNGZ4BLX5SFEWA/",
+   "published": "2026-12-10T12:05:54+09:00",
+   "people": []
+  },
+  {
+   "id": "7e1bd43611f8",
+   "source": "munhwa",
+   "title": "“입법부 독재, 기각땐 의원자격 박탈해야”… 학계·법조계도 비판",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0xQi1TMjAtY29xbVZvSndIYUx6SWphTHRvNXlocENRMVRNNHgyWkIyblBSWWI2SHhsUnJEX0JoVnNqbFduMVpiSEt2OVBGTEYw?oc=5",
+   "published": "2026-12-10T12:04:40+09:00",
+   "people": []
+  },
+  {
+   "id": "52779b34e141",
+   "source": "munhwa",
+   "title": "두번의 대통령 탄핵, 대법원장까지… 대한민국 민주주의史 ‘잔인한 12월’",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1pbEJ4a3NFLWU0VTRya0FTd0ZTYXlxMDlKQTNjbVVBVkdTM1MwV0FYY0FDZ0tiMkNiQ21UelVrTzZUSE9vbXEtUkFBaVpQNU0y?oc=5",
+   "published": "2026-12-10T12:04:37+09:00",
+   "people": []
+  },
+  {
+   "id": "b38543272ebd",
+   "source": "joongang",
+   "title": "경찰계급 묻자 머뭇거린 한준호…경장∙경사 빼고 “순경 위 경위”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9hY1RTTmg0OGhKakdQazRjbGRlUXZJQnZUdzZSeHFtTFQ1bkstV29xRUR0ODRZVHY3cmQtRjlPeVlFczA4anFxZXlxU2VYTnFfRkRDVU13?oc=5",
+   "published": "2026-12-10T12:01:44+09:00",
+   "people": []
+  },
+  {
+   "id": "c36d74cbb360",
+   "source": "newdaily",
+   "title": "[포토] 고개 숙인 한준호 행정안전부 장관 후보자",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQ2s3TWVFazd2dFVRcmpqaG1BYzNmcmVZV3hJYjBXdnl1R3kyenI4NU1ES3RoVnlEdjE4OFBvbGIyajhvUG5MUnIwaWdGZ3AzZjdmZFJYWWJOa25pYnE1VmNRbTBSd3ZlSlpta0pwUmlmb0hvZTFBTHhWcXd0TkpBdtIBgAFBVV95cUxNQ2s3TWVFazd2dFVRcmpqaG1BYzNmcmVZV3hJYjBXdnl1R3kyenI4NU1ES3RoVnlEdjE4OFBvbGIyajhvUG5MUnIwaWdGZ3AzZjdmZFJYWWJOa25pYnE1VmNRbTBSd3ZlSlpta0pwUmlmb0hvZTFBTHhWcXd0TkpBdg?oc=5",
+   "published": "2026-12-10T12:01:11+09:00",
+   "people": []
+  },
+  {
+   "id": "81d94cd7a735",
+   "source": "newdaily",
+   "title": "[포토] 인사말 하는 한준호 행정안전부 장관 후보자",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMFRGSXZ4WC1NMHZELVlaR240dnVyT2IxcnJIX3BNZDNQRFN3V0VSRlJzM2QtSndUc0FzblJBVERPdHFILXdLbW5zV2NtNTFIbGZMdXJYUjlOdVVzRWhfZnYtSnFCUm5KWlhQRTNzWlZqVHh1SHYxa2dLTHhmQUZsdtIBgAFBVV95cUxNMFRGSXZ4WC1NMHZELVlaR240dnVyT2IxcnJIX3BNZDNQRFN3V0VSRlJzM2QtSndUc0FzblJBVERPdHFILXdLbW5zV2NtNTFIbGZMdXJYUjlOdVVzRWhfZnYtSnFCUm5KWlhQRTNzWlZqVHh1SHYxa2dLTHhmQUZsdg?oc=5",
+   "published": "2026-12-10T11:59:26+09:00",
+   "people": []
+  },
+  {
+   "id": "31548bd2fc23",
+   "source": "munhwa",
+   "title": "정치권력에 ‘무너지는 재판독립’… “판사 그만둬야하나” 탄식",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQS0h6NHlTQUNhTWJGYnZsTGZteWctRVBNMXUwRXdvek52aVVqS2QzX1F2ZFFLZDJyc2gweW1pYm9BYkZXNHhjOE5URUl5YmRz?oc=5",
+   "published": "2026-12-10T11:58:29+09:00",
+   "people": []
+  },
+  {
+   "id": "fadbcc2ecc37",
+   "source": "newdaily",
+   "title": "[포토] 의원 질의에 답변하는 한준호 행안부 장관 후보",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTXNYaEZsd3paNU52QXFsOXJJWnUzOEJndU80dVRueGRZX2ZhRVQ5RjFlQlJsSVhLZW43NWxtTmRFWUFaOG5BZWZpYy05REVVVUVjY2ZzMUpDellSbTZwc09BXzZkODdSMVdYOXJmTGd0N1N5azcyczhFMHhQT0dLOdIBgAFBVV95cUxNTXNYaEZsd3paNU52QXFsOXJJWnUzOEJndU80dVRueGRZX2ZhRVQ5RjFlQlJsSVhLZW43NWxtTmRFWUFaOG5BZWZpYy05REVVVUVjY2ZzMUpDellSbTZwc09BXzZkODdSMVdYOXJmTGd0N1N5azcyczhFMHhQT0dLOQ?oc=5",
+   "published": "2026-12-10T11:56:14+09:00",
+   "people": []
+  },
+  {
+   "id": "cf0c841b41d1",
+   "source": "hankyung",
+   "title": "[속보] 한준호 \"축구용품 회사 지분, 지인에게 빌려준 돈의 담보\"",
+   "link": "https://www.hankyung.com/article/2026121016457",
+   "published": "2026-12-10T11:55:32+09:00",
+   "people": []
+  },
+  {
+   "id": "cf9a45deb0de",
+   "source": "hankyung",
+   "title": "[속보] 한준호 \"전북체전 1등·태권도 단증 취득 사실관계 달라…죄송\"",
+   "link": "https://www.hankyung.com/article/2026121016447",
+   "published": "2026-12-10T11:55:07+09:00",
+   "people": []
+  },
+  {
+   "id": "61812da73534",
+   "source": "joongang",
+   "title": "오케스트라 활동했다더니…한준호 “첼로 학원서 학원생끼리 연주”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBiWVgzanBScFpLZ2U3cnBYNGQwRnVVLVNOaEFzNGlIYUJPVlFHNm9DaVpCMkJjM3JhLThCR2R1U3k5SWxFOUtGbk9pdnJKXzhWWWRQWlJn?oc=5",
+   "published": "2026-12-10T11:54:43+09:00",
+   "people": []
+  },
+  {
+   "id": "58bdc3de248c",
+   "source": "newdaily",
+   "title": "'행안부 산하' 경찰 계급 대답 못한 한준호 … \"순경 다음 경위\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQU2RBM2tWQ1VqbjB6VTRFN2tLS0E5a19kOXltUWo1bklqTzEyMkFCMmFvbDA5TG10TS11MlcydENXMVc1SmhVWUQtZUs2akJxZVRTd1dxczFFaENWWHBpTUhMVVlyM1V2WkpwZWVzM0tWcXpISUlrZi16OVN2Uy1GUdIBgAFBVV95cUxQU2RBM2tWQ1VqbjB6VTRFN2tLS0E5a19kOXltUWo1bklqTzEyMkFCMmFvbDA5TG10TS11MlcydENXMVc1SmhVWUQtZUs2akJxZVRTd1dxczFFaENWWHBpTUhMVVlyM1V2WkpwZWVzM0tWcXpISUlrZi16OVN2Uy1GUQ?oc=5",
+   "published": "2026-12-10T11:51:31+09:00",
+   "people": []
+  },
+  {
+   "id": "ea49ebcaaa4c",
+   "source": "joongang",
+   "title": "기관 신뢰도 헌재 47%·법원 39%…국회, 9p↓ 22%[NBS]",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE12aEgyak41OXJoRmpCTHNSNl9zZVh4ZHJhVFFvd1pPbFE2NXU3Y1ZtR2ptZE1xT0pHbXptQzE3SWtqbWx0cEtpRHJEcUFjUXhuRDNvUjNB?oc=5",
+   "published": "2026-12-10T11:50:53+09:00",
+   "people": []
+  },
+  {
+   "id": "5c6bd73e210a",
+   "source": "hankyung",
+   "title": "[속보] 한준호, 인종차별 발언에 \"송구·부끄럽다…다시 한번 죄송\"",
+   "link": "https://www.hankyung.com/article/2026121016377",
+   "published": "2026-12-10T11:50:39+09:00",
+   "people": []
+  },
+  {
+   "id": "f11e89255973",
+   "source": "segye",
+   "title": "한화에어로, 노르웨이에 ‘K9 포탑시뮬레이터’ 공급… 727억원 규모 계약",
+   "link": "https://www.segye.com/newsView/20261210508779",
+   "published": "2026-12-10T11:42:39+09:00",
+   "people": []
+  },
+  {
+   "id": "3fd4b7f34847",
+   "source": "joongang",
+   "title": "서울 지하철 2호선 신림역서 화재…역내 일부 보행 통제",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92VnRocU0xcTM1Uk9uUmZDaGR6US1yZkEzWWplcmY3YlFDc1lGNUVGSnk3ZmdmQ1hBSjV1bEJCcVVFSmRJZE5BMHltOVRzYjhuX2UtdTZ3?oc=5",
+   "published": "2026-12-10T11:38:19+09:00",
+   "people": []
+  },
+  {
+   "id": "41c89e6eb2a1",
+   "source": "segye",
+   "title": "송영길 의원, PX부정유통 방지법 대표 발의",
+   "link": "https://www.segye.com/newsView/20261210508462",
+   "published": "2026-12-10T11:37:20+09:00",
+   "people": []
+  },
+  {
+   "id": "21a40be2ce95",
+   "source": "dailian",
+   "title": "'거짓말 백화점' 한준호 청문회 시작…서지영 \"무리하게 임명하면 레임덕 가속화\"",
+   "link": "https://www.dailian.co.kr/news/view/1725654/?sc=rss",
+   "published": "2026-12-10T11:35:00+09:00",
+   "people": []
+  },
+  {
+   "id": "b9b6cf83e150",
+   "source": "donga",
+   "title": "李국정 부정평가 3%P 올라 48%…긍정 43% 제자리",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175663/2",
+   "published": "2026-12-10T11:33:00+09:00",
+   "people": []
+  },
+  {
+   "id": "4c98fbea93ba",
+   "source": "dailian",
+   "title": "최승호 \"한준호, 김병기 비리 의혹 보도 무마 청탁...내가 거절\"",
+   "link": "https://www.dailian.co.kr/news/view/1725616/?sc=rss",
+   "published": "2026-12-10T11:33:00+09:00",
+   "people": []
+  },
+  {
+   "id": "641113491a5a",
+   "source": "hankyung",
+   "title": "육아휴직 내고 해외 유학…한준호, 월 50만원 수당도 받았다",
+   "link": "https://www.hankyung.com/article/2026121016017",
+   "published": "2026-12-10T11:32:50+09:00",
+   "people": []
+  },
+  {
+   "id": "1e8fe628e5bb",
+   "source": "hankyung",
+   "title": "순경 다음은 경위?…한준호, 경찰 계급 질문에 '당황' [영상]",
+   "link": "https://www.hankyung.com/article/202612101499H",
+   "published": "2026-12-10T11:31:35+09:00",
+   "people": []
+  },
+  {
+   "id": "fe0f08a3e201",
+   "source": "newdaily",
+   "title": "한준호는 \"학력 컴플렉스\" … 민주당은 \"청년과 미래세대의 희망\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPUTFoaDNGbVZjRXNiMGtRb1lMQktSa1pyMkNNaVI4MEFVdDltUEFTWnFuRS1RQ1o4cnExYTV0ZER1UlBSQk5TR1Q0MGx5SGxpMXRJaFYtR1RTRW1ZalNmRzVLYUVTRjhXNm9zampBTU9GRlR1VDVmZzE1U2dCWndFStIBgAFBVV95cUxPUTFoaDNGbVZjRXNiMGtRb1lMQktSa1pyMkNNaVI4MEFVdDltUEFTWnFuRS1RQ1o4cnExYTV0ZER1UlBSQk5TR1Q0MGx5SGxpMXRJaFYtR1RTRW1ZalNmRzVLYUVTRjhXNm9zampBTU9GRlR1VDVmZzE1U2dCWndFSg?oc=5",
+   "published": "2026-12-10T11:30:41+09:00",
+   "people": []
+  },
+  {
+   "id": "a3147e578b33",
+   "source": "joongang",
+   "title": "최승호 “김병기 비리 보도 무마 청탁”…한준호 “기자이름만 전달”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwVWhIcDNOQl9PcmVjV3FOV0hqeXh3MS1Hb0x4dFQzaHpmeXNqVGhBMmNhdl9IMXZIWDBLNlM2RFloM1NpejhxYjMtUlFzMHFaT2lDMmVR?oc=5",
+   "published": "2026-12-10T11:30:23+09:00",
+   "people": []
+  },
+  {
+   "id": "973917f1c9d9",
+   "source": "dailian",
+   "title": "한준호 옹호하던 박지원마저 \"착각장애 있지 않나…자기 도취된 듯\"",
+   "link": "https://www.dailian.co.kr/news/view/1725639/?sc=rss",
+   "published": "2026-12-10T11:29:00+09:00",
+   "people": []
+  },
+  {
+   "id": "3acd48ae583b",
+   "source": "donga",
+   "title": "경찰 계급도 모르는 한준호 “순경 위는 경위”…野 “어지간하면 그만두라”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175506/1",
+   "published": "2026-12-10T11:21:00+09:00",
+   "people": []
+  },
+  {
+   "id": "ad3faaf9cdb9",
+   "source": "kmib",
+   "title": "청문회 시작하자마자 들통⋯‘투포환 1위·태권도 3단’ 한준호 ‘과장’ 시인",
+   "link": "https://www.kmib.co.kr/article/20261210500343",
+   "published": "2026-12-10T11:18:20+09:00",
+   "people": []
+  },
+  {
+   "id": "feb952a0824b",
+   "source": "donga",
+   "title": "임웅순 “자강 토대로 동맹 심화…北과 대화 재개 여건 조성”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175517/2",
+   "published": "2026-12-10T11:18:00+09:00",
+   "people": []
+  },
+  {
+   "id": "e546209cac30",
+   "source": "dailian",
+   "title": "순경 다음이 경위?…주호영, 한준호 '전문성'에 \"더 이상 욕보지 말고 그만두라\"",
+   "link": "https://www.dailian.co.kr/news/view/1725614/?sc=rss",
+   "published": "2026-12-10T11:16:00+09:00",
+   "people": []
+  },
+  {
+   "id": "3b2040b8e373",
+   "source": "donga",
+   "title": "李대통령, 방사청장에 김일동 차장 임명…“방산강국 이끌 적임자”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175495/1",
+   "published": "2026-12-10T11:15:15+09:00",
+   "people": []
+  },
+  {
+   "id": "abe5be29bc3a",
+   "source": "newdaily",
+   "title": "이 대통령, 방위사업청장에 김일동 차장 임명",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc2NoUzZObFJEN1NkWUxzSDB4WjVqN0thZ3BVZW1VV1NNcDBoZ2E1MEdTRDMzODFfU1NGNEgxdDhqLVlfWE9QVDNVcm51WUxWckp6bnpPYUl3ZFlhN1VEMUJYd2RjdUtmNVgtYVBJSVFwcFhQVFNGam1tUi1zZlR1UtIBgAFBVV95cUxNc2NoUzZObFJEN1NkWUxzSDB4WjVqN0thZ3BVZW1VV1NNcDBoZ2E1MEdTRDMzODFfU1NGNEgxdDhqLVlfWE9QVDNVcm51WUxWckp6bnpPYUl3ZFlhN1VEMUJYd2RjdUtmNVgtYVBJSVFwcFhQVFNGam1tUi1zZlR1Ug?oc=5",
+   "published": "2026-12-10T11:14:17+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "7205aef89f64",
+   "source": "munhwa",
+   "title": "[속보]한준호 “다녔던 회사들에서 열등감 느꼈다…학력·경력 더 정확히 말했어야, 심려끼친 점 사과”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBYMXhTZ014NTQ2QjVrSW51REFEOHJENGVHWFY4M0M3N0VzMHkzTGN4dU95T0tCOGdWb0Q1ekpWSHNEQXlLbkI2a0NSaUZYMlNh?oc=5",
+   "published": "2026-12-10T11:12:29+09:00",
+   "people": []
+  },
+  {
+   "id": "362863938ead",
+   "source": "segye",
+   "title": "한준호 “학력 콤플렉스 분명히 있었다”…이력 전체 허위·과장 지적엔 유감",
+   "link": "https://www.segye.com/newsView/20261210507007",
+   "published": "2026-12-10T11:12:00+09:00",
+   "people": []
+  },
+  {
+   "id": "a3d2bc8642a5",
+   "source": "chosun",
+   "title": "與 “한준호, 치열한 삶 살아...청년·미래세대 희망 증거 될 수도”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/ZIIRQYUOMVGPHKHVHU3M4CLTDE/",
+   "published": "2026-12-10T11:11:30+09:00",
+   "people": []
+  },
+  {
+   "id": "7820ba932c7b",
+   "source": "newdaily",
+   "title": "사관학교 존폐 앞에서 정치가 잊은 것",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1oTDVZcENJbDNPU082b29aS1U1cDNycjFLQkFKdkFzQ01fUlZFUnRkOFZZZzFzaXRKV3VOZUJ4TnFuOTNmRGVZbU9IT3RrZDJCSWlTeENCeVhCc211RWZEaXVHM09GVVdYN0Rab3hFVjhsNnpxQ2JtRWFsY9IBgAFBVV95cUxQLUQybGVYcXU5aEU5RGVEZkJ6RXhVMjlPMExGdnBDaUh2enBJZzBFZVM5TE9FU2lsMUhwWm5hVHRnYWNYbDZ5SFZqQ2FvN3pjdjFnM3llQUNlNTZQZVdJNk41a2tidFVfbDIzOFVQdFNjdU42bFkyNkdmVUVKanNIag?oc=5",
+   "published": "2026-12-10T11:10:38+09:00",
+   "people": []
+  },
+  {
+   "id": "e6ffe5289f0a",
+   "source": "kmib",
+   "title": "경찰 계급도 모르는 장관?⋯한준호 “순경 다음에 경위” 오답",
+   "link": "https://www.kmib.co.kr/article/20261210500310",
+   "published": "2026-12-10T11:07:53+09:00",
+   "people": []
+  },
+  {
+   "id": "863a8761d4dd",
+   "source": "newdaily",
+   "title": "李 \"모든 거품 결국 꺼진다\" … 부동산 폭락 경계령",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZ0x5bVRFbnBzOGtPamhzQkUxekNueXBxdmRibWRLR2ZuUjkzZmMxQ0tJUzRfbklBTjFuRkJhQXBrSW9UY25Ha1NpZHg5czcwSEV1M3pCZ2FWalUxckFOYUFYM1o1RDItMnZydXkzZlNYRlM3NkVRdjI4TkFabklpeNIBgAFBVV95cUxPZ0x5bVRFbnBzOGtPamhzQkUxekNueXBxdmRibWRLR2ZuUjkzZmMxQ0tJUzRfbklBTjFuRkJhQXBrSW9UY25Ha1NpZHg5czcwSEV1M3pCZ2FWalUxckFOYUFYM1o1RDItMnZydXkzZlNYRlM3NkVRdjI4TkFabklpeA?oc=5",
+   "published": "2026-12-10T11:07:17+09:00",
+   "people": []
+  },
+  {
+   "id": "ec91589bef6b",
+   "source": "donga",
+   "title": "與내부 “한준호, 콩으로 메주 쑨다 해도 안믿는 형국…욕심이 위기 불러”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175235/1",
+   "published": "2026-12-10T11:06:00+09:00",
+   "people": []
+  },
+  {
+   "id": "2ef746acc0be",
+   "source": "chosun",
+   "title": "李대통령, 방위사업청장에 김일동 차장 임명",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/10/C2FDDXK2NBA4TKWRSK5ACULMIQ/",
+   "published": "2026-12-10T11:05:47+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "648e3551e36a",
+   "source": "joongang",
+   "title": "최강욱 “내 후배 아니었어?”… 한준호 출신 초등학교도 학력 논란",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hV21nMjlUVUhxSDdVT1hPQVM2R2VDUml1aloyZkJadHNJOTZKRVVqbGdDOVl6NUVnbkxsOVYxSXpRUXBZWThsbmhhX3hfcTJ6M3h1anZB?oc=5",
+   "published": "2026-12-10T11:04:41+09:00",
+   "people": []
+  },
+  {
+   "id": "1b8fb65b424a",
+   "source": "hankyung",
+   "title": "[속보] 李대통령, 방위사업청장에 김일동 현 차장 임명",
+   "link": "https://www.hankyung.com/article/2026121014747",
+   "published": "2026-12-10T11:03:54+09:00",
+   "people": []
+  },
+  {
+   "id": "ca05e7074640",
+   "source": "joongang",
+   "title": "“원장 손 봐야”…日 치과서 총격 2명 사망, 용의자 85세 한국인",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5aMWFlODg0ZEpfcWJoMV9VOWJnNFFzUEVJalRTaW11NGhQMWJpSWRMV2lydW8yblE4MktHTUtYeDZTS2hCd0NqU0xxY25vaXhIUlMwTU1B?oc=5",
+   "published": "2026-12-10T10:59:52+09:00",
+   "people": []
+  },
+  {
+   "id": "fbe784c271e8",
+   "source": "hankyung",
+   "title": "[속보] 한준호 \"크게 잃을 게 없어 그 자리서 최선 다하는 게 강점\"",
+   "link": "https://www.hankyung.com/article/2026121014307",
+   "published": "2026-12-10T10:56:11+09:00",
+   "people": []
+  },
+  {
+   "id": "614af72c1cc3",
+   "source": "kmib",
+   "title": "한준호, 풍남초 출신 경력도 허위?…최강욱 “행사 같이 갔는데”",
+   "link": "https://www.kmib.co.kr/article/20261210500300",
+   "published": "2026-12-10T10:55:03+09:00",
+   "people": []
+  },
+  {
+   "id": "0703652ab22b",
+   "source": "hankyung",
+   "title": "한준호 \"깊이 사과\"…주호영 \"청문회 안 하면 안 됩니까\"",
+   "link": "https://www.hankyung.com/article/202612101275H",
+   "published": "2026-12-10T10:53:53+09:00",
+   "people": []
+  },
+  {
+   "id": "dbd2f8669c1a",
+   "source": "segye",
+   "title": "李대통령 “핵심지 중심 집값 하락세 확산…시장 급변동 가능성 유의”",
+   "link": "https://www.segye.com/newsView/20261210506913",
+   "published": "2026-12-10T10:52:56+09:00",
+   "people": []
+  },
+  {
+   "id": "a17fc7e74c2e",
+   "source": "joongang",
+   "title": "[단독] 강금실 “한총련 수배 문제…대북 적대행위 불추진” 답변 논란",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqdnRJTFpqdTBDbnJvYVlIaGtjT05rQVh1Q2tZUDBEbHJobEFEdXpHQ2JXRnYtSlozN1I3UWppU0dhQlZlVjdjd0RlVC1SNGZ0Qy11QzJB?oc=5",
+   "published": "2026-12-10T10:52:21+09:00",
+   "people": []
+  },
+  {
+   "id": "20c23fab9e18",
+   "source": "joongang",
+   "title": "[속보] 한준호 “학력 콤플렉스 있었다…내 자신 이기려 애쓴 과정”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE42RHZnTXNRN1FFM2k0eFdPcGs0c0xQRzZHVElRUklCVXlMOUw4TVI4dDR3MFEzTVRmWW9jdC1zUUh2VEd5cEJ2X2wxc2VoTXdUbXFwOVlR?oc=5",
+   "published": "2026-12-10T10:52:19+09:00",
+   "people": []
+  },
+  {
+   "id": "686ed95ce08c",
+   "source": "hankyung",
+   "title": "[속보] 한준호 \"학력 콤플렉스 있었다…재직한 회사들서 열등감 느껴\"",
+   "link": "https://www.hankyung.com/article/2026121014107",
+   "published": "2026-12-10T10:51:28+09:00",
+   "people": []
+  },
+  {
+   "id": "a435504c7b0b",
+   "source": "dailian",
+   "title": "李대통령, 새벽 SNS서 \"의지도 없으면서 목소리만 요란…아쉬워\"",
+   "link": "https://www.dailian.co.kr/news/view/1725585/?sc=rss",
+   "published": "2026-12-10T10:47:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "83cea8aa69fb",
+   "source": "newdaily",
+   "title": "조희대 탄핵, 발의자 명단엔 이름 올렸지만 '찝찝' … 민주당, 본회의 투표 눈치게임",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaXo5X0owNWJOcHRpWkp3ZDJnTHU5cUstRFJhT0hqbF92ZEZqVDZkaWk3aV9ucEh6THFMZlJEQzA3VGJpb2JwR1c0czVoWkp0Tlh6eWFBUzJxY0xzeU1LZlM3MGNEb3Q3VmRhVURlT0JYc2xQbjYtczBKZFg1YzlIRdIBgAFBVV95cUxNaXo5X0owNWJOcHRpWkp3ZDJnTHU5cUstRFJhT0hqbF92ZEZqVDZkaWk3aV9ucEh6THFMZlJEQzA3VGJpb2JwR1c0czVoWkp0Tlh6eWFBUzJxY0xzeU1LZlM3MGNEb3Q3VmRhVURlT0JYc2xQbjYtczBKZFg1YzlIRQ?oc=5",
+   "published": "2026-12-10T10:46:44+09:00",
+   "people": []
+  },
+  {
+   "id": "d562bee96630",
+   "source": "segye",
+   "title": "北, 단거리 탄도미사일 발사 보도 안 해…외교부 “미·일과 대응방안 논의”",
+   "link": "https://www.segye.com/newsView/20261210506840",
+   "published": "2026-12-10T10:45:14+09:00",
+   "people": []
+  },
+  {
+   "id": "6c8ccd7ba7e5",
+   "source": "segye",
+   "title": "육군학생군사학교, 초급장교 90% 양성…창설 이래 첫 ‘대통령 부대표창’",
+   "link": "https://www.segye.com/newsView/20261210506745",
+   "published": "2026-12-10T10:45:10+09:00",
+   "people": []
+  },
+  {
+   "id": "1c61390caeaa",
+   "source": "dailian",
+   "title": "李대통령 \"급격한 부동산 시장 침체, 경제 전반 큰 충격 줄 수도\"",
+   "link": "https://www.dailian.co.kr/news/view/1725559/?sc=rss",
+   "published": "2026-12-10T10:41:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "cfc53c102447",
+   "source": "donga",
+   "title": "한준호 엄호한 與 “도전과 치열한 삶…미래세대의 희망”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135175081/1",
+   "published": "2026-12-10T10:40:00+09:00",
+   "people": []
+  },
+  {
+   "id": "a9e4e152ebde",
+   "source": "dailian",
+   "title": "한병도 \"조희대 탄핵은 사법부 수장 개인 책임 문제…국민의힘도 표결 임하라\"",
+   "link": "https://www.dailian.co.kr/news/view/1725575/?sc=rss",
+   "published": "2026-12-10T10:39:00+09:00",
+   "people": []
+  },
+  {
+   "id": "29d097538705",
+   "source": "joongang",
+   "title": "최강욱 “한준호 풍남초 후배 자랑했는데”…초등학교도 거짓말?",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAycmkyMWhCcWFNSXVld0tFTWV1Zi1FOFZlN2RNTnV6cElyYko5a25kd1RDYU9BOVQ0Wkc5X1hGaWVYR0gxRUpMNmEweGJOTnBGYzBsMGJ3?oc=5",
+   "published": "2026-12-10T10:37:09+09:00",
+   "people": []
+  },
+  {
+   "id": "97eaa5778c53",
+   "source": "donga",
+   "title": "李 “강남 등 집값 하락세 확산…부동산 급격한 변동 유의해야”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135174989/2",
+   "published": "2026-12-10T10:30:00+09:00",
+   "people": []
+  },
+  {
+   "id": "c01e8529130a",
+   "source": "chosun",
+   "title": "李 “강남 등 집값 하락세 확산... 시장 급격한 변동 유의해야”",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/10/PLGBEECMIVFYFEZICF4MUEAHIE/",
+   "published": "2026-12-10T10:29:22+09:00",
+   "people": []
+  },
+  {
+   "id": "dd73d5946e91",
+   "source": "chosun",
+   "title": "외교장관 후보자 “한미동맹이 안보 근간… 中과는 교류 넓히겠다”",
+   "link": "https://www.chosun.com/politics/diplomacy-defense/2026/12/10/FPICDULFOFCXTIEHE6RVBN6WMM/",
+   "published": "2026-12-10T10:28:35+09:00",
+   "people": []
+  },
+  {
+   "id": "86e55f1dcfee",
+   "source": "newdaily",
+   "title": "李, 또 강경파 직격 \"목소리만 요란하고 발목 잡는 사람들 많아 아쉬워\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeHNOS09fMzR4WWljV0dycmxFUG93Snc5Yjc3ckkySkJULWRHX3J0bktpWW1oZmVsMUdVVDYtSDRTNVE1MElteElWWnJ2VkZJYmdkcmtqMElQRmE2NXZBUk5hYzE1NXAzX0ZtR2RKTzE4QjBpU1Y0ZkpVUURyNTlPUNIBgAFBVV95cUxOeHNOS09fMzR4WWljV0dycmxFUG93Snc5Yjc3ckkySkJULWRHX3J0bktpWW1oZmVsMUdVVDYtSDRTNVE1MElteElWWnJ2VkZJYmdkcmtqMElQRmE2NXZBUk5hYzE1NXAzX0ZtR2RKTzE4QjBpU1Y0ZkpVUURyNTlPUA?oc=5",
+   "published": "2026-12-10T10:28:26+09:00",
+   "people": []
+  },
+  {
+   "id": "fb1ad21b8d3f",
+   "source": "dailian",
+   "title": "김민석, 총선 앞두고 인적 쇄신 강조…\"세대교체가 가장 큰 숙제\"",
+   "link": "https://www.dailian.co.kr/news/view/1725564/?sc=rss",
+   "published": "2026-12-10T10:26:00+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "ca466d6069fd",
+   "source": "kmib",
+   "title": "대법원장 오늘 직무정지? 탄핵안 통과 앞둔 조희대, 출근길 침묵",
+   "link": "https://www.kmib.co.kr/article/20261210500233",
+   "published": "2026-12-10T10:24:44+09:00",
+   "people": []
+  },
+  {
+   "id": "47a7af4f02b0",
+   "source": "donga",
+   "title": "한준호 “학력 콤플렉스 있었다…저 자신 이기려 애쓴 과정”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135174913/1",
+   "published": "2026-12-10T10:24:00+09:00",
+   "people": []
+  },
+  {
+   "id": "b39d09826d44",
+   "source": "dailian",
+   "title": "정점식 \"260만 페이지 써와도 인용 불가능\"…與 조희대 탄핵소추안 직격",
+   "link": "https://www.dailian.co.kr/news/view/1725553/?sc=rss",
+   "published": "2026-12-10T10:20:00+09:00",
+   "people": []
+  },
+  {
+   "id": "7c18292a1ffc",
+   "source": "newdaily",
+   "title": "국민의힘 \"직무 박탈해야 할 사람, 조희대가 아니라 이재명\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUnlma0Q0TjMwRzM4eFVpVEhQSDYydF8wUjhXeW01SlpsYXZMWHRxdXRyOTlhMFE1UzdTcEJfTzU4TlIxek5LUnhNTmVTTG1EWEUxdVV3TEx1alp6Sm5peHZhWE1NeGgtSmwzRkhIdmNhXzNrT2RZVUJRUjRlZ3ZpddIBgAFBVV95cUxNUnlma0Q0TjMwRzM4eFVpVEhQSDYydF8wUjhXeW01SlpsYXZMWHRxdXRyOTlhMFE1UzdTcEJfTzU4TlIxek5LUnhNTmVTTG1EWEUxdVV3TEx1alp6Sm5peHZhWE1NeGgtSmwzRkhIdmNhXzNrT2RZVUJRUjRlZ3ZpdQ?oc=5",
+   "published": "2026-12-10T10:16:04+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "390b541cdd4b",
+   "source": "chosun",
+   "title": "뉴이재명 ‘文 탈당 요구 집회’ 예고에 윤건영 “선 넘어”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/IHD27B7CTBDCDKKPN7TA7B4RIA/",
+   "published": "2026-12-10T10:15:44+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "d61774f08078",
+   "source": "newdaily",
+   "title": "'박상용 징계위' 앞두고 前 수원지검장 반발 … \"책임 묻겠다면 나에게 물어라\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUGZ6N2tNLVpVZ3ZRdm9va3JNQUstc29TY0FFRVN1SDBwZzY1LU5EMGVaZEhPRWVPTXc5NThSc094Um1BZzNQb2dUWHZpZFpPVFRQQ2FXUjZrNFl0QTFILXZGaDRETUFjRTkwQTk0a19qMmlDcHdOZWZZV0o3SWtKQdIBgAFBVV95cUxQUGZ6N2tNLVpVZ3ZRdm9va3JNQUstc29TY0FFRVN1SDBwZzY1LU5EMGVaZEhPRWVPTXc5NThSc094Um1BZzNQb2dUWHZpZFpPVFRQQ2FXUjZrNFl0QTFILXZGaDRETUFjRTkwQTk0a19qMmlDcHdOZWZZV0o3SWtKQQ?oc=5",
+   "published": "2026-12-10T10:15:26+09:00",
+   "people": []
+  },
+  {
+   "id": "5ce171e9b581",
+   "source": "chosun",
+   "title": "‘투포환 1위·태권도 3단' 거짓 논란... 한준호 “과장 있었다, 송구”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/UYAMBGQLTBFZRAEULQUKDKQ2VM/",
+   "published": "2026-12-10T10:15:16+09:00",
+   "people": []
+  },
+  {
+   "id": "57139107eade",
+   "source": "hankyung",
+   "title": "[속보] 李대통령 \"정년연장에 청년 목소리 반영해야…합리적 대안 마련\"",
+   "link": "https://www.hankyung.com/article/2026121012567",
+   "published": "2026-12-10T10:14:15+09:00",
+   "people": []
+  },
+  {
+   "id": "0b8f06b115c6",
+   "source": "chosun",
+   "title": "한준호 “공직 수행 능력과 관련 없는 개인적 이력 다뤄지는 점 조심스러워”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/4TVC4M2U6FDBFN3FS2XXC35W4I/",
+   "published": "2026-12-10T10:14:04+09:00",
+   "people": []
+  },
+  {
+   "id": "0372240c8b55",
+   "source": "hankyung",
+   "title": "[속보] 한준호 \"국민 안심 위해 형사사법체계 뿌리내리도록 할 것\"",
+   "link": "https://www.hankyung.com/article/2026121012547",
+   "published": "2026-12-10T10:13:27+09:00",
+   "people": []
+  },
+  {
+   "id": "0afefe08204e",
+   "source": "kmib",
+   "title": "한준호 “육아휴직 제대로 사용 못해 송구⋯필요하면 반납”",
+   "link": "https://www.kmib.co.kr/article/20261210500217",
+   "published": "2026-12-10T10:12:42+09:00",
+   "people": []
+  },
+  {
+   "id": "5f3afe05d898",
+   "source": "hankyung",
+   "title": "[속보] 李대통령, LG엔솔 가동중단에 \"초유의 사태…보안체계 전면 점검\"",
+   "link": "https://www.hankyung.com/article/2026121012497",
+   "published": "2026-12-10T10:12:16+09:00",
+   "people": []
+  },
+  {
+   "id": "8365bdee3e2e",
+   "source": "donga",
+   "title": "[속보]한준호 “학력·경력 더 정확하고 충실히 말씀 못 드려 사과”",
+   "link": "https://www.donga.com/news/Politics/article/all/20261210/135174809/1",
+   "published": "2026-12-10T10:12:00+09:00",
+   "people": []
+  },
+  {
+   "id": "203845f4dd4a",
+   "source": "chosun",
+   "title": "[단독] “교수 생활” 했다던 한준호, 알고보니 대경대 외래 강사였다",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/BSMQLJNB35EAXEWKA7FZALFXZM/",
+   "published": "2026-12-10T10:11:08+09:00",
+   "people": []
+  },
+  {
+   "id": "f2c70384cdcf",
+   "source": "hankyung",
+   "title": "[속보] 한준호 \"현장서 문제 찾는 실용 행정 펼칠 것\"",
+   "link": "https://www.hankyung.com/article/2026121012457",
+   "published": "2026-12-10T10:10:53+09:00",
+   "people": []
+  },
+  {
+   "id": "26e076e30a97",
+   "source": "hankyung",
+   "title": "[속보] 李대통령 \"부동산시장 안정적 흐름, 실질적 주거안정 이어져야\"",
+   "link": "https://www.hankyung.com/article/2026121012397",
+   "published": "2026-12-10T10:09:54+09:00",
+   "people": []
+  },
+  {
+   "id": "892a44d246c9",
+   "source": "dailian",
+   "title": "윤상현, 與 '조희대 탄핵' 강행에 '野 의원직 총사퇴' 투쟁 요구",
+   "link": "https://www.dailian.co.kr/news/view/1725531/?sc=rss",
+   "published": "2026-12-10T10:09:00+09:00",
+   "people": []
+  },
+  {
+   "id": "0c9413442358",
+   "source": "joongang",
+   "title": "[속보] 한준호 “학력·경력 정확히 말 못해 사과…지난 삶 돌아봤다”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1qY0xaN0NPVjF2U2dWV3I1UjgzaUZESEZ3M1BIaE5SUHlBTWgyaXR2a04wdjdPWmxwWkF5aWVaSHcxNVFhMTJzOUhzdTdublctWHpURy1n?oc=5",
+   "published": "2026-12-10T10:08:34+09:00",
+   "people": []
+  },
+  {
+   "id": "50901c0f055d",
+   "source": "joongang",
+   "title": "[속보] 李 “강남 등 집값하락 확산…시장 급격한 변동 유의해야”",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9xTFVIalNyNVN3QnVGdUVWMThMRWpFUXdrUVFlRkVDeWtaNk93WFFnczgwalY3eUprSm0wWXpCX2lrcXZ6UGN6VmdvakdsS1N2TTl0b0RB?oc=5",
+   "published": "2026-12-10T10:08:33+09:00",
+   "people": []
+  },
+  {
+   "id": "2de39ff6e0e6",
+   "source": "joongang",
+   "title": "10대 여성 다리 밑으로 떨어뜨려 중태…20대 남성 체포",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0tNlBzby1yRU5SSmd4UjVDNEk0RHNSbjZueTNCTmRsZkZtamhJcXdnc1lUY1hrX3Q2RExQaGdhYk1SZXBpbnhBSkQ0MHdWall2YXhPaDF3?oc=5",
+   "published": "2026-12-10T10:06:15+09:00",
+   "people": []
+  },
+  {
+   "id": "d75a5d46e550",
+   "source": "dailian",
+   "title": "민주당서도 커지는 '한준호 고민'…김영진 \"청와대가 최종 결정\" 정성호 \"걱정돼\"",
+   "link": "https://www.dailian.co.kr/news/view/1725528/?sc=rss",
+   "published": "2026-12-10T10:01:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "33803ff4b786",
+   "source": "munhwa",
+   "title": "한미 합참의장 공조 통화…안보정세·연합방위태세 의견교환",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBick11N1JyNHBRc3ZUV3NqbHJfam13c09uZFJ5SU9ibmR5QW5DR3d4OVhQZUhucmczbTR0QnZWbU13ZXktaWlsbzJFMW56Z0tF?oc=5",
+   "published": "2026-12-10T10:00:55+09:00",
+   "people": []
+  },
+  {
+   "id": "a334e374d21a",
+   "source": "chosun",
+   "title": "한준호, 초등교 이력도 논란... 최강욱 “내 후배 아니었어?”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/10/2DJDYZWM2FDRXLW4G7ZDNMBSOA/",
+   "published": "2026-12-10T09:59:08+09:00",
+   "people": []
+  },
+  {
+   "id": "496d830afdb9",
+   "source": "newdaily",
+   "title": "李 정부 '국가사이버안보전략' 발표 … 해킹 위협 선제 대응",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc2VBRjBVTTRlY0JuMkh5WWphaG10UzUtejJBcTV4RUVqN1lWZGgwVGtIa19GWmh4ZXNDMV9sWHQ1U09zcUJhcXNBQV94M3FiTjB2b0k0S1MyT01vTGlvZUxoYVJUdXVBeWdjQlJUV04xU0doNmJQdnZLZG1pcWkxV9IBgAFBVV95cUxNc2VBRjBVTTRlY0JuMkh5WWphaG10UzUtejJBcTV4RUVqN1lWZGgwVGtIa19GWmh4ZXNDMV9sWHQ1U09zcUJhcXNBQV94M3FiTjB2b0k0S1MyT01vTGlvZUxoYVJUdXVBeWdjQlJUV04xU0doNmJQdnZLZG1pcWkxVw?oc=5",
+   "published": "2026-12-10T09:56:32+09:00",
+   "people": []
+  },
+  {
+   "id": "d2878edba7ac",
+   "source": "munhwa",
+   "title": "“조희대 탄핵하려는 李정권, 이런 정치가 바로 독재” 이성권의 말",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hRnZrNUh3N3hVSF82QTlHN09iZ0NUaDVaRWpSQ3k2V0JiTUdMampKWngyczNyYjNVWVRuMEI4STdob281SXFWeXFJMTRkR2lF?oc=5",
+   "published": "2026-12-10T09:55:55+09:00",
+   "people": []
+  },
+  {
+   "id": "748608cbd353",
+   "source": "newdaily",
+   "title": "\"조희대 탄핵 반대\" 55.8%, \"찬성\" 38.8% 크게 앞서",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPU2p6a1Z6YWYzZXpRQTN5dzNRY09ZOHRQWXdfdFhUbmtwNnNfQklzY2N5SDdYR3BENDUwYWtRa3JibUhQVEwxa2NMMGR5eWJJZUd0VUVSUXd1SG12UHFGSGtjVjd1R0ZhNGhweFI5RE5WT1VkRnZnbWN2OWRFZndhbdIBgAFBVV95cUxPU2p6a1Z6YWYzZXpRQTN5dzNRY09ZOHRQWXdfdFhUbmtwNnNfQklzY2N5SDdYR3BENDUwYWtRa3JibUhQVEwxa2NMMGR5eWJJZUd0VUVSUXd1SG12UHFGSGtjVjd1R0ZhNGhweFI5RE5WT1VkRnZnbWN2OWRFZndhbQ?oc=5",
+   "published": "2026-12-10T09:49:24+09:00",
+   "people": []
+  },
+  {
+   "id": "4283f36d9eb8",
+   "source": "munhwa",
+   "title": "거짓말로 무너진 정권의 황태자… ‘명픽’ 한준호,‘진실성 절벽’에 섰다[허민의 정치카페]",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE42Y1V4cjZ0QnlaUDlwYmc0bW5naTJfUHE5YkZRTFQ3MGV4RlRsQ2VOY01tV3FIZm1LSWNJUHJoMmQ2ZFFrN0k1dlhNeXM0cUFX?oc=5",
+   "published": "2026-12-10T09:33:20+09:00",
+   "people": []
+  },
+  {
+   "id": "66d5a45b386c",
+   "source": "chosun",
+   "title": "‘명픽 황태자’ 한준호 지키려다 정진상·김현지에도 불똥",
+   "link": "https://www.chosun.com/politics/2026/12/10/D62CN2YIGFAC3NQDXFXGVVDZPU/",
+   "published": "2026-12-10T09:32:26+09:00",
+   "people": []
+  },
+  {
+   "id": "adf70458722c",
+   "source": "munhwa",
+   "title": "김민석 “조희대, 비겁한 위법덩어리…탄핵으로 민주주의 진전”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5tMGhodldyVFJqU0g5aWFNTHdrT201ekQ1elZremxMUmlhMmRsVW54NU1McXpVcV9sYWtIX2duMFRPdWkzejJFaUFseXFmd3dy?oc=5",
+   "published": "2026-12-10T09:24:49+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "da959d3394e0",
+   "source": "chosun",
+   "title": "한미 핵협의그룹서 “북한 비핵화는 변함없는 목표”",
+   "link": "https://www.chosun.com/politics/diplomacy-defense/2026/12/10/I3Q27ZILEJDVVD3EYBBWSCAYGQ/",
+   "published": "2026-12-10T08:52:42+09:00",
+   "people": []
+  },
+  {
+   "id": "dc15c7edd37f",
+   "source": "newdaily",
+   "title": "[단독] 北은 철도 끊었는데 통일부는 '25조 원 고속철' 구상 … 주무부처 국토부는 \"검토한 적 없어\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTUtQYTg3TTNrXzFNR0l1Q01BMVg5blh2MENaRTdJcTVldV95djB6Zy1vS0FSR3NLeGx0MGpHSnhtZ21KeTdjVFJodmoyNkRnUGE4NzlpMms0U0FrUGVTZkR0TVdTRktmSmVJMnF2YkM4QkVQWFdzSjRJVHFnaHdnMtIBgAFBVV95cUxNTUtQYTg3TTNrXzFNR0l1Q01BMVg5blh2MENaRTdJcTVldV95djB6Zy1vS0FSR3NLeGx0MGpHSnhtZ21KeTdjVFJodmoyNkRnUGE4NzlpMms0U0FrUGVTZkR0TVdTRktmSmVJMnF2YkM4QkVQWFdzSjRJVHFnaHdnMg?oc=5",
+   "published": "2026-12-10T08:50:32+09:00",
+   "people": []
+  },
+  {
+   "id": "9b773f37d6f8",
+   "source": "munhwa",
+   "title": "새벽에 글 올린 李대통령 “목소리만 요란하고 발목잡는 사람들 없었다면…”",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11c3V2MUhOU2Vfc09KZy1INnVlUlE5eHpBUE1oX3Zua0syT05wQTdKbE1xWk9oYjkwV3pvYWQxeHl1T25yNG5RZy02WHJWdDJi?oc=5",
+   "published": "2026-12-10T08:50:15+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "cbc82fe55d3d",
+   "source": "joongang",
+   "title": "서울 지하철 5호선 광나루역 화재로 한때 열차 운행 정지",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hNHo4anFwb1JLcnZRWmJZZXpmSU5QOTFrLWQyNEZybllNdTJDV0dBMmpoREFXYzZweDlhVDU5ZTNrNGRESE8wQldScU90V2hDelh3bFZn?oc=5",
+   "published": "2026-12-10T08:46:30+09:00",
+   "people": []
+  },
+  {
+   "id": "b5a8f8ef0058",
+   "source": "dailian",
+   "title": "한미, NCG서 '北 비핵화' 공동 목표 재확인",
+   "link": "https://www.dailian.co.kr/news/view/1725452/?sc=rss",
+   "published": "2026-12-10T08:37:00+09:00",
+   "people": []
+  },
+  {
+   "id": "b292a6a0259a",
+   "source": "newdaily",
+   "title": "[단독] 한준호 '뻥튀기 서사', 총선 공보물에 고스란히 담겼다 … \"국민 속여 금배지\"",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOW9jVG4yd2tSY0RnbE9UQl8wc2NONkhPMlVleGVVeTBYajVSNVhvcGxhV1lPdjIzQTZYYWhiU1pRdXNwMDVod3lwWmZCYUZ0eDZPT2lHUkxscF9FYzhpc3Eya1luNTdtOXdoUUhheTZZTXJlN0FWdlZ3cUtteWJnUtIBgAFBVV95cUxOOW9jVG4yd2tSY0RnbE9UQl8wc2NONkhPMlVleGVVeTBYajVSNVhvcGxhV1lPdjIzQTZYYWhiU1pRdXNwMDVod3lwWmZCYUZ0eDZPT2lHUkxscF9FYzhpc3Eya1luNTdtOXdoUUhheTZZTXJlN0FWdlZ3cUtteWJnUg?oc=5",
+   "published": "2026-12-10T08:25:25+09:00",
+   "people": []
+  },
+  {
    "id": "166e580d7c31",
    "source": "hankyung",
    "title": "한준호 \"배현진 비판하다 직무정지\"…MBC 기록은 달랐다",
@@ -421,6 +2548,14 @@
    "title": "[속보] 국방부 \"한미, NCG에서 '北 비핵화' 공동 목표 확인\"",
    "link": "https://www.hankyung.com/article/2026121007127",
    "published": "2026-12-10T08:10:29+09:00",
+   "people": []
+  },
+  {
+   "id": "8a3530d7ef52",
+   "source": "joongang",
+   "title": "돌아온 젠슨 황 ‘연봉 1달러’ 됐다…2500억 주식보상도 포기",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1LM1g1ejdmMlRYTUVlWFVXMlRSMll5Q3dSX3lZWWcxcWp5aTNBbVViaW9kNExVQWZRVHcwRWJNbm1tYTgyVnRJTzZQWWcxaWpUODE5SGFB?oc=5",
+   "published": "2026-12-10T08:08:02+09:00",
    "people": []
   },
   {
@@ -458,7 +2593,7 @@
   {
    "id": "8c2d5a0bffbd",
    "source": "joongang",
-   "title": "트럼프의 노골적 압력에도…美연준, 기준금리 0.25%p 인상",
+   "title": "美연준, 기준금리 0.25%p 인상…트럼프 “미국 경제 죽이려 한다”",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9UZDRUWVpGX2o2WERHQS1SRFRNQnN1Vno2Mlc1bms0dTVXT0xlZ1h2Ukp0eDk2WUczeW9XUzJabllaWksybDVFR2lMSktkUWdZVzlCR1NB?oc=5",
    "published": "2026-12-10T06:41:10+09:00",
    "people": []
@@ -480,6 +2615,14 @@
    "people": [
     "ppp"
    ]
+  },
+  {
+   "id": "7b6fa9f94e6b",
+   "source": "munhwa",
+   "title": "與, 오늘 ‘조희대 탄핵안’ 표결 추진…헌정사 첫 탄핵안 가결 초읽기",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5UZDNtdmRWT3NQamQzOGJCOVFpeFBPX0xKRzVLYXZVbTdYdERqc2o0aXJGYTNTcDgteVdlUFJrcmxGVjVjeDJSWWRxdEd0ZXl5?oc=5",
+   "published": "2026-12-10T06:15:55+09:00",
+   "people": []
   },
   {
    "id": "e8a5d1324f51",
@@ -554,10 +2697,52 @@
    "people": []
   },
   {
+   "id": "b6ad3510ddbb",
+   "source": "munhwa",
+   "title": "[🔴LIVE] 사상 초유 '대법원장 탄핵심판' 임박…여야 '조희대 탄핵안' 표결 격돌 [문화일보]",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBQSGhSaGpsZi1PeHM2NW9ERElRLWpndmF5bTFjcWpMbUpCdVlRSFR5aW5qdndxekNEZU9vTjhCY2FOazhqMFlibkI3QS1ONFh4MGRaTg?oc=5",
+   "published": "2026-12-10T05:58:00+09:00",
+   "people": []
+  },
+  {
+   "id": "5b38bdb31325",
+   "source": "munhwa",
+   "title": "문재인의 조국, 이재명의 한준호 \"조적조에 이어 한적한의 탄생\"｜이현종의 뉴스쇼 [문화일보]",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5FeVBsYTNQbnQybWxjb2tyQU91WWktUGxZbjJTa1lPd3AxZmdkV0x2dDRJbzQzUTRVUjhTM3NWWlA3MDVlR3AzaWZSOHozWmRVM0dEXw?oc=5",
+   "published": "2026-12-10T05:39:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "4f3cd79ebf7f",
+   "source": "munhwa",
+   "title": "조희대 탄핵에 숨은 여권 권력투쟁 \"조희대를 제물로 바치는 것\"｜이현종의 뉴스쇼 [문화일보]",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5BSTlMT1BIZ3BRZEVnS2h4Y00zX3dGTmJZeTR0TFZuMTF2NkYyWUpMQnk2bHhUMDJaeTRicWllVkVFaW4zekZZMlZrOExickV4cXJheg?oc=5",
+   "published": "2026-12-10T05:32:00+09:00",
+   "people": []
+  },
+  {
    "id": "267fad9a790a",
    "source": "joongang",
    "title": "자막 장벽 무너졌다…영어권 작품 확 줄어든 골든글로브",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE05dE1lak1pSkNFamh4RkFBaGhsSWNFOTRwQTFfT2NwMUUybW5ucUZ0OGRyUWpBVTNSR19MUm5kUWVMUDMtazMwNEtPYVM2SW05ajVjaWZn?oc=5",
+   "published": "2026-12-10T05:00:01+09:00",
+   "people": []
+  },
+  {
+   "id": "95b3c5d02c70",
+   "source": "joongang",
+   "title": "‘알몸사진 징계’ 日판사까지 소환…민주당 꺼낸 조희대 탄핵 근거",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTVWlSSTNNanlTckNrMTB6UHJwVEVBS1lpbWdqc25yb1dpbFh4eDVETUQ1bE9HN2tOaHh4QmpST0JVS2xfWG1UYTFQU2U4S2tMaEh5Yk9B?oc=5",
+   "published": "2026-12-10T05:00:01+09:00",
+   "people": []
+  },
+  {
+   "id": "4c7eb67ad3f6",
+   "source": "joongang",
+   "title": "왕복 15만원, 5성급 호텔 8만원…“지금 저점매수” 해외여행지",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBOU0NLTVFiSDVLa3U0Njl2YlBSRGRiVngwbUpqOWN5bmdoMVNmVmlNVV9BSjdKaWxZZzM3MlB0UWxZbllZSlVkdzNNdjE5WXhGUzVHOTVR?oc=5",
    "published": "2026-12-10T05:00:01+09:00",
    "people": []
   },
@@ -596,7 +2781,7 @@
   {
    "id": "e63fd4c93703",
    "source": "joongang",
-   "title": "9세 아들 밧줄에 묶고 달린 아빠…中마라톤 충격 장면",
+   "title": "9세 아들 밧줄에 묶고 달린 아빠…마라톤 ‘엽기장면’ 또 터졌다",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pWlJIOWphVUNCdXdVd1U5NXBleVVwYXVlOWdVWkhsa1cyRDhDZzItUmsyZUFxRTNWMnhiQXZuc29meTJuVnlXTEFKUXBTV1JPYmp5X2dR?oc=5",
    "published": "2026-12-10T05:00:00+09:00",
    "people": []
@@ -606,6 +2791,14 @@
    "source": "joongang",
    "title": "65㎝ 눈폭탄 맞은 강원, 내일까지 30㎝ 폭설 또 온다",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBHUC1ZcThpNFhDTWNXb2pRaU4zTWhaNktMRmRjRjlvckoxeFBjdzF1WHY3LWQzR25XbUxJWmRhbXlxeFlDekRxVjBsaGZkMkplTFJzTGVB?oc=5",
+   "published": "2026-12-10T05:00:00+09:00",
+   "people": []
+  },
+  {
+   "id": "e09bff1b1936",
+   "source": "joongang",
+   "title": "“다음 유행은 얘라고?”…5㎝ 한조각에 1.2만원 디저트 정체",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA5VUVPMG9XNlVmWUZmRDR0R2VBNFJMN1V0V29iRG1NWVdoOG9ocmFDREpaTUJxdmVDdkN4TmdSRHlMUDVuU3NPbU82Mk02MXIwcV9nSFJB?oc=5",
    "published": "2026-12-10T05:00:00+09:00",
    "people": []
   },
@@ -644,10 +2837,12 @@
   {
    "id": "82eab9d6eeee",
    "source": "donga",
-   "title": "죽었다 깨도 기각 못할거라더니…與 “염력 모아 조희대 탄핵”",
+   "title": "김민석-양부남 “염력 모아 대법원장 탄핵을”",
    "link": "https://www.donga.com/news/Politics/article/all/20261210/135173286/2",
    "published": "2026-12-10T04:30:00+09:00",
-   "people": []
+   "people": [
+    "democratic"
+   ]
   },
   {
    "id": "69acf230ba29",
@@ -804,6 +2999,14 @@
    ]
   },
   {
+   "id": "5b5ed8b5c80c",
+   "source": "joongang",
+   "title": "[중앙시평] 조자룡 헌 칼 쓰듯 탄핵 휘두른다면",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5xRlMxVVRfT2ZGR2V3Sjc0b2x3aGNPUUtzVjBRRUZtdm5VX0ZtSkZtQXBTeEVuTWVianBFejQ0bFB6SEtrMENHQlVNWFd5SU9UTXNUY253?oc=5",
+   "published": "2026-12-10T00:22:00+09:00",
+   "people": []
+  },
+  {
    "id": "161cbae3d71a",
    "source": "joongang",
    "title": "이 대통령 중재 이틀 만에 다시 충돌…정청래 “소도 웃을 일” 김민석 직격",
@@ -820,6 +3023,30 @@
    "title": "[정용수의 직격인터뷰] 25년6개월 만의 기적…종이 위 설계를 하늘에 띄웠다",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9PaG10bU9iU0VrTVJjSFhyd0Z1QmNBdjlfQzVvYmhIM2kxQWhGTTBZam9ZMFMtbE9aSXltM054YWM3dTJFZnRoeHppM3JYV09oQXpuUnJ3?oc=5",
    "published": "2026-12-10T00:18:00+09:00",
+   "people": []
+  },
+  {
+   "id": "f4e73e9cce2e",
+   "source": "joongang",
+   "title": "[김경록의 은퇴와 투자] 투자는 곱셈이다",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4N2M1bkNHOGtBVGIzRnFzZXNTQkhLU3hLS3EwOUU2VkREYjdrUEpMaEI0OXFIalRMaVQ5d08tQWVIcFUwRDZZTFVRZUpRRXE1c1ZKZ1VR?oc=5",
+   "published": "2026-12-10T00:12:00+09:00",
+   "people": []
+  },
+  {
+   "id": "742a57157ab2",
+   "source": "joongang",
+   "title": "[김병기의 필향만리] 감당도 못 할 거면서 꼴값 떨지 말자(力微休負重 言輕莫勸人·력미휴부중 언경막권인)",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5zVHR6SHN2QjNUV1dhYzR2OUZOdjJsM0hzODJtMzlqR3BPNzZnTmpuS1NNc0Y1aEd2cENfMWlLT1pUR1ltcU55QXdObFlpRGlqSDZYUVln?oc=5",
+   "published": "2026-12-10T00:08:00+09:00",
+   "people": []
+  },
+  {
+   "id": "fc94e6b7ec99",
+   "source": "munhwa",
+   "title": "[🔴LIVE] '청문회 데뷔' 한동훈의 질문은? 임웅순 외교부장관 후보자 청문회 [문화일보]",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAybmdwc1lOamthb2xCelpYMXJsbmxuMXJ3cS1JdDlwRnNab2hKU2JuYUloeVRmU0xYN0xFRS0zbDlZMDZiZFF4dnZUNG9sNWV1cVJpWg?oc=5",
+   "published": "2026-12-10T00:08:00+09:00",
    "people": []
   },
   {
@@ -845,6 +3072,16 @@
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5VRmZ3RXdVM0RIcVJQM2p0RG5nVFc1WjlkWDctZURhNWl2OWtQNGQxLXk5S2tRYllNb1RCd0c0akhNYTQ0amVISGV1cDhJUFVPNnRmdVZB?oc=5",
    "published": "2026-12-09T23:31:37+09:00",
    "people": []
+  },
+  {
+   "id": "c1fc55da7af2",
+   "source": "munhwa",
+   "title": "[🔴LIVE] 與 '조희대 탄핵안' 발의ㅣ이재명의 한준호·문재인의 조국, 공통점과 다른점ㅣ한동훈 오면 불참? 이런 야당 대표는 처음ㅣ이현종의 뉴스쇼 [문화일보]",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBnaDN4Y1c0R0QyeHNZVVRmaUE5OGR6WEpYRkRuTldFNFQ0V1o1UTlVaGQ5MlhKY0lyWDMtNnBqVnozVFkyX3plZ2NzQlhuVTVTUXQxZg?oc=5",
+   "published": "2026-12-09T23:21:00+09:00",
+   "people": [
+    "president"
+   ]
   },
   {
    "id": "f5607db7df57",
@@ -1221,6 +3458,14 @@
    ]
   },
   {
+   "id": "f3638c08cb87",
+   "source": "newdaily",
+   "title": "李, '가짜 개혁' 직격 … \"개혁의 이름으로 개혁 방해, 철저히 경계해야\"",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE11VWljMDRxOXBzbTkwX1JtSWJ5Qzg5UThVVGdjOE9fSmpXSzNTM3JnZ3VGeG1TRGhhRWNwcVk0UFVyY3ZRUUg2eWhmMWMwcTAxQlVYRnRpMzY1NmlDaWtYZzFxWWlCOERuMU1jdjNDVmVjaHpI?oc=5",
+   "published": "2026-12-09T19:29:05+09:00",
+   "people": []
+  },
+  {
    "id": "01110a2a6f0b",
    "source": "joongang",
    "title": "G20 앞두고 판 흔들기 나선 北…핵탄두 탑재용 단거리 미사일 쐈나",
@@ -1244,6 +3489,14 @@
    "title": "화성특례시 서해안, ‘스쳐 지나가는 바다’에서 ‘걷고 머무는 바다’로",
    "link": "https://www.kmib.co.kr/article/20261209502303",
    "published": "2026-12-09T19:17:11+09:00",
+   "people": []
+  },
+  {
+   "id": "e4e379d939bd",
+   "source": "munhwa",
+   "title": "병무청, 사회복무요원 경제적 자립 지원 위해 신용회복위원회·서민금융진흥원과 MOU",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1JNWhxT19GMUd3cXA0X2pmcUk5X2JmbTQ2ZG01a1lNcUQ5UXBkbHh2VUp0MWhjbkl3Wl9CUnNIaXBmSWhpR3p6Q01FeklRaUNO?oc=5",
+   "published": "2026-12-09T19:14:23+09:00",
    "people": []
   },
   {
@@ -1921,6 +4174,14 @@
    "people": []
   },
   {
+   "id": "2e4bf2f9b36d",
+   "source": "munhwa",
+   "title": "[속보] 합참 “北, 동해상으로 탄도미사일 여러 발 발사””",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9nYzZjWVMzVFhoRUZMQnRyaW1YYkRKVjE4akVrQnJFNFI5VmdmVk14X3RMRmpaU0RZbmlVbzFzXzJWd1F5UkRmQm1kbDE3NElN?oc=5",
+   "published": "2026-12-09T16:44:04+09:00",
+   "people": []
+  },
+  {
    "id": "f51b14fd7918",
    "source": "segye",
    "title": "[속보] 합참 \"북, 동해상으로 미상 발사체 발사\"",
@@ -2182,6 +4443,14 @@
    "title": "주진우 \"도대체 어느 정도가 돼야 낙마하나\"…한준호 '완주 의사'에 직격",
    "link": "https://www.dailian.co.kr/news/view/1725254/?sc=rss",
    "published": "2026-12-09T15:49:00+09:00",
+   "people": []
+  },
+  {
+   "id": "446838fb2576",
+   "source": "newdaily",
+   "title": "이기인, '조희대 탄핵 반대' 단식 열흘 만에 중단 … \"국민과 함께 투쟁\"",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA0ZmRzSklTVW90SVI4QkVuR0xvWXFoeGVOSHJLaEczVF9TMmEzZWRCSm0tZUFEeUI4dzFtMms2c3J6dThvdEFNYTBCWmdvUkVndTFSZXhUU2xDNVlKNGZGaktuWk9sQ21fNW8yVTZhSlA2RjZQ?oc=5",
+   "published": "2026-12-09T15:46:32+09:00",
    "people": []
   },
   {
@@ -2471,6 +4740,14 @@
    "people": []
   },
   {
+   "id": "b583a5b1b769",
+   "source": "joongang",
+   "title": "[단독] 인천 명문 자사고 발칵…기말고사서 스마트기기 적발",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MOVh4UHptbXg4Vk5NWFJNQm9ZcWs1WEVLaVBEenN5Q2NPYWExcmNhdDY3UkJ6ZVpxQ25aYU5VU3ZOTEhRY2piWHFhcFhQb0ZKX2JiQzdn?oc=5",
+   "published": "2026-12-09T13:51:12+09:00",
+   "people": []
+  },
+  {
    "id": "c9f5f06de21a",
    "source": "donga",
    "title": "한준호, 1500만원 후원 가족 아들 보좌진 채용…韓측 “대가성 없어”",
@@ -2551,16 +4828,6 @@
    "people": []
   },
   {
-   "id": "a33019e35757",
-   "source": "hankyung",
-   "title": "[포토] 청년들 만난 김민석 대표",
-   "link": "https://www.hankyung.com/article/202612099041i",
-   "published": "2026-12-09T12:48:36+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
    "id": "a899e85a6ac5",
    "source": "segye",
    "title": "한·미·중·러 등 25개국 아프간 특사회의…대화 지속 공감대",
@@ -2600,14 +4867,6 @@
    "title": "전체",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBpcUswLXdsVUROdkpDa3pGd0FYbkxFemRkTUV5YXk5NjNUQUliLUtUazdIWU5Mcml5NnpFYmNtNmFBeHlFUzhIb0dqMA?oc=5",
    "published": "2026-12-09T12:24:44+09:00",
-   "people": []
-  },
-  {
-   "id": "990204011f57",
-   "source": "hankyung",
-   "title": "국힘 \"오후 본회의 상정 법안 모두 필버…청문회는 참여\"",
-   "link": "https://www.hankyung.com/article/2026120990137",
-   "published": "2026-12-09T12:09:11+09:00",
    "people": []
   },
   {
@@ -2952,14 +5211,6 @@
    ]
   },
   {
-   "id": "5a844001e53f",
-   "source": "joongang",
-   "title": "범여권 5당 ‘조희대 탄핵안’ 발의…국회 통과 땐 직무 정지",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1FX0NhV19ncFkyN3Fmb19NaW5Dd2wtdTBLZ3lERGdPU0h5TC1KaWJSc1NlNnVmNTB3cU1uZGQ0WUtoSE5nZjZvVlozYjNiaVV4VlpQTjJB?oc=5",
-   "published": "2026-12-09T11:16:37+09:00",
-   "people": []
-  },
-  {
    "id": "b0c2d7edacd6",
    "source": "segye",
    "title": "국힘·개혁신당 \"반헌법적 시도\"…'曺탄핵 반대' 공동전선 구축",
@@ -2976,35 +5227,11 @@
    "people": []
   },
   {
-   "id": "252b1a3be2a9",
-   "source": "joongang",
-   "title": "AI로 책 번역하고 가짜 번역가까지 내세웠다…출판사 글항아리, 판매 중단·환불",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0tTThoMkMyNmlqUV8wSkxZNklicnZwT0pNOURqUm1ZTHU2NkhFTVY1VldxM3pDeVFpVzhHRGxPMkZhRUJvdTNsZW9paTZreXFLVGlLY293?oc=5",
-   "published": "2026-12-09T11:12:16+09:00",
-   "people": []
-  },
-  {
    "id": "bb868eb26c8c",
    "source": "dailian",
    "title": "정점식 \"민주당, 기어코 '曺 탄핵안' 발의…기각시 전원 사퇴·자진해산 약속하라\"",
    "link": "https://www.dailian.co.kr/news/view/1725055/?sc=rss",
    "published": "2026-12-09T11:11:00+09:00",
-   "people": []
-  },
-  {
-   "id": "29fd537c7348",
-   "source": "joongang",
-   "title": "[단독] 한준호 표창장 속 의문의 날짜…‘FTA 기여’ 수상 이력도 달랐다",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41SUszSGRjS1hHVTBqVzhBM2xrV3R5OWxqbm9wTEFfNHBDTXQ3c1o1NXRPRjE2LUU2MUVvSzU3RnZTNEM5X29EYmFxX0lQNE5iTlV0UDV3?oc=5",
-   "published": "2026-12-09T11:10:24+09:00",
-   "people": []
-  },
-  {
-   "id": "713dc690c929",
-   "source": "joongang",
-   "title": "[단독] “결혼 앞둔 아들, 쓰레기더미서 사망”…동료도 안전바도 없었다",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Zbm4zX25KY3B4X3dHNkJGTmltdUFScXE5MnFXZUI1NjU2TlNCc2VkcGc1QmJGNVREWTlwVFlqOGtZWWZDRDMyZnNQT2xVLVFqMHFnazlR?oc=5",
-   "published": "2026-12-09T11:10:22+09:00",
    "people": []
   },
   {
@@ -3021,14 +5248,6 @@
    "title": "청문회 하루 앞둔 한준호, 장관 임명 반대 53.9%…찬성 두 배 넘어",
    "link": "https://www.segye.com/newsView/20261209506437",
    "published": "2026-12-09T11:08:17+09:00",
-   "people": []
-  },
-  {
-   "id": "406f070829f9",
-   "source": "hankyung",
-   "title": "범여5당, 조희대 탄핵안 공동발의…초유의 대법원장 탄핵 초읽기",
-   "link": "https://www.hankyung.com/article/2026120988427",
-   "published": "2026-12-09T11:07:23+09:00",
    "people": []
   },
   {
@@ -3128,14 +5347,6 @@
    "people": []
   },
   {
-   "id": "763f841521b5",
-   "source": "joongang",
-   "title": "“군대 안 갑니다” 웃던 이기혁…金 두달만에 병역특례 서류 제출",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5iLUtZWW90ZnhVc2FCYXNYa01MQkQ3Y0hvWlBfT1RId1BpUTN1bDR1QWdaajJKbkxwUWlKdm5FUmdwaEpRUldiSVRmaHpYX2E0TlpQVkJ3?oc=5",
-   "published": "2026-12-09T10:32:44+09:00",
-   "people": []
-  },
-  {
    "id": "78c993dcc513",
    "source": "dailian",
    "title": "'판사 출신 최다선' 주호영, 曺 탄핵 정면 반박…\"헌법 어디에도 징계성 탄핵 없다\"",
@@ -3157,14 +5368,6 @@
    "title": "[포토] \"건강 챙겨야\"…단식 10일차 이기인 말리는 정점식",
    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQR3B5ektLNnBTd1MxaWd2MnBpZ3I1X2JDOW5uWUM3YnFLQ2ZsTW9lVHV5VEVSWVRta2ZLdzRBUFZxZTh5VjZ3RFdrMkJQRXBmN0NraTFtdi1OTWtLaS1GUkc2LTI2RUVHUjJSMldXdTFlT0pNQm9neUdMMlFyM0dGYtIBgAFBVV95cUxQR3B5ektLNnBTd1MxaWd2MnBpZ3I1X2JDOW5uWUM3YnFLQ2ZsTW9lVHV5VEVSWVRta2ZLdzRBUFZxZTh5VjZ3RFdrMkJQRXBmN0NraTFtdi1OTWtLaS1GUkc2LTI2RUVHUjJSMldXdTFlT0pNQm9neUdMMlFyM0dGYg?oc=5",
    "published": "2026-12-09T10:28:19+09:00",
-   "people": []
-  },
-  {
-   "id": "8dd3125efc0d",
-   "source": "joongang",
-   "title": "[포토타임] 향로봉 47㎝ 폭설…강원 북부 산지 70㎝ 이상 더 내린다",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8wSzhaR0ppb0JjNHRqR0ZCNW53QlZDZmVTMERNajQzU2FDUk1PU1JjZjdFcGE1OFVOMVVjQTl6UXJRdy15R0wxczhLS2kxVGtfSVMxMzdB?oc=5",
-   "published": "2026-12-09T10:26:49+09:00",
    "people": []
   },
   {
@@ -3250,32 +5453,6 @@
    "people": []
   },
   {
-   "id": "e2bad5ab55f2",
-   "source": "hankyung",
-   "title": "김어준 방송 출연 160회→10회…강유정 '이력 축소' 논란",
-   "link": "https://www.hankyung.com/article/2026120984827",
-   "published": "2026-12-09T10:13:17+09:00",
-   "people": []
-  },
-  {
-   "id": "356ddd825c8f",
-   "source": "hankyung",
-   "title": "한준호 임명 반대 53.9% vs 찬성 24.5%…연령별로 살펴보니",
-   "link": "https://www.hankyung.com/article/202612098589i",
-   "published": "2026-12-09T10:11:01+09:00",
-   "people": []
-  },
-  {
-   "id": "19bc23f92684",
-   "source": "hankyung",
-   "title": "李 대통령 중재 이틀 만에…정청래 \"김민석 해명, 소도 웃을 일\"",
-   "link": "https://www.hankyung.com/article/202612098527i",
-   "published": "2026-12-09T10:08:38+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
    "id": "2a8f8c8d28d6",
    "source": "kmib",
    "title": "국힘·개혁신당 “대법원장 탄핵 즉각 철회하라”",
@@ -3308,22 +5485,6 @@
    "people": []
   },
   {
-   "id": "bbd64aa877cb",
-   "source": "hankyung",
-   "title": "[속보] 국힘·개혁신당 \"반헌법적 부당한 대법원장 탄핵 즉각 철회해야\"",
-   "link": "https://www.hankyung.com/article/2026120985597",
-   "published": "2026-12-09T10:02:20+09:00",
-   "people": []
-  },
-  {
-   "id": "3573db974b03",
-   "source": "hankyung",
-   "title": "[속보] 국힘·개혁신당 \"李, 조희대 탄핵 입장 밝히고 여야 회담 나서야\"",
-   "link": "https://www.hankyung.com/article/2026120985547",
-   "published": "2026-12-09T10:01:06+09:00",
-   "people": []
-  },
-  {
    "id": "cb67750c7518",
    "source": "newdaily",
    "title": "한준호 \"장모 앞에서 아내 모유 먹어 … 성관계 방식으로 자녀 성별 선택\" 저서 논란",
@@ -3337,14 +5498,6 @@
    "title": "[포토] 단식 10일차 이기인-정점식, \"대법원장 부당탄핵 철회하라\"",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9DT2Y1QVJITkpzMi02eTBWcjdsdkU3WS1XOEdFR04xczdYVWY2c1gtdU9fZHMtVXlJc0k3UEtCY2F0dlNRS2owT0hWeDdSWENKQmVobE9uNEFDY3o5ZWdRNGdpZHA2UmVHaFJOUkR5MFFpdjFE?oc=5",
    "published": "2026-12-09T09:56:49+09:00",
-   "people": []
-  },
-  {
-   "id": "892490338a6f",
-   "source": "hankyung",
-   "title": "조희대 탄핵 찬성 30%대에도…與 \"국민은 이미 심리적 탄핵\"",
-   "link": "https://www.hankyung.com/article/202612098359i",
-   "published": "2026-12-09T09:54:40+09:00",
    "people": []
   },
   {
@@ -3363,14 +5516,6 @@
    "title": "“아들 낳으려면 새끼발가락에 힘”…한준호 쓴 출산책도 논란",
    "link": "https://www.donga.com/news/Politics/article/all/20261209/135167010/2",
    "published": "2026-12-09T09:43:00+09:00",
-   "people": []
-  },
-  {
-   "id": "59250f6cb9a2",
-   "source": "joongang",
-   "title": "“아줌마가 막아줄게, 빨리 가”…성범죄 위기 중학생 구한 여배우",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9OYnNaVGNSeV9BWHdYQll4YXpfdzJTUGdxZUdIQWZJd3E4TThabzkydlM0dDVERnlDeUd3ajdDNTQyZGZUakV5T19UMEU0TlVtMkFrVldR?oc=5",
-   "published": "2026-12-09T09:37:51+09:00",
    "people": []
   },
   {
@@ -3450,14 +5595,6 @@
    "people": []
   },
   {
-   "id": "84ce964c7350",
-   "source": "joongang",
-   "title": "오페라 1번지에 ‘정명훈 효과’…“음악가들과 마법 같은 순간 꿈꾼다”",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5aNVdIaEl0Y2tOTkswc0dFam5OajIwUThpelI3NThsVUZMY004a1g5QnIwTVFyVVFmNmZ4SkdZR21aZl9pYlByMzhyaFMzNVQ1UlV6X3pB?oc=5",
-   "published": "2026-12-09T08:54:34+09:00",
-   "people": []
-  },
-  {
    "id": "6f411e2349e1",
    "source": "kmib",
    "title": "고양시 교사가 제주서 감귤재배?…한준호, 배우자 의혹에 “30일 농사”",
@@ -3466,35 +5603,11 @@
    "people": []
   },
   {
-   "id": "b0d57ea40a6a",
-   "source": "hankyung",
-   "title": "주진우 \"한준호 보좌진 부자, 채용 전 990만원 후원…전형적 매관매직\"",
-   "link": "https://www.hankyung.com/article/202612098191H",
-   "published": "2026-12-09T08:49:07+09:00",
-   "people": []
-  },
-  {
    "id": "2db5136ce3e2",
    "source": "chosun",
    "title": "[단독] 한준호, ‘1500만원 후원’ 가족 아들을 보좌진으로 채용",
    "link": "https://www.chosun.com/politics/assembly/2026/12/09/J27CFC4AO5FMDBV4733W2O3DUY/",
    "published": "2026-12-09T08:42:11+09:00",
-   "people": []
-  },
-  {
-   "id": "c1564db57d14",
-   "source": "joongang",
-   "title": "“나이·소득 상관 없다”…내년부터 ‘1인당 40만원’ 쏘는 이곳",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1taWl6cWYtLV8zU3FjR3VoTG9HTXBNUjAxUkRCQkYwQkhBYmpTYU9FUXdVTWxKanhlT19EYXV0THFWMGdGWmNIYW9wT1R2ckF2dk9QU1hR?oc=5",
-   "published": "2026-12-09T08:39:06+09:00",
-   "people": []
-  },
-  {
-   "id": "9f552befe6e6",
-   "source": "newdaily",
-   "title": "한준호 보좌진, 채용 4개월 전 490만 원 후원 … 父子 990만 원 후원 뒤 공무원 임용",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5rbUQzVGJ1SjVxdGMwTW1hUWx3Y2lCQTR3N3pIRUh4bVJLSndtM2RXM2ZvRVB5bV9IU3J6YXVDenhtTGdlMHVHTVg5cjhsQW5heTVIMkZLX1VReVEyN3czb2xfbXNXZjFXTGtaamlramN1azlB?oc=5",
-   "published": "2026-12-09T08:31:19+09:00",
    "people": []
   },
   {
@@ -3514,54 +5627,6 @@
    "people": []
   },
   {
-   "id": "bd01e9804879",
-   "source": "joongang",
-   "title": "美 인태사령관 “이란전에 병력 1만9000명 차출…대비태세 일부 소모”",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1VbG9KSkNjUDhzVDR4YWkwQjlyZ2FFYWNrX01vYXBwZk5XSk9seXRJbEg2dEd1Qm1GWkhFWk1LTFE1Q0R4bk1ueTJYNDhIWDVhem93TGlR?oc=5",
-   "published": "2026-12-09T08:28:12+09:00",
-   "people": []
-  },
-  {
-   "id": "0670f1174f15",
-   "source": "newdaily",
-   "title": "[단독] 골라 쓰는 학벌? … '원주보건대 누락' 한준호, 군대는 '전공 우대' 의무병 복무",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOam5XZU0yUmt1SE1uc1FpQ1dGVnd6YnkzWTJKeXlXTTE4Ql9HUDlXdzNJVWpaNF9pZ2FUd1MzV1Ezd1N2S05EMW5jcy1zNFhYaUphekltQnc5NFRWa0k4OGM3NVNGUkU0eTlyd2xyd21oLW5wSHJQNDBiX2xNd2F1NNIBgAFBVV95cUxOam5XZU0yUmt1SE1uc1FpQ1dGVnd6YnkzWTJKeXlXTTE4Ql9HUDlXdzNJVWpaNF9pZ2FUd1MzV1Ezd1N2S05EMW5jcy1zNFhYaUphekltQnc5NFRWa0k4OGM3NVNGUkU0eTlyd2xyd21oLW5wSHJQNDBiX2xNd2F1NA?oc=5",
-   "published": "2026-12-09T08:20:56+09:00",
-   "people": []
-  },
-  {
-   "id": "a71a8e009bb4",
-   "source": "joongang",
-   "title": "[속보] 삼성전자, 미국 데이터센터 냉각업체 모덱서스 19조원에 인수",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1uQ1BkTUZtUTB0aVFLWkktZlFCTHpnOExIdzhoNzVnd1YxV0JPRzV1eDhsQ0w5S21JZUZLTkxGQ2U4dXBwZ2JLVmZndXZrUGdwbnBWSW13?oc=5",
-   "published": "2026-12-09T07:58:33+09:00",
-   "people": []
-  },
-  {
-   "id": "84dd9edd29d2",
-   "source": "hankyung",
-   "title": "\"사상 두 번째\" 초유의 사태 '촉각'…대법원장 탄핵 '전운'",
-   "link": "https://www.hankyung.com/article/2026120979637",
-   "published": "2026-12-09T07:56:18+09:00",
-   "people": []
-  },
-  {
-   "id": "093b87452fbf",
-   "source": "joongang",
-   "title": "AI 암호해독 우려에 비트코인 급락…앤트로픽, 클로드 암호 공격 차단",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9KREc3UzZnZkZmNVZYRjJUMGdyMHp3WnFqMlRvZ0FvM2tUWFRyMkdiQS1Ea2RFcUhtSW1RMGhLRmE0TDVtVFFyWkJINVVZSS1tTWFQc2ZB?oc=5",
-   "published": "2026-12-09T07:40:43+09:00",
-   "people": []
-  },
-  {
-   "id": "7d54030f002a",
-   "source": "hankyung",
-   "title": "위성락 \"핵잠·농축·재처리, 1년간 지체…추동력 만들 것\"",
-   "link": "https://www.hankyung.com/article/202612097942H",
-   "published": "2026-12-09T07:36:31+09:00",
-   "people": []
-  },
-  {
    "id": "6fe494628a91",
    "source": "segye",
    "title": "與, 9일 대법원장 탄핵소추안 발의…헌정사상 두 번째",
@@ -3575,38 +5640,6 @@
    "title": "주진우 “한준호, 육아휴직수당 허위 수령은 범죄”",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE91SHRMeEtDMlNndnBfaWVUeXQ3clVNTElKamJMeUJ3Ym05UWNyRFBxMnV3Y0xmRFp4TnphMEN3bG9vN3NtdEI3LWtrbVQxeW5C?oc=5",
    "published": "2026-12-09T07:06:22+09:00",
-   "people": []
-  },
-  {
-   "id": "a0a89f106151",
-   "source": "joongang",
-   "title": "한준호 “장모 앞에서 아내 모유 먹어”…과거 출산 저서도 논란",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9OTU1mNmFGUVVjU2xMRTBKYmlFNnJIanFXR010QkJyVkMtdTN1TVBpelFNQ1YzZFlmdnBWeEdaM1E5aHJ4SmpfYXNvQlBjWWh0SWRMaGJ3?oc=5",
-   "published": "2026-12-09T07:06:18+09:00",
-   "people": []
-  },
-  {
-   "id": "bbdcafd853ef",
-   "source": "munhwa",
-   "title": "민주당이 내세운 ‘조희대 탄핵’ 6가지 이유…오늘 탄핵 절차 돌입",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1ESWp1NUNEWm1KT3FpeW4xdTQ3Q25jbDJiZTQtUmpDY0xBUGVnM0xEaHFQSGxQaktPSTZDZUJNQV9ZOENjUElUeC1MYUd2bkRy?oc=5",
-   "published": "2026-12-09T06:50:21+09:00",
-   "people": []
-  },
-  {
-   "id": "eb91cf2f5c3e",
-   "source": "joongang",
-   "title": "“500만원 포상, 그거 나예요”…이삭 알바생 또 대박났다, 무슨 일",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5veUNFbm43RjlYdENoWlU4RDlNTUZpM2pEYUdyZkpNWjZZQ3R2YXJPQnNiaHdhRE5mY1lkbHMzLUExQ0NKMHdjSHBEN3NRMTRzY21LQUJn?oc=5",
-   "published": "2026-12-09T06:46:29+09:00",
-   "people": []
-  },
-  {
-   "id": "941ecbd97d88",
-   "source": "joongang",
-   "title": "“코스피 3900 갈수도”…李 ‘50%+1주’ 거수투표까지 한 속내",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0wOTRPM0NlQjNxM0VkekhhX2ozVDRHcE5GQTQ1cG10TTNaOXpsdkMydHlCNk5ReVJVLWtYVng0OTRhZXlBRm5JMnlDZFhXcjdHLXZUSldB?oc=5",
-   "published": "2026-12-09T06:45:04+09:00",
    "people": []
   },
   {
@@ -3680,70 +5713,6 @@
    ]
   },
   {
-   "id": "932b7f5a5922",
-   "source": "dailian",
-   "title": "李 지지율 35.3%…호남·40대 민심 흔들, 당내 갈등 중재 나선 배경은",
-   "link": "https://www.dailian.co.kr/news/view/1724821/?sc=rss",
-   "published": "2026-12-09T06:00:00+09:00",
-   "people": []
-  },
-  {
-   "id": "c57541793958",
-   "source": "joongang",
-   "title": "무심코 클릭, 그러다 된통 당했다…대해킹 자초한 세 가지 관성",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9sdXFoSlZVQ01paE82Y3l1Y3ZaMG5MZzNnV0Q5aDQ5Snk2Tm1mV1M2ZnY3MUdGUExQYzJhbGtsZ2JsV0RpOUhzZHkwRnEtTzM1WnBpSlhn?oc=5",
-   "published": "2026-12-09T05:00:03+09:00",
-   "people": []
-  },
-  {
-   "id": "da82af6255a9",
-   "source": "joongang",
-   "title": "[단독] 中구금된 韓기술자…석방 대응하던 국정원 간부 사망",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5BMXpqamJmRVZOTEY1SWwyMlZqUTJTTzZkVzYzaFVTV2I1Rzl2VHctZUxZb3BqaGpiaFZZUkJrenU0T3ZjTVBrSVFmYVpkcGxvMjVzWEln?oc=5",
-   "published": "2026-12-09T05:00:02+09:00",
-   "people": []
-  },
-  {
-   "id": "de8943537edc",
-   "source": "joongang",
-   "title": "[단독] 이런 김홍도는 처음…보물급 화첩, 120년 만에 돌아왔다",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1tUmFHWUJLWlB2WEFFWE1ZcENNbWRLRHllaEppUnJfTHN4TFppNE9xS3N3Zl9JOUVVdHVfalp3cVo2eXByb2RfNnEyLXd1NGtISXVxa2dn?oc=5",
-   "published": "2026-12-09T05:00:01+09:00",
-   "people": []
-  },
-  {
-   "id": "41f930b655fe",
-   "source": "joongang",
-   "title": "젠몬 갔다 깜짝…스페인어 술술 알아듣게 한 그 안경 정체",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1WS0RfdzhKeGVpbzNZSHBXLW05SXlZUXdHMkc0UGdvOEtfbVRtdXloZE5RZDA4TFdDZVZibnZ6a0xBLXJMX2FCTy1aZmlmZHNTa2hFTUpn?oc=5",
-   "published": "2026-12-09T05:00:01+09:00",
-   "people": []
-  },
-  {
-   "id": "5f3b124e3ea6",
-   "source": "joongang",
-   "title": "2027년 중앙일보 취재기자 경력 채용",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1CZ0hCS1VsYzR2VWtCX0taRmdjMUNGSXdPZk95dExmYkhNMTk0LVRtZUc3aXBjY1pkN09sYUh5UmR5b19FeE8yVUFFanFNdkc2VEg3SXBn?oc=5",
-   "published": "2026-12-09T05:00:01+09:00",
-   "people": []
-  },
-  {
-   "id": "e5f91309b864",
-   "source": "joongang",
-   "title": "70억 빌려주고 집 팔았다…압구정 파격 ‘집주인 대출’",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9EeEJPQjBTWFB2RFFwQW1aZFhrcE5DQm0yMXhTYThRQUhIak1lczFrd1RSLS1KSHViWVZUTGJfSmw4TDZpcGIwTlliSVoxVHVDU0RDLXlB?oc=5",
-   "published": "2026-12-09T05:00:00+09:00",
-   "people": []
-  },
-  {
-   "id": "c902a1244729",
-   "source": "joongang",
-   "title": "[단독] 269쪽 조희대 탄핵안 입수…“대법관·재판연구관 증인신문”",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1MbzJqWWpoYlN2Z2QtRnltYjF4dXlvQTZEYmlYb3N1U2Y0SHJyUHJOenp0TjNja1J1NXdVeVBucVpLcHBWN1Jnd05jdldrUFZEMGFMNHZR?oc=5",
-   "published": "2026-12-09T05:00:00+09:00",
-   "people": []
-  },
-  {
    "id": "8f77ae1ac05e",
    "source": "segye",
    "title": "남인순 “청년·여성 정치 진입장벽 낮춰야”… 여야 정치개혁 한목소리",
@@ -3812,46 +5781,6 @@
    "people": []
   },
   {
-   "id": "1119127edbf9",
-   "source": "donga",
-   "title": "임웅순 “대북 독자제재 필요… 사이버제재 NSC서 검토할것”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261209/135165456/2",
-   "published": "2026-12-09T04:30:00+09:00",
-   "people": []
-  },
-  {
-   "id": "019a6740c78e",
-   "source": "donga",
-   "title": "위성락, G20 앞 비공개 방미… 美와 전작권-핵잠 논의할 듯",
-   "link": "https://www.donga.com/news/Politics/article/all/20261209/135165527/2",
-   "published": "2026-12-09T04:30:00+09:00",
-   "people": []
-  },
-  {
-   "id": "89b8e9694fec",
-   "source": "munhwa",
-   "title": "[🔴LIVE] 여야 '조희대 탄핵안' 정면충돌 \"이번 주 처리\" vs \"曺탄핵은 광기\"ㅣ국회 본회의 [문화일보]",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBlVVVjVXRyLVU2QWtadzducnpTSEI1VEpwMFBuaEJaSzRIOEJmUF9WM09UR2d5azJ3MWNvX1FDYlNIREpEYmxiczdNbDVkYjh6SVdINw?oc=5",
-   "published": "2026-12-09T03:04:00+09:00",
-   "people": []
-  },
-  {
-   "id": "92c249c4b0f3",
-   "source": "joongang",
-   "title": "“수학 빼고 다 1등급”…경찰 찾아낸 ‘내신냥이’ 글쓴이 정체",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9iQkQ5cGtjeXVDbS1IV0V4SU9sNVBia0JfdFg5M0tHMzk4QlZYVWpGT3lhUXhHSElVMWgzV21SUk9ITUZDN3pXMEo2cndGaDBselQ0YnpB?oc=5",
-   "published": "2026-12-09T01:30:43+09:00",
-   "people": []
-  },
-  {
-   "id": "b3206643a186",
-   "source": "donga",
-   "title": "임웅순 “北비핵화 위해 독자제재 필요”…美 거주 두 자녀 주소지는 국내 등록",
-   "link": "https://www.donga.com/news/Politics/article/all/20261209/135166014/1",
-   "published": "2026-12-09T01:22:15+09:00",
-   "people": []
-  },
-  {
    "id": "58f28933798b",
    "source": "chosun",
    "title": "기업서 경력 속였다간 해고... 장관·의원은 왜 기준 다른가",
@@ -3873,14 +5802,6 @@
    "title": "촉법소년 기준 13세 미만으로 하향",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/09/UMIOKFXTMBE7BI3PS7QSEAFLTU/",
    "published": "2026-12-09T00:53:00+09:00",
-   "people": []
-  },
-  {
-   "id": "728a1fbc05db",
-   "source": "joongang",
-   "title": "“기내식 안 먹는 승객 기록해”…착륙 뒤 150명 덮쳤다, 무슨 일",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CSHU0NFgxYWNqNlAyVWRNN0pub2VnMHliUHhxQlB0VXI4dEkwS0k4ejNWckZPMkRTZHFwQWxzREt5UnhFV3Z2NndhTDVQa0R0WFhKdVNn?oc=5",
-   "published": "2026-12-09T00:52:36+09:00",
    "people": []
   },
   {
@@ -3934,121 +5855,11 @@
    "people": []
   },
   {
-   "id": "3a2b3b27b63c",
-   "source": "munhwa",
-   "title": "이준석 “비전문가 인사검증이 尹정권 몰락의 시작”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9BM3Z1R2ZTVzdEMWtkOG1ZUTJiRk5VaE56LWRaQkhsS05kNzgtUzZFZ1FGY3NLMDhyOEFPdVFzb1VXMGJUTmJKcEkwaVZYVUxa?oc=5",
-   "published": "2026-12-09T00:26:33+09:00",
-   "people": []
-  },
-  {
-   "id": "8749ee91f81c",
-   "source": "joongang",
-   "title": "[정운찬 칼럼] 대한민국, 이대로 가도 좋은가",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8wOWpsUzd3MjVhRDUwZ09mdXJTcnZSSFdtU2YyajNDQnJhSVVEUTNDLTBDREJXa2pwWEhVNWlnb0xKVlY3bnJ2QTJCQWpoaWRrNEQ3ekRR?oc=5",
-   "published": "2026-12-09T00:20:00+09:00",
-   "people": []
-  },
-  {
-   "id": "db1462096128",
-   "source": "joongang",
-   "title": "[신성식의 시시각각] 원광보건대가 무슨 죄라고",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE43TXU0dFRDRUY4OWxwemFZYTRZTjlBZmVNcXBwYzNoOVNiZ1plTHJOV2hLNmFwMDR2RnRxaGNyYWlNaUhLNnVhTEY4ajlpLV9yTWt2QndB?oc=5",
-   "published": "2026-12-09T00:18:00+09:00",
-   "people": []
-  },
-  {
-   "id": "f7b505824f6f",
-   "source": "joongang",
-   "title": "[신준봉의 시선] 한 해 끝자락의 플라톤 공부",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9yT2pzNDNsZWwzZEh3QkVKR0dhRFhpVTJYODlldjRFYnUyOGE1QzFjVTJqYzRvU3dwTHVGU21ySnlMMHYxQjVxSEw5clNaSm93alBFNkJR?oc=5",
-   "published": "2026-12-09T00:16:00+09:00",
-   "people": []
-  },
-  {
-   "id": "bc0219ddbc08",
-   "source": "joongang",
-   "title": "[이은혜의 마음 읽기] 한 호흡에 쓰기",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ISEZfQU54a3g0TmRUVl9RbG1sZ2ExVHFPWDhFVklUQjVlbU5Wd3hGQ2ZfMi1XM09jNWNMcUFmd3JwMEdrVDZiX21zNzE4RXZQNjBvSDNR?oc=5",
-   "published": "2026-12-09T00:10:00+09:00",
-   "people": []
-  },
-  {
-   "id": "6868272cda70",
-   "source": "joongang",
-   "title": "촉법소년 13세 미만으로 연령 낮춘다",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ONHA1WjZOajBpMHVlWGh5VkxwZFl2THlib3lvUkY5X01xZlRCdnBUUzc5U0lSSGphN0RHWXZjbWxDOW9VY29oOUdyLUJYcUlMdjBjeUl3?oc=5",
-   "published": "2026-12-09T00:07:07+09:00",
-   "people": []
-  },
-  {
-   "id": "39516745f116",
-   "source": "joongang",
-   "title": "조희대 탄핵사유에 ‘이재명 파기환송’",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBmTl81TGNzWjcxTDZUOVdqcXBnUmtqMDJwTU11QW1vLTVYRWpqcjlGb0hydTJkaHFmeXhjY2tYUUdiQk1RTjhuUEpyTXBCNnJwQkVUaXZn?oc=5",
-   "published": "2026-12-09T00:05:30+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "b0308d4e4840",
-   "source": "joongang",
-   "title": "[김한진의 마켓 나우] 한국은 ‘반도체 산유국’이 됐다",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqWE1FNUVzd0NIRjN6ZFh2YTJ5ZUhlbDJONWJONS1uc1V1Mm1KUHBTaTlmR3pSQWRlazdoVkx1ckE2ZzhGY2cyRHhqRVlsSEJXaE1SMUJn?oc=5",
-   "published": "2026-12-09T00:04:00+09:00",
-   "people": []
-  },
-  {
-   "id": "c2f47cd20603",
-   "source": "joongang",
-   "title": "[오늘의 운세] 12월 9일",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tbWI4bUYzMG0zU3Q2NjJYUHpteldfQklJN1phcDNjZlVJeVBrRTN5MnE1ZkJuaFBETUs2akdac3RFWWE5eDhjOGlFcEVaT3Y0VEtBWlZn?oc=5",
-   "published": "2026-12-09T00:03:00+09:00",
-   "people": []
-  },
-  {
-   "id": "7440a3ecd87e",
-   "source": "joongang",
-   "title": "사람·광고 다 끌어온다…스포츠 중계에 꽂힌 넷플릭스",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fTS1QQ3dFSTMyWDFtZVVRQU91UkNZSjlCbURvb1B1NDZoRER5LVEtdnp3aEM0eE13aUhpQU9nWnI5Y2lMQ19SMzVrVHhKdXZ0b1BnbjZB?oc=5",
-   "published": "2026-12-09T00:02:00+09:00",
-   "people": []
-  },
-  {
-   "id": "232a05ba8156",
-   "source": "joongang",
-   "title": "이 대통령 “죽음 택할 정도면 빚 면책해야”…제주 일가족 사망에 울컥",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4xVjFFVVJ4XzZiQ05QdEExaDNBVk1EaFowX012S0dMQnlPQXBZbGFlX2pwOUxLMGhjZGRMeERVRmpZUXdZZGxnNlQtUFJVVFRXQ3dodXNB?oc=5",
-   "published": "2026-12-09T00:01:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "0eb88164862d",
-   "source": "joongang",
-   "title": "[사진] 마스크 낀 한준호, 손목엔 이 대통령 시계",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4NW0zUXBnc3N6aDFXQUJyNktraWI3UkliOTJrZDB1NlVPMjFrR1RET19sdW92eWY2WTZVV0tyVXpIWHRFRHBJa1ZoVnNYUUstQndITjhR?oc=5",
-   "published": "2026-12-09T00:01:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
    "id": "955b7a4a0afa",
    "source": "kmib",
    "title": "“서사 조작·리플리 증후군” 한준호 과거 이력 전방위 파묘",
    "link": "https://www.kmib.co.kr/article/20261207501873",
    "published": "2026-12-08T23:42:46+09:00",
-   "people": []
-  },
-  {
-   "id": "2e3886a9dd1e",
-   "source": "munhwa",
-   "title": "UN 특별보고관 “조희대 탄핵 추진, 사법부 독립 위협” 우려 표명",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1wOWFfZk1jQUs1X0VMTm42RWNKamtBenYybHNQdnJHR1J5LWxjYUZMLXhOMVkyUnppWkJUaE8yNDlZWnRZRjFYUEg2aUJQXzBQ?oc=5",
-   "published": "2026-12-08T23:32:41+09:00",
    "people": []
   },
   {
@@ -4060,81 +5871,11 @@
    "people": []
   },
   {
-   "id": "fdd0b2fd2dc0",
-   "source": "dailian",
-   "title": "조희대 탄핵 본회의 직행 수순…국민의힘, 與 이탈표·후폭풍 주시",
-   "link": "https://www.dailian.co.kr/news/view/1724797/?sc=rss",
-   "published": "2026-12-08T23:15:00+09:00",
-   "people": []
-  },
-  {
-   "id": "e42acbfeabcf",
-   "source": "munhwa",
-   "title": "김병주 “한준호, 교육문제는 역린…국민정서 건드린 측면, 청문회서 답변 기회줘야”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5YYnNvd2JOOG53VVRPRGFkdjJxbVFDZGtLQnY0Sy1tWlAtcFpDZEd4Ri1JV3RGTEZvaEJHdWdnQkJMMFBaaW5ZSVkzOGc1aVdm?oc=5",
-   "published": "2026-12-08T23:14:01+09:00",
-   "people": []
-  },
-  {
-   "id": "dd4593c383fa",
-   "source": "dailian",
-   "title": "李대통령 중재도 무용지물…민주당 내 갈등 더 커지는 이유",
-   "link": "https://www.dailian.co.kr/news/view/1724774/?sc=rss",
-   "published": "2026-12-08T23:10:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "cab5246aa06d",
-   "source": "dailian",
-   "title": "국민의힘, 與 계파갈등에 '수권정당' 기회 왔나…장동혁 리더십 발휘가 관건",
-   "link": "https://www.dailian.co.kr/news/view/1724803/?sc=rss",
-   "published": "2026-12-08T23:05:00+09:00",
-   "people": [
-    "ppp"
-   ]
-  },
-  {
    "id": "0ac7bbd6d448",
    "source": "segye",
    "title": "황명선 “‘준 4군 체제’ 막은 국힘, 국민과 해병 전우들이 심판할 것”",
    "link": "https://www.segye.com/newsView/20261208519707",
    "published": "2026-12-08T23:00:23+09:00",
-   "people": []
-  },
-  {
-   "id": "16ab899928fb",
-   "source": "dailian",
-   "title": "'한준호 파묘'에 민주당도 부담…고개 드는 '靑인사시스템' 무용론",
-   "link": "https://www.dailian.co.kr/news/view/1724759/?sc=rss",
-   "published": "2026-12-08T23:00:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "89310b1e17e8",
-   "source": "munhwa",
-   "title": "강신철 장관, 카메룬 국방장관과 양자회담…“양국 국방·방산 협력 확대 기대”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5McnRESGpyY1dlX1hlaDFxci1OMGlCaVJNMWlSTFdINlJfQmNrZXdrdGNWN3UxdExTdWtyN3RJRU9mamh5N0dPc1BCQmpDd2Nn?oc=5",
-   "published": "2026-12-08T22:35:55+09:00",
-   "people": []
-  },
-  {
-   "id": "c2775e7810ad",
-   "source": "munhwa",
-   "title": "강신철, 폴란드 국방차관 접견…상호군수지원 MOU 체결",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1XRkxuek5nc0t4VGZlRGhZM3NROGo3RlBXUFFFRVd6dnBpSmdiNHRxMlJKbnpzNkJQMG9VXzBuYnNsRHl4LVdrX3h0Mk50MWkz?oc=5",
-   "published": "2026-12-08T22:29:41+09:00",
-   "people": []
-  },
-  {
-   "id": "dce0be0e5248",
-   "source": "munhwa",
-   "title": "[속보]민주당, 조희대 탄핵소추안 주중 처리키로…법사위는 회부 안해",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBVdW9EdlByeWhDem1wbGJWOGx1clA4Q1BVNm40RVdFcWV0RmZwb0hDLWp3T09XeUV0UXhxWEtJSFlkUUlLekwzbHlaeUNZSWJG?oc=5",
-   "published": "2026-12-08T22:27:45+09:00",
    "people": []
   },
   {
@@ -4146,56 +5887,6 @@
    "people": [
     "democratic"
    ]
-  },
-  {
-   "id": "84218c5ccfa3",
-   "source": "donga",
-   "title": "유엔 특별보고관 “조희대 탄핵 우려”…외교부 “개인 의견일 뿐”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135165633/1",
-   "published": "2026-12-08T22:08:00+09:00",
-   "people": []
-  },
-  {
-   "id": "33a1acb1ad22",
-   "source": "newdaily",
-   "title": "김승원 넘은 한준호, 靑 검증 시스템 또 붕괴 … '李 동지' 김현지 개입설 재점화",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMWVYT0tRUGE3ZzkzNzd1cEo3dzZoeWN0N0RzRFIxSE1qWUx1RXg2WmQ1RG9hNHB5bnEyQnByTUZ1ZHdrLTRGZEQ2TUhFMmsxWmJUbWhDa191blFJT3J3YXkwb05YTlEyN1hnYmJsdWZCYWdWSGxaWmhhUmRmbzBTTdIBgAFBVV95cUxNMWVYT0tRUGE3ZzkzNzd1cEo3dzZoeWN0N0RzRFIxSE1qWUx1RXg2WmQ1RG9hNHB5bnEyQnByTUZ1ZHdrLTRGZEQ2TUhFMmsxWmJUbWhDa191blFJT3J3YXkwb05YTlEyN1hnYmJsdWZCYWdWSGxaWmhhUmRmbzBTTQ?oc=5",
-   "published": "2026-12-08T21:55:20+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "6512382cd1cc",
-   "source": "munhwa",
-   "title": "KAI, 경운대·한남대·진주기계공고 등 국내 교육기관과 IPS 전문인력 양성 위한 협력 강화",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1UV1plYTk3OFcyMy1xdXMyYTBvbVM0Q2ZtX1E0ODJDZUZiWUtKVkRDUzBmYkRITEE2Uzg0dXFoU1owd1ZJLTdWS242ZEk5RlR1?oc=5",
-   "published": "2026-12-08T21:54:12+09:00",
-   "people": []
-  },
-  {
-   "id": "a6340f609fda",
-   "source": "joongang",
-   "title": "유엔 특별보고관 “조희대 탄핵 추진, 사법부 독립·법치주의 위협”",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5zN2NFcUk5ZmhjVDRYNllCMFVpbmxiTGdwQWptaC1QZGVqb1JyUFU3YjdQaVpvTzY2ZUtEWkt5VUJ1VjRmc2JKMzgxa3Jwa3NWMW9GNTJR?oc=5",
-   "published": "2026-12-08T21:50:37+09:00",
-   "people": []
-  },
-  {
-   "id": "b6d31649c480",
-   "source": "munhwa",
-   "title": "STX엔진, K-DEX 2026 참가…독자 개발엔진부터 파워팩까지 종합 방산 역량 선봬",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1aVHJRMEg0UTJTQ20yQVA3cG52U1lrQV83eXNwd1hyTkNrWVd6ZFR6OWNoYkFXRWsxMGdSbVBLUUZjdnZfZGMyUkRaNzNrcVhE?oc=5",
-   "published": "2026-12-08T21:44:57+09:00",
-   "people": []
-  },
-  {
-   "id": "e454c674cd74",
-   "source": "munhwa",
-   "title": "한화에어로, 佛 사프란·MBDA와 다연장체계 사업 협력… 글로벌 시장 공동 사업도 모색",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE82eEVPcVVqVm5Ya3k0bHlhZndQZkVJXzAwdl9GekVmTmQ3UlVPQ0prY3lBaUg1OHBsc3g4OGVDSkxzUFI5MFJYSE5zLXFDS3Zl?oc=5",
-   "published": "2026-12-08T21:38:54+09:00",
-   "people": []
   },
   {
    "id": "5c0761101a8a",
@@ -4214,93 +5905,11 @@
    "people": []
   },
   {
-   "id": "791d255980bd",
-   "source": "donga",
-   "title": "촉법소년 연령 14→13세로…생일 지난 중1부터 형사처벌 대상",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135162455/1",
-   "published": "2026-12-08T21:28:00+09:00",
-   "people": []
-  },
-  {
-   "id": "77d989962672",
-   "source": "munhwa",
-   "title": "KAI, 시너지IB투자와 손잡고 우주항공 혁신기업 발굴·육성",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB1ckVSWGpPX0llX1NwS3pCdmpJYnZBeHZVVWlGTEdEcDkzR2VRN2trdmtlRDJHMGpTNUZqMGpMSy13bzI0MUJ6aXQtOWRaTVFJ?oc=5",
-   "published": "2026-12-08T21:22:03+09:00",
-   "people": []
-  },
-  {
-   "id": "6f3f69c52ea0",
-   "source": "dailian",
-   "title": "민주당 \"조희대 탄핵안 금주 중 처리\"…10일 표결 유력",
-   "link": "https://www.dailian.co.kr/news/view/1724825/?sc=rss",
-   "published": "2026-12-08T21:22:00+09:00",
-   "people": []
-  },
-  {
-   "id": "634fa7a1ab8d",
-   "source": "munhwa",
-   "title": "강신철 ‘방산업체 CEO 간담회’…“방산기업 상생 위한 현장 의견 청취”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9iQzlDeGh3ak1HbTdqRFBLdWstSktUbF96Rl9QN3pTaDRBOXZCVjdsWE0tdWZfR2JEY3pXSHFSSlFjaUNpbC1DVnVqazFNT1lY?oc=5",
-   "published": "2026-12-08T21:12:55+09:00",
-   "people": []
-  },
-  {
-   "id": "222080acd4a9",
-   "source": "dailian",
-   "title": "권익위, '신약 임상시험 부정청탁 의혹' 신고자 신원 언급 사건 고발키로",
-   "link": "https://www.dailian.co.kr/news/view/1724561/?sc=rss",
-   "published": "2026-12-08T21:11:00+09:00",
-   "people": []
-  },
-  {
-   "id": "2b0ceec64f88",
-   "source": "munhwa",
-   "title": "[속보]한준호, 육아휴직 도중 해외유학 인정 “급여 반납하겠다”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5VVTZZbV9SaEhlTlFzWVBoLU5Zd2lwRk0xU256ZEhpb2NIclBzSkhGLVNjVkFzZGpuYkpnWmxPaGRjbmYyVlF4V3hCbWpBckUy?oc=5",
-   "published": "2026-12-08T21:00:26+09:00",
-   "people": []
-  },
-  {
-   "id": "db86b4d90e08",
-   "source": "dailian",
-   "title": "[데일리안 오늘뉴스 종합] \"한동훈 참석하면 3군사관학교 집회 못하게 만들겠다?…한심·졸렬\" 한기호, 장동혁에 직격탄, 한동훈, 민주당 '조희대 탄핵 사유' 생중계 보며 실소…\"사유 단 하나도 없어\" 등",
-   "link": "https://www.dailian.co.kr/news/view/1724824/?sc=rss",
-   "published": "2026-12-08T21:00:00+09:00",
-   "people": [
-    "ppp"
-   ]
-  },
-  {
-   "id": "c639ddb0646c",
-   "source": "donga",
-   "title": "與 “조희대 탄핵안, 법사위 안 거치고 바로 본회의로”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135165329/1",
-   "published": "2026-12-08T20:55:00+09:00",
-   "people": []
-  },
-  {
-   "id": "78862302ed51",
-   "source": "dailian",
-   "title": "[속보] 與 \"曺 대법원장 탄핵소추안, 금주 처리\"…비공개 최고위서 결정",
-   "link": "https://www.dailian.co.kr/news/view/1724823/?sc=rss",
-   "published": "2026-12-08T20:54:00+09:00",
-   "people": []
-  },
-  {
    "id": "8825ba0a173a",
    "source": "chosun",
    "title": "與 “조희대 대법원장 탄핵안, 금주 처리...법사위 회부 않는다”",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/08/4RWVNQJA7BECRPCXTGWBZJIFHM/",
    "published": "2026-12-08T20:53:55+09:00",
-   "people": []
-  },
-  {
-   "id": "b28cd3aae858",
-   "source": "hankyung",
-   "title": "[속보] 與 \"曺 대법원장 탄핵소추안, 금주 처리\"…비공개 최고위서 결정",
-   "link": "https://www.hankyung.com/article/2026120876877",
-   "published": "2026-12-08T20:52:39+09:00",
    "people": []
   },
   {
@@ -4312,72 +5921,6 @@
    "people": []
   },
   {
-   "id": "5c7b1d23c7d0",
-   "source": "munhwa",
-   "title": "李대통령 “일가족이 죽음 선택할 정도 빚이면 면책하는 게 맞아”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1iczZEa1R1bXRrYVVTTkRIS1oxa09HYXJfdzFycmZ0dXJxWG9MV18zZ09MbEF1LUZYNGd1ZW1DZWE2b3E1emhyd3cta2dBYkpv?oc=5",
-   "published": "2026-12-08T20:25:17+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "f9df65742b1e",
-   "source": "donga",
-   "title": "한준호, 육아휴직중 홀로 싱가포르 유학…“급여 반납하겠다”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135165242/1",
-   "published": "2026-12-08T20:25:00+09:00",
-   "people": []
-  },
-  {
-   "id": "16b1d09ec288",
-   "source": "hankyung",
-   "title": "박용진 \"비대면진료 규제, 출발점도 도착점도 국민이어야\"",
-   "link": "https://www.hankyung.com/article/202612087660i",
-   "published": "2026-12-08T20:22:21+09:00",
-   "people": []
-  },
-  {
-   "id": "22ab7816160f",
-   "source": "donga",
-   "title": "與 “법관 집단행동 처벌해야”…법원 “재판 흔들릴까 염려한 것”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135164325/1",
-   "published": "2026-12-08T20:11:00+09:00",
-   "people": []
-  },
-  {
-   "id": "03559c53f80e",
-   "source": "donga",
-   "title": "李, 제주 일가족 사망에 “죽음 선택할 정도 빚이면 면책해줘야”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135163087/1",
-   "published": "2026-12-08T20:04:00+09:00",
-   "people": []
-  },
-  {
-   "id": "83cf680c1d03",
-   "source": "dailian",
-   "title": "중수청에 고발된 한준호, 장관 임명시 이해충돌 우려에 \"공정성 의심되면 직무 회피\"",
-   "link": "https://www.dailian.co.kr/news/view/1724805/?sc=rss",
-   "published": "2026-12-08T20:04:00+09:00",
-   "people": []
-  },
-  {
-   "id": "42a739cd8920",
-   "source": "hankyung",
-   "title": "초유의 대법원장 탄핵…이르면 10일 본회의서 표결",
-   "link": "https://www.hankyung.com/article/2026120876307",
-   "published": "2026-12-08T19:54:29+09:00",
-   "people": []
-  },
-  {
-   "id": "d96c6c171c62",
-   "source": "donga",
-   "title": "“고소득 조종사를 장인이 말렸다?…한준호 설명 이해 안돼”[황형준의 법정모독]",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135164985/1",
-   "published": "2026-12-08T19:48:00+09:00",
-   "people": []
-  },
-  {
    "id": "9f477c544d0c",
    "source": "segye",
    "title": "한준호 “중수청 수사 공정성 의심 시 ‘직무 회피’…‘국민 눈높이’ 판단 원칙 지켜와”",
@@ -4386,51 +5929,11 @@
    "people": []
   },
   {
-   "id": "098db83dd680",
-   "source": "dailian",
-   "title": "조국혁신당 \"민주당, 조희대 탄핵안 발의 결정 환영…신속 의결해야\"",
-   "link": "https://www.dailian.co.kr/news/view/1724799/?sc=rss",
-   "published": "2026-12-08T19:34:00+09:00",
-   "people": []
-  },
-  {
-   "id": "881589331418",
-   "source": "donga",
-   "title": "정청래 발언뒤 ‘주식손실 세금 보전설’ 확산…정부 “사실 아냐”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135165084/1",
-   "published": "2026-12-08T19:26:00+09:00",
-   "people": []
-  },
-  {
    "id": "fa7f3ff54ad1",
    "source": "kmib",
    "title": "김혜경 여사 “한지, 한국 문화 정수서 인류 공동 유산으로”",
    "link": "https://www.kmib.co.kr/article/20261207501703",
    "published": "2026-12-08T19:16:11+09:00",
-   "people": []
-  },
-  {
-   "id": "1192a6e0fc29",
-   "source": "hankyung",
-   "title": "'두 아이 엄마 vs 토리 엄마'…청문회 앞두고 소환된 한준호의 언행",
-   "link": "https://www.hankyung.com/article/202612085791i",
-   "published": "2026-12-08T19:15:02+09:00",
-   "people": []
-  },
-  {
-   "id": "abcfe72889ee",
-   "source": "hankyung",
-   "title": "李대통령 \"맞벌이로 소득 늘어도 청년임대주택 재계약 가능\"",
-   "link": "https://www.hankyung.com/article/2026120876137",
-   "published": "2026-12-08T19:12:03+09:00",
-   "people": []
-  },
-  {
-   "id": "060230596c90",
-   "source": "newdaily",
-   "title": "조희대 탄핵안, 첫 사유는 '계엄 비판 안 했다' … 쫓아내려 '아무 말 대찬치'",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdE5CdGZ2Vk8yR05XWllNMW02d1V5a0ZTaXZFdTcyMGFBSWt6Zm5PVFpwV2xpQUNSSk5xdzlNc0tqek1lSkRZT2lDM1M4ZUZ5OTgtUjdtaFhPRDNRbVA5REVjazBHWFNfSE1oWWl6dlpMRWQzb3piT0J1d0FVX2JPY9IBgAFBVV95cUxOdE5CdGZ2Vk8yR05XWllNMW02d1V5a0ZTaXZFdTcyMGFBSWt6Zm5PVFpwV2xpQUNSSk5xdzlNc0tqek1lSkRZT2lDM1M4ZUZ5OTgtUjdtaFhPRDNRbVA5REVjazBHWFNfSE1oWWl6dlpMRWQzb3piT0J1d0FVX2JPYw?oc=5",
-   "published": "2026-12-08T19:08:49+09:00",
    "people": []
   },
   {
@@ -4536,14 +6039,6 @@
    "people": []
   },
   {
-   "id": "4cbdf6af6de2",
-   "source": "dailian",
-   "title": "한준호, 행안장관 후보자 지명 후에도 도로교통법 위반해 과태료",
-   "link": "https://www.dailian.co.kr/news/view/1724787/?sc=rss",
-   "published": "2026-12-08T18:36:00+09:00",
-   "people": []
-  },
-  {
    "id": "9c9f4b9a10ca",
    "source": "segye",
    "title": "李 ‘소방수’ 자처에도… 석·청 갈등 ‘미완의 봉합’ [뉴스분석]",
@@ -4560,35 +6055,11 @@
    "people": []
   },
   {
-   "id": "2bd3c5d6634e",
-   "source": "donga",
-   "title": "李 “결혼해 소득 늘었다고 임대주택 나가라면 막막…재계약 요건 완화”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135164473/1",
-   "published": "2026-12-08T18:19:00+09:00",
-   "people": []
-  },
-  {
-   "id": "a3177ae5eeaa",
-   "source": "hankyung",
-   "title": "민주당 '曺 탄핵안' 10일 본회의 표결 추진",
-   "link": "https://www.hankyung.com/article/2026120874551",
-   "published": "2026-12-08T18:16:48+09:00",
-   "people": []
-  },
-  {
    "id": "38998db0fcbc",
    "source": "chosun",
    "title": "李대통령, ‘조작기소 특검’ 특검보 7명 임명안 재가",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/08/ZHXCJYPRQRECTPGF3DGCKUWC34/",
    "published": "2026-12-08T18:16:25+09:00",
-   "people": []
-  },
-  {
-   "id": "8109e99de59c",
-   "source": "hankyung",
-   "title": "대통령 만찬 하루 만에 '티격'…석·청 갈등, 수습불가 치닫나",
-   "link": "https://www.hankyung.com/article/2026120874561",
-   "published": "2026-12-08T18:15:16+09:00",
    "people": []
   },
   {
@@ -4600,40 +6071,6 @@
    "people": []
   },
   {
-   "id": "a362ee6ef06a",
-   "source": "dailian",
-   "title": "강준현, 행정수도특별법 처리 촉구…\"수도권 일극체제 타파 절박\"",
-   "link": "https://www.dailian.co.kr/news/view/1724779/?sc=rss",
-   "published": "2026-12-08T18:15:00+09:00",
-   "people": []
-  },
-  {
-   "id": "dfd3b2daa556",
-   "source": "hankyung",
-   "title": "쏟아지는 한준호 의혹…\"청년 폄하·성인지감수성 부족\"",
-   "link": "https://www.hankyung.com/article/2026120874571",
-   "published": "2026-12-08T18:14:33+09:00",
-   "people": []
-  },
-  {
-   "id": "3cb66ff00c4f",
-   "source": "dailian",
-   "title": "李대통령, '조작기소 특검' 특검보 7명 임명",
-   "link": "https://www.dailian.co.kr/news/view/1724776/?sc=rss",
-   "published": "2026-12-08T18:14:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "03270d2a92a1",
-   "source": "hankyung",
-   "title": "위성락 방미…G20 앞두고 韓美 현안 조율",
-   "link": "https://www.hankyung.com/article/2026120874601",
-   "published": "2026-12-08T18:10:57+09:00",
-   "people": []
-  },
-  {
    "id": "9bffeca30184",
    "source": "segye",
    "title": "벤처투자 원금 이상 회수 비율 70% 보고에… 李 “벤처라 하기 어려워” 과감한 투자 주문",
@@ -4642,107 +6079,11 @@
    "people": []
   },
   {
-   "id": "e5060771b350",
-   "source": "hankyung",
-   "title": "이재명 대통령 \"벤처투자, 실패해도 문책 말아야\"",
-   "link": "https://www.hankyung.com/article/2026120874521",
-   "published": "2026-12-08T18:09:40+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "60cb2abc3614",
-   "source": "hankyung",
-   "title": "[포토] 로봇개·무인차…K방산에 쏠린 눈",
-   "link": "https://www.hankyung.com/article/2026120874841",
-   "published": "2026-12-08T18:04:56+09:00",
-   "people": []
-  },
-  {
-   "id": "e57b09412154",
-   "source": "donga",
-   "title": "李대통령, 조작기소 특검보 7명 임명안 재가",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135164418/2",
-   "published": "2026-12-08T18:03:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
    "id": "6331ba65fe92",
    "source": "segye",
    "title": "촉법소년 기준 14세→13세로… 李 “일단 시행해 보자”",
    "link": "https://www.segye.com/newsView/20261208515726",
    "published": "2026-12-08T18:00:00+09:00",
-   "people": []
-  },
-  {
-   "id": "a623a2b5b239",
-   "source": "dailian",
-   "title": "위성락, G20 앞두고 방미…루비오 만나 전작권 등 현안 논의할 듯",
-   "link": "https://www.dailian.co.kr/news/view/1724761/?sc=rss",
-   "published": "2026-12-08T18:00:00+09:00",
-   "people": []
-  },
-  {
-   "id": "8100cc7ac3e7",
-   "source": "hankyung",
-   "title": "[단독] 주주가 주총 의장 바꾸고, 이사 주총 출석 의무화…주총 '판' 바뀐다",
-   "link": "https://www.hankyung.com/article/2026120874591",
-   "published": "2026-12-08T17:59:23+09:00",
-   "people": []
-  },
-  {
-   "id": "bbb9a5b370f9",
-   "source": "hankyung",
-   "title": "[속보] 李대통령 '조작기소 특검' 특검보 7명 임명안 재가",
-   "link": "https://www.hankyung.com/article/2026120875317",
-   "published": "2026-12-08T17:59:07+09:00",
-   "people": []
-  },
-  {
-   "id": "4e925b1e0a13",
-   "source": "hankyung",
-   "title": "[단독] \"너희만 잘살면 되겠어?\"…5대 그룹에 떨어진 특명",
-   "link": "https://www.hankyung.com/article/2026120874931",
-   "published": "2026-12-08T17:56:41+09:00",
-   "people": []
-  },
-  {
-   "id": "691b83a11f0e",
-   "source": "hankyung",
-   "title": "\"협력사 이익 높일 묘안 없나\"…정부가 내준 '기업 상생 숙제'",
-   "link": "https://www.hankyung.com/article/2026120874831",
-   "published": "2026-12-08T17:54:38+09:00",
-   "people": []
-  },
-  {
-   "id": "a27a06d01d12",
-   "source": "dailian",
-   "title": "[속보] 李대통령, '조작수사·조작기소 의혹' 특검보 7명 임명안 재가",
-   "link": "https://www.dailian.co.kr/news/view/1724762/?sc=rss",
-   "published": "2026-12-08T17:52:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "0785d4c9798a",
-   "source": "dailian",
-   "title": "\"한동훈 참석하면 3군사관학교 집회 못하게 만들겠다?…한심·졸렬\" 한기호, 장동혁에 직격탄",
-   "link": "https://www.dailian.co.kr/news/view/1724758/?sc=rss",
-   "published": "2026-12-08T17:50:00+09:00",
-   "people": [
-    "ppp"
-   ]
-  },
-  {
-   "id": "0900181d0880",
-   "source": "hankyung",
-   "title": "사무장병원 잡는 '건보 특사경' 도입",
-   "link": "https://www.hankyung.com/article/2026120874151",
-   "published": "2026-12-08T17:46:58+09:00",
    "people": []
   },
   {
@@ -4762,27 +6103,11 @@
    "people": []
   },
   {
-   "id": "a4f3dbb96258",
-   "source": "newdaily",
-   "title": "李 대통령, 조작기소 특검보 7명 임명안 재가",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTGF0MTNLcllGdUs1YTdRZkdUcTB3T3NKOVVNeTd5YkRfN3o4clRvM3RJNGJ4UTlhQXZSUFhvWlRsb25SSEFtNkx5RDZKYzVqWnU0YndIcVJlb2V5RTl5dUl3d1kyQ2UzRUg0a3J1a0RtWmRJakpMU192MDdDbjVQWNIBgAFBVV95cUxQTGF0MTNLcllGdUs1YTdRZkdUcTB3T3NKOVVNeTd5YkRfN3o4clRvM3RJNGJ4UTlhQXZSUFhvWlRsb25SSEFtNkx5RDZKYzVqWnU0YndIcVJlb2V5RTl5dUl3d1kyQ2UzRUg0a3J1a0RtWmRJakpMU192MDdDbjVQWA?oc=5",
-   "published": "2026-12-08T17:41:00+09:00",
-   "people": []
-  },
-  {
    "id": "d51d85fc9bd9",
    "source": "segye",
    "title": "한동훈 “조희대 탄핵 인용 가능성 ‘0’… 가담자들, 역사의 죄인”",
    "link": "https://www.segye.com/newsView/20261208515704",
    "published": "2026-12-08T17:32:03+09:00",
-   "people": []
-  },
-  {
-   "id": "e72c725d8932",
-   "source": "donga",
-   "title": "정점식 “탄핵 기각시 與의원 총사퇴·정당 해산 약속하라”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135163900/1",
-   "published": "2026-12-08T17:21:00+09:00",
    "people": []
   },
   {
@@ -4794,14 +6119,6 @@
    "people": []
   },
   {
-   "id": "1b6158583a29",
-   "source": "dailian",
-   "title": "\"민주당 의원 전원, 탄핵 광기에 침묵\"…정점식, '조희대 탄핵안' 총력 저지 나선다",
-   "link": "https://www.dailian.co.kr/news/view/1724739/?sc=rss",
-   "published": "2026-12-08T17:07:00+09:00",
-   "people": []
-  },
-  {
    "id": "c59c367237b1",
    "source": "kmib",
    "title": "마라탕, ‘국가 통계’ 입성⋯고사리·부탄가스는 퇴장",
@@ -4810,75 +6127,11 @@
    "people": []
   },
   {
-   "id": "eb9ab234e983",
-   "source": "donga",
-   "title": "李, 토지수용 버티기 겨냥 “500만원 과태료로 물러서겠나”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135163445/2",
-   "published": "2026-12-08T17:01:00+09:00",
-   "people": []
-  },
-  {
-   "id": "60dd351c16ac",
-   "source": "hankyung",
-   "title": "한준호 학력 논란에 '오세훈 편입' 소환…서울시 \"물타기 중단하라\"",
-   "link": "https://www.hankyung.com/article/2026120871917",
-   "published": "2026-12-08T17:00:09+09:00",
-   "people": []
-  },
-  {
    "id": "e8743da3dee3",
    "source": "kmib",
    "title": "한동훈, 曺탄핵안 ‘라방’ 틀어 비판⋯“KGB 공소장 같아”",
    "link": "https://www.kmib.co.kr/article/20261208501599",
    "published": "2026-12-08T16:56:42+09:00",
-   "people": []
-  },
-  {
-   "id": "ff48ba02e15e",
-   "source": "donga",
-   "title": "“공수처 수사대상서 장관·지자체장은 중수청으로” 與의원 법안 발의",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135162997/1",
-   "published": "2026-12-08T16:56:00+09:00",
-   "people": []
-  },
-  {
-   "id": "8946680cbe4e",
-   "source": "donga",
-   "title": "[속보]국세청, ‘세무냥이’ 세무사 합격 취소 결정…추가 합격자는 없어",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135163406/1",
-   "published": "2026-12-08T16:56:00+09:00",
-   "people": []
-  },
-  {
-   "id": "b50f93b10f3e",
-   "source": "donga",
-   "title": "임웅순 “대북 독자제재 필요…비핵화에 앞선 제재 완화 신중해야”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135163053/1",
-   "published": "2026-12-08T16:49:00+09:00",
-   "people": []
-  },
-  {
-   "id": "c8086c3a4cbb",
-   "source": "munhwa",
-   "title": "與 오세희 “LPG 판매 소상공인 소외되지 않게...상생 모색해야”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBldlZWU3piNTR4dzdaendGYjFWZ3VQcHNpQWNiSGxzeERzMWxXSmVXazBJMjdsOXZtdW1BQW9hci1SZFd6VkRJeXNBS3hxbzha?oc=5",
-   "published": "2026-12-08T16:47:23+09:00",
-   "people": []
-  },
-  {
-   "id": "262624b7c8c9",
-   "source": "dailian",
-   "title": "한동훈, 민주당 '조희대 탄핵 사유' 생중계 보며 실소…\"사유 단 하나도 없어\"",
-   "link": "https://www.dailian.co.kr/news/view/1724710/?sc=rss",
-   "published": "2026-12-08T16:44:00+09:00",
-   "people": []
-  },
-  {
-   "id": "307217c1c27b",
-   "source": "newdaily",
-   "title": "[단독] 한준호 \"국정원·회계사·기자·아나운서 함께 준비\" … 'MBC 입사썰'도 천차만별",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORG1DbThDVldzajV2Q2FybjNuMmhVNnItek9QbXEyT0t3ei1OVmlSUXdqLVlNRjZRdUYydVhhd0ExNEhWbGhsLTUtd215azU3ZHY1bUV1REd2MlJ6OS1XVm1rQkY2dG1zMFAwZDZYOTg1aGpheU5SVDY1eVFaQ2IzU9IBgAFBVV95cUxORG1DbThDVldzajV2Q2FybjNuMmhVNnItek9QbXEyT0t3ei1OVmlSUXdqLVlNRjZRdUYydVhhd0ExNEhWbGhsLTUtd215azU3ZHY1bUV1REd2MlJ6OS1XVm1rQkY2dG1zMFAwZDZYOTg1aGpheU5SVDY1eVFaQ2IzUw?oc=5",
-   "published": "2026-12-08T16:40:00+09:00",
    "people": []
   },
   {
@@ -4900,61 +6153,11 @@
    "people": []
   },
   {
-   "id": "c425b23d2aed",
-   "source": "hankyung",
-   "title": "[포토] 양부남 조희대 탄핵 추진단장 보고…대법원장 정조준",
-   "link": "https://www.hankyung.com/article/202612087171i",
-   "published": "2026-12-08T16:37:46+09:00",
-   "people": []
-  },
-  {
-   "id": "f1615c88abe0",
-   "source": "munhwa",
-   "title": "청와대 “한미 정보공유 제한 상당부분 해제…자주파 교체 영향 아냐”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBxOENKN1FTZUYxNUdVSHdod29lenZGY2pHVDY3ZVM5N1dQWHY5dF93WTBSV0JvSldzVHI4OEo1a2xhU2l0NG0xOUlUeTJMOVBm?oc=5",
-   "published": "2026-12-08T16:37:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "e10d3d47f26a",
-   "source": "donga",
-   "title": "국힘 “조희대 탄핵안 생중계한 與, 인민재판식 쇼”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135163243/1",
-   "published": "2026-12-08T16:32:00+09:00",
-   "people": []
-  },
-  {
-   "id": "1b57f89b3f87",
-   "source": "dailian",
-   "title": "'한준호 인사청문회' 투입된 주진우…육아휴직 중 '나홀로 유학' 의혹 제기 등 [12/8(화) 데일리안 퇴근길 뉴스]",
-   "link": "https://www.dailian.co.kr/news/view/1724603/?sc=rss",
-   "published": "2026-12-08T16:30:00+09:00",
-   "people": []
-  },
-  {
    "id": "dbbfb44d3f36",
    "source": "kmib",
    "title": "與 “국힘, 한준호 검증이 아니라 가십에 매몰...이성 찾으라”",
    "link": "https://www.kmib.co.kr/article/20261208501437",
    "published": "2026-12-08T16:29:43+09:00",
-   "people": []
-  },
-  {
-   "id": "ba46fdc263ba",
-   "source": "dailian",
-   "title": "불법 주정차 단속 전 '문자 한 통'…대구 전역 알림",
-   "link": "https://www.dailian.co.kr/news/view/1724694/?sc=rss",
-   "published": "2026-12-08T16:29:00+09:00",
-   "people": []
-  },
-  {
-   "id": "668e0099a018",
-   "source": "newdaily",
-   "title": "국민의힘 \"대법원장 탄핵 기각되면 민주당 자진해산 약속하라\"",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOc2d4bDRENldmNmFCbW1XTGFLYWgzYzJseDVCc21wcnA3bFk4SENYUkJNVFhjWGFoWFhHOVZWSThaY0RvbVJILUxFdVpTQ0lEcU5oaDdWbTFXNkQ2eVVTX1FVVlhVTFZNS2pKTDFtUXlfeGNiUHl4TXUtdThLdVljX9IBgAFBVV95cUxOc2d4bDRENldmNmFCbW1XTGFLYWgzYzJseDVCc21wcnA3bFk4SENYUkJNVFhjWGFoWFhHOVZWSThaY0RvbVJILUxFdVpTQ0lEcU5oaDdWbTFXNkQ2eVVTX1FVVlhVTFZNS2pKTDFtUXlfeGNiUHl4TXUtdThLdVljXw?oc=5",
-   "published": "2026-12-08T16:22:00+09:00",
    "people": []
   },
   {
@@ -4968,51 +6171,11 @@
    ]
   },
   {
-   "id": "13c75b2e4151",
-   "source": "newdaily",
-   "title": "[단독] 北 지뢰에 우리 장병 발목 잃었는데 … 홍익표 \"대북 확성기 재개 안 돼\"",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNenVDbkNmVndCd3NEcGhlaEU4djA2X0dEeVZkeUlJUEs2UGFxc1JCdUV4NFpxeEhJVXdaanM3UXNFYjRmUExhWG5zWDZ0a2xhUnZmOWEwRnhaWmlNY1JrZUNhTUJDSDduOVlxck5WWmxhaTZzZVFSUXNqdUtfVnhzNNIBgAFBVV95cUxNenVDbkNmVndCd3NEcGhlaEU4djA2X0dEeVZkeUlJUEs2UGFxc1JCdUV4NFpxeEhJVXdaanM3UXNFYjRmUExhWG5zWDZ0a2xhUnZmOWEwRnhaWmlNY1JrZUNhTUJDSDduOVlxck5WWmxhaTZzZVFSUXNqdUtfVnhzNA?oc=5",
-   "published": "2026-12-08T16:15:00+09:00",
-   "people": []
-  },
-  {
    "id": "6a1c2623509c",
    "source": "chosun",
    "title": "“정치 관여 판사도 해임할 수 있게” 정청래 법관징계법 발의...與 의원 9명 동참",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/08/NDBCVL4LCRHKLJ6A6EXZZS2U34/",
    "published": "2026-12-08T16:06:58+09:00",
-   "people": []
-  },
-  {
-   "id": "b681fbaa6c84",
-   "source": "dailian",
-   "title": "민주당, 내일 오후 또 의총…조희대 탄핵안은 일단 오전에 발의",
-   "link": "https://www.dailian.co.kr/news/view/1724685/?sc=rss",
-   "published": "2026-12-08T16:01:00+09:00",
-   "people": []
-  },
-  {
-   "id": "d4f4a14a44df",
-   "source": "newdaily",
-   "title": "9일째 단식 개혁신당 이기인 '탄핵 철회' 호소에도 … 민주당 \"조희대 탄핵해야\"",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBlUnhiUXdOd0J0TExoZmh0MndPMDkyVi1PTm9SN0M5ZzF4MDBkY3dsalNDckxqYVR5Qm9EWHRNbG9NMWFiVjA1MUFQUWo1Tk9UTEhwU21BRURzcS13c21DX1RlRjV5YmZIcE0taUlUS2Q2VkNo?oc=5",
-   "published": "2026-12-08T15:56:17+09:00",
-   "people": []
-  },
-  {
-   "id": "d98ddfe72113",
-   "source": "newdaily",
-   "title": "9일째 단식 개혁신당 이기인 '탄핵 철회' 호소에도 … 민주당 \"조희대 탄핵해야\"",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOM3piVkZZNHIzdGlsVm8wa3pOVklNYkJHZ1hNa2I5RjhGejd4NUJqMGJJZXU0Rmk2ZUh2UGZBNVNRUk1aSlh3WG5sMzN3bkl0TExPdW41QndKM1RsbXpwLTVMV28yekdrM0l4OFl0NXZtTmdONTBXcmJFR2M5MlpjYdIBgAFBVV95cUxOM3piVkZZNHIzdGlsVm8wa3pOVklNYkJHZ1hNa2I5RjhGejd4NUJqMGJJZXU0Rmk2ZUh2UGZBNVNRUk1aSlh3WG5sMzN3bkl0TExPdW41QndKM1RsbXpwLTVMV28yekdrM0l4OFl0NXZtTmdONTBXcmJFR2M5MlpjYQ?oc=5",
-   "published": "2026-12-08T15:56:00+09:00",
-   "people": []
-  },
-  {
-   "id": "c8372c7ba767",
-   "source": "newdaily",
-   "title": "민주, 9일 '조희대 탄핵안' 발의 … 국힘, 국회 일정 보이콧 검토",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPcG9wcXRMS3ZBVG1rMVRWQmJod1pJbUtDYWFUeTRHM1pOOGNZSmNBdXIxc0FOWUtkSWwtaFlzMlVtTG1zdXc3Mm1KNWhyc1MzOGVXSkk2Z2s4d0c5N2lKeGVWQ29TdjY5LTVVT29zckpUZjhCUkl3N0N0U2ZBblV1NtIBgAFBVV95cUxPcG9wcXRMS3ZBVG1rMVRWQmJod1pJbUtDYWFUeTRHM1pOOGNZSmNBdXIxc0FOWUtkSWwtaFlzMlVtTG1zdXc3Mm1KNWhyc1MzOGVXSkk2Z2s4d0c5N2lKeGVWQ29TdjY5LTVVT29zckpUZjhCUkl3N0N0U2ZBblV1Ng?oc=5",
-   "published": "2026-12-08T15:49:00+09:00",
    "people": []
   },
   {
@@ -5024,83 +6187,11 @@
    "people": []
   },
   {
-   "id": "89f39e58caed",
-   "source": "dailian",
-   "title": "정점식, 조작기소 특검 실무진에 경고…\"이임성보다 먼저 고발 검토\"",
-   "link": "https://www.dailian.co.kr/news/view/1724670/?sc=rss",
-   "published": "2026-12-08T15:42:00+09:00",
-   "people": []
-  },
-  {
-   "id": "0d75d52463a4",
-   "source": "hankyung",
-   "title": "김혜경 여사, 위안부 할머니 부르다 울먹 \"가슴이 먹먹\" [영상]",
-   "link": "https://www.hankyung.com/article/202612086943H",
-   "published": "2026-12-08T15:40:18+09:00",
-   "people": []
-  },
-  {
-   "id": "987a856a6efa",
-   "source": "hankyung",
-   "title": "與, 사실상 '조희대 탄핵' 절차 돌입…이르면 10일 표결",
-   "link": "https://www.hankyung.com/article/202612086847H",
-   "published": "2026-12-08T15:36:15+09:00",
-   "people": []
-  },
-  {
-   "id": "9b3abb372d72",
-   "source": "hankyung",
-   "title": "[속보] 與, 曺대법원장 탄핵안 9일 오전 발의…소추안 의총 보고 종료",
-   "link": "https://www.hankyung.com/article/2026120869637",
-   "published": "2026-12-08T15:34:24+09:00",
-   "people": []
-  },
-  {
    "id": "d0f8ec72645b",
    "source": "chosun",
    "title": "與 의총 생중계까지 해놓고... 조희대 탄핵안 일부만 공개",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/08/GRVPSO6DRNCG5JJ4RCKTC6CTCE/",
    "published": "2026-12-08T15:24:17+09:00",
-   "people": []
-  },
-  {
-   "id": "25a04c3864cc",
-   "source": "hankyung",
-   "title": "강신철 장관 “국방 신기술 신속 도입 위해 제도 전반 개선해야”",
-   "link": "https://www.hankyung.com/article/202612086576i",
-   "published": "2026-12-08T15:22:57+09:00",
-   "people": []
-  },
-  {
-   "id": "f2fae82c19c8",
-   "source": "donga",
-   "title": "與 “탄핵 잣대, 대법원장과 대통령 달라…임명직과 선출직 차이”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135162470/2",
-   "published": "2026-12-08T15:19:00+09:00",
-   "people": []
-  },
-  {
-   "id": "a0e9b616a4ac",
-   "source": "dailian",
-   "title": "중수청에 고발된 한준호…장관 임명 땐 본인 사건 지휘는",
-   "link": "https://www.dailian.co.kr/news/view/1724606/?sc=rss",
-   "published": "2026-12-08T15:18:00+09:00",
-   "people": []
-  },
-  {
-   "id": "4fb38a8bd3c0",
-   "source": "newdaily",
-   "title": "[속보] 민주, 曺대법원장 탄핵안 9일 오전 발의 예정 … 소추안 의총 보고 종료",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPcmlmQXBBM3BoT083U09Cdks4OEE3SXRpU1RTa2lOSUk2bl8zX1o1VnN4Z3pKZDhGRHVzY0xRQjNRTHlNVGVVWVVRYklvR0tId29tRlduQ0xNXzFXc3YzVWp0MzRNUUFucExFNW90N0l1TFFlaVJBWmxfUTQzT2hWV9IBgAFBVV95cUxPcmlmQXBBM3BoT083U09Cdks4OEE3SXRpU1RTa2lOSUk2bl8zX1o1VnN4Z3pKZDhGRHVzY0xRQjNRTHlNVGVVWVVRYklvR0tId29tRlduQ0xNXzFXc3YzVWp0MzRNUUFucExFNW90N0l1TFFlaVJBWmxfUTQzT2hWVw?oc=5",
-   "published": "2026-12-08T15:17:00+09:00",
-   "people": []
-  },
-  {
-   "id": "19b46c9f90ca",
-   "source": "segye",
-   "title": "전차·장갑차·유도무기, 총출동…K방산의 ‘풀소유’ 현장 [한강로 사진관]",
-   "link": "https://www.segye.com/newsView/20261208511781",
-   "published": "2026-12-08T15:15:37+09:00",
    "people": []
   },
   {
@@ -5112,251 +6203,11 @@
    "people": []
   },
   {
-   "id": "49b2b46935b5",
-   "source": "segye",
-   "title": "‘투포환 1등’ ‘수학경시대회’ 한준호…기록은 없었다 [수민이가 궁금해요]",
-   "link": "https://www.segye.com/newsView/20261208511435",
-   "published": "2026-12-08T15:10:44+09:00",
-   "people": []
-  },
-  {
-   "id": "6272359bcfb7",
-   "source": "munhwa",
-   "title": "“李대통령 구속되면 어떻게 하나 걱정했던 시절 돌아봤다” 서영교의 말",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fRHVickdDUE9xMVhtYTRSRmFKeVZSZjdTX2h3emNYZWlLOUxtbWNHbC1TMzdhOXhHejJ0WU1yRUdlUmxtWUR0LXZhYmRZNlAy?oc=5",
-   "published": "2026-12-08T15:09:20+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "c65fe7546dc2",
-   "source": "newdaily",
-   "title": "[단독] 민주당이 10년 막은 북한인권재단 … 홍익표 '법 개정 우선' 출범 머뭇",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8wc3dQQXBxS3ZsSl9SMzFUT09vV2l3eHJOcUhZVTB0NlU3TUN6SlNoMi1lUTFXSm5vQTNJUVV5bk5obDlCZG9qbFVoTGQtNGVVTldfM1R0eDRYNTRVem9FdGdJY2dENkVCVXMxNnJPb2VtdDJ5VmNIWkhhRdIBgAFBVV95cUxPY3FtN1BWXzhUd01OZXdJQmhSRkowNmFzR29qUkNCMkJpb045anFZM1J5U2VUSE1QMDh1ZTUxWEhYdTJOTjJkb0VHNk1PVEY3cURQN3lVeWk2R0MyS1FzMlZhUUZzbVpBbEk3MTBvd1RXLUhzYjJwOFk4S0dtN2lrbg?oc=5",
-   "published": "2026-12-08T15:09:00+09:00",
-   "people": []
-  },
-  {
-   "id": "f85c37332812",
-   "source": "newdaily",
-   "title": "[단독] 민주당이 10년 막은 북한인권재단 … 홍익표 '법 개정 우선' 출범 머뭇",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPY3FtN1BWXzhUd01OZXdJQmhSRkowNmFzR29qUkNCMkJpb045anFZM1J5U2VUSE1QMDh1ZTUxWEhYdTJOTjJkb0VHNk1PVEY3cURQN3lVeWk2R0MyS1FzMlZhUUZzbVpBbEk3MTBvd1RXLUhzYjJwOFk4S0dtN2lrbtIBgAFBVV95cUxPY3FtN1BWXzhUd01OZXdJQmhSRkowNmFzR29qUkNCMkJpb045anFZM1J5U2VUSE1QMDh1ZTUxWEhYdTJOTjJkb0VHNk1PVEY3cURQN3lVeWk2R0MyS1FzMlZhUUZzbVpBbEk3MTBvd1RXLUhzYjJwOFk4S0dtN2lrbg?oc=5",
-   "published": "2026-12-08T15:09:00+09:00",
-   "people": []
-  },
-  {
    "id": "250ae95bec0b",
    "source": "chosun",
    "title": "李, 제주 일가족 사망에 ‘울컥’...“죽음 택할 빚이라면 면책해줘야”",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/08/5K64N5SDERBENABL7N2T2BUGEM/",
    "published": "2026-12-08T15:08:59+09:00",
-   "people": []
-  },
-  {
-   "id": "6d63e146fa97",
-   "source": "newdaily",
-   "title": "'사상 최대' 825조 예산 국무회의 의결 … 李 대통령, 75% 조기 집행",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdHhYOHVuTTZnXzRveUVpQ1FGNUlHN0NIQUtrNlJ4Nl9vWHhFN2swY0VyV1psVXdUMElRWkhKRXJ0SHl4S2xHY0h6ai1KZXZqdWtuSXZnOEJXSWJyck1NcTVQbThxZHA4MC1xTDNTX1Zqd1hXbHRqUGRiUlJ1bG1ZMdIBgAFBVV95cUxPdHhYOHVuTTZnXzRveUVpQ1FGNUlHN0NIQUtrNlJ4Nl9vWHhFN2swY0VyV1psVXdUMElRWkhKRXJ0SHl4S2xHY0h6ai1KZXZqdWtuSXZnOEJXSWJyck1NcTVQbThxZHA4MC1xTDNTX1Zqd1hXbHRqUGRiUlJ1bG1ZMQ?oc=5",
-   "published": "2026-12-08T15:08:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "5507714b826c",
-   "source": "dailian",
-   "title": "제주 9세 초등생 일가족 사망 언급한 李대통령 \"죽음 선택할 정도 빚 면책해야\"",
-   "link": "https://www.dailian.co.kr/news/view/1724645/?sc=rss",
-   "published": "2026-12-08T15:07:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "322a367a4d81",
-   "source": "newdaily",
-   "title": "김재원 \"한준호 추가 의혹, 가정에도 씻을 수 없는 상처 줄 사안 … 자진 사퇴해야\"",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5GMGJRZmdWM01jNlJ4dDFvby1KamIxX3B1bncxQ0tjVDJJNmF0X0o5Sy15aE9zRkVMa2JXMnJCeWl1WmtRM1JlT0h0ZUZLUVZKV21Da0ItOXh0ZEVmblhGSXRsWUZLTi1WQkVhQjFYcklMeldX?oc=5",
-   "published": "2026-12-08T15:01:19+09:00",
-   "people": []
-  },
-  {
-   "id": "0175bc9723d9",
-   "source": "newdaily",
-   "title": "김재원 \"한준호 추가 의혹, 가정에도 씻을 수 없는 상처 줄 사안 … 자진 사퇴해야\"",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQemZEV0RFcTVXNlpqV3N3dk1jMFdWeno1TVVzZFBPMjBaSi1FZ3dhR2pXWmpHNVJZUGRoZmJ2djh2dGJ3azlzaUlpQ3dmTHdseUFEUW4yeDVKOHhlLVZ1T0VTbXg3RWdPeGJRaWZUTXZWMDZfckdXRDVSY3AtTnZEcdIBgAFBVV95cUxQemZEV0RFcTVXNlpqV3N3dk1jMFdWeno1TVVzZFBPMjBaSi1FZ3dhR2pXWmpHNVJZUGRoZmJ2djh2dGJ3azlzaUlpQ3dmTHdseUFEUW4yeDVKOHhlLVZ1T0VTbXg3RWdPeGJRaWZUTXZWMDZfckdXRDVSY3AtTnZEcQ?oc=5",
-   "published": "2026-12-08T15:01:00+09:00",
-   "people": []
-  },
-  {
-   "id": "1fbc4768c03b",
-   "source": "segye",
-   "title": "정부, 촉법소년 기준 ‘만 13세 미만’으로 낮춘다… 개인 빚은 복지 차원서 대응 [오늘 뉴스 3컷]",
-   "link": "https://www.segye.com/newsView/20261208511572",
-   "published": "2026-12-08T14:58:03+09:00",
-   "people": []
-  },
-  {
-   "id": "7ff0c9a344c7",
-   "source": "newdaily",
-   "title": "[포토] 의총 참석하는 김민석 더불어민주당 대표",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBFY3ppOEZLazFYY1M1WTN3dndGVEVYMElpRXg4X3RwaGw3LVVLN29XNmI0WHRTVHpzWm5acVA1VmJoclVQOTktWTh0N1FqWS1PNjYzemhLS0ZfMWUtZHExUWs5RU84Q1p4OXVaajZPVWtmS0ZUZktvQms2a9IBgAFBVV95cUxPZ2p0UlRLRVNUTU9FUGJWdXQ5TGplei0zenlZbHRGRzdKVExkMjJKbFV4dG5ER01MMEN3Z3lhS1NYaG4yUFl6NDhLX0xGVzNvdjRWRTc3S0VsTEg3eUkzblkyOUtMRWNEVEVpUDRhS0QzZUVnaGhxaWNSdmJEdjctRQ?oc=5",
-   "published": "2026-12-08T14:56:00+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "abb17ae98765",
-   "source": "newdaily",
-   "title": "[포토] 의총 참석하는 김민석 더불어민주당 대표",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZ2p0UlRLRVNUTU9FUGJWdXQ5TGplei0zenlZbHRGRzdKVExkMjJKbFV4dG5ER01MMEN3Z3lhS1NYaG4yUFl6NDhLX0xGVzNvdjRWRTc3S0VsTEg3eUkzblkyOUtMRWNEVEVpUDRhS0QzZUVnaGhxaWNSdmJEdjctRdIBgAFBVV95cUxPZ2p0UlRLRVNUTU9FUGJWdXQ5TGplei0zenlZbHRGRzdKVExkMjJKbFV4dG5ER01MMEN3Z3lhS1NYaG4yUFl6NDhLX0xGVzNvdjRWRTc3S0VsTEg3eUkzblkyOUtMRWNEVEVpUDRhS0QzZUVnaGhxaWNSdmJEdjctRQ?oc=5",
-   "published": "2026-12-08T14:56:00+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "c03ac8e25b67",
-   "source": "newdaily",
-   "title": "[포토] 한병도 \"조희대 탄핵 책임 묻는 것\"",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1rdmR1dklidnp0RFBVUWtlRWNTZmFGUktKZWstQ09IdElwMmVaRkhDYUpWcTQzM0RiN0lkRUFrRjQ5M0tDUW5FbXRQaEw3MlVWRXBoUUR0MnlpZFVQTGVVWkNRYVNFU21McmpYSTdiQTFzSUtz?oc=5",
-   "published": "2026-12-08T14:54:39+09:00",
-   "people": []
-  },
-  {
-   "id": "2fe020250429",
-   "source": "donga",
-   "title": "‘조희대 탄핵 반대’ 장외 나선 국힘…친한계 “당권유지용 땔감이냐”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135161945/1",
-   "published": "2026-12-08T14:54:00+09:00",
-   "people": []
-  },
-  {
-   "id": "64ab92dabe53",
-   "source": "newdaily",
-   "title": "[포토] 한병도 \"조희대 탄핵 책임 묻는 것\"",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQOVBud2ttY1c5eV9aUGJGTVYzczJ2NjlPOXVKMUdqcHBYaUZPcWptajUzbEJjQmNuY1JmRk9sZUstazZCdzBFTFZ3d09vU2FFN3R4ZjRQVkF2ZEt4RVdLdTZwdXd3VUVnc2tvTlI5YnBiaEFlcWVNVDc2WU85YlFQa9IBgAFBVV95cUxQOVBud2ttY1c5eV9aUGJGTVYzczJ2NjlPOXVKMUdqcHBYaUZPcWptajUzbEJjQmNuY1JmRk9sZUstazZCdzBFTFZ3d09vU2FFN3R4ZjRQVkF2ZEt4RVdLdTZwdXd3VUVnc2tvTlI5YnBiaEFlcWVNVDc2WU85YlFQaw?oc=5",
-   "published": "2026-12-08T14:54:00+09:00",
-   "people": []
-  },
-  {
-   "id": "f02b62f42145",
-   "source": "newdaily",
-   "title": "[포토] 김민석 \"헌법·법률 안 지키면 대법원장도 예외 없어\"",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE13VmJheFd0U0FnMktya0NoNTZWVTB0QWdXUlc0QVRvVTVfR3dPbWdubWh2SmNKczN3LTBhUVNSdkJOWDNvbWxOSmVUY0dYMjB4RVUydjR2NUpwSE13Nm42ZkdTRThkbGVhVXBRaGFwZ05GXzkx?oc=5",
-   "published": "2026-12-08T14:51:59+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "139bae84c79e",
-   "source": "newdaily",
-   "title": "[포토] 김민석 \"헌법·법률 안 지키면 대법원장도 예외 없어\"",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdUNGR0Z3OHQwR1NmVjZsVFRCQXBxQkNqZjB6NFcwMkRrb08zOGVOdGhCMVFubGMyT1VaMW9lQWFDc3JNYUYwaHRxaTBZZ3lLQTFiRWN6S25GMlVCdW1ZSXFMMVJuUVd0NVdyamx4bmN1UE0yYThOYXVJdmo4SUFhS9IBgAFBVV95cUxPdUNGR0Z3OHQwR1NmVjZsVFRCQXBxQkNqZjB6NFcwMkRrb08zOGVOdGhCMVFubGMyT1VaMW9lQWFDc3JNYUYwaHRxaTBZZ3lLQTFiRWN6S25GMlVCdW1ZSXFMMVJuUVd0NVdyamx4bmN1UE0yYThOYXVJdmo4SUFhSw?oc=5",
-   "published": "2026-12-08T14:51:00+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "ae7534bd63d4",
-   "source": "newdaily",
-   "title": "[포토] 국회 의총서 인사하는 더불어민주당 조희대 탄핵소추추진단",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hR3dnampVMlotaHVaX3hzYVFiclF4ZmZSZWFQaWRpZ1drQ0pxZG9ES00xQWREYXhzYjg1bUl4NGVJRi1KendXSDhRNk1BVklKeTFMcTJVRjFLWkZlMG81LTFMcERiY1hiOU5acU91cEFmTmpqb3JLeGduZ9IBgAFBVV95cUxNQVU4MU1OYVVpQkFVRzh1V0pBdEp6LUZrVGNsOGpJVzJRcFNqTGEycXFudEpBTFpVbm55b3ExX3dvMUhGeUJsV1RlT081LWJ3NnM2ZXpYaGJ0RVFLS2JaZ3IyaXREMkVPRHNaQ1ROM3dLcjBIQkxXLV9taVJpM2FQSQ?oc=5",
-   "published": "2026-12-08T14:48:00+09:00",
-   "people": []
-  },
-  {
-   "id": "b0739ecff1f8",
-   "source": "newdaily",
-   "title": "[포토] 국회 의총서 인사하는 더불어민주당 조희대 탄핵소추추진단",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQVU4MU1OYVVpQkFVRzh1V0pBdEp6LUZrVGNsOGpJVzJRcFNqTGEycXFudEpBTFpVbm55b3ExX3dvMUhGeUJsV1RlT081LWJ3NnM2ZXpYaGJ0RVFLS2JaZ3IyaXREMkVPRHNaQ1ROM3dLcjBIQkxXLV9taVJpM2FQSdIBgAFBVV95cUxNQVU4MU1OYVVpQkFVRzh1V0pBdEp6LUZrVGNsOGpJVzJRcFNqTGEycXFudEpBTFpVbm55b3ExX3dvMUhGeUJsV1RlT081LWJ3NnM2ZXpYaGJ0RVFLS2JaZ3IyaXREMkVPRHNaQ1ROM3dLcjBIQkxXLV9taVJpM2FQSQ?oc=5",
-   "published": "2026-12-08T14:48:00+09:00",
-   "people": []
-  },
-  {
-   "id": "926f7811189f",
-   "source": "hankyung",
-   "title": "與 이강일 \"디지털 자산시장 신뢰 불충분…안전장치 강화 필요\"",
-   "link": "https://www.hankyung.com/article/202612085960i",
-   "published": "2026-12-08T14:47:47+09:00",
-   "people": []
-  },
-  {
-   "id": "ed67dedeaecd",
-   "source": "newdaily",
-   "title": "[포토] 의총서 조희대 탄핵안 보고하는 양부남 더불어민주당 의원",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9TVllObWtaZE5pVzdVb2hwa0FWSU00UUpZaXRaM2VIUHJxcWVOLV9weEpBNW9faGJqOVp4U2VDcTlQTUh2cnE0cXZ2SjJlcHN2VE51OW5hOFZ1MTV1eGIyQllDRWdvcnF6Y3RYTWV4aXBlU3NoSnBnd1BUY9IBgAFBVV95cUxOMnlyeUI0LXVsV0N3eU9HS0JCZ2l4WjMzM1NhclpVYnQ2VnFvV0U4WFMtbjN1bTNqT25LOUdqVE1oM0N1ZDFyWUFNZkJqb08yR2FEVU9KNHhxbkxXcFNPQTVvWnJmTW54UGNIbHFqZ2stdkxmc2h6NDlURUJWUDB2Qg?oc=5",
-   "published": "2026-12-08T14:47:00+09:00",
-   "people": []
-  },
-  {
-   "id": "18adfb74cda9",
-   "source": "newdaily",
-   "title": "[포토] 의총서 조희대 탄핵안 보고하는 양부남 더불어민주당 의원",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMnlyeUI0LXVsV0N3eU9HS0JCZ2l4WjMzM1NhclpVYnQ2VnFvV0U4WFMtbjN1bTNqT25LOUdqVE1oM0N1ZDFyWUFNZkJqb08yR2FEVU9KNHhxbkxXcFNPQTVvWnJmTW54UGNIbHFqZ2stdkxmc2h6NDlURUJWUDB2QtIBgAFBVV95cUxOMnlyeUI0LXVsV0N3eU9HS0JCZ2l4WjMzM1NhclpVYnQ2VnFvV0U4WFMtbjN1bTNqT25LOUdqVE1oM0N1ZDFyWUFNZkJqb08yR2FEVU9KNHhxbkxXcFNPQTVvWnJmTW54UGNIbHFqZ2stdkxmc2h6NDlURUJWUDB2Qg?oc=5",
-   "published": "2026-12-08T14:47:00+09:00",
-   "people": []
-  },
-  {
-   "id": "c6313020ee52",
-   "source": "hankyung",
-   "title": "대통령까지 나섰는데…최민희 재심에 與 갈등 재점화 우려",
-   "link": "https://www.hankyung.com/article/202612086593H",
-   "published": "2026-12-08T14:37:31+09:00",
-   "people": []
-  },
-  {
-   "id": "36d700f19a0f",
-   "source": "newdaily",
-   "title": "경선서 '연세대 서울캠' 허위 기재한 한준호 … 선거 총괄 장관 맡을 자격 있나 - 뉴데일리 경제",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1GY3ZaZ1F2SGEwN3oxN2VHOHBBR0pPZ2Z6VU8tN3ZwMkUxdWxqYm1UUmNZSm41SGZEelZmZU90Z1RJYS1CMnpKRWlpQ0w4dXNSUmU0LWlJQTI2UW53UGE2bl9CdTVjQVNEVVJBYkw5Q3QtdmwxN192R3R3Z9IBgAFBVV95cUxPcERpTXdBUEQyWVRsYUg2dFl0TVRRNGJkUkFCVFdoaDhOZ0ZMaTFLNkgxNmJkY3pqNHZaMDF3U082ejFqalZGSXk3UUZ2UjlQQzFnb1NLaENHUDU0RElNUExMcmVBNG9tMWM5clZmMVU2eWktQjJCbUJVd3I0R2dHdA?oc=5",
-   "published": "2026-12-08T14:28:00+09:00",
-   "people": []
-  },
-  {
-   "id": "271835762a5e",
-   "source": "newdaily",
-   "title": "한준호, 전북체전 출전 기록 없어 … '투포환 1위'도 거짓말 논란",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9CY1VfeFMwWVo4MmYyaE9qdXZTTm5fWWxJTnMwNGZjVW4wMS1rSHlnd2d5YS1UMTdoRDJMUWE5SDVRamV2aU9XT3N4Q0NKNWFoV1JHc0dvSHBxT214clhkRUNuZlpZRU81Vy1xcVd4UFJfVGpo?oc=5",
-   "published": "2026-12-08T14:25:44+09:00",
-   "people": []
-  },
-  {
-   "id": "58d9c7a6664b",
-   "source": "newdaily",
-   "title": "한준호, 전북체전 출전 기록 없어 … '투포환 1위'도 거짓말 논란",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOV3UwWkxidDF3V2E4V1AyM3VKaTE0d2NsNE5DMjJ4SVpCd2xUZ1RXN21pVk5hdE1vRFpOMkVUUHJJbDZpdld4SVdWenUzekFJRjJBT3pZMUNtbjV1SUJ6djNLOVBDdmw4OUhKLVg0Vk1pUm9iV25SNlJ6MGlkTGJiR9IBgAFBVV95cUxOV3UwWkxidDF3V2E4V1AyM3VKaTE0d2NsNE5DMjJ4SVpCd2xUZ1RXN21pVk5hdE1vRFpOMkVUUHJJbDZpdld4SVdWenUzekFJRjJBT3pZMUNtbjV1SUJ6djNLOVBDdmw4OUhKLVg0Vk1pUm9iV25SNlJ6MGlkTGJiRw?oc=5",
-   "published": "2026-12-08T14:25:00+09:00",
-   "people": []
-  },
-  {
-   "id": "cd82cf76417a",
-   "source": "segye",
-   "title": "“북·중 경제협력 확대 국면…동향 분석해 대북 협상력 높여야”",
-   "link": "https://www.segye.com/newsView/20261208510447",
-   "published": "2026-12-08T14:22:47+09:00",
-   "people": []
-  },
-  {
-   "id": "89b5a1a03f9f",
-   "source": "munhwa",
-   "title": "[속보]제주서 9살 아이 포함 일가족 3명 숨진 채 발견, 이 대통령 “빚때문에 죽는 사람 너무 많다”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB5dVBKNTEtR3dBb000c1N5Sl92ZVdYS2NwLTY4aUVvLWprMm1UV3VCa2lBQ2RUbm83d3NxR29YeU15M2NoN0RSeFF1dVU1TDlR?oc=5",
-   "published": "2026-12-08T14:22:04+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "ae5c3e320130",
-   "source": "dailian",
-   "title": "법원행정처 \"법관들 보수화? 특정 재판 직후 갑자기 曺 탄핵론\"",
-   "link": "https://www.dailian.co.kr/news/view/1724574/?sc=rss",
-   "published": "2026-12-08T14:21:00+09:00",
    "people": []
   },
   {
@@ -5368,59 +6219,11 @@
    "people": []
   },
   {
-   "id": "635ff2fb7287",
-   "source": "munhwa",
-   "title": "유투에스알, K-DEX서 ‘AI 대드론 통합체계’ 공개…‘탐지에서 지휘결심까지’",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBXaHE2X1hMeG43cENWUlJBU2NzYVgzb2x0UFd1Qmt1MUJaMWg3MXRNZmxGV1pqTDFUel96bFUtN1pCV1hXYzlCOGcxMDQ4T0JI?oc=5",
-   "published": "2026-12-08T13:48:04+09:00",
-   "people": []
-  },
-  {
-   "id": "9eff91f852b0",
-   "source": "hankyung",
-   "title": "한준호 \"전북체전 투포환 1등\"…진종오 \"수상 이력 어디에도 없다\"",
-   "link": "https://www.hankyung.com/article/2026120864987",
-   "published": "2026-12-08T13:47:23+09:00",
-   "people": []
-  },
-  {
-   "id": "7f2ff2897bbc",
-   "source": "segye",
-   "title": "김용민 “조희대 탄핵 법사위 회부 반대…10일 본회의서 바로 표결해야”",
-   "link": "https://www.segye.com/newsView/20261208509684",
-   "published": "2026-12-08T13:45:21+09:00",
-   "people": []
-  },
-  {
-   "id": "84dbe82b9032",
-   "source": "kmib",
-   "title": "李대통령이 울컥한 이유⋯“빚 때문에 죽는 사람 너무 많아”",
-   "link": "https://www.kmib.co.kr/article/20261208500690",
-   "published": "2026-12-08T13:12:45+09:00",
-   "people": []
-  },
-  {
-   "id": "e0d7cd43c200",
-   "source": "hankyung",
-   "title": "李대통령 \"빚 때문에 죽는 사람 너무 많다\"…채무 해결 당부",
-   "link": "https://www.hankyung.com/article/2026120864487",
-   "published": "2026-12-08T13:00:52+09:00",
-   "people": []
-  },
-  {
    "id": "9eb25775e338",
    "source": "chosun",
    "title": "국내 최대 지상방산전시회 K-DEX 개막…581社 전시",
    "link": "https://www.chosun.com/politics/diplomacy-defense/2026/12/08/XJ6HTEIQC5FNVM4FNI5BZURV64/",
    "published": "2026-12-08T12:51:33+09:00",
-   "people": []
-  },
-  {
-   "id": "204376d5b7e0",
-   "source": "donga",
-   "title": "與 “법관들, 왜 조희대 따라가나” 법원행정처 차장 “재판 외부영향 염려한 것”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135161344/2",
-   "published": "2026-12-08T12:51:00+09:00",
    "people": []
   },
   {
@@ -5440,219 +6243,11 @@
    "people": []
   },
   {
-   "id": "5a182afadd6a",
-   "source": "munhwa",
-   "title": "“曺 지키자고 시비거나”… 與, ‘사법독립’ 표명 법관들 집중공격",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBCaWp6MmFJZW1oN0RyWVM0ZjZrR29vNGJ3SWtvU0lMdFZXSDZiRzgzQWVHYUw2WVN6cHRNT3dvUFJ3ZXNNaEZEMnd1VEl2SFdq?oc=5",
-   "published": "2026-12-08T12:27:14+09:00",
-   "people": []
-  },
-  {
-   "id": "904d75a48640",
-   "source": "donga",
-   "title": "여야, 법사위서 ‘조희대 탄핵’ 공방…여 “법관 정치행위” 야 “징계성 탄핵”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135161294/1",
-   "published": "2026-12-08T12:26:19+09:00",
-   "people": []
-  },
-  {
-   "id": "163c77d20c32",
-   "source": "munhwa",
-   "title": "“탄핵에 반대해달라” 민주 의원 전원에 친전…‘단식 농성’중인 이기인",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA2WVhsTi1YRlBsZ2dNWHhGVGY2V0FTZWZwN2ZUQVVxQzJxSGVUaXRmTzl5a0hYQWNvUnZSMFI1dV8tUmVyX19FY2EzR0xvdmRO?oc=5",
-   "published": "2026-12-08T12:21:35+09:00",
-   "people": []
-  },
-  {
-   "id": "8618b2e3b094",
-   "source": "munhwa",
-   "title": "조기낙인 우려속 ‘무서운 13세’ 단죄… 73년만에 형법 대변화",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBPZHZpRENnU25wdDJaTnRXV0lvX2swRzJmTU5Ia2RncDB6TmRMMkpvZzJGd2dyU0ZiS2Y1WUQxMF9Bdk1WQW9wWmJYN1h3NEVD?oc=5",
-   "published": "2026-12-08T12:11:58+09:00",
-   "people": []
-  },
-  {
-   "id": "272dc9de543d",
-   "source": "munhwa",
-   "title": "李 “연기금도 모태펀드 참여하게… 벤처투자 제도적 유인책 마련을”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBCRlZnb0ZpMmFuR2R4eFFwSFhMZ1VpS2lQOGQ3eEhpdUl0SlZJWldsLVlYdHdFUVJhTkpkNHE0LXNLU3kyazI5SzBIZGRVTnk3?oc=5",
-   "published": "2026-12-08T12:11:43+09:00",
-   "people": []
-  },
-  {
-   "id": "f65703666895",
-   "source": "segye",
-   "title": "[단독] 정청래 “내가 진짜 친명… 반명 구분 말 안돼”… 李 주재 만찬서 억울함 토로",
-   "link": "https://www.segye.com/newsView/20261208508490",
-   "published": "2026-12-08T12:07:50+09:00",
-   "people": []
-  },
-  {
-   "id": "9f90dd956032",
-   "source": "munhwa",
-   "title": "‘거짓말쟁이 장관?’… 점입가경 한준호 허위발언에 野 “엽기적 행각”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9scGtQYi1nb25rRGktMko0WVI4OFJyaHZaaENLOWIzU0N4MEl1NVZHZGhHZ1VlaVM1Sk1mRWROdXVvLU9oSU9QMHZwTUdMRnZo?oc=5",
-   "published": "2026-12-08T12:05:18+09:00",
-   "people": []
-  },
-  {
-   "id": "b6a37db8a220",
-   "source": "munhwa",
-   "title": "거짓말 못 거르는 靑인사·국회의원 선거… 도마 위에 오른 ‘검증 시스템’",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1YUFZfcEV6aG5kUU1iU3J5QVJzTHJRU0VZU1ZDdlZoVWFSZUhvV3VQeFVNQ1p5N01HcGs4UnVRazljM2h3VHpyUDNXT1k4UWJz?oc=5",
-   "published": "2026-12-08T12:05:16+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "9fc16b391512",
-   "source": "munhwa",
-   "title": "강선우는 텔레그램, 김승원은 사진에 ‘나락’",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5IekpVTGRrQkFid0dTM3BhRlZEM1ZNSkJMMkJsdklmajNQTGN4QzY1bUtLbGh4R1JLZS1ySDVpbEpST2FUQzNBRURVcFJTZlVu?oc=5",
-   "published": "2026-12-08T12:05:14+09:00",
-   "people": []
-  },
-  {
-   "id": "cb700f91c853",
-   "source": "munhwa",
-   "title": "민주 “정치적 행위”… 판사회의 비판",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ORDNRRVNsTGQ3eXBJQ3pBMEF1ZmVUUndTVzN4d1hKLTZrZWFxVGk1TGNqNmhZYzVGQkFwY2g2SmZQU1lTSndIY253YUFnZzZr?oc=5",
-   "published": "2026-12-08T12:02:34+09:00",
-   "people": []
-  },
-  {
-   "id": "6c07279afbf6",
-   "source": "munhwa",
-   "title": "[단독]“韓·中 FTA 때 직접 협상”… 한준호, 상임위서도 허언",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE00ejAxT3BMeXdFakg4dFN4RXh3RlhwdDdLQ1l4Yy1BYkc5R19QaHhXX0hkaHV0SG9JUzA5c00tM3pTVHhwcXBsdmpzZ2F3MHAy?oc=5",
-   "published": "2026-12-08T12:02:32+09:00",
-   "people": []
-  },
-  {
-   "id": "a0754737b8fe",
-   "source": "munhwa",
-   "title": "촉법소년 기준 13세 미만으로 낮춘다",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE94T3J4TEdzbDRMNG4xOTlMb0FpQzZ1TzU2RjlRdy0wODJYZ1RYR3poUVVSRWhuTzdJLVp0VEI1UU9yM1Nhc3RiM3V0VUp3UWw5?oc=5",
-   "published": "2026-12-08T12:02:16+09:00",
-   "people": []
-  },
-  {
-   "id": "b0b9aa6329d0",
-   "source": "munhwa",
-   "title": "김민석 민티 출연 40회·박주민 뉴스공장 21회… ‘유튜브 진영전쟁’ 여전",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9IV1I5UGEtNHY1M2hYcExSYndXSUpVbHNyTnJaeUJUN3RKTjlZVi1PWW1oSGUzSkVkMW5OU3lLSzk0RHFhS2FxaGFiSnlDUUVf?oc=5",
-   "published": "2026-12-08T12:01:46+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "68186c633b1c",
-   "source": "munhwa",
-   "title": "李 중재에 일단 ‘석청휴전’… 김민석 “반분신 사과” 정청래는 “사진 유감”",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE56alIzMVlXdkZDcE9wNGtuN3RleV8xX3JlOWN6bHBPSS1aRlZNYk1tXzF4SzNyMFIzX2M1RFpKUzFrOEFkVmVQcU80bzc5dVBh?oc=5",
-   "published": "2026-12-08T12:01:43+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "c1e2e397134d",
-   "source": "munhwa",
-   "title": "‘법 앞의 평등’ 의구심 키우는 與 폭주[시평]",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9UN25qR2ZYeDN3Umcxeml2NHZ4Vmo0LU05amF0dlExc2lRV0ZtempMMld4ajFodzVteVk4UGtnWlFOUFJBZlBxVUVxakFXaHU5?oc=5",
-   "published": "2026-12-08T11:59:23+09:00",
-   "people": []
-  },
-  {
-   "id": "5ac160150a55",
-   "source": "donga",
-   "title": "“빚 때문에 괴로워했다고”…李, 제주 일가족 사망에 울컥",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135161164/1",
-   "published": "2026-12-08T11:43:00+09:00",
-   "people": []
-  },
-  {
    "id": "eea84bc92155",
    "source": "chosun",
    "title": "정점식 “한준호, 경력만 놓고 보면 다빈치 환생한 줄…거짓말로 창조한 세계 붕괴”",
    "link": "https://www.chosun.com/politics/assembly/2026/12/08/UO6ZNIETDBCCBNLFG4DJCCGJZY/",
    "published": "2026-12-08T11:41:40+09:00",
-   "people": []
-  },
-  {
-   "id": "101c8dce4ea2",
-   "source": "dailian",
-   "title": "[단독]국회 청원 검색의 허점…대학 200곳 약칭 5년 넘게 누락",
-   "link": "https://www.dailian.co.kr/news/view/1724494/?sc=rss",
-   "published": "2026-12-08T11:36:00+09:00",
-   "people": []
-  },
-  {
-   "id": "1098275c1d6f",
-   "source": "kmib",
-   "title": "野 “한준호 경력만 보면 레오나르도 다빈치의 환생…의원직도 사퇴해야”",
-   "link": "https://www.kmib.co.kr/article/20261208500570",
-   "published": "2026-12-08T11:27:25+09:00",
-   "people": []
-  },
-  {
-   "id": "0646bf96b8d6",
-   "source": "dailian",
-   "title": "박지원 \"정청래, 김민석 브릿지 삼아 대통령에 도전…옳지 않다\"",
-   "link": "https://www.dailian.co.kr/news/view/1724529/?sc=rss",
-   "published": "2026-12-08T11:24:00+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "8724285d0cca",
-   "source": "dailian",
-   "title": "김병주, '한준호 논란'에 \"교육 문제는 역린…국민정서 건드린 면 있다\"",
-   "link": "https://www.dailian.co.kr/news/view/1724511/?sc=rss",
-   "published": "2026-12-08T11:18:00+09:00",
-   "people": []
-  },
-  {
-   "id": "920875f96e8b",
-   "source": "segye",
-   "title": "李대통령 \"정파적 선동이나 극단적 주장에 시간 허비 말아야\"",
-   "link": "https://www.segye.com/newsView/20261208506041",
-   "published": "2026-12-08T11:10:32+09:00",
-   "people": []
-  },
-  {
-   "id": "684c1a206cd9",
-   "source": "segye",
-   "title": "[단독] 美부차관보 대행 방한…한·미, 인신매매 피해자 지원 논의",
-   "link": "https://www.segye.com/newsView/20261208506849",
-   "published": "2026-12-08T11:03:22+09:00",
-   "people": []
-  },
-  {
-   "id": "76f85914bf1d",
-   "source": "segye",
-   "title": "정점식 “한준호, 경력만 보면 환생한 ‘다빈치’…유권자 속인 대가 치러야”",
-   "link": "https://www.segye.com/newsView/20261208506229",
-   "published": "2026-12-08T10:46:17+09:00",
-   "people": []
-  },
-  {
-   "id": "ea80f19cf5ad",
-   "source": "segye",
-   "title": "김병주 “'학력 논란' 한준호, 국민정서 건드렸지만 낙마 수준까진 아냐”",
-   "link": "https://www.segye.com/newsView/20261208505879",
-   "published": "2026-12-08T10:37:04+09:00",
-   "people": []
-  },
-  {
-   "id": "407d1f1ec20f",
-   "source": "donga",
-   "title": "법무부 “촉법소년 연령 13세로 하향…모든 범죄에 적용”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135160750/1",
-   "published": "2026-12-08T10:37:00+09:00",
    "people": []
   },
   {
@@ -5674,119 +6269,11 @@
    ]
   },
   {
-   "id": "a30701e045c0",
-   "source": "donga",
-   "title": "李 “정파적 선동·극단적 주장에 시간 허비 안 돼…내수 활성화 총력”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135160634/1",
-   "published": "2026-12-08T10:23:00+09:00",
-   "people": []
-  },
-  {
-   "id": "35cde44cf26b",
-   "source": "donga",
-   "title": "[속보]법무부 “촉법소년 연령 13세로 하향…형법·소년법 신속 개정”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135160625/1",
-   "published": "2026-12-08T10:23:00+09:00",
-   "people": []
-  },
-  {
-   "id": "1cf7ad975d64",
-   "source": "kmib",
-   "title": "與, 의총 ‘曺탄핵안 보고’ 생중계…“국민이 듣고 판단할 수 있도록”",
-   "link": "https://www.kmib.co.kr/article/20261208500387",
-   "published": "2026-12-08T10:21:01+09:00",
-   "people": []
-  },
-  {
-   "id": "1dc8e94768fe",
-   "source": "segye",
-   "title": "金 \"'반분신 연합' 鄭 지목 아냐…당 위해 협력할 마음 나눠\"",
-   "link": "https://www.segye.com/newsView/20261208502444",
-   "published": "2026-12-08T10:20:49+09:00",
-   "people": []
-  },
-  {
-   "id": "38ec57cf673b",
-   "source": "segye",
-   "title": "정청래에 사과한 김민석 “당 위해 협력할 마음 나눠”…정청래는 “사진 유출 유감”",
-   "link": "https://www.segye.com/newsView/20261208504403",
-   "published": "2026-12-08T10:20:34+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "26238a632da1",
-   "source": "kmib",
-   "title": "촉법소년 14세→13세 미만 하향 추진…“국민 불안 해소”",
-   "link": "https://www.kmib.co.kr/article/20261208500381",
-   "published": "2026-12-08T10:19:22+09:00",
-   "people": []
-  },
-  {
-   "id": "07bb8492e417",
-   "source": "kmib",
-   "title": "李 “정파적 선동·극단적 주장에 시간 허비 안돼”",
-   "link": "https://www.kmib.co.kr/article/20261208500372",
-   "published": "2026-12-08T10:14:05+09:00",
-   "people": []
-  },
-  {
-   "id": "9b3adc6fefde",
-   "source": "hankyung",
-   "title": "민주당 \"조희대 탄핵안 의총 보고 생중계…국민이 직접 판단”",
-   "link": "https://www.hankyung.com/article/202612085981i",
-   "published": "2026-12-08T10:09:11+09:00",
-   "people": []
-  },
-  {
-   "id": "86b5d972567f",
-   "source": "donga",
-   "title": "野 “한준호, 경력만 보면 레오나르도 다빈치 환생한줄”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135160482/2",
-   "published": "2026-12-08T10:05:00+09:00",
-   "people": []
-  },
-  {
-   "id": "4b02eba38788",
-   "source": "hankyung",
-   "title": "한준호 '꼬꼬무' 거짓말 의혹…엄호 나선 與 난감",
-   "link": "https://www.hankyung.com/article/202612085709H",
-   "published": "2026-12-08T10:04:13+09:00",
-   "people": []
-  },
-  {
-   "id": "e27ab2f8b571",
-   "source": "segye",
-   "title": "與, 의총 ‘조희대 탄핵안 보고’ 생중계 한다…“소추사유 국민이 판단”",
-   "link": "https://www.segye.com/newsView/20261208505071",
-   "published": "2026-12-08T10:02:57+09:00",
-   "people": []
-  },
-  {
    "id": "268f49a6c18e",
    "source": "chosun",
    "title": "與 조희대 탄핵안 보고 생중계, 한병도 “헌법상 국회 책무”",
    "link": "https://www.chosun.com/politics/assembly/2026/12/08/SKPIR3ANQZCCDOFNJPPTNYDREA/",
    "published": "2026-12-08T10:02:12+09:00",
-   "people": []
-  },
-  {
-   "id": "109c253be3e6",
-   "source": "segye",
-   "title": "여당 내 갈등 봉합에 팔 걷은 李대통령… 김민석·정청래와 1시간20분 별도 대화 자리도",
-   "link": "https://www.segye.com/newsView/20261208504733",
-   "published": "2026-12-08T10:00:00+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "1e4379432e98",
-   "source": "segye",
-   "title": "[속보] 與, 의총 '曺탄핵안 보고' 생중계키로…\"소추사유 국민이 판단\"",
-   "link": "https://www.segye.com/newsView/20261208504644",
-   "published": "2026-12-08T09:56:16+09:00",
    "people": []
   },
   {
@@ -5796,48 +6283,6 @@
    "link": "https://www.chosun.com/politics/assembly/2026/12/08/C66UKR5SANAFRF22AGE74XZUSY/",
    "published": "2026-12-08T09:54:43+09:00",
    "people": []
-  },
-  {
-   "id": "c2e26ef150d6",
-   "source": "hankyung",
-   "title": "[속보] 與, 의총 '조희대 탄핵안 보고' 생중계로…\"국민이 판단\"",
-   "link": "https://www.hankyung.com/article/2026120859017",
-   "published": "2026-12-08T09:53:03+09:00",
-   "people": []
-  },
-  {
-   "id": "4c30566eb081",
-   "source": "kmib",
-   "title": "트럼프 “정부 셧다운시 우크라 줄 돈 없어⋯한국에도 영향”",
-   "link": "https://www.kmib.co.kr/article/20261208500338",
-   "published": "2026-12-08T09:52:25+09:00",
-   "people": []
-  },
-  {
-   "id": "622aa7a05fa2",
-   "source": "kmib",
-   "title": "조국혁신당 “한준호 관련 의혹 유포한 적 없어”",
-   "link": "https://www.kmib.co.kr/article/20261208500336",
-   "published": "2026-12-08T09:51:09+09:00",
-   "people": []
-  },
-  {
-   "id": "fbb4136216c3",
-   "source": "hankyung",
-   "title": "믿고 먹었는데…소비기한 지난 식재료 보관·판매 '적발'",
-   "link": "https://www.hankyung.com/article/2026120858217",
-   "published": "2026-12-08T09:43:18+09:00",
-   "people": []
-  },
-  {
-   "id": "0f09503a7c9b",
-   "source": "donga",
-   "title": "정청래 “하도 찍자고 해서…김민석과 웃는 사진 유출 유감”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135160284/2",
-   "published": "2026-12-08T09:43:00+09:00",
-   "people": [
-    "democratic"
-   ]
   },
   {
    "id": "83466bbefd15",
@@ -5858,165 +6303,12 @@
    ]
   },
   {
-   "id": "ffafd5c36834",
-   "source": "hankyung",
-   "title": "한준호 육아휴직 중 유학?…주진우 \"원격 육아했나\"",
-   "link": "https://www.hankyung.com/article/202612085612H",
-   "published": "2026-12-08T09:03:13+09:00",
-   "people": []
-  },
-  {
-   "id": "c77a969c0b17",
-   "source": "kmib",
-   "title": "‘웃으며 손 잡은 사진’⋯ 鄭 “비공식적으로 찍은 것, 유출 유감”",
-   "link": "https://www.kmib.co.kr/article/20261208500129",
-   "published": "2026-12-08T08:37:45+09:00",
-   "people": []
-  },
-  {
-   "id": "2a1fe28f53f8",
-   "source": "segye",
-   "title": "李대통령 “부동산 투기비호 보도에 나쁜통계 인용·조작 많아”",
-   "link": "https://www.segye.com/newsView/20261208502912",
-   "published": "2026-12-08T08:34:39+09:00",
-   "people": []
-  },
-  {
-   "id": "3381ef730c3d",
-   "source": "segye",
-   "title": "사이버 공격에 LG엔솔 15곳 멈춰…외국인 관광객 1000만명 지방공항 유치 추진 [오늘 뉴스 4컷]",
-   "link": "https://www.segye.com/newsView/20261208502703",
-   "published": "2026-12-08T08:26:20+09:00",
-   "people": []
-  },
-  {
-   "id": "1da1a48d6a70",
-   "source": "segye",
-   "title": "李대통령 \"부동산 투기비호 보도에 나쁜통계 인용·조작 많아\"",
-   "link": "https://www.segye.com/newsView/20261208502721",
-   "published": "2026-12-08T08:19:24+09:00",
-   "people": []
-  },
-  {
-   "id": "d60c5822208a",
-   "source": "segye",
-   "title": "李대통령 \"갈등해소 역할해야\"…鄭 '반분신 사과요구'에 金 수용",
-   "link": "https://www.segye.com/newsView/20261208500527",
-   "published": "2026-12-08T08:17:25+09:00",
-   "people": []
-  },
-  {
-   "id": "0c9cd03b5d8b",
-   "source": "segye",
-   "title": "김혜경 여사, 위안부 영화 관람 “고마운 마음·미안한 마음 함께 밀려와”",
-   "link": "https://www.segye.com/newsView/20261208502456",
-   "published": "2026-12-08T07:52:49+09:00",
-   "people": []
-  },
-  {
-   "id": "153897d74dd8",
-   "source": "hankyung",
-   "title": "정청래에 사과한 김민석 \"허심탄회하게 대화…이제 민생으로\"",
-   "link": "https://www.hankyung.com/article/202612085379H",
-   "published": "2026-12-08T07:39:17+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "bea7af735fbb",
-   "source": "hankyung",
-   "title": "李, 김민석·정청래에 \"갈등 해소 역할해달라\"…80분 별도 회동",
-   "link": "https://www.hankyung.com/article/2026120853057",
-   "published": "2026-12-08T06:10:01+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "3f052298635a",
-   "source": "kmib",
-   "title": "李대통령 청와대 만찬서⋯ 鄭 ‘반·분·신’ 사과 요구-金 수용",
-   "link": "https://www.kmib.co.kr/article/20261208500041",
-   "published": "2026-12-08T05:20:21+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "0235577dee0d",
-   "source": "donga",
-   "title": "“美, 韓 대미투자 1호 연내 추가송금 요구”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135159244/2",
-   "published": "2026-12-08T04:30:00+09:00",
-   "people": []
-  },
-  {
-   "id": "29a399f34d73",
-   "source": "donga",
-   "title": "與, 의총 앞당겨 오늘 ‘曺 탄핵안’ 보고… 10일 본회의 의결 가능성",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135159181/2",
-   "published": "2026-12-08T04:30:00+09:00",
-   "people": []
-  },
-  {
-   "id": "b3dd6ae4e0af",
-   "source": "donga",
-   "title": "김민석 “분열 언어 금물” 정청래에 반격… 靑만찬 날에도 충돌",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135159259/2",
-   "published": "2026-12-08T04:30:00+09:00",
-   "people": [
-    "president",
-    "democratic"
-   ]
-  },
-  {
-   "id": "4d3072594055",
-   "source": "donga",
-   "title": "靑 “관저 보수-이사에 51억” 野 “이주비 내역 공개를”",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135159236/2",
-   "published": "2026-12-08T04:30:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "0a5b166e961f",
-   "source": "kmib",
-   "title": "곧바로 청와대 저격한 정청래 “하도 찍자고 해서⋯사진 유출 유감”",
-   "link": "https://www.kmib.co.kr/article/20261208500037",
-   "published": "2026-12-08T04:09:53+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
    "id": "6f0a9eb7e263",
    "source": "chosun",
    "title": "“이회창 야당 총수로 미흡… 현실 알지 못해”",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/08/JPMEIG3JKJBZNF7GV72XQKQ2ME/",
    "published": "2026-12-08T03:00:00+09:00",
    "people": []
-  },
-  {
-   "id": "3fe3f8fc3e7d",
-   "source": "kmib",
-   "title": "李 대통령 앞 정청래 ‘사과’ 요구, 김민석 ‘수용’⋯80분 별도 회동",
-   "link": "https://www.kmib.co.kr/article/20261208500030",
-   "published": "2026-12-08T01:34:55+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "1db868a3d8e6",
-   "source": "donga",
-   "title": "李, 김민석·정청래와 6시간…만찬 뒤 80분 더 마주 앉았다",
-   "link": "https://www.donga.com/news/Politics/article/all/20261208/135159407/1",
-   "published": "2026-12-08T01:16:00+09:00",
-   "people": [
-    "democratic"
-   ]
   },
   {
    "id": "cdba234792ee",
@@ -6034,329 +6326,6 @@
    "title": "쏟아지는 한준호 거짓말… ‘명픽’이라 검증 프리패스?",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/08/6LJ52HQJQFDIXBGHOALH5XM2EQ/",
    "published": "2026-12-08T00:55:00+09:00",
-   "people": []
-  },
-  {
-   "id": "817ed0182ee5",
-   "source": "chosun",
-   "title": "‘조희대 탄핵’엔 한배 탄 친명·친청… “흔들림 없이 전진해 나갈 것”",
-   "link": "https://www.chosun.com/politics/assembly/2026/12/08/STLHPDZLR5CARJQWRCMDE4NPPM/",
-   "published": "2026-12-08T00:50:00+09:00",
-   "people": []
-  },
-  {
-   "id": "4ebd161e137b",
-   "source": "chosun",
-   "title": "강선우·김승원… 장관 낙마 인사 상당수가 ‘찐명’",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/08/5KWO4TQGOREITBKHWCPEO4YYLU/",
-   "published": "2026-12-08T00:49:00+09:00",
-   "people": []
-  },
-  {
-   "id": "f8a7137e16d4",
-   "source": "chosun",
-   "title": "한준호, 고개 숙였지만… 당 경선 때도 ‘연세대(서울) 수학’ 허위 기재",
-   "link": "https://www.chosun.com/politics/assembly/2026/12/08/BPDK4IPTBFGTTIB5SWSEC2OFTI/",
-   "published": "2026-12-08T00:49:00+09:00",
-   "people": []
-  },
-  {
-   "id": "c9b81fdc108a",
-   "source": "chosun",
-   "title": "靑 “관저 정비·이사비용 총 51억”… 野 “엘리베이터 등 과도한 인테리어”",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/08/VPLMWHO7AZEU5PFYI23HEXLIPA/",
-   "published": "2026-12-08T00:48:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "08c2262dc7a1",
-   "source": "chosun",
-   "title": "중거리 자폭드론 도입, 육군 탁상행정에 좌초",
-   "link": "https://www.chosun.com/politics/diplomacy-defense/2026/12/08/ZKZYVWHQIRH2ZLDMTMH6YEJKTU/",
-   "published": "2026-12-08T00:48:00+09:00",
-   "people": []
-  },
-  {
-   "id": "05f15e8ec69b",
-   "source": "chosun",
-   "title": "정청래 반기 든 다음 날… 이·석·청 4시간 ‘마라톤 만찬’",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/08/Q4ZEJAQYQ5FPHJHFP6XL5ADHPM/",
-   "published": "2026-12-08T00:48:00+09:00",
-   "people": []
-  },
-  {
-   "id": "0e19fa626db7",
-   "source": "hankyung",
-   "title": "한준호, 6·3 선거 때 '연대 서울캠 수학과' 허위 표기",
-   "link": "https://www.hankyung.com/article/2026120752161",
-   "published": "2026-12-08T00:11:51+09:00",
-   "people": []
-  },
-  {
-   "id": "c90aae12f4ac",
-   "source": "kmib",
-   "title": "野 “한준호, 거짓말·허언증” vs 與 “침소봉대”⋯ 학력 누락 공방",
-   "link": "https://www.kmib.co.kr/article/20261206501401",
-   "published": "2026-12-07T23:15:55+09:00",
-   "people": []
-  },
-  {
-   "id": "a81b76380bc6",
-   "source": "kmib",
-   "title": "강금실 국보법 폐지 반대 표명⋯ “안보 지형상 현명한 선택 아냐”",
-   "link": "https://www.kmib.co.kr/article/20261206501400",
-   "published": "2026-12-07T23:15:51+09:00",
-   "people": []
-  },
-  {
-   "id": "fc6da6a83e2f",
-   "source": "hankyung",
-   "title": "李 \"바가지 씌우다 망했다\"…광장시장 상인 \"다시 기회달라\"",
-   "link": "https://www.hankyung.com/article/2026120751217",
-   "published": "2026-12-07T20:36:02+09:00",
-   "people": []
-  },
-  {
-   "id": "d80f37646998",
-   "source": "kmib",
-   "title": "“무능 정당” 성토 鄭 마이웨이⋯ 친명계 “당권 도전이냐” 격앙",
-   "link": "https://www.kmib.co.kr/article/20261206501263",
-   "published": "2026-12-07T20:07:28+09:00",
-   "people": []
-  },
-  {
-   "id": "76c9d1fe95b5",
-   "source": "kmib",
-   "title": "李 “기업 저평가 요인 신속 제거”⋯ 세법 개정때 독소조항 수정 지시",
-   "link": "https://www.kmib.co.kr/article/20261206501235",
-   "published": "2026-12-07T18:54:50+09:00",
-   "people": []
-  },
-  {
-   "id": "f2ad2b61b940",
-   "source": "kmib",
-   "title": "정청래, 靑만찬 전날 ‘反김민석’ 깃발",
-   "link": "https://www.kmib.co.kr/article/20261206501227",
-   "published": "2026-12-07T18:54:07+09:00",
-   "people": [
-    "president",
-    "democratic"
-   ]
-  },
-  {
-   "id": "019ddabc8d04",
-   "source": "kmib",
-   "title": "친청·친명 깊어지는 ‘갈등의 골’⋯ ‘통합 모색’ 李 정치적 부담 가중",
-   "link": "https://www.kmib.co.kr/article/20261206501220",
-   "published": "2026-12-07T18:50:38+09:00",
-   "people": []
-  },
-  {
-   "id": "28b1cfcd3c39",
-   "source": "kmib",
-   "title": "“외교장관 후보자 아들이 한·미 복수국적, 딸은 영주권”",
-   "link": "https://www.kmib.co.kr/article/20261207501631",
-   "published": "2026-12-07T18:47:09+09:00",
-   "people": []
-  },
-  {
-   "id": "3a07c96913c5",
-   "source": "kmib",
-   "title": "법관 반발에도 탄핵열차 시동⋯ 與, 이르면 이번주 탄핵 발의 검토",
-   "link": "https://www.kmib.co.kr/article/20261206501215",
-   "published": "2026-12-07T18:46:52+09:00",
-   "people": []
-  },
-  {
-   "id": "9c4af594e2db",
-   "source": "kmib",
-   "title": "‘단식’ 이기인 손 맞잡은 장동혁…‘조희대 반탄 연대’ 성사될까",
-   "link": "https://www.kmib.co.kr/article/20261207501596",
-   "published": "2026-12-07T18:35:15+09:00",
-   "people": [
-    "ppp"
-   ]
-  },
-  {
-   "id": "37e3d3822295",
-   "source": "hankyung",
-   "title": "'독립지사 후손' 알래스카 주지사 당선인에 축하서한",
-   "link": "https://www.hankyung.com/article/2026120749711",
-   "published": "2026-12-07T18:25:42+09:00",
-   "people": []
-  },
-  {
-   "id": "228e2a34ff0f",
-   "source": "hankyung",
-   "title": "거짓 또 거짓…'한준호 논란'에 갈피 못잡는 민주",
-   "link": "https://www.hankyung.com/article/2026120749251",
-   "published": "2026-12-07T18:07:11+09:00",
-   "people": []
-  },
-  {
-   "id": "18dff10341a2",
-   "source": "hankyung",
-   "title": "조국혁신당 '반사이익'…호남 지지율 14% 찍어",
-   "link": "https://www.hankyung.com/article/2026120749261",
-   "published": "2026-12-07T18:06:07+09:00",
-   "people": []
-  },
-  {
-   "id": "0e9d6bed810c",
-   "source": "chosun",
-   "title": "장동혁, ‘단식 8일차’ 이기인 찾아...“함께 싸울 방법 고민하겠다”",
-   "link": "https://www.chosun.com/politics/assembly/2026/12/07/BF2L6O2OXZGNXIX7X5CHI5SAK4/",
-   "published": "2026-12-07T17:19:34+09:00",
-   "people": [
-    "ppp"
-   ]
-  },
-  {
-   "id": "b167209549bc",
-   "source": "kmib",
-   "title": "李 “생수값 2배 받은 노점, 아직도 영업?”…광장시장 상인 “죄송하다”",
-   "link": "https://www.kmib.co.kr/article/20261207501197",
-   "published": "2026-12-07T16:39:57+09:00",
-   "people": []
-  },
-  {
-   "id": "67869d98e945",
-   "source": "chosun",
-   "title": "李, 외국인 대상 택시 바가지요금에 ‘나라 망신’… 삼진 아웃제 검토 지시",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/2HJE77VR5VBVTBTADNUSJEL3AQ/",
-   "published": "2026-12-07T16:31:51+09:00",
-   "people": []
-  },
-  {
-   "id": "f85029711238",
-   "source": "chosun",
-   "title": "김민석 “정청래 회견, 특별한 거 없어... 대법원장 탄핵 인용될 것”",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/4UDGBX437ZEFNMPHBQAPY3HPAE/",
-   "published": "2026-12-07T16:12:34+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "0f508b6f7648",
-   "source": "kmib",
-   "title": "김민석, 반기 든 정청래에 “특별한 건 없지 않나”",
-   "link": "https://www.kmib.co.kr/article/20261207500966",
-   "published": "2026-12-07T16:00:26+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "e9f1dd9a41d3",
-   "source": "chosun",
-   "title": "민주당, ‘조희대 탄핵안’ 하루 앞당겨 8일 의원총회서 논의",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/NCW5NGWOONE75IQ6YDLT4TGNJQ/",
-   "published": "2026-12-07T15:07:56+09:00",
-   "people": []
-  },
-  {
-   "id": "4c5bc158ec7e",
-   "source": "chosun",
-   "title": "‘단식 8일차’ 이기인, 장동혁에 “曺탄핵저지 빅텐트 만들어달라”",
-   "link": "https://www.chosun.com/politics/assembly/2026/12/07/62H6G5UMVVF2THPAB7NCN3KNEU/",
-   "published": "2026-12-07T14:23:52+09:00",
-   "people": [
-    "ppp"
-   ]
-  },
-  {
-   "id": "d546446de8ac",
-   "source": "chosun",
-   "title": "관저에 엘리베이터 설치... 靑 리모델링 51억원 논란",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/5JB3QEDJVBGWJPA74FZ32UGFM4/",
-   "published": "2026-12-07T13:48:39+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "ffbc4d3b1747",
-   "source": "chosun",
-   "title": "靑 “한·미 대북정보 공유 제한 상당 부분 풀려… 외교안보라인 교체 영향 아냐“",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/E36ECJJBNBAYHMPHO62RVDWKNA/",
-   "published": "2026-12-07T12:41:10+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "45a2d58e64a1",
-   "source": "chosun",
-   "title": "한준호, 계속 나오는 거짓 논란... ‘조종훈련생 합격’도 말 바꾸기",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/BMBRU77GS5CJXPGGA4EOM2IZTU/",
-   "published": "2026-12-07T11:53:10+09:00",
-   "people": []
-  },
-  {
-   "id": "5e63f13bb925",
-   "source": "chosun",
-   "title": "靑, 한준호 논란에 “청문단에서 소명… 특별한 입장 없어”",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/KY7TRMQQNBEDZCUXTC3N43V7RQ/",
-   "published": "2026-12-07T11:26:54+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "3b3d939b5446",
-   "source": "chosun",
-   "title": "경남대 극동문제연구소 영문저널 AP 발간 50주년",
-   "link": "https://www.chosun.com/politics/north_korea/2026/12/07/56JJ4AFPDVBHFDY5WIMHUCL6QY/",
-   "published": "2026-12-07T11:02:01+09:00",
-   "people": []
-  },
-  {
-   "id": "0dac310c92ce",
-   "source": "chosun",
-   "title": "김민석, ‘법원 시련’ 언급한 대법원장에 “희대의 유체이탈 화법”",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/CY6QHUVYI5CPDECTSK2B6HQ3ZU/",
-   "published": "2026-12-07T10:12:36+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "70bdc2acf0c7",
-   "source": "chosun",
-   "title": "“학원 때려치우고 1100대 1 뚫었다”던 한준호, 실제론 유명 아나운서 학원 출신",
-   "link": "https://www.chosun.com/politics/assembly/2026/12/07/WTDY3PQ6BVFKJIQ3FAJVNGXP5I/",
-   "published": "2026-12-07T09:50:09+09:00",
-   "people": []
-  },
-  {
-   "id": "8c57c5ee8f64",
-   "source": "chosun",
-   "title": "김민석 “분열적 언어나 태도는 금물... 독선·분란 삼가야”",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/YKGJQ5BMB5EHTJN3QZI6WRXSVM/",
-   "published": "2026-12-07T09:45:35+09:00",
-   "people": [
-    "democratic"
-   ]
-  },
-  {
-   "id": "591a254483c5",
-   "source": "chosun",
-   "title": "李, 청와대 관저 입주… 金여사 배웅 받으며 첫 출근",
-   "link": "https://www.chosun.com/politics/politics_general/2026/12/07/UVHKAEZXBJFJBJRX5MEIV2MEVU/",
-   "published": "2026-12-07T09:41:20+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "b81bce03ad7b",
-   "source": "chosun",
-   "title": "李대통령 지지율 2주 연속 하락 35.3%…與 32.2%·국힘 42.7%",
-   "link": "https://www.chosun.com/politics/opinion-poll/2026/12/07/VQJXFBQBJNHLJDKZ5A4IKSTTE4/",
-   "published": "2026-12-07T09:07:37+09:00",
    "people": []
   }
  ]
