@@ -55,7 +55,7 @@
 - [x] 도메인 gamanhi.app 연결 (12/12)
 - [ ] 애드센스 신청(도메인 연결 뒤) → `public/ads.txt`, `RootShell.tsx` 스크립트, `Home.tsx` 광고 자리, 유럽 동의 메시지
 - [x] Google Search Console 등록 (12/12, 도메인 속성 sc-domain:gamanhi.app, Route 53 TXT로 소유 확인 — TXT 레코드 지우지 않기). sitemap 제출, 첫 화면 색인 요청
-- [ ] 네이버 서치어드바이저 등록
+- [ ] 네이버 서치어드바이저: 소유 확인 메타 태그를 `src/lib/meta.ts`에 넣음(12/12, 지우지 않기). Claude 브라우저에서는 서치어드바이저가 막혀 있어 등록·사이트맵 제출은 사용자가 직접
 - [x] `llms.txt` 추가 (12/9)
 - [ ] 실기기 확인: 아이폰 Safari(무음 모드 소리, 전체 화면 없음), 안드로이드 Chrome
 - [x] Lighthouse 확인 (12/9, 로컬 모바일 기준 /, /en/, /about/, /en/privacy/ 접근성·SEO·권장사항 100, 성능 94~100)

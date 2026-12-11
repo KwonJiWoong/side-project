@@ -9,6 +9,8 @@ export function buildMetadata(lang: Lang, page: DocPage, title: string, desc: st
     metadataBase: new URL(SITE_URL),
     title: { absolute: title },
     description: desc,
+    // 네이버 서치어드바이저 소유 확인 (지우지 않기)
+    verification: { other: { 'naver-site-verification': '1d3a0a529a5f131296e456e37587268b567887d1' } },
     alternates: {
       canonical: pathFor(lang, page),
       languages: { ko: pathFor('ko', page), en: pathFor('en', page), 'x-default': pathFor('ko', page) },
