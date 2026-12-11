@@ -9,6 +9,10 @@
 - ACM 인증서(us-east-1, gamanhi.app + www): `arn:aws:acm:us-east-1:135336844440:certificate/174ca863-1672-46b2-8379-4b1c6724c5bd` (DNS 검증 레코드 영역에 넣어 둠)
 - 12/12 연결 완료: 가비아 네임서버 변경 → 인증서 ISSUED → `meongtime-site` 스택 DomainName=gamanhi.app · CertificateArn → A/AAAA 별칭 → 재배포 성공. www.gamanhi.app도 연결(12/12) — CloudFront 함수가 www를 gamanhi.app으로 301 이동. 스택 업데이트할 때 CloudFront 함수 코드·배포 Comment에는 한글 넣지 않기
 
+## 0-1. 운영 방향 (12/12)
+- **광고는 되도록 넣지 않고 후원만 받기로 함** → 애드센스 신청 보류. 나중에 후원 링크를 넣을 때 처리방침·llms.txt·FAQ의 광고 문구와 `<aside class="ad">` 자리를 정리
+- 모닥불·비 풍경이 어색하다는 의견 → 시안 6종(모닥불 A 그림책 · B 실사 불빛 · C 픽셀 / 비 A 도시 불빛 창문 · B 가로등 · C 로파이 창가)을 아티팩트로 보여주고 선택 대기
+
 ## 1. 지금 상태 (2026-12-09)
 - **사이트**: https://gamanhi.app (CloudFront d9nx7pi29d5f3.cloudfront.net)
 - **코드**: `KwonJiWoong/side-project` 저장소 `main` 브랜치 → `projects/meongtime/` (12/9 `feature/meongtime`에서 머지)
