@@ -2,7 +2,7 @@
 import type { Lang, SceneName } from './site';
 
 const ko = {
-  site: '멍타임',
+  site: '가만히',
   brandSub: 'SPACE OUT',
   skip: '본문 바로가기',
   langNav: '언어 선택',
@@ -11,10 +11,10 @@ const ko = {
   privacy: '개인정보 처리방침',
   terms: '이용약관',
   contact: '문의',
-  copy: '© 2026 멍타임 · Space Out',
-  title: '멍타임 — 보면서 멍때리는 시간 | 모닥불·빗소리·눈 내리는 밤',
+  copy: '© 2026 가만히 · Space Out',
+  title: '가만히 — 보면서 멍때리는 시간 | 모닥불·빗소리·눈 내리는 밤',
   desc: '모닥불, 비 오는 창문, 눈 내리는 밤을 켜두고 바라보며 쉬는 사이트예요. 로그인·설치 없이 바로, 백색소음과 타이머로 잠깐 멍때려 보세요.',
-  ogAlt: '어두운 밤 배경 위 모닥불과 멍타임 글자',
+  ogAlt: '어두운 밤 배경 위 모닥불과 가만히 글자',
   h1: ['잠깐, 아무것도', '안 해도 괜찮아요'],
   lead: '마음에 드는 풍경을 고르고 바라보기만 하세요. 로그인도, 설치도 필요 없어요.',
   themesTitle: '풍경 고르기',
@@ -33,7 +33,7 @@ const ko = {
   start: '멍때리기 시작',
   faqTitle: '자주 묻는 질문',
   faq: [
-    ['멍타임은 어떤 사이트인가요?', '모닥불, 비 오는 창문, 눈 내리는 밤 같은 풍경을 켜두고 바라보며 쉬는 사이트예요. 로그인이나 설치 없이 바로 쓸 수 있어요.'],
+    ['가만히는 어떤 사이트인가요?', '모닥불, 비 오는 창문, 눈 내리는 밤 같은 풍경을 켜두고 바라보며 쉬는 사이트예요. 로그인이나 설치 없이 바로 쓸 수 있어요.'],
     ['무료인가요?', '네, 모두 무료예요. 시작 화면에 광고가 나올 수 있지만 풍경을 보는 동안에는 광고를 띄우지 않아요.'],
     ['소리가 안 들리거나 너무 커요.', '소리는 일부러 아주 작게 시작해요. 감상 화면 아래 볼륨 막대로 천천히 올려 보세요. 휴대폰 무음 모드에서는 소리가 나지 않을 수 있어요.'],
     ['멍때린 시간 기록은 어디에 저장되나요?', '기록과 설정은 지금 쓰는 브라우저에만 저장되고 서버로 보내지 않아요. 브라우저 데이터를 지우면 함께 사라져요.'],
@@ -66,7 +66,7 @@ type Dict = typeof ko;
 
 const en: Dict = {
   site: 'Space Out',
-  brandSub: '멍타임',
+  brandSub: '가만히',
   skip: 'Skip to content',
   langNav: 'Language',
   footerNav: 'Site information',
@@ -74,7 +74,7 @@ const en: Dict = {
   privacy: 'Privacy Policy',
   terms: 'Terms of Use',
   contact: 'Contact',
-  copy: '© 2026 Space Out · 멍타임',
+  copy: '© 2026 Space Out · 가만히',
   title: 'Space Out — a place to do nothing | Campfire, rain and snow ambience',
   desc: 'Watch a campfire, a rainy window or a snowy night and simply space out. No sign-up, no install — just calm scenes, gentle ambient sound and an optional timer.',
   ogAlt: 'A campfire on a dark night background with the words Space Out',

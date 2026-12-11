@@ -2,6 +2,13 @@
 
 > 새 세션은 이 파일 → `README.md` → `DEPLOY.md` 순서로 읽고 시작한다. 상태가 바뀌면 이 파일만 고친다.
 
+## 0. 이름 · 도메인 (12/12)
+- 한국어 이름을 **멍타임 → 가만히**로 바꿈 (멍타임 앱이 이미 있어서). 영어 이름은 그대로 **Space Out**. 폴더·AWS 계정·스택 이름(`meongtime`)은 내부용이라 그대로 둠
+- 도메인 **gamanhi.app** — 가비아에서 구매(첫해 19,800원, 갱신가 확인). Route 53은 신규 계정 제한 때문에 구매처로 쓰지 않음
+- Route 53 호스팅 영역 `Z0445425OJKB7F501D7`, 네임서버: ns-766.awsdns-31.net · ns-1714.awsdns-22.co.uk · ns-269.awsdns-33.com · ns-1234.awsdns-26.org → 가비아에서 이 4개로 바꾸기
+- ACM 인증서(us-east-1, gamanhi.app + www): `arn:aws:acm:us-east-1:135336844440:certificate/174ca863-1672-46b2-8379-4b1c6724c5bd` (DNS 검증 레코드 영역에 넣어 둠)
+- 남은 순서: 네임서버 변경 → 인증서 ISSUED → `meongtime-site` 스택에 DomainName · CertificateArn → A/AAAA 별칭 레코드 → CodeBuild 재배포
+
 ## 1. 지금 상태 (2026-12-09)
 - **사이트**: https://d9nx7pi29d5f3.cloudfront.net (도메인 연결 전, 검색 등록은 도메인 연결 뒤에)
 - **코드**: `KwonJiWoong/side-project` 저장소 `main` 브랜치 → `projects/meongtime/` (12/9 `feature/meongtime`에서 머지)

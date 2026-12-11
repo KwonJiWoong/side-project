@@ -6,11 +6,11 @@ export type DocPage = '' | 'about/' | 'privacy/' | 'terms/';
 export const SCENES: SceneName[] = ['fire', 'rain', 'snow'];
 
 // 도메인은 .env.production 의 NEXT_PUBLIC_SITE_URL 로 정함
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://meongtime.example').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://gamanhi.app').replace(/\/$/, '');
 
 export const OPERATOR = { ko: '권지웅', en: 'Jiwoong Kwon (권지웅)' };
 export const EMAIL = 'kjwworks92@naver.com';
-export const UPDATED = '2026-12-08';
+export const UPDATED = '2026-12-12';
 
 // 언어별 경로: 한국어는 루트, 영어는 /en/
 export function pathFor(lang: Lang, page: DocPage = ''): string {

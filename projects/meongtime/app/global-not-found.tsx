@@ -22,7 +22,7 @@ export default function GlobalNotFound() {
           <p className="doc__lead">주소가 바뀌었거나 없는 페이지예요.</p>
           <p lang="en">This page could not be found.</p>
           <p>
-            <Link className="btn" href="/">멍타임으로 가기</Link>{' '}
+            <Link className="btn" href="/">첫 화면으로 가기</Link>{' '}
             <Link className="btn" href="/en/" lang="en">Go to Space Out</Link>
           </p>
         </main>

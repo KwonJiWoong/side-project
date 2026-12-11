@@ -16,7 +16,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: t.site,
-    alternateName: '멍타임',
+    alternateName: '가만히',
     url: urlFor(LANG),
     applicationCategory: 'LifestyleApplication',
     operatingSystem: 'Any',

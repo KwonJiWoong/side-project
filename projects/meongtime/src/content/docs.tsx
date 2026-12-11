@@ -7,8 +7,8 @@ export type DocMeta = { title: string; desc: string };
 export function AboutKo() {
   return (
     <>
-      <h1 className="doc__title">멍타임 소개</h1>
-      <p className="doc__lead">멍타임은 아무것도 안 해도 되는 화면이에요. 풍경 하나를 켜두고 바라보기만 하면 돼요.</p>
+      <h1 className="doc__title">가만히 소개</h1>
+      <p className="doc__lead">가만히는 아무것도 안 해도 되는 화면이에요. 풍경 하나를 켜두고 바라보기만 하면 돼요.</p>
 
       <section aria-labelledby="a1">
       <h2 id="a1">이런 사이트예요</h2>
@@ -18,7 +18,7 @@ export function AboutKo() {
 
       <section aria-labelledby="a2">
       <h2 id="a2">이름 이야기</h2>
-      <p>영어 이름 Space Out은 서울 한강에서 열리는 ‘멍때리기 대회’의 영어 이름(Space Out Competition)에서 따왔어요. 아무것도 하지 않는 시간을 즐기는 한국의 ‘멍’ 문화를 누구나 쉽게 맛볼 수 있으면 좋겠다는 마음을 담았어요.</p>
+      <p>한국어 이름 ‘가만히’는 잠깐 가만히 있어도 괜찮다는 뜻이에요. 영어 이름 Space Out은 서울 한강에서 열리는 ‘멍때리기 대회’의 영어 이름(Space Out Competition)에서 따왔어요. 아무것도 하지 않는 시간을 즐기는 한국의 ‘멍’ 문화를 누구나 쉽게 맛볼 수 있으면 좋겠다는 마음을 담았어요.</p>
       </section>
 
       <section aria-labelledby="a3">
@@ -57,7 +57,7 @@ export function AboutEn() {
 
       <section aria-labelledby="a2">
       <h2 id="a2">The name</h2>
-      <p>The name comes from Seoul’s Space Out Competition (멍때리기 대회), held by the Han River. In Korean, “meong” (멍) is the feeling of blankly gazing at something and letting your mind rest. We wanted anyone, anywhere, to be able to try it.</p>
+      <p>The name comes from Seoul’s Space Out Competition (멍때리기 대회), held by the Han River. In Korean, “meong” (멍) is the feeling of blankly gazing at something and letting your mind rest. We wanted anyone, anywhere, to be able to try it. Its Korean name, Gamanhi (가만히), simply means “staying still”.</p>
       </section>
 
       <section aria-labelledby="a3">
@@ -87,7 +87,7 @@ export function PrivacyKo() {
     <>
       <h1 className="doc__title">개인정보 처리방침</h1>
       <p className="doc__meta">시행일: {UPDATED}</p>
-      <p className="doc__lead">멍타임(Space Out, 이하 ‘사이트’)은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관련 법령을 지켜요.</p>
+      <p className="doc__lead">가만히(Space Out, 이하 ‘사이트’)는 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관련 법령을 지켜요.</p>
 
       <section aria-labelledby="p1">
       <h2 id="p1">1. 수집하는 개인정보</h2>
@@ -162,7 +162,7 @@ export function PrivacyEn() {
     <>
       <h1 className="doc__title">Privacy Policy</h1>
       <p className="doc__meta">Effective: {UPDATED}</p>
-      <p className="doc__lead">Space Out (멍타임, “the site”) respects your privacy. This policy explains what information is involved when you use the site.</p>
+      <p className="doc__lead">Space Out (가만히, “the site”) respects your privacy. This policy explains what information is involved when you use the site.</p>
 
       <section aria-labelledby="p1">
       <h2 id="p1">1. Information we collect</h2>
@@ -239,7 +239,7 @@ export function TermsKo() {
 
       <section aria-labelledby="t1">
       <h2 id="t1">1. 목적</h2>
-      <p>이 약관은 멍타임(Space Out, 이하 ‘사이트’)을 이용할 때 지켜야 할 내용을 정해요. 사이트를 이용하면 이 약관에 동의한 것으로 봐요.</p>
+      <p>이 약관은 가만히(Space Out, 이하 ‘사이트’)를 이용할 때 지켜야 할 내용을 정해요. 사이트를 이용하면 이 약관에 동의한 것으로 봐요.</p>
       </section>
 
       <section aria-labelledby="t2">
@@ -295,7 +295,7 @@ export function TermsEn() {
 
       <section aria-labelledby="t1">
       <h2 id="t1">1. Purpose</h2>
-      <p>These terms set out the rules for using Space Out (멍타임, “the site”). By using the site you agree to these terms.</p>
+      <p>These terms set out the rules for using Space Out (가만히, “the site”). By using the site you agree to these terms.</p>
       </section>
 
       <section aria-labelledby="t2">
@@ -344,10 +344,10 @@ export function TermsEn() {
 }
 
 export const DOC_META: Record<string, DocMeta> = {
-  'ko/about': { title: '멍타임 소개', desc: '멍타임(Space Out)은 풍경을 켜두고 바라보며 쉬는 사이트예요. 이름에 담긴 이야기와 쓰는 법, 문의처를 안내해요.' },
-  'en/about': { title: 'About Space Out', desc: 'Space Out (멍타임) is a place to leave a calm scene running and simply watch. Learn where the name comes from, how to use it and how to get in touch.' },
-  'ko/privacy': { title: '개인정보 처리방침', desc: '멍타임은 회원가입 없이 이용하며 운영자가 직접 수집하는 개인정보가 없어요. 브라우저 저장 정보, 광고 쿠키, 문의처를 안내해요.' },
+  'ko/about': { title: '가만히 소개', desc: '가만히(Space Out)는 풍경을 켜두고 바라보며 쉬는 사이트예요. 이름에 담긴 이야기와 쓰는 법, 문의처를 안내해요.' },
+  'en/about': { title: 'About Space Out', desc: 'Space Out (가만히) is a place to leave a calm scene running and simply watch. Learn where the name comes from, how to use it and how to get in touch.' },
+  'ko/privacy': { title: '개인정보 처리방침', desc: '가만히는 회원가입 없이 이용하며 운영자가 직접 수집하는 개인정보가 없어요. 브라우저 저장 정보, 광고 쿠키, 문의처를 안내해요.' },
   'en/privacy': { title: 'Privacy Policy', desc: 'Space Out needs no account and the operator collects no personal data. Learn what is stored in your browser, how ads and cookies work and how to contact us.' },
-  'ko/terms': { title: '이용약관', desc: '멍타임(Space Out) 이용약관이에요. 무료 서비스의 내용, 이용 시 주의할 점, 광고, 책임의 범위를 안내해요.' },
-  'en/terms': { title: 'Terms of Use', desc: 'The terms for using Space Out (멍타임): what the free service includes, things to keep in mind, advertising and limits of liability.' },
+  'ko/terms': { title: '이용약관', desc: '가만히(Space Out) 이용약관이에요. 무료 서비스의 내용, 이용 시 주의할 점, 광고, 책임의 범위를 안내해요.' },
+  'en/terms': { title: 'Terms of Use', desc: 'The terms for using Space Out (가만히): what the free service includes, things to keep in mind, advertising and limits of liability.' },
 };

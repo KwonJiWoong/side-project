@@ -3,7 +3,7 @@ import { EMAIL, urlFor } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-const body = `# 멍타임 (Space Out) — 보면서 멍때리는 사이트
+const body = `# 가만히 (Space Out) — 보면서 멍때리는 사이트
 
 > 모닥불, 비 오는 창문, 눈 내리는 밤 풍경을 켜두고 바라보며 쉬는 웹 서비스예요. 로그인·설치 없이 브라우저에서 바로 쓰고, 기록은 이용자 기기에만 저장돼요. 무료예요.
 
