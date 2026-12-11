@@ -14,7 +14,7 @@ const body = `# 가만히 (Space Out) — 보면서 멍때리는 사이트
 
 ## 쓰는 방법
 1. 풍경을 골라요: 모닥불 · 비 오는 창문 · 눈 내리는 밤
-2. 타이머(없음 · 5분 · 10분 · 20분 · 30분 · 1시간)와 소리 켜기/끄기를 정해요.
+2. 타이머는 [+5분] [+30분] [+1시간] [−5분] 버튼으로 더하고 빼서 정해요(없음 ~ 최대 3시간). 소리 켜기/끄기도 정해요.
 3. [멍때리기 시작]을 누르면 풍경이 화면 가득 펼쳐져요. 가만히 있으면 메뉴가 사라져요.
 4. 타이머가 끝나면 멍때린 시간과 이번 주 합계를 보여줘요.
 
@@ -39,7 +39,7 @@ const body = `# 가만히 (Space Out) — 보면서 멍때리는 사이트
 - 문의: ${EMAIL}
 
 ## In English
-Space Out is a free web app for doing nothing for a while: pick a campfire, a rainy window or a snowy night, set an optional timer (5 min to 1 hour) and just watch, with gentle ambient sound generated in the browser. No sign-up or install; your time and settings stay in your browser only.
+Space Out is a free web app for doing nothing for a while: pick a campfire, a rainy window or a snowy night, set an optional timer by adding or taking away time (up to 3 hours) and just watch, with gentle ambient sound generated in the browser. No sign-up or install; your time and settings stay in your browser only.
 `;
 
 export function GET() {

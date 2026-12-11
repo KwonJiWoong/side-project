@@ -12,7 +12,7 @@ export function AboutKo() {
 
       <section aria-labelledby="a1">
       <h2 id="a1">이런 사이트예요</h2>
-      <p>모닥불, 비 오는 창문, 눈 내리는 밤 가운데 하나를 고르면 화면 가득 풍경이 펼쳐져요. 원하면 잔잔한 소리를 켜고, 5분·10분·20분 타이머를 맞출 수도 있어요.</p>
+      <p>모닥불, 비 오는 창문, 눈 내리는 밤 가운데 하나를 고르면 화면 가득 풍경이 펼쳐져요. 원하면 잔잔한 소리를 켜고, 타이머를 5분 단위로 더하고 빼서 최대 3시간까지 맞출 수도 있어요.</p>
       <p>로그인도 설치도 필요 없어요. 풍경과 소리는 영상이나 녹음 파일이 아니라 코드로 그때그때 그려내서 가볍게 열려요.</p>
       </section>
 
@@ -51,7 +51,7 @@ export function AboutEn() {
 
       <section aria-labelledby="a1">
       <h2 id="a1">What it is</h2>
-      <p>Choose a campfire, a rainy window or a snowy night and the scene fills your screen. Turn on gentle sound if you like, and set a 5, 10 or 20-minute timer.</p>
+      <p>Choose a campfire, a rainy window or a snowy night and the scene fills your screen. Turn on gentle sound if you like, and set a timer by adding or taking away time, up to 3 hours.</p>
       <p>No sign-up and nothing to install. The scenes and sounds are drawn by code as you watch, not played from video or audio files, so the site stays light.</p>
       </section>
 

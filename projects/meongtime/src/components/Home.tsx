@@ -9,7 +9,10 @@ import { SoundIcon } from './Icons';
 import ThemeCard from './ThemeCard';
 import Watch from './Watch';
 
-const TIMERS = [0, 5, 10, 20, 30, 60];
+// 타이머: 버튼으로 더하고 빼서 정함 (분 단위, 0 = 없음)
+const TIMER_STEPS = [5, 30, 60];
+const TIMER_MAX = 180;
+const clampTimer = (m: number) => Math.min(TIMER_MAX, Math.max(0, m));
 
 export default function Home({ lang }: { lang: Lang }) {
   const t = dict[lang];
@@ -93,24 +96,42 @@ export default function Home({ lang }: { lang: Lang }) {
           <div className="settings__options">
             <fieldset className="timer-field">
               <legend className="timer-field__legend">{t.timer}</legend>
-              <ul className="timer-field__list">
-                {TIMERS.map((m) => (
-                  <li className="pill" key={m}>
-                    <input
-                      className="pill__input"
-                      type="radio"
-                      name="timer"
-                      id={`timer-${m}`}
-                      value={m}
-                      checked={settings.timer === m}
-                      onChange={() => update({ timer: m })}
-                    />
-                    <label className="pill__label" htmlFor={`timer-${m}`}>
-                      {m ? t.minUnit(m) : t.timerOff}
-                    </label>
-                  </li>
+              <div className="timer-field__controls">
+                <button
+                  type="button"
+                  className="timer-step"
+                  aria-label={t.timerSub(t.minUnit(5))}
+                  disabled={settings.timer <= 0}
+                  onClick={() => update({ timer: clampTimer(settings.timer - 5) })}
+                >
+                  −{t.minUnit(5)}
+                </button>
+                <output className="timer-field__value" aria-live="polite">
+                  {settings.timer ? duration(t, settings.timer * 60) : t.timerOff}
+                </output>
+                {TIMER_STEPS.map((m) => (
+                  <button
+                    type="button"
+                    className="timer-step"
+                    key={m}
+                    aria-label={t.timerAdd(t.minUnit(m))}
+                    disabled={settings.timer >= TIMER_MAX}
+                    onClick={() => update({ timer: clampTimer(settings.timer + m) })}
+                  >
+                    +{t.minUnit(m)}
+                  </button>
                 ))}
-              </ul>
+                <button
+                  type="button"
+                  className="timer-step timer-step--reset"
+                  aria-label={t.timerReset}
+                  disabled={settings.timer === 0}
+                  onClick={() => update({ timer: 0 })}
+                >
+                  {t.timerOff}
+                </button>
+              </div>
+              <p className="timer-field__hint">{t.timerHint}</p>
             </fieldset>
             <button type="button" className="btn sound-toggle" aria-pressed={settings.sound} onClick={toggleSound}>
               <SoundIcon />

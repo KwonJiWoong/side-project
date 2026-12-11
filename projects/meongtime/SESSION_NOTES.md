@@ -13,7 +13,7 @@
 - **사이트**: https://gamanhi.app (CloudFront d9nx7pi29d5f3.cloudfront.net)
 - **코드**: `KwonJiWoong/side-project` 저장소 `main` 브랜치 → `projects/meongtime/` (12/9 `feature/meongtime`에서 머지)
 - **기술**: Next.js 16 + React 19 + TypeScript, 정적 내보내기(`out/`). 한국어 `/`, 영어 `/en/`
-- **기능**: llms.txt(`app/llms.txt/route.ts`, 주소는 SITE_URL 따라감), 풍경 3종(모닥불·비 오는 창문·눈 내리는 밤, Canvas), 소리(Web Audio, 볼륨 기본 5), 타이머(없음/5/10/20/30분/1시간), 전체 화면·화면 꺼짐 방지·단축키, 오늘/이번 주 기록, 소개·개인정보 처리방침·이용약관(한/영), 404, sitemap·robots
+- **기능**: llms.txt(`app/llms.txt/route.ts`, 주소는 SITE_URL 따라감), 풍경 3종(모닥불·비 오는 창문·눈 내리는 밤, Canvas), 소리(Web Audio, 볼륨 기본 5), 타이머(버튼으로 −5분 · +5분 · +30분 · +1시간 · 없음, 최대 3시간), 전체 화면·화면 꺼짐 방지·단축키, 오늘/이번 주 기록, 소개·개인정보 처리방침·이용약관(한/영), 404, sitemap·robots
 - **기획·디자인 원본**: claude.ai 프로젝트 문서 `realsideproject/side-project/projects/meong/PLAN.md` · `DESIGN.md`
 
 ## 2. 파일 지도
@@ -22,7 +22,7 @@
 | 문구(한/영) | `src/lib/i18n.ts`, 문서 페이지 본문 `src/content/docs.tsx` |
 | 풍경 그림 | `src/lib/scenes.ts` |
 | 소리 · 크기 | `src/lib/audio.ts` (`LEVEL`: 볼륨 50 ≈ -24 LUFS), 기본 볼륨 `src/lib/storage.ts` |
-| 타이머 선택지 | `src/components/Home.tsx` `TIMERS` |
+| 타이머 버튼 · 최대 시간 | `src/components/Home.tsx` `TIMER_STEPS` · `TIMER_MAX` |
 | 감상 화면 | `src/components/Watch.tsx` |
 | 도메인 · 운영자 · 이메일 | `.env.production` `NEXT_PUBLIC_SITE_URL`, `src/lib/site.ts` |
 | 스타일 | `styles/` (common.css = 디자인 토큰) |
