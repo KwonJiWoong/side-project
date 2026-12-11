@@ -7,10 +7,10 @@
 - 도메인 **gamanhi.app** — 가비아에서 구매(첫해 19,800원, 갱신가 확인). Route 53은 신규 계정 제한 때문에 구매처로 쓰지 않음
 - Route 53 호스팅 영역 `Z0445425OJKB7F501D7`, 네임서버: ns-766.awsdns-31.net · ns-1714.awsdns-22.co.uk · ns-269.awsdns-33.com · ns-1234.awsdns-26.org → 가비아에서 이 4개로 바꾸기
 - ACM 인증서(us-east-1, gamanhi.app + www): `arn:aws:acm:us-east-1:135336844440:certificate/174ca863-1672-46b2-8379-4b1c6724c5bd` (DNS 검증 레코드 영역에 넣어 둠)
-- 남은 순서: 네임서버 변경 → 인증서 ISSUED → `meongtime-site` 스택에 DomainName · CertificateArn → A/AAAA 별칭 레코드 → CodeBuild 재배포
+- 12/12 연결 완료: 가비아 네임서버 변경 → 인증서 ISSUED → `meongtime-site` 스택 DomainName=gamanhi.app · CertificateArn → A/AAAA 별칭 → 재배포 성공. **www.gamanhi.app은 아직 연결 안 함** (인증서에는 포함, 필요하면 Aliases와 레코드 추가)
 
 ## 1. 지금 상태 (2026-12-09)
-- **사이트**: https://d9nx7pi29d5f3.cloudfront.net (도메인 연결 전, 검색 등록은 도메인 연결 뒤에)
+- **사이트**: https://gamanhi.app (CloudFront d9nx7pi29d5f3.cloudfront.net)
 - **코드**: `KwonJiWoong/side-project` 저장소 `main` 브랜치 → `projects/meongtime/` (12/9 `feature/meongtime`에서 머지)
 - **기술**: Next.js 16 + React 19 + TypeScript, 정적 내보내기(`out/`). 한국어 `/`, 영어 `/en/`
 - **기능**: llms.txt(`app/llms.txt/route.ts`, 주소는 SITE_URL 따라감), 풍경 3종(모닥불·비 오는 창문·눈 내리는 밤, Canvas), 소리(Web Audio, 볼륨 기본 5), 타이머(없음/5/10/20/30분/1시간), 전체 화면·화면 꺼짐 방지·단축키, 오늘/이번 주 기록, 소개·개인정보 처리방침·이용약관(한/영), 404, sitemap·robots
@@ -52,7 +52,7 @@
 - CodeBuild 소스 브랜치는 `main` (12/9 변경)
 
 ## 5. 남은 일
-- [ ] 도메인 정하기 → 구매 → `.env.production` 주소 바꾸기 → ACM 인증서(**us-east-1**) → `meongtime-site` 스택에 `DomainName` · `CertificateArn` → DNS → 재배포 (DEPLOY.md 3단계)
+- [x] 도메인 gamanhi.app 연결 (12/12)
 - [ ] 애드센스 신청(도메인 연결 뒤) → `public/ads.txt`, `RootShell.tsx` 스크립트, `Home.tsx` 광고 자리, 유럽 동의 메시지
 - [ ] Search Console · 네이버 서치어드바이저 등록 (도메인 연결 뒤)
 - [x] `llms.txt` 추가 (12/9)
