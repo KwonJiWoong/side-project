@@ -5,6 +5,8 @@ import Footer from './components/Footer.jsx';
 import { initAnalytics } from './lib/analytics.js';
 import { initPwa } from './lib/pwa.js';
 import { initShareBand } from './lib/siteShare.js';
+import { applyVisit } from './lib/visit.js';
+import { loadData } from './lib/storage.js';
 import './styles/reset.css';
 import './styles/common.css';
 import './styles/style.css';
@@ -12,6 +14,7 @@ import './styles/style.css';
 initAnalytics();
 initPwa();
 initShareBand();
+applyVisit(loadData());
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

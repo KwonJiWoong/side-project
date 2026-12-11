@@ -128,7 +128,6 @@ export const FAQ = [
   {
     id: 'ios-lost',
     group: 'record',
-    main: true,
     q: '아이폰에서 기록이 사라졌어요.',
     a: '아이폰 · 아이패드 Safari는 사이트를 7일 동안 열지 않으면 기기에 저장된 기록을 지울 수 있어요. ‘홈 화면에 추가’로 두고 쓰면 이 규칙이 적용되지 않아 소인과 기록이 안전하게 남아요.',
     more: [
@@ -140,7 +139,6 @@ export const FAQ = [
   {
     id: 'signup',
     group: 'install',
-    main: true,
     q: '앱을 설치하거나 가입해야 하나요?',
     a: '아니요. 휴대폰 브라우저에서 바로 쓰고, 가입이나 로그인도 없어요.',
     more: [

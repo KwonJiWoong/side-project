@@ -19,6 +19,7 @@ import useMedia, { DESK_QUERY } from './lib/useMedia.js';
 import { ENTRY } from './lib/entry.js';
 import Intro from './components/Intro.jsx';
 import { loadData, saveData, storageAvailable } from './lib/storage.js';
+import { applyVisit } from './lib/visit.js';
 import { THEME } from './config.js';
 import { pickEvent, pickSpecial, isSpecialDay, isSpecialId, arrivedLetter } from './lib/pick.js';
 import LetterArrived from './components/LetterArrived.jsx';
@@ -104,6 +105,7 @@ export default function App() {
   /* 기록 저장 */
   useEffect(() => {
     if (canStore) saveData(data);
+    applyVisit(data);
   }, [data]);
 
   /* 자정이 지나거나 다시 화면으로 돌아오면 날짜 다시 확인 */

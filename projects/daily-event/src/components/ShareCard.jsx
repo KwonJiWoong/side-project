@@ -80,13 +80,9 @@ export default function ShareCard({ today, slotName, event, memo }) {
   };
 
   return (
-    <section className="share-card" aria-labelledby="shareTitle">
-      <h3 className="share-card__title" id="shareTitle">오늘의 카드로 간직하기</h3>
-      <p className="share-card__desc">
-        {IN_APP
-          ? '아래 카드를 길게 눌러 \'이미지 저장\'을 고르면 사진첩에 저장돼요.'
-          : '소인 찍은 초대장을 이미지로 저장하거나 인스타 스토리에 올려 보세요.'}
-      </p>
+    <section className={`share-card${IN_APP ? '' : ' share-card--row'}`} aria-labelledby="shareTitle">
+      <h3 className="share-card__title" id="shareTitle">오늘을 카드로 간직해요</h3>
+      {IN_APP && <p className="share-card__desc">아래 카드를 길게 눌러 '이미지 저장'을 고르면 사진첩에 저장돼요.</p>}
       {preview && (
         <img
           className={`share-card__preview${IN_APP ? ' share-card__preview--large' : ''}`}
@@ -104,7 +100,7 @@ export default function ShareCard({ today, slotName, event, memo }) {
           aria-disabled={file ? undefined : 'true'}
         >
           <Icon name="i-share" />
-          {!file ? '카드를 만들고 있어요…' : canShare ? '카드 이미지 공유하기' : '카드 이미지 저장하기'}
+          {!file ? '카드를 만들고 있어요…' : canShare ? '카드 공유하기' : '카드 저장하기'}
         </button>
       )}
       {IN_APP && !preview && <p className="share-card__desc">카드를 만들고 있어요…</p>}

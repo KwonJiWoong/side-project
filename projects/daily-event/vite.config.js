@@ -7,7 +7,7 @@ import { FAQ, FAQ_MAIN, FAQ_GROUPS } from './src/data/faq.js';
 import { SITE } from './src/config.js';
 import { NAV } from './src/data/nav.js';
 import { UPDATES, updateDate } from './src/data/updates.js';
-import { menuHtml } from './src/lib/menu.js';
+import { menuHtml, svg } from './src/lib/menu.js';
 import { footerNavHtml, FOOTER_COPY } from './src/lib/footer.js';
 import { shareBandHtml } from './src/lib/siteShare.js';
 
@@ -100,10 +100,20 @@ function siteInfoPlugin() {
 ${recentNewsHtml()}
       <section class="site-info__about" aria-labelledby="aboutTitle">
         <div class="site-info__head">
-          <h2 class="site-info__title" id="aboutTitle">소소 우체국은 이런 곳이에요</h2>
+          <h2 class="site-info__title" id="aboutTitle">소소 우체국은 이렇게 써요</h2>
           <div class="site-info__body">
-            <p class="site-info__text">소소 우체국은 반복되는 하루에 작은 변화를 건네는 무료 웹 서비스예요. 학생 · 직장인 · 자유인 중에서 내 하루를 고르면, 매일 5~10분이면 할 수 있는 작은 이벤트가 초대장 한 통으로 도착해요. 한 정거장 먼저 내려 걷기, 처음 보는 메뉴 골라 보기, 퇴근길 노을 한 장 찍기처럼 돈이 거의 들지 않는 일들이에요.</p>
-            <p class="site-info__text">해낸 날엔 완료 소인을 찍고 30자 한 줄 기록을 남길 수 있어요. 소인은 이벤트 달력에 차곡차곡 모여, 한 달을 다시 꺼내 보는 작은 추억이 돼요. 가입이나 설치 없이 쓰고, 기록은 이용자 기기에만 저장돼요.</p>
+            <ol class="steps">
+              <li class="steps__item"><img class="steps__img" src="/stickers/type-worker-sm.webp" data-step-type width="320" height="320" alt="" loading="lazy" decoding="async"><span class="steps__text"><span class="steps__num">하나</span><span class="steps__title">내 하루 고르기</span><span class="steps__desc">학생 · 직장인 · 자유인 중에서</span></span></li>
+              <li class="steps__item"><img class="steps__img" src="/stickers/first-open-sm.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span class="steps__text"><span class="steps__num">둘</span><span class="steps__title">초대장 한 통 받기</span><span class="steps__desc">매일 5~10분이면 되는 작은 이벤트</span></span></li>
+              <li class="steps__item"><img class="steps__img" src="/stickers/first-stamp-sm.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span class="steps__text"><span class="steps__num">셋</span><span class="steps__title">해낸 날엔 소인 쾅</span><span class="steps__desc">달력과 스티커 수첩에 차곡차곡</span></span></li>
+            </ol>
+            <details class="more">
+              <summary class="more__btn">소소 우체국 더 알아보기${svg('next', 'more__ico')}</summary>
+              <div class="more__body">
+                <p class="site-info__text">소소 우체국은 반복되는 하루에 작은 변화를 건네는 무료 웹 서비스예요. 학생 · 직장인 · 자유인 중에서 내 하루를 고르면, 매일 5~10분이면 할 수 있는 작은 이벤트가 초대장 한 통으로 도착해요. 한 정거장 먼저 내려 걷기, 처음 보는 메뉴 골라 보기, 퇴근길 노을 한 장 찍기처럼 돈이 거의 들지 않는 일들이에요.</p>
+                <p class="site-info__text">해낸 날엔 완료 소인을 찍고 30자 한 줄 기록을 남길 수 있어요. 소인은 이벤트 달력에 차곡차곡 모여, 한 달을 다시 꺼내 보는 작은 추억이 돼요. 가입이나 설치 없이 쓰고, 기록은 이용자 기기에만 저장돼요.</p>
+              </div>
+            </details>
           </div>
         </div>
       </section>

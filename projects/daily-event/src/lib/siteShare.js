@@ -10,6 +10,8 @@ const announce = () => window.dispatchEvent(new CustomEvent(SHARED_EVENT));
 
 export const SHARE_TITLE = '오늘의 소소한 행복, 다른 사람에게도 전해 볼까요?';
 export const SHARE_BUTTON = '소소 우체국 알려 주기';
+/* 소인 찍은 뒤 P.S. 쪽지 (한 줄로 짧게) */
+export const SHARE_GIFT_TITLE = '이 작은 행복, 누군가에게도 건네 볼까요?';
 
 /* 받는 사람에게 미리 채워지는 문장 (place: stamp = 소인 뒤, footer = 푸터 띠) */
 const TEXT = {

@@ -27,6 +27,7 @@
 | 12/8 | 사서함 (기록 백업 · 동기화) 전체 | `lib/box.js`, `lib/useBox.js`, `BoxCard.jsx`, `BoxSwitch.jsx`, `App.jsx`(첫 안내 · 지움 안내 · QR 확인), `TodayPanel.jsx`(열쇠 저장 권유), `WeeklyLetter.jsx`(열쇠 한 줄), `src/data/boxWords.js` | 모든 문구 `t()`(상태 · 열쇠 보기 · 열기 · 확인 카드 · 되돌리기 · 지우기 · 오류), QR 링크는 `/en/#box=`, **열쇠 단어 결정**: 영어 화면에서는 BIP-39 영어 단어 목록을 쓰고 같은 11바이트 열쇠를 영어 단어 8개로 보여 주기(한국어 ↔ 영어 화면 어느 쪽에서도 같은 열쇠로 열리게 — 입력은 두 목록 다 받기), FAQ에 사서함 항목 |
 | 12/8 | 스티커 수첩 · 자랑 카드 · 공유 링크(공유 링크는 12/15 이후) | `src/data/stickers.js`, `lib/stickers.js`, `lib/stickerCard.js`, `StickerBook.jsx` · `StickerDialog.jsx` · `StickerGot.jsx`, `public/stickers/`, 처리방침 공지 한 줄 | 스티커 그림에 한글 → 영어판은 글자 없는 버전이나 영어 버전 그림 필요, 수첩 문구 · 힌트 `t()`, 공유 페이지 `/en/s/`, 영어 처리방침에 공유 링크 항목 |
 | 12/8 | 처리방침 · FAQ · 소개의 '기기에만 저장' 문구 (12/15 시행 때 한국어 쪽이 바뀜) | `privacy.html`, `src/data/faq.js`, `about.html` | 영어 쪽 같은 문장 모두 (`gen-en.py`의 privacy · about, `faq.en.js`) |
+| 12/12 | 메인 · 초대장 글 줄이기 (방문 상태별 소개, 3단계, 질문 2개, 타일 4칸, 초대장 · 소인 화면 정리, P.S. 새 제목) | `lib/visit.js`, `vite.config.js`(site-info), `faq.js`(main 2개), `lib/footer.js`, `Footer.jsx`, `InviteCard.jsx`, `TodayPanel.jsx`, `ShareCard.jsx`, `SiteShare.jsx`, `lib/siteShare.js`(`SHARE_GIFT_TITLE`) | 영어 메인 site-info도 같은 구조(3단계 문구 · 'Learn more' · 스티커 그림은 글자 없는/영어판), `faq.en.js` main 2개, 푸터 4칸 + Privacy 글자 링크, 버튼 'Get another · 1 left', 카드 'Keep today as a card', P.S. 제목 영어로 다시 쓰기, `sr-only` 갈래 `t()` |
 
 ## 반영함
 (아직 없음)

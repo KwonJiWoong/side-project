@@ -98,7 +98,6 @@ export default function TodayPanel({
               {special ? '특별한 초대장 1통' : '도착한 초대장 1통'}
             </h3>
             <Envelope opening={opening} special={special} />
-            <p className="mailbox__from">발신: 소소 우체국 · 수신: 오늘의 나</p>
           </section>
           <div className="today__actions">
             <button
@@ -141,38 +140,32 @@ export default function TodayPanel({
                 onSwap();
               }}
               aria-disabled={record.swapped ? 'true' : undefined}
-              aria-describedby="swapHint"
+              aria-describedby={record.swapped ? 'swapHint' : undefined}
             >
               <Icon name="i-change" />
-              다른 초대장 받기 (오늘 {record.swapped ? 0 : 1}회 남음)
+              다른 초대장 받기 · {record.swapped ? 0 : 1}번 남음
             </button>
-            <p className="today__hint" id="swapHint">
-              {record.swapped ? '오늘의 초대장은 이걸로 확정이에요. 내일 새 초대장이 도착해요.' : '하기 어려운 상황이면 한 번 바꿀 수 있어요.'}
-            </p>
+            {record.swapped && (
+              <p className="today__hint" id="swapHint">오늘의 초대장은 이걸로 확정이에요. 내일 새 초대장이 도착해요.</p>
+            )}
           </div>
         </>
       )}
 
       {stage === 'doing' && (
         <>
-          <article className="summary" aria-labelledby="summaryTitle">
-            <div className="summary__text">
-              <p className="summary__label">오늘의 초대장 · {SLOT_NAMES[type]?.[event.slot]}</p>
-              <h3 className="summary__title" id="summaryTitle">{event.title}</h3>
-            </div>
-            <span className={`summary__state${record.done ? ' summary__state--done' : ''}`}>
-              {record.done ? <><Icon name="i-check" />완료</> : '도전 중'}
-            </span>
-          </article>
-
           <section className="stamp-box" aria-labelledby="stampTitle">
+            <p className="stamp-box__event">
+              <span className="stamp-box__slot">오늘의 초대장 · {SLOT_NAMES[type]?.[event.slot]}</span>
+              <span className="stamp-box__name">{event.title}</span>
+            </p>
             <h3 className="stamp-box__title" id="stampTitle">
               {record.done ? '오늘의 소인을 찍었어요' : '해냈다면 소인을 찍어 주세요'}
             </h3>
             <StampMark done={record.done} dateText={formatDot(today)} fresh={freshStamp} />
             <button
               type="button"
-              className={`btn btn--block${record.done ? '' : ' btn--primary'}`}
+              className={record.done ? 'btn btn--block btn--quiet' : 'btn btn--block btn--primary'}
               onClick={stamp}
               aria-pressed={record.done ? 'true' : 'false'}
             >
@@ -198,7 +191,7 @@ export default function TodayPanel({
               autoComplete="off"
             />
             <p className={`memo__count${memo.length >= 30 ? ' memo__count--full' : ''}`} id="memoCount">
-              {memo.length >= 30 ? '30자까지 쓸 수 있어요 · ' : event.id === LETTER_ID ? `${LETTER_DAYS}일 뒤에 열려요 · ` : '쓰는 대로 저장돼요 · '}
+              {memo.length >= 30 ? '30자까지 쓸 수 있어요 · ' : event.id === LETTER_ID ? `${LETTER_DAYS}일 뒤에 열려요 · ` : ''}
               {memo.length} / 30자
             </p>
           </form>
