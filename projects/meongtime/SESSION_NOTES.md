@@ -7,7 +7,7 @@
 - 도메인 **gamanhi.app** — 가비아에서 구매(첫해 19,800원, 갱신가 확인). Route 53은 신규 계정 제한 때문에 구매처로 쓰지 않음
 - Route 53 호스팅 영역 `Z0445425OJKB7F501D7`, 네임서버: ns-766.awsdns-31.net · ns-1714.awsdns-22.co.uk · ns-269.awsdns-33.com · ns-1234.awsdns-26.org → 가비아에서 이 4개로 바꾸기
 - ACM 인증서(us-east-1, gamanhi.app + www): `arn:aws:acm:us-east-1:135336844440:certificate/174ca863-1672-46b2-8379-4b1c6724c5bd` (DNS 검증 레코드 영역에 넣어 둠)
-- 12/12 연결 완료: 가비아 네임서버 변경 → 인증서 ISSUED → `meongtime-site` 스택 DomainName=gamanhi.app · CertificateArn → A/AAAA 별칭 → 재배포 성공. **www.gamanhi.app은 아직 연결 안 함** (인증서에는 포함, 필요하면 Aliases와 레코드 추가)
+- 12/12 연결 완료: 가비아 네임서버 변경 → 인증서 ISSUED → `meongtime-site` 스택 DomainName=gamanhi.app · CertificateArn → A/AAAA 별칭 → 재배포 성공. www.gamanhi.app도 연결(12/12) — CloudFront 함수가 www를 gamanhi.app으로 301 이동. 스택 업데이트할 때 CloudFront 함수 코드·배포 Comment에는 한글 넣지 않기
 
 ## 1. 지금 상태 (2026-12-09)
 - **사이트**: https://gamanhi.app (CloudFront d9nx7pi29d5f3.cloudfront.net)
