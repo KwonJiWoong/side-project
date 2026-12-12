@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
-import { CONTACT_EMAIL, PATHS, SITE_NAME } from '@/lib/site';
+import { CONTACT_EMAIL, PATHS, SITE_NAME, SOCIAL } from '@/lib/site';
 
 /* 안내 창구 타일 (모든 페이지 아래쪽 같은 순서) */
 const DESK: { href: string; label: string; icon: IconName }[] = [
@@ -32,6 +32,20 @@ export default function Footer({ current, children }: { current?: string; childr
             ))}
           </ul>
         </nav>
+        <div className="social">
+          <h2 className="footer__title" id="socialTitle">공식 계정</h2>
+          <ul className="social__list" aria-labelledby="socialTitle">
+            {SOCIAL.map((s) => (
+              <li key={s.url}>
+                <a className="social__link" href={s.url} target="_blank" rel="noopener noreferrer">
+                  <Icon name={s.icon} className="ico social__ico" />
+                  {s.name}
+                  <span className="sr-only"> (새 창)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         {children && <div className="footer__extra">{children}</div>}
         <p className="footer__copy">
           © 2026 {SITE_NAME} · 문의 <a className="footer__mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

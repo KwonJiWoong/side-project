@@ -7,6 +7,12 @@ export interface NewsDay { date: string; items: NewsItem[] }   // date: YYYY-MM-
 
 export const NEWS: NewsDay[] = [
   {
+    date: '2026-12-13',
+    items: [
+      { text: '인스타그램 @phonedownplz와 유튜브 채널을 열었어요. 딴짓 모음과 짧은 영상을 올려요. 아래 안내 창구의 공식 계정에서 볼 수 있어요.' }
+    ]
+  },
+  {
     date: '2026-12-05',
     items: [
       { text: '자주 묻는 질문을 한 페이지에 모았어요. 기록 · 설치 · 비용까지 갈래별로 볼 수 있어요.', link: { href: PATHS.faq, label: '자주 묻는 질문' } },

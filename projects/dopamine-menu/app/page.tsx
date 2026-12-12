@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon';
 import { FAQ_ALL, FAQ_HOME } from '@/lib/faq';
 import { LATEST_NEWS, formatNewsDate } from '@/lib/news';
 import { pageMeta } from '@/lib/meta';
-import { OG_IMAGE, PATHS, SITE_NAME, SITE_URL } from '@/lib/site';
+import { OG_IMAGE, PATHS, SAME_AS, SITE_NAME, SITE_URL } from '@/lib/site';
 
 const DESC = `심심할 때 숏폼 열기 전에 딱 1번만 뽑아 보세요. 5분·15분·30분, 집에서 또는 밖에서 폰 없이 할 딴짓 ${COUNTS.total}가지를 골라 드리고, 다 하면 주간 도장판에 도장을 찍어 드려요.`;
 
@@ -73,7 +73,7 @@ export default function HomePage() {
             url: SITE_URL,
             description: '숏폼 열기 전에 휴대폰 없이 할 짧은 딴짓 하나를 5분·15분·30분 메뉴판처럼 골라 주고, 다 하면 주간 도장판에 도장을 찍어 주는 웹 서비스.',
             applicationCategory: 'LifestyleApplication', operatingSystem: '웹 브라우저 (iOS, Android, Windows, macOS)', inLanguage: 'ko',
-            isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, image: OG_IMAGE,
+            sameAs: SAME_AS, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, image: OG_IMAGE,
             featureList: [
               '5분·15분·30분 쉬는 시간 고르기', `휴대폰 없이 하는 딴짓 ${COUNTS.total}가지 추천`, '집 안에서 · 밖에 나가서 장소 고르기',
               '하루 3번까지 다른 메뉴로 바꾸기', '딴짓 타이머', '주간 도장판', '가입 없이 기기에만 기록 저장', '기기 다크 모드 지원'
