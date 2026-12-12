@@ -29,202 +29,425 @@ export type Scene = {
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
-// ----- 모닥불 -----
-function fire(): Painter {
-  const tongues = [
-    { x: -110, h: 150, w: 80, ph: 2.4 }, { x: 110, h: 165, w: 80, ph: 3.1 },
-    { x: -60, h: 235, w: 110, ph: 0 }, { x: 60, h: 250, w: 110, ph: 1.7 },
-    { x: -25, h: 290, w: 120, ph: 4 }, { x: 30, h: 300, w: 120, ph: 5.2 },
-    { x: 0, h: 345, w: 160, ph: 0.8 },
-  ];
-  const layers = [
-    { c: '#c9572a', k: 1, a: 0.92 }, { c: '#e8893d', k: 0.7, a: 0.95 }, { c: '#f5cf84', k: 0.4, a: 1 },
-  ];
-  type Ember = { x: number; y: number; vx: number; vy: number; life: number; r: number; seed: number };
-  let embers: Ember[] = [];
-  let spawn = 0;
+// ----- 공통 도구 -----
+const TAU = Math.PI * 2;
+// 부드러운 흔들림 (여러 사인파를 섞음)
+const nz = (x: number) => Math.sin(x) * 0.5 + Math.sin(x * 2.13 + 1.3) * 0.3 + Math.sin(x * 4.71 + 2.1) * 0.2;
+function layerOf(w: number, h: number): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  return c;
+}
+const ctx = (c: HTMLCanvasElement) => c.getContext('2d') as CanvasRenderingContext2D;
+// 가운데가 밝고 가장자리로 사라지는 빛 점
+function sprite(r: number, g: number, b: number, size = 64): HTMLCanvasElement {
+  const c = layerOf(size, size), x = ctx(c);
+  const gr = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gr.addColorStop(0, `rgba(${r},${g},${b},1)`);
+  gr.addColorStop(0.35, `rgba(${r},${g},${b},0.45)`);
+  gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  x.fillStyle = gr;
+  x.fillRect(0, 0, size, size);
+  return c;
+}
+let grainTile: HTMLCanvasElement | null = null;
+function addGrain(g: CanvasRenderingContext2D, w: number, h: number, a: number) {
+  if (!grainTile) {
+    grainTile = layerOf(160, 160);
+    const x = ctx(grainTile), d = x.createImageData(160, 160);
+    for (let i = 0; i < d.data.length; i += 4) {
+      const v = (Math.random() * 255) | 0;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+      d.data[i + 3] = 255;
+    }
+    x.putImageData(d, 0, 0);
+  }
+  g.save();
+  g.globalCompositeOperation = 'overlay';
+  g.globalAlpha = a;
+  const ox = (Math.random() * 160) | 0, oy = (Math.random() * 160) | 0;
+  for (let y = -oy; y < h; y += 160) for (let x = -ox; x < w; x += 160) g.drawImage(grainTile, x, y);
+  g.restore();
+}
 
-  function tongue(g: CanvasRenderingContext2D, x: number, by: number, w: number, h: number, sway: number) {
+// ----- 모닥불 (사진 느낌: 검은 통나무 실루엣 + 불을 향한 가장자리 빛) -----
+type Log = {
+  bx: number; by: number; mx: number; my: number; tx: number; ty: number;
+  th: number; ph: number; front: boolean; jit: number[]; C: number[][];
+};
+type Tongue = { u: number; hb: number; wd: number; ph: number; sp: number; yb: number };
+type Spark = { x: number; y: number; vx: number; vy: number; life: number; ph: number };
+type Coal = { x: number; y: number; r: number; ph: number };
+
+function fire(): Painter {
+  const glowSpr = sprite(255, 150, 60), emberSpr = sprite(255, 190, 90), coalSpr = sprite(255, 90, 25);
+  let fl = layerOf(1, 1), fx = ctx(fl), backL = layerOf(1, 1), frontL = layerOf(1, 1), ground = layerOf(1, 1);
+  let tongues: Tongue[] = [], back: Log[] = [], front: Log[] = [], coals: Coal[] = [], sparks: Spark[] = [];
+  let S = 1, cx = 0, base = 0;
+
+  const qp = (s: Log, u: number) => [
+    (1 - u) ** 2 * s.bx + 2 * (1 - u) * u * s.mx + u * u * s.tx,
+    (1 - u) ** 2 * s.by + 2 * (1 - u) * u * s.my + u * u * s.ty,
+  ];
+  // 통나무를 고르게 둘러 원뿔로 세움
+  function log(isFront: boolean, i: number, n: number): Log {
+    const a = 0.12 + ((Math.PI - 0.24) * (i + rand(0.15, 0.85))) / n, side = Math.cos(a);
+    const bx = cx + side * S * rand(0.13, 0.23), by = base + (isFront ? 1 : -1) * Math.sin(a) * S * 0.025;
+    const tx = cx + side * S * rand(0, 0.03), ty = base - S * rand(0.13, 0.21) * (1 - Math.abs(side) * 0.3);
+    const len = Math.hypot(tx - bx, ty - by), bend = rand(-0.06, 0.06) * len;
+    return {
+      bx, by, tx, ty,
+      mx: (bx + tx) / 2 - ((ty - by) / len) * bend,
+      my: (by + ty) / 2 + ((tx - bx) / len) * bend,
+      th: S * rand(0.018, 0.034), ph: rand(0, TAU), front: isFront,
+      jit: Array.from({ length: 13 }, () => rand(-1, 1)), C: [],
+    };
+  }
+  function outline(s: Log) {
+    const N = 12, Lp: number[][] = [], Rp: number[][] = [], C: number[][] = [];
+    const fxp = cx, fyp = base - S * 0.12;
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, [x, y] = qp(s, u), [x2, y2] = qp(s, Math.min(1, u + 0.02)), [x0, y0] = qp(s, Math.max(0, u - 0.02));
+      const tx = x2 - x0, ty = y2 - y0, tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
+      // 굵기가 고르지 않고, 불에 닿는 끝은 타서 가늘어짐
+      const half = (s.th / 2) * (1 - 0.35 * u * u) * (1 + 0.16 * s.jit[i]);
+      Lp.push([x + nx * half, y + ny * half]);
+      Rp.push([x - nx * half, y - ny * half]);
+      const side = Math.sign((fxp - x) * nx + (fyp - y) * ny) || 1;
+      C.push([x + nx * half * side * 0.7, y + ny * half * side * 0.7, u]);
+    }
+    return { Lp, Rp, C };
+  }
+  function logBody(g: CanvasRenderingContext2D, s: Log) {
+    const { Lp, Rp, C } = outline(s);
+    s.C = C;
     g.beginPath();
-    g.moveTo(x - w / 2, by);
-    g.bezierCurveTo(x - w / 2, by - h * 0.45, x + sway - w * 0.18, by - h * 0.72, x + sway, by - h);
-    g.bezierCurveTo(x + sway + w * 0.18, by - h * 0.72, x + w / 2, by - h * 0.45, x + w / 2, by);
-    g.quadraticCurveTo(x, by + w * 0.28, x - w / 2, by);
+    g.moveTo(Lp[0][0], Lp[0][1]);
+    Lp.forEach((q) => g.lineTo(q[0], q[1]));
+    const [ex, ey] = qp(s, 1);
+    g.lineTo(ex + s.jit[0] * s.th * 0.2, ey - s.th * 0.15);
+    for (let i = Rp.length - 1; i >= 0; i--) g.lineTo(Rp[i][0], Rp[i][1]);
+    g.closePath();
+    g.fillStyle = s.front ? '#0a0604' : '#110a06';
     g.fill();
+  }
+  function drawRim(g: CanvasRenderingContext2D, s: Log, t: number) {
+    const f = 0.7 + 0.3 * nz(t * 2.4 + s.ph), C = s.C;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.lineWidth = s.th * 0.22;
+    const gr = g.createLinearGradient(C[0][0], C[0][1], C[C.length - 1][0], C[C.length - 1][1]);
+    C.forEach(([, , u], i) => {
+      const patch = Math.max(0, nz(i * 1.3 + s.ph * 3 + t * 0.4));
+      const a = u * (0.15 + 0.85 * patch) * f * (s.front ? 0.8 : 0.55);
+      gr.addColorStop(u, `rgba(255,${(110 + 70 * u) | 0},45,${a.toFixed(3)})`);
+    });
+    g.strokeStyle = gr;
+    g.beginPath();
+    g.moveTo(C[0][0], C[0][1]);
+    C.forEach((q) => g.lineTo(q[0], q[1]));
+    g.stroke();
+    const [ex, ey] = qp(s, 1);
+    g.globalAlpha = 0.45 + 0.3 * nz(t * 1.6 + s.ph);
+    const es = s.th * 1.8;
+    g.drawImage(coalSpr, ex - es / 2, ey - es / 2, es, es);
+    g.restore();
   }
 
   return {
-    bg: '#0b0907',
-    reset() { embers = []; },
+    bg: '#040302',
+    reset(s) {
+      const { w, h } = s;
+      S = Math.min(w * 0.9, h * 1.5);
+      cx = w / 2;
+      base = h * 0.78;
+      fl = layerOf(w, h);
+      fx = ctx(fl);
+      tongues = Array.from({ length: 22 }, () => {
+        const u = Math.random() + Math.random() - 1;
+        return { u, hb: rand(0.45, 1) * (1 - Math.abs(u) * 0.55), wd: rand(0.035, 0.08), ph: rand(0, 50), sp: rand(0.9, 1.7), yb: rand(-0.05, 0.02) };
+      });
+      back = Array.from({ length: 12 }, (_, i) => log(false, i, 12));
+      front = Array.from({ length: 7 }, (_, i) => log(true, i, 7));
+      backL = layerOf(w, h);
+      frontL = layerOf(w, h);
+      back.forEach((l) => logBody(ctx(backL), l));
+      front.forEach((l) => logBody(ctx(frontL), l));
+      coals = Array.from({ length: 26 }, () => ({ x: cx + (Math.random() + Math.random() - 1) * S * 0.16, y: base + rand(-0.012, 0.018) * S, r: rand(0.02, 0.05) * S, ph: rand(0, TAU) }));
+      // 바닥(흙·재)은 한 번만 그림
+      ground = layerOf(w, h);
+      const gx = ctx(ground);
+      gx.fillStyle = '#040302';
+      gx.fillRect(0, 0, w, h);
+      gx.filter = `blur(${Math.max(1, S * 0.004)}px)`;
+      for (let i = 0; i < 500; i++) {
+        const a = rand(0, TAU), d = Math.pow(Math.random(), 0.7) * S * 0.6;
+        const x = cx + Math.cos(a) * d, y = base + Math.sin(a) * d * 0.22, k = Math.max(0, 1 - d / (S * 0.6));
+        gx.fillStyle = `rgba(${(80 + 70 * k) | 0},${(45 + 25 * k) | 0},${(22 + 10 * k) | 0},${0.1 + 0.4 * k})`;
+        gx.beginPath();
+        gx.arc(x, y, rand(0.6, 2), 0, TAU);
+        gx.fill();
+      }
+      gx.fillStyle = 'rgba(60,50,44,0.25)';
+      gx.beginPath();
+      gx.ellipse(cx, base + S * 0.01, S * 0.2, S * 0.03, 0, 0, TAU);
+      gx.fill();
+      gx.filter = 'none';
+      sparks = [];
+    },
     update(s, dt) {
-      const S = s.S, cx = s.w / 2, base = s.h * 0.68;
-      spawn += dt * 14 * s.d;
-      while (spawn > 1) {
-        spawn -= 1;
-        embers.push({
-          x: cx + rand(-80, 80) * S, y: base - rand(40, 170) * S,
-          vx: rand(-15, 15) * S, vy: -rand(40, 110) * S * s.sp,
-          life: rand(1.5, 3.5), r: Math.max(1, rand(1, 2.6) * S * 2), seed: rand(0, 6),
-        });
+      if (!s.reduced && Math.random() < dt * 7) {
+        sparks.push({ x: cx + rand(-1, 1) * S * 0.05, y: base - S * rand(0.15, 0.3), vx: rand(-0.03, 0.03) * S, vy: -rand(0.15, 0.32) * S, life: rand(0.8, 2.2), ph: rand(0, TAU) });
       }
-      for (let i = embers.length - 1; i >= 0; i--) {
-        const e = embers[i];
-        e.x += (e.vx + Math.sin(s.t * 3 + e.seed) * 20 * S) * dt;
+      sparks = sparks.filter((e) => (e.life -= dt) > 0);
+      sparks.forEach((e) => {
+        e.x += (e.vx + nz(s.t * 3 + e.ph) * S * 0.05) * dt;
         e.y += e.vy * dt;
-        e.life -= dt;
-        if (e.life <= 0) embers.splice(i, 1);
-      }
+      });
     },
     draw(s, g) {
-      const S = s.S, cx = s.w / 2, base = s.h * 0.68, t = s.t * s.sp;
-      const flick = 0.85 + 0.1 * Math.sin(t * 3.1) + 0.05 * Math.sin(t * 7.3);
-
-      // 불빛
-      const glow = g.createRadialGradient(cx, base - 150 * S, 0, cx, base - 150 * S, 620 * S);
-      glow.addColorStop(0, `rgba(226,120,52,${0.2 * flick})`);
-      glow.addColorStop(1, 'rgba(226,120,52,0)');
-      g.fillStyle = glow;
-      g.fillRect(0, 0, s.w, s.h);
-
-      // 바닥
-      g.fillStyle = '#1c140e';
-      g.beginPath();
-      g.ellipse(cx, base + 34 * S, 330 * S, 42 * S, 0, 0, Math.PI * 2);
-      g.fill();
-
-      // 장작
-      ([[-0.17, '#5a3a24'], [0.17, '#46301f']] as const).forEach(([rot, color]) => {
-        g.save();
-        g.translate(cx, base + 8 * S);
-        g.rotate(rot);
-        g.fillStyle = color;
-        g.beginPath();
-        if (g.roundRect) g.roundRect(-170 * S, -20 * S, 340 * S, 40 * S, 20 * S);
-        else g.rect(-170 * S, -20 * S, 340 * S, 40 * S);
-        g.fill();
-        g.restore();
-      });
-
-      // 불꽃 (바깥 → 안쪽)
-      const amp = s.reduced ? 0.3 : 1;
-      layers.forEach((L) => {
-        g.fillStyle = L.c;
-        g.globalAlpha = L.a;
-        tongues.forEach((tg) => {
-          const h = tg.h * L.k * (0.88 + 0.08 * amp * Math.sin(t * 2.3 + tg.ph) + 0.05 * amp * Math.sin(t * 5.7 + tg.ph * 1.7));
-          const w = tg.w * (0.55 + 0.45 * L.k);
-          const sway = amp * (w * 0.35 * Math.sin(t * 1.6 + tg.ph) + w * 0.12 * Math.sin(t * 4.1 + tg.ph * 2));
-          tongue(g, cx + tg.x * S * (0.6 + 0.4 * L.k), base - 6 * S, w * S, h * S, sway * S);
-        });
+      const { w, h, t } = s, flick = 0.85 + 0.15 * nz(t * 2.6);
+      g.drawImage(ground, 0, 0, w, h);
+      // 주변 불빛과 숯불 바닥
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = 0.28 * flick;
+      const gs = S * 1.3;
+      g.drawImage(glowSpr, cx - gs / 2, base - S * 0.15 - gs / 2, gs, gs);
+      g.globalAlpha = 0.5 * flick;
+      g.save();
+      g.translate(cx, base);
+      g.scale(1, 0.22);
+      const bs = S * 0.75;
+      g.drawImage(glowSpr, -bs / 2, -bs / 2, bs, bs);
+      g.restore();
+      coals.forEach((c) => {
+        g.globalAlpha = 0.22 + 0.2 * nz(t * 1.2 + c.ph);
+        g.drawImage(coalSpr, c.x - c.r, c.y - c.r * 0.5, c.r * 2, c.r);
       });
       g.globalAlpha = 1;
-
-      // 불씨
-      g.fillStyle = '#f2b25c';
-      embers.forEach((e) => {
-        g.globalAlpha = Math.min(1, e.life) * 0.9;
-        g.beginPath();
-        g.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-        g.fill();
+      g.globalCompositeOperation = 'source-over';
+      // 뒤쪽 통나무
+      g.drawImage(backL, 0, 0, w, h);
+      back.forEach((l) => drawRim(g, l, t));
+      // 불길: 끝이 뾰족한 불 줄기 22개를 겹쳐 그림
+      const amp = s.reduced ? 0.35 : 1;
+      fx.globalCompositeOperation = 'source-over';
+      fx.clearRect(0, 0, fl.width, fl.height);
+      fx.globalCompositeOperation = 'lighter';
+      tongues.forEach((tg) => {
+        const tt = t * tg.sp + tg.ph;
+        const Ht = S * 0.62 * tg.hb * (0.72 + 0.28 * (0.5 + 0.5 * nz(tt * 1.3)) * amp + (1 - amp) * 0.14);
+        const x0 = cx + tg.u * S * 0.16, wd = S * tg.wd, M = 30, L: number[][] = [], Rr: number[][] = [];
+        for (let i = 0; i <= M; i++) {
+          const yy = i / M, y = base + S * tg.yb - Ht * yy;
+          const off = amp * (nz(tt * 2.4 - yy * 3.2) * 0.55 + nz(tt * 5.1 - yy * 6) * 0.25) * Ht * 0.18 * yy;
+          const half = wd * Math.pow(1 - yy, 0.75) * (1 + 0.18 * nz(tt * 3 + yy * 5));
+          L.push([x0 + off - half, y]);
+          Rr.push([x0 + off + half, y]);
+        }
+        const P = L.concat(Rr.reverse());
+        fx.beginPath();
+        fx.moveTo((P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2);
+        for (let i = 1; i < P.length; i++) {
+          const q = P[(i + 1) % P.length];
+          fx.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + q[0]) / 2, (P[i][1] + q[1]) / 2);
+        }
+        fx.closePath();
+        const gr = fx.createLinearGradient(0, base, 0, base - Ht);
+        gr.addColorStop(0, 'rgba(255,225,150,0)');
+        gr.addColorStop(0.07, 'rgba(255,225,150,0.32)');
+        gr.addColorStop(0.2, 'rgba(255,200,90,0.32)');
+        gr.addColorStop(0.5, 'rgba(255,135,30,0.3)');
+        gr.addColorStop(0.8, 'rgba(220,65,12,0.2)');
+        gr.addColorStop(1, 'rgba(170,35,8,0)');
+        fx.fillStyle = gr;
+        fx.fill();
+      });
+      g.globalCompositeOperation = 'lighter';
+      g.save();
+      g.filter = `blur(${Math.max(5, S * 0.022)}px)`;
+      g.globalAlpha = 0.4;
+      g.drawImage(fl, 0, 0, w, h);
+      g.restore();
+      g.drawImage(fl, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-over';
+      // 앞쪽 통나무 (불길 일부를 가림)
+      g.drawImage(frontL, 0, 0, w, h);
+      front.forEach((l) => drawRim(g, l, t));
+      // 날리는 불티
+      g.globalCompositeOperation = 'lighter';
+      sparks.forEach((e) => {
+        g.globalAlpha = Math.min(1, e.life) * (0.6 + 0.4 * Math.sin(t * 11 + e.ph));
+        const sz = S * 0.014;
+        g.drawImage(emberSpr, e.x - sz / 2, e.y - sz / 2, sz, sz);
       });
       g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      addGrain(g, w, h, 0.018);
     },
   };
 }
 
-// ----- 비 오는 창문 -----
-function rain(): Painter {
-  type Streak = { x: number; y: number; len: number; spd: number; a: number };
-  type Bead = { x: number; y: number; r: number };
-  type Slider = { x: number; y0: number; y: number; spd: number; r: number; wob: number; wait: number };
-  let streaks: Streak[] = [];
-  let beads: Bead[] = [];
-  let sliders: Slider[] = [];
+// ----- 비 (밤 도시 창문: 유리에 맺힌 물방울 속에 불빛이 거꾸로 비침) -----
+type Drop = { x: number; y: number; r: number; pts: number[][]; age: number; life: number };
+type Streak = { x: number; y: number; l: number; v: number; wd: number; a: number };
+type Car = { x: number; y: number; v: number; spr: HTMLCanvasElement; s: number };
 
-  function newSlider(s: State, init: boolean): Slider {
-    const top = rand(0, s.h * 0.6);
-    return {
-      x: rand(0, s.w), y0: top, y: top, spd: rand(30, 110) * s.S2 * s.sp,
-      r: rand(2.5, 4.5) * s.S2, wob: rand(0, 6), wait: init ? rand(0, 6) : rand(1, 5),
-    };
+function dropPts(r: number): number[][] {
+  const n = 9, k = rand(0.85, 1.15), pts: number[][] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU, rr = r * (1 + rand(-0.1, 0.1)), s = Math.sin(a);
+    pts.push([Math.cos(a) * rr, s * rr * k * (s > 0 ? 1.08 : 0.96)]);
   }
+  return pts;
+}
+function dropPath(g: CanvasRenderingContext2D, x: number, y: number, pts: number[][], sc: number) {
+  const n = pts.length;
+  g.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const p = pts[i % n], q = pts[(i + 1) % n];
+    const mx = x + ((p[0] + q[0]) / 2) * sc, my = y + ((p[1] + q[1]) / 2) * sc;
+    if (i) g.quadraticCurveTo(x + p[0] * sc, y + p[1] * sc, mx, my);
+    else g.moveTo(mx, my);
+  }
+  g.closePath();
+}
+// 거의 투명한 물방울: 뒤 풍경이 거꾸로 비치고 테두리는 아주 옅게
+function drawDrop(g: CanvasRenderingContext2D, src: HTMLCanvasElement, x: number, y: number, r: number, pts: number[][], sc = 1) {
+  const rr = r * sc;
+  if (rr < 1.2) {
+    g.fillStyle = 'rgba(255,255,255,0.12)';
+    g.fillRect(x, y, 1, 1);
+    return;
+  }
+  const baseT = g.getTransform();
+  g.save();
+  dropPath(g, x, y, pts, sc);
+  g.clip();
+  g.translate(x, y);
+  g.scale(1, -1);
+  const m = rr * 4;
+  g.drawImage(src, x - m, y - m, m * 2, m * 2, -rr * 1.1, -rr * 1.1, rr * 2.2, rr * 2.2);
+  g.setTransform(baseT);
+  const e = g.createRadialGradient(x, y - rr * 0.1, rr * 0.55, x, y, rr * 1.1);
+  e.addColorStop(0, 'rgba(0,0,0,0)');
+  e.addColorStop(1, 'rgba(0,0,0,0.22)');
+  g.fillStyle = e;
+  g.fillRect(x - rr * 1.2, y - rr * 1.2, rr * 2.4, rr * 2.4);
+  g.restore();
+  g.fillStyle = 'rgba(255,255,255,0.4)';
+  g.beginPath();
+  g.ellipse(x - rr * 0.3, y - rr * 0.36, rr * 0.11, rr * 0.07, -0.6, 0, TAU);
+  g.fill();
+}
+function paintCity(x: CanvasRenderingContext2D, w: number, h: number, S: number) {
+  const b = x.createLinearGradient(0, 0, 0, h);
+  b.addColorStop(0, '#070b16');
+  b.addColorStop(0.6, '#10131c');
+  b.addColorStop(1, '#16121a');
+  x.fillStyle = b;
+  x.fillRect(0, 0, w, h);
+  x.filter = `blur(${Math.max(5, S * 0.03)}px)`;
+  x.fillStyle = '#0b0e16';
+  for (let i = 0; i < 9; i++) x.fillRect(rand(-0.1, 1) * w, rand(0.3, 0.55) * h, rand(0.08, 0.2) * w, h);
+  const cols = ['255,196,120', '255,176,90', '235,238,255', '255,110,80', '150,200,255'], wt = [0.5, 0.2, 0.15, 0.08, 0.07];
+  for (let i = 0; i < 60; i++) {
+    let u = Math.random(), k = 0;
+    while (k < wt.length - 1 && u > wt[k]) { u -= wt[k]; k++; }
+    const y = rand(0.35, 0.98) * h, r = rand(0.008, 0.03) * S * (0.6 + y / h);
+    x.fillStyle = `rgba(${cols[k]},${rand(0.25, 0.75)})`;
+    x.beginPath();
+    x.arc(rand(0, w), y, r, 0, TAU);
+    x.fill();
+  }
+  x.filter = 'none';
+  const f = x.createLinearGradient(0, 0, 0, h);
+  f.addColorStop(0, 'rgba(140,160,190,0.06)');
+  f.addColorStop(1, 'rgba(0,0,0,0.12)');
+  x.fillStyle = f;
+  x.fillRect(0, 0, w, h);
+}
 
+function rain(): Painter {
+  const carW = sprite(240, 240, 255), carR = sprite(255, 80, 60), carY = sprite(255, 190, 110);
+  // 화면 크기와 상관없이 같은 밀도. 물방울은 1~3분에 걸쳐 아주 천천히 마름
+  const COUNT = 95, LIFE: [number, number] = [70, 160];
+  let bg = layerOf(1, 1), glass = layerOf(1, 1), gx = ctx(glass);
+  let drops: Drop[] = [], fresh: { d: Drop; k: number }[] = [], streaks: Streak[] = [], cars: Car[] = [];
+  let S = 1, W = 1, H = 1, hitAcc = 0, redraw = 0;
+  const dropR = () => S * (0.004 + 0.026 * Math.pow(Math.random(), 2.3));
+  const mkDrop = (r: number): Drop => ({ x: rand(0, 1), y: rand(0, 1), r, pts: dropPts(r), age: 0, life: rand(LIFE[0], LIFE[1]) * Math.sqrt(r / (S * 0.023)) + 40 });
+  function paintGlass() {
+    gx.clearRect(0, 0, W, H);
+    drops.forEach((d) => drawDrop(gx, bg, d.x * W, d.y * H, d.r, d.pts, Math.max(0, 1 - d.age / d.life) ** 0.5));
+  }
   return {
-    bg: '#0f1621',
+    bg: '#070b16',
     reset(s) {
-      streaks = []; beads = []; sliders = [];
-      for (let i = 0; i < 140 * s.d; i++) {
-        streaks.push({ x: rand(-0.1, 1) * s.w, y: rand(0, s.h), len: rand(10, 30) * s.S2, spd: rand(600, 900) * s.S2 * s.sp, a: rand(0.12, 0.32) });
-      }
-      for (let i = 0; i < 50 * s.d; i++) beads.push({ x: rand(0, s.w), y: rand(0, s.h), r: rand(1.5, 4) * s.S2 });
-      for (let i = 0; i < 12 * s.d; i++) sliders.push(newSlider(s, true));
+      W = s.w; H = s.h; S = Math.min(W, H);
+      bg = layerOf(W, H);
+      paintCity(ctx(bg), W, H, S);
+      glass = layerOf(W, H);
+      gx = ctx(glass);
+      const n = Math.round((COUNT * W * H) / (S * S));
+      drops = Array.from({ length: n }, () => { const d = mkDrop(dropR()); d.age = rand(0, d.life * 0.8); return d; });
+      fresh = [];
+      paintGlass();
+      const mk = (n: number, l0: number, l1: number, v: number, wd: number, a0: number, a1: number): Streak[] =>
+        Array.from({ length: n }, () => ({ x: rand(0, W), y: rand(0, H), l: rand(l0, l1) * S, v: rand(v * 0.85, v * 1.15) * H, wd, a: rand(a0, a1) }));
+      streaks = [...mk(60, 0.03, 0.06, 1.1, 0.8, 0.04, 0.09), ...mk(14, 0.08, 0.14, 1.9, 1.8, 0.03, 0.06)];
+      cars = Array.from({ length: 4 }, (_, i) => ({ x: rand(0, W), y: rand(0.72, 0.9) * H, v: rand(0.015, 0.035) * W * (i % 2 ? 1 : -1), spr: i % 2 ? carR : i === 0 ? carW : carY, s: rand(0.08, 0.13) * S }));
     },
     update(s, dt) {
-      streaks.forEach((r) => {
-        r.y += r.spd * dt;
-        r.x += r.spd * 0.08 * dt;
-        if (r.y > s.h + r.len) { r.y = -r.len; r.x = rand(-0.1, 1) * s.w; }
+      const sp = s.sp;
+      cars.forEach((c) => {
+        c.x += c.v * dt * sp;
+        if (c.x < -c.s) c.x = W + c.s;
+        if (c.x > W + c.s) c.x = -c.s;
       });
-      sliders.forEach((sl, i) => {
-        if (sl.wait > 0) { sl.wait -= dt; return; }
-        sl.y += sl.spd * dt;
-        sl.x += Math.sin(s.t * 2 + sl.wob) * 6 * dt;
-        if (sl.y > s.h + 10) sliders[i] = newSlider(s, false);
+      streaks.forEach((st) => {
+        st.y += st.v * dt * (s.reduced ? 0.3 : 1);
+        if (st.y > H + st.l) { st.y = -st.l; st.x = rand(0, W); }
       });
+      // 물방울이 아주 조금씩 마르고, 새 빗방울이 가끔 톡 맺힘
+      const n = drops.length;
+      drops.forEach((d) => (d.age += dt));
+      drops = drops.filter((d) => d.age < d.life);
+      hitAcc += (dt * n) / 110;
+      while (hitAcc > 1) { hitAcc--; fresh.push({ d: mkDrop(dropR()), k: 0 }); }
+      fresh = fresh.filter((f) => {
+        f.k += dt / 0.15;
+        if (f.k >= 1) { drops.push(f.d); drawDrop(gx, bg, f.d.x * W, f.d.y * H, f.d.r, f.d.pts, 1); return false; }
+        return true;
+      });
+      redraw += dt;
+      if (redraw > 2) { redraw = 0; paintGlass(); }
     },
     draw(s, g) {
-      // 창 너머 따뜻한 불빛
-      const gl = g.createRadialGradient(s.w * 0.25, s.h * 0.3, 0, s.w * 0.25, s.h * 0.3, Math.max(s.w, s.h) * 0.4);
-      gl.addColorStop(0, 'rgba(227,168,105,0.07)');
-      gl.addColorStop(1, 'rgba(227,168,105,0)');
-      g.fillStyle = gl;
-      g.fillRect(0, 0, s.w, s.h);
-
-      // 빗줄기
-      g.lineWidth = 1;
+      g.drawImage(bg, 0, 0, W, H);
+      // 천천히 지나가는 차 불빛
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = 0.35;
+      cars.forEach((c) => g.drawImage(c.spr, c.x - c.s / 2, c.y - c.s / 2, c.s, c.s));
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      // 창 너머 빗줄기 (먼 것 가늘게, 가까운 것 굵고 흐리게)
+      g.strokeStyle = 'rgb(190,205,235)';
       g.lineCap = 'round';
-      streaks.forEach((r) => {
-        g.strokeStyle = `rgba(170,195,230,${r.a})`;
+      streaks.forEach((st) => {
+        g.globalAlpha = st.a;
+        g.lineWidth = Math.max(0.8, S * 0.0012 * st.wd);
         g.beginPath();
-        g.moveTo(r.x, r.y);
-        g.lineTo(r.x - r.len * 0.08, r.y - r.len);
+        g.moveTo(st.x, st.y);
+        g.lineTo(st.x - st.l * 0.06, st.y - st.l);
         g.stroke();
       });
-
-      // 창에 맺힌 물방울
-      g.fillStyle = 'rgba(190,210,240,0.10)';
-      g.strokeStyle = 'rgba(190,210,240,0.45)';
-      beads.forEach((b) => {
-        g.beginPath();
-        g.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-      });
-
-      // 흘러내리는 물방울 + 자국
-      sliders.forEach((sl) => {
-        if (sl.y > sl.y0) {
-          g.strokeStyle = 'rgba(190,210,240,0.16)';
-          g.lineWidth = sl.r * 0.9;
-          g.beginPath();
-          g.moveTo(sl.x, Math.max(sl.y0, sl.y - 140 * s.S2));
-          g.lineTo(sl.x, sl.y);
-          g.stroke();
-        }
-        g.fillStyle = 'rgba(200,218,245,0.22)';
-        g.strokeStyle = 'rgba(200,218,245,0.6)';
-        g.lineWidth = 1;
-        g.beginPath();
-        g.arc(sl.x, sl.y, sl.r, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-      });
-
-      // 창틀
-      const bw = Math.max(6, 8 * s.S2);
-      g.fillStyle = '#1a2330';
-      g.fillRect(s.w / 2 - bw / 2, 0, bw, s.h);
-      g.fillRect(0, s.h * 0.48 - bw / 2, s.w, bw);
+      g.globalAlpha = 1;
+      g.drawImage(glass, 0, 0, W, H);
+      fresh.forEach((f) => drawDrop(g, bg, f.d.x * W, f.d.y * H, f.d.r, f.d.pts, 0.4 + 0.6 * f.k));
     },
   };
 }

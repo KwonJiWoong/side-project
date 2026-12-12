@@ -21,7 +21,7 @@ const ko = {
   theme: { fire: '모닥불', rain: '비 오는 창문', snow: '눈 내리는 밤' } as Record<SceneName, string>,
   themeDesc: {
     fire: '타닥타닥, 불꽃이 천천히 흔들려요',
-    rain: '창을 타고 빗방울이 흘러내려요',
+    rain: '창밖 도시 불빛이 빗방울에 비쳐요',
     snow: '소리 없이 눈이 쌓여요',
   } as Record<SceneName, string>,
   settings: '감상 설정',
@@ -88,7 +88,7 @@ const en: Dict = {
   theme: { fire: 'Campfire', rain: 'Rainy window', snow: 'Snowy night' },
   themeDesc: {
     fire: 'Crackling flames, slowly swaying',
-    rain: 'Raindrops sliding down the glass',
+    rain: 'City lights glowing in the raindrops',
     snow: 'Snow falling without a sound',
   },
   settings: 'Settings',
