@@ -1,6 +1,7 @@
 # 소소 우체국 — SNS · 홍보 노트
 
 > 홍보 · SNS · 마케팅 작업을 이어갈 때 읽는다. 인스타그램 게시 운영(예약 · API)은 `INSTAGRAM.md`, 숫자 보는 법은 `ANALYTICS.md`가 원본.
+> 공식 SNS: 인스타그램 https://www.instagram.com/kjwworks92 · 유튜브 https://www.youtube.com/@tinyevent — 사이트 푸터 · 만든 이유 · 구조화 데이터(`sameAs`)에 연결됨(12/13). 주소가 바뀌면 `src/config.js` `SITE.sns`만 고침
 > 마지막 갱신: 2026-12-07 (디스콰이엇 로그 글)
 
 ## 1. 기본 방향

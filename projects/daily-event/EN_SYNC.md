@@ -28,6 +28,7 @@
 | 12/8 | 스티커 수첩 · 자랑 카드 · 공유 링크(공유 링크는 12/15 이후) | `src/data/stickers.js`, `lib/stickers.js`, `lib/stickerCard.js`, `StickerBook.jsx` · `StickerDialog.jsx` · `StickerGot.jsx`, `public/stickers/`, 처리방침 공지 한 줄 | 스티커 그림에 한글 → 영어판은 글자 없는 버전이나 영어 버전 그림 필요, 수첩 문구 · 힌트 `t()`, 공유 페이지 `/en/s/`, 영어 처리방침에 공유 링크 항목 |
 | 12/8 | 처리방침 · FAQ · 소개의 '기기에만 저장' 문구 (12/15 시행 때 한국어 쪽이 바뀜) | `privacy.html`, `src/data/faq.js`, `about.html` | 영어 쪽 같은 문장 모두 (`gen-en.py`의 privacy · about, `faq.en.js`) |
 | 12/12 | 메인 · 초대장 글 줄이기 (방문 상태별 소개, 3단계, 질문 2개, 타일 4칸, 초대장 · 소인 화면 정리, P.S. 새 제목) | `lib/visit.js`, `vite.config.js`(site-info), `faq.js`(main 2개), `lib/footer.js`, `Footer.jsx`, `InviteCard.jsx`, `TodayPanel.jsx`, `ShareCard.jsx`, `SiteShare.jsx`, `lib/siteShare.js`(`SHARE_GIFT_TITLE`) | 영어 메인 site-info도 같은 구조(3단계 문구 · 'Learn more' · 스티커 그림은 글자 없는/영어판), `faq.en.js` main 2개, 푸터 4칸 + Privacy 글자 링크, 버튼 'Get another · 1 left', 카드 'Keep today as a card', P.S. 제목 영어로 다시 쓰기, `sr-only` 갈래 `t()` |
+| 12/13 | 공식 SNS 링크(푸터 · 만든 이유 · `Organization` `sameAs`) | `config.js` `SITE.sns`, `lib/footer.js`, `lib/menu.js`(아이콘), `about.html`, `vite.config.js` | 라벨 'Instagram' · 'YouTube' · 목록 이름 `t()`, 영어 about에 같은 한 줄, 영어 계정을 따로 만들면 `sns`를 언어별로 |
 
 ## 반영함
 (아직 없음)

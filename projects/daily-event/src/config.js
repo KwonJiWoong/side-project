@@ -2,7 +2,12 @@
 export const SITE = {
   name: '소소 우체국',
   /* 예: 'https://example.com/' (끝에 / 포함). 비어 있으면 canonical·og:url·QR을 만들지 않음 */
-  url: 'https://tinyevent.kr/'
+  url: 'https://tinyevent.kr/',
+  /* 공식 SNS — 푸터 · 만든 이유 · 구조화 데이터(sameAs)에 쓰임 */
+  sns: [
+    { id: 'instagram', label: '인스타그램', href: 'https://www.instagram.com/kjwworks92' },
+    { id: 'youtube', label: '유튜브', href: 'https://www.youtube.com/@tinyevent' }
+  ]
 };
 
 /* 광고 (구글 애드센스) — 셋 다 채우고, 사이트 주소가 domain일 때만 광고 자리가 보임 */

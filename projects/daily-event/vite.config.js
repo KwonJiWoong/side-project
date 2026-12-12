@@ -45,7 +45,10 @@ function seoPlugin() {
       /* 검색 결과에 주소 대신 사이트 이름이 보이도록 */
       const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['소소우체국', '소소한 일상의 이벤트', 'tinyevent'] };
       if (url) site.url = url;
-      const ld = `<script type="application/ld+json">\n${JSON.stringify([site, app, faq], null, 2)}\n  </script>`;
+      /* 운영자(사이트)와 공식 SNS 계정을 같은 곳으로 묶음 */
+      const org = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, sameAs: SITE.sns.map((s) => s.href) };
+      if (url) { org.url = url; org.logo = url + 'images/og-image.png?v=2'; }
+      const ld = `<script type="application/ld+json">\n${JSON.stringify([site, org, app, faq], null, 2)}\n  </script>`;
       let out = html.replace('<!-- JSON-LD -->', ld);
       /* 주소가 비어 있으면 __SITE_URL__ 이 들어간 줄을 지움 */
       out = url

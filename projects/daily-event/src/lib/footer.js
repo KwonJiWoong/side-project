@@ -1,5 +1,6 @@
 /* 푸터 '우체국 안내 창구' 타일 — React 화면과 글 페이지(빌드 때)가 같은 마크업을 씀 */
 import { svg } from './menu.js';
+import { SITE } from '../config.js';
 
 /* 4칸만 (이벤트 모음 · 만든 이유는 전체 메뉴, 처리방침은 아래 저작권 줄) */
 const LINKS = [
@@ -18,4 +19,7 @@ export function footerNavHtml(current) {
 </nav>`;
 }
 
-export const FOOTER_COPY = '<p class="footer__copy"><a class="footer__privacy" href="./privacy.html">개인정보 처리방침</a><span>© 2026 소소 우체국 · 문의 <a class="footer__mail" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></span></p>';
+/* 공식 SNS 링크 (아이콘 + 글자) */
+const SNS_HTML = `<ul class="footer__sns" aria-label="소소 우체국 SNS">${SITE.sns.map((s) => `<li><a class="footer__sns-link" href="${s.href}" rel="noopener">${svg(s.id, 'footer__sns-ico')}${s.label}</a></li>`).join('')}</ul>`;
+
+export const FOOTER_COPY = SNS_HTML + '<p class="footer__copy"><a class="footer__privacy" href="./privacy.html">개인정보 처리방침</a><span>© 2026 소소 우체국 · 문의 <a class="footer__mail" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></span></p>';
