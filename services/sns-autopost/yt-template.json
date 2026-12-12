@@ -1,0 +1,210 @@
+{
+ "AWSTemplateFormatVersion": "2010-09-09",
+ "Description": "phonedownplz YouTube Shorts daily upload + SNS autopost alerts",
+ "Parameters": {
+  "AlertEmail": {
+   "Type": "String",
+   "Default": "kjwworks94@gmail.com"
+  }
+ },
+ "Resources": {
+  "Role": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "RoleName": "phonedownplz-yt-post-role",
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+    ],
+    "Policies": [
+     {
+      "PolicyName": "ssm",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": "ssm:GetParameters",
+         "Resource": "arn:aws:ssm:ap-southeast-2:507974150416:parameter/phonedownplz/yt/*"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "Fn": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "FunctionName": "phonedownplz-yt-post",
+    "Runtime": "nodejs22.x",
+    "Architectures": [
+     "arm64"
+    ],
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "Role",
+      "Arn"
+     ]
+    },
+    "Timeout": 180,
+    "MemorySize": 512,
+    "Environment": {
+     "Variables": {
+      "SITE_URL": "https://phonedownplz.com/"
+     }
+    },
+    "Code": {
+     "ZipFile": "// 도파민 메뉴판 유튜브 쇼츠 업로드 (Node 22, 추가 패키지 없음, CloudFormation 인라인 코드라 4KB 이하)\n// 매일 { daily: true }: 오늘(KST) 날짜가 sns/yt-queue.json에 있으면 공개로 올림, 없으면 건너뜀\n// 직접 { videoUrl, title, description, privacy? }: privacy 기본 unlisted (테스트용)\nconst { SSMClient, GetParametersCommand } = require('@aws-sdk/client-ssm');\nconst ssm = new SSMClient({});\nconst SITE = process.env.SITE_URL;\nconst P = ['/phonedownplz/yt/client-id', '/phonedownplz/yt/client-secret', '/phonedownplz/yt/refresh-token'];\n\nasync function token() {\n  const r = await ssm.send(new GetParametersCommand({ Names: P, WithDecryption: true }));\n  const m = Object.fromEntries(r.Parameters.map((p) => [p.Name, p.Value]));\n  if (P.some((k) => !m[k])) throw new Error('SSM 파라미터가 비어 있어요');\n  const t = await fetch('https://oauth2.googleapis.com/token', {\n    method: 'POST',\n    body: new URLSearchParams({ client_id: m[P[0]], client_secret: m[P[1]], refresh_token: m[P[2]], grant_type: 'refresh_token' }),\n  });\n  const j = await t.json();\n  if (!j.access_token) throw new Error(`토큰 갱신 실패: ${j.error ?? t.status} ${j.error_description ?? ''}`);\n  return j.access_token;\n}\n\nasync function today(event) {\n  if (!event.daily) return event;\n  const day = event.date ?? new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);\n  const q = await (await fetch(`${SITE}sns/yt-queue.json`, { cache: 'no-store' })).json();\n  const v = q.find((x) => x.date === day);\n  if (!v) return null;\n  return { ...v, videoUrl: SITE + v.file, privacy: 'public' };\n}\n\nexports.handler = async (event = {}) => {\n  const e = await today(event);\n  if (!e) return { skip: '오늘 올릴 영상이 없어요' };\n  const r = await fetch(e.videoUrl);\n  if (!r.ok) throw new Error(`영상을 받지 못했어요: ${r.status}`);\n  const bytes = Buffer.from(await r.arrayBuffer());\n  const auth = `Bearer ${await token()}`;\n  const meta = {\n    snippet: { title: e.title, description: e.description ?? '', tags: e.tags ?? [], categoryId: '26', defaultLanguage: 'ko', defaultAudioLanguage: 'ko' },\n    status: { privacyStatus: e.privacy ?? 'unlisted', selfDeclaredMadeForKids: false, containsSyntheticMedia: false },\n  };\n  const init = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {\n    method: 'POST',\n    headers: { Authorization: auth, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(bytes.length), 'X-Upload-Content-Type': 'video/mp4' },\n    body: JSON.stringify(meta),\n  });\n  if (!init.ok) throw new Error(`업로드 준비 실패: ${init.status} ${(await init.text()).slice(0, 300)}`);\n  const put = await fetch(init.headers.get('location'), { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes });\n  const v = await put.json().catch(() => ({}));\n  if (!put.ok || !v.id) throw new Error(`업로드 실패: ${put.status} ${JSON.stringify(v.error ?? v).slice(0, 300)}`);\n  const out = { id: v.id, url: `https://youtube.com/shorts/${v.id}`, status: v.status.privacyStatus };\n  console.log(JSON.stringify(out));\n  return out;\n};\n"
+    }
+   }
+  },
+  "SchedRole": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "scheduler.amazonaws.com"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    },
+    "Policies": [
+     {
+      "PolicyName": "invoke",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": "lambda:InvokeFunction",
+         "Resource": {
+          "Fn::GetAtt": [
+           "Fn",
+           "Arn"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "Daily": {
+   "Type": "AWS::Scheduler::Schedule",
+   "Properties": {
+    "Name": "phonedownplz-yt-daily",
+    "ScheduleExpression": "cron(30 21 * * ? *)",
+    "ScheduleExpressionTimezone": "Asia/Seoul",
+    "FlexibleTimeWindow": {
+     "Mode": "OFF"
+    },
+    "Description": "Daily 21:30 KST YouTube Shorts (retry 0 to avoid duplicates)",
+    "Target": {
+     "Arn": {
+      "Fn::GetAtt": [
+       "Fn",
+       "Arn"
+      ]
+     },
+     "RoleArn": {
+      "Fn::GetAtt": [
+       "SchedRole",
+       "Arn"
+      ]
+     },
+     "Input": "{\"daily\":true}",
+     "RetryPolicy": {
+      "MaximumRetryAttempts": 0
+     }
+    }
+   }
+  },
+  "Alerts": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "TopicName": "phonedownplz-sns-alerts",
+    "Subscription": [
+     {
+      "Protocol": "email",
+      "Endpoint": {
+       "Ref": "AlertEmail"
+      }
+     }
+    ]
+   }
+  },
+  "YtAlarm": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmName": "phonedownplz-yt-post-failed",
+    "AlarmDescription": "유튜브 쇼츠 업로드 실패",
+    "Namespace": "AWS/Lambda",
+    "MetricName": "Errors",
+    "Dimensions": [
+     {
+      "Name": "FunctionName",
+      "Value": {
+       "Ref": "Fn"
+      }
+     }
+    ],
+    "Statistic": "Sum",
+    "Period": 300,
+    "EvaluationPeriods": 1,
+    "Threshold": 1,
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "TreatMissingData": "notBreaching",
+    "AlarmActions": [
+     {
+      "Ref": "Alerts"
+     }
+    ]
+   }
+  },
+  "IgAlarm": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmName": "phonedownplz-instagram-post-failed",
+    "AlarmDescription": "인스타그램 게시 실패",
+    "Namespace": "AWS/Lambda",
+    "MetricName": "Errors",
+    "Dimensions": [
+     {
+      "Name": "FunctionName",
+      "Value": "phonedownplz-instagram-post"
+     }
+    ],
+    "Statistic": "Sum",
+    "Period": 300,
+    "EvaluationPeriods": 1,
+    "Threshold": 1,
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "TreatMissingData": "notBreaching",
+    "AlarmActions": [
+     {
+      "Ref": "Alerts"
+     }
+    ]
+   }
+  }
+ }
+}
