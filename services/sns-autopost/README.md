@@ -28,3 +28,22 @@ Meta 쪽: 앱 `phonedownplz autopost`(ID 1450284023759315, Tinyevent 비즈니�
 
 ## 토큰이 막혔을 때
 비즈니스 설정 → 시스템 사용자 → `phonedownplz-poster` → 토큰 생성(앱 phonedownplz autopost, 만료 안 함, `instagram_basic` · `instagram_content_publish` · `instagram_manage_insights`) → Secrets Manager 값 교체 → `{"mode": "check"}`로 확인.
+
+# 유튜브 쇼츠 자동 업로드
+
+매일 밤 9시 30분(KST)에 그날 날짜의 쇼츠가 `sns/yt-queue.json`에 있으면 **공개**로 올린다. 없으면 건너뛴다. 소소 우체국 `services/yt-daily-post`와 같은 방식.
+
+| 무엇 | 이름 |
+| --- | --- |
+| CloudFormation 스택 | `phonedownplz-yt-post` (템플릿 `yt-template.json` ← `node build-yt-template.mjs`, 코드는 `yt-index.js` 인라인, 4KB 이하) |
+| Lambda (Node 22 · arm64) | `phonedownplz-yt-post` |
+| 예약 실행 | Scheduler `phonedownplz-yt-daily` — `cron(30 21 * * ? *)` Asia/Seoul, `{"daily":true}`, 재시도 0 (중복 업로드 방지) |
+| 토큰 | SSM SecureString `/phonedownplz/yt/client-id` · `client-secret` · `refresh-token` (`get-yt-token.mjs`로 받음) |
+| 실패 알림 | SNS `phonedownplz-sns-alerts` → kjwworks94@gmail.com (구독 확인 메일을 눌러야 받음). 경보 `phonedownplz-yt-post-failed`, `phonedownplz-instagram-post-failed` |
+
+Google 쪽: 프로젝트 `phonedownplz-youtube`, YouTube Data API v3 사용, OAuth 동의 화면 외부 · **프로덕션 게시**(테스트 상태면 토큰 7일 만료) · 범위 `youtube.upload`, 데스크톱 클라이언트 `phonedownplz-uploader`. 채널 kjwworks94@gmail.com(@phonedownplz).
+
+- 큐: `sns/yt-queue.json` — `[{"date": "2026-12-14", "file": "sns/yt/2026-12-14.mp4", "title": "… #shorts", "description": "…", "tags": [...]}]`
+- 직접 테스트: Lambda 이벤트 `{"videoUrl": "https://phonedownplz.com/sns/yt/2026-12-14.mp4", "title": "[테스트]", "privacy": "unlisted"}` (12/13 테스트 1편 일부 공개 → 잠김 없음 확인)
+- 특정 날짜 다시: `{"daily": true, "date": "2026-12-16"}` (같은 영상이 한 번 더 올라가니 주의)
+- 멈추는 경우: 구글 비밀번호 변경 · 앱 연결 해제 · 클라이언트 비밀 교체 → `get-yt-token.mjs`로 다시 받아 SSM 갱신
