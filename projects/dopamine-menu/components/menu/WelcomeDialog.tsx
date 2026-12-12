@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Icon, StampMark } from '@/components/Icon';
+import { BrandMark, Icon, StampMark } from '@/components/Icon';
 
 const PAGES = [
   { head: '또 숏폼 열려고 했죠?', text: '괜찮아요. 손이 먼저 가는 건 누구나 그래요.', visual: 'mark' },
@@ -69,7 +69,7 @@ export default function WelcomeDialog({ open, onClose }: { open: boolean; onClos
     <dialog className="welcome" ref={dialogRef} aria-labelledby="introLabel" onClose={onClose}>
       <div className="welcome__inner">
         <div className="welcome__top">
-          <p className="welcome__brand" id="introLabel" tabIndex={-1} ref={labelRef}><StampMark className="ico welcome__logo" /> 도파민 메뉴판 소개</p>
+          <p className="welcome__brand" id="introLabel" tabIndex={-1} ref={labelRef}><BrandMark className="ico welcome__logo" /> 도파민 메뉴판 소개</p>
           <button type="button" className="welcome__skip" onClick={() => dialogRef.current?.close()}>건너뛰기</button>
         </div>
 
