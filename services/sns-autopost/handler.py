@@ -1,6 +1,7 @@
 # 도파민 메뉴판 인스타그램 자동 게시 (AWS Lambda, Python 3.12, 표준 라이브러리만 사용)
 # - 매일 밤 EventBridge Scheduler가 {"mode": "post"}로 부름 → 오늘(KST) 날짜의 게시물을 올림
 # - {"mode": "check"} → 토큰으로 계정 정보만 읽어 연결을 확인 (아무것도 올리지 않음)
+# - {"mode": "dry", "date": "2026-12-14"} → 그날 게시물을 인스타 서버에 준비만 해 보고 게시하지 않음
 # - 게시물 목록: s3://BUCKET/sns/queue.json  [{"date": "2026-12-14", "images": ["sns/2026-12-14/1.jpg", ...], "caption": "..."}]
 # - 올린 기록: s3://BUCKET/sns/posted/<date>.json (같은 날 두 번 올리지 않음)
 import json
@@ -66,7 +67,7 @@ def s3_json(key, default=None):
         return default
 
 
-def post(item):
+def post(item, dry=False):
     urls = [SITE + k for k in item['images']]
     if len(urls) == 1:
         cid = graph('POST', f'{IG_USER_ID}/media', {'image_url': urls[0], 'caption': item['caption']})['id']
@@ -80,6 +81,8 @@ def post(item):
         cid = graph('POST', f'{IG_USER_ID}/media', {
             'media_type': 'CAROUSEL', 'children': ','.join(children), 'caption': item['caption']})['id']
     wait_ready(cid)
+    if dry:
+        return f'dry-run container {cid} (게시 안 함)'
     return graph('POST', f'{IG_USER_ID}/media_publish', {'creation_id': cid})['id']
 
 
@@ -91,14 +94,17 @@ def lambda_handler(event, context):
         return {'ok': True, 'username': me.get('username'), 'media_count': me.get('media_count'), 'limit': limit.get('data')}
 
     day = (event or {}).get('date') or datetime.now(KST).strftime('%Y-%m-%d')
+    dry = mode == 'dry'  # 이미지·본문 검사만 하고 게시하지 않음
     done_key = f'sns/posted/{day}.json'
-    if s3_json(done_key):
+    if not dry and s3_json(done_key):
         return {'ok': True, 'skipped': 'already posted', 'date': day}
     queue = s3_json('sns/queue.json', []) or []
     item = next((q for q in queue if q['date'] == day), None)
     if not item:
         return {'ok': True, 'skipped': 'nothing queued', 'date': day}
-    media_id = post(item)
+    media_id = post(item, dry)
+    if dry:
+        return {'ok': True, 'date': day, 'dry_run': media_id}
     s3.put_object(Bucket=BUCKET, Key=done_key, ContentType='application/json',
                   Body=json.dumps({'date': day, 'media_id': media_id, 'at': datetime.now(KST).isoformat()}))
     return {'ok': True, 'date': day, 'media_id': media_id}
