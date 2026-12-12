@@ -400,6 +400,22 @@ html[data-timer="on"] .ad { display: none; }
 .desk__ico { width: 1.375rem; height: 1.375rem; color: var(--color-primary); }
 .desk__go { position: absolute; top: 0.5rem; right: 0.5rem; width: 0.875rem; height: 0.875rem; color: var(--color-text-sub); }
 .desk__link[aria-current="page"] { border: 0.125rem solid var(--color-primary); }
+/* 공식 계정 (새 창으로 열림) */
+.social { margin-top: 1.5rem; }
+.social__list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.social__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--touch);
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  background: var(--color-bg);
+  border: 0.0625rem solid var(--color-divider);
+  border-radius: 999px;
+}
+.social__ico { width: 1.25rem; height: 1.25rem; }
 .footer__extra { margin-top: 1rem; }
 .footer__extra .footer__link {
   display: inline-flex;

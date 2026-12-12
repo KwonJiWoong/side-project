@@ -4,6 +4,13 @@ export const SITE_NAME = '도파민 메뉴판';
 export const OG_IMAGE = `${SITE_URL}images/og-image.png`;
 export const CONTACT_EMAIL = 'kjwworks92@naver.com';
 
+/* 공식 SNS 계정 (푸터 링크 · 구조화 데이터 sameAs) */
+export const SOCIAL = [
+  { name: '인스타그램', icon: 'insta', url: 'https://www.instagram.com/phonedownplz/' },
+  { name: '유튜브', icon: 'youtube', url: 'https://www.youtube.com/channel/UCaxSgnM7nz2xnAELlnmgt0Q' }
+] as const;
+export const SAME_AS = SOCIAL.map((s) => s.url);
+
 /* 주소는 지금처럼 .html로 끝나게 둔다 (검색엔진에 이미 제출한 주소) */
 export const PATHS = {
   home: '/',

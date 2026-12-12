@@ -40,7 +40,7 @@ dopamine-menu/
 │  ├─ articles.ts             읽을거리 글
 │  ├─ faq.ts                  자주 묻는 질문 (갈래별. home: true 4개는 메인에도)
 │  ├─ news.ts                 메뉴판 소식 (새 소식은 맨 위에 — 메인 '최근 소식' 줄이 첫 항목을 보여 줌)
-│  ├─ meta.ts · site.ts       페이지 메타 태그 · 주소 · 사이트 이름
+│  ├─ meta.ts · site.ts       페이지 메타 태그 · 주소 · 사이트 이름 · 공식 SNS(SOCIAL)
 ├─ data/activities.json       활동 목록 (활동은 여기서만 고침)
 ├─ styles/                    reset.css → common.css → style.css (예전 정적 버전 그대로, BEM)
 ├─ public/                    그대로 복사되는 파일
@@ -52,6 +52,7 @@ dopamine-menu/
 
 **주소 규칙**
 - 주소는 예전 그대로 `.html`로 끝난다 (`/list.html`). 링크는 `<a href="/list.html">`로 쓴다 (`lib/site.ts`의 `PATHS`)
+- 공식 SNS 계정은 `lib/site.ts`의 `SOCIAL` 한 곳에서 고친다. 푸터 "공식 계정" 링크와 메인·소개 페이지 구조화 데이터의 `sameAs`가 함께 바뀐다
 - 페이지 사이 이동은 일반 링크(새로 불러오기)다. Next의 `<Link>` 클라이언트 이동은 쓰지 않는다
 - 확장자 없이 들어와도(`/list`) CloudFront 함수가 `.html`로 보낸다
 

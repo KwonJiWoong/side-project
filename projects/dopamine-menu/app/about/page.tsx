@@ -3,7 +3,7 @@ import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import { COUNTS } from '@/lib/activities';
 import { pageMeta } from '@/lib/meta';
-import { CONTACT_EMAIL, PATHS, SITE_NAME, SITE_URL, pageUrl } from '@/lib/site';
+import { CONTACT_EMAIL, PATHS, SAME_AS, SITE_NAME, SITE_URL, pageUrl } from '@/lib/site';
 
 const DESC = '도파민 메뉴판을 왜 만들었는지, 딴짓을 어떤 기준으로 고르는지, 광고와 기록은 어떻게 다루는지 소개해요.';
 
@@ -16,7 +16,7 @@ export default function AboutPage() {
       <JsonLd
         data={{
           '@context': 'https://schema.org', '@type': 'AboutPage', name: '도파민 메뉴판 소개', description: DESC, inLanguage: 'ko',
-          url: pageUrl(PATHS.about), mainEntity: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, email: CONTACT_EMAIL }
+          url: pageUrl(PATHS.about), mainEntity: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, email: CONTACT_EMAIL, sameAs: SAME_AS }
         }}
       />
       <Header />
