@@ -21,7 +21,9 @@
 .header__home,
 a.header__title { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--touch); }
 h1.header__title:focus { outline: none; }
-.header__logo { width: 1.5rem; height: 1.5rem; color: var(--color-primary); }
+.header__logo { width: 1.75rem; height: 1.75rem; color: var(--color-primary); }
+.brand__card { fill: var(--color-soft); }
+.brand__check { stroke: var(--color-bg); }
 
 /* 안내 문구 */
 .note {
