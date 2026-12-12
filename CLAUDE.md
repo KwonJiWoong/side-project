@@ -83,7 +83,8 @@
 │  ├─ meongtime/        멍타임 / Space Out (실서비스·메인 카드 없음, **Next.js 예외**, 한국어 + 영어(/en/). 모닥불·비·눈 풍경을 켜두고 보는 멍때리기 사이트. 풍경은 src/lib/scenes.ts, 소리(Web Audio)는 src/lib/audio.ts, 문구는 src/lib/i18n.ts. AWS 계정 meongtime · 시드니, 배포는 CodeBuild `meongtime-deploy`가 scripts/deploy-meongtime.sh 실행. 작업 시작 전 SESSION_NOTES.md → README.md · DEPLOY.md)
 │  └─ workout-planner/  핏루틴 (운동 루틴 플래너. 첫 화면에서 일반용/노약자용과 화면 밝기(자동=기기 다크 모드 설정 따름 / 밝게·어둡게 직접 고정) 선택. 루틴·자세 팁은 각 HTML에서 직접 고침)
 ├─ services/
-│  └─ pill-push/       아 맞다 약! 웹 푸시 알림 서버 (AWS SAM · Lambda, 올리는 법은 README.md)
+│  ├─ pill-push/       아 맞다 약! 웹 푸시 알림 서버 (AWS SAM · Lambda, 올리는 법은 README.md)
+│  └─ sns-autopost/    도파민 메뉴판 인스타그램 자동 게시 (Lambda + 매일 21:30 예약, 게시물은 사이트 버킷 sns/queue.json, 자세한 건 README.md)
 ├─ docs/                작업 규칙 문서 (포트폴리오에는 노출하지 않음)
 │  ├─ CODING_GUIDE.md
 │  ├─ CSS_GUIDE.md
