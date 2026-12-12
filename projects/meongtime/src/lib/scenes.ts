@@ -93,8 +93,10 @@ function fire(): Painter {
   // 통나무를 고르게 둘러 원뿔로 세움
   function log(isFront: boolean, i: number, n: number): Log {
     const a = 0.12 + ((Math.PI - 0.24) * (i + rand(0.15, 0.85))) / n, side = Math.cos(a);
-    const bx = cx + side * S * rand(0.13, 0.23), by = base + (isFront ? 1 : -1) * Math.sin(a) * S * 0.025;
-    const tx = cx + side * S * rand(0, 0.03), ty = base - S * rand(0.13, 0.21) * (1 - Math.abs(side) * 0.3);
+    const bx = cx + side * S * (isFront ? rand(0.18, 0.27) : rand(0.13, 0.22)), by = base + (isFront ? 1 : -1) * Math.sin(a) * S * (isFront ? 0.04 : 0.025);
+    // 뒤 장작은 낮은 원뿔, 앞 장작은 바닥에 눕힘
+    const tx = cx + side * S * (isFront ? rand(0.03, 0.09) : rand(0, 0.03));
+    const ty = base - S * (isFront ? rand(0.015, 0.05) : rand(0.08, 0.14) * (1 - Math.abs(side) * 0.3));
     const len = Math.hypot(tx - bx, ty - by), bend = rand(-0.06, 0.06) * len;
     return {
       bx, by, tx, ty,
@@ -171,7 +173,7 @@ function fire(): Painter {
         return { u, hb: rand(0.45, 1) * (1 - Math.abs(u) * 0.55), wd: rand(0.035, 0.08), ph: rand(0, 50), sp: rand(0.9, 1.7), yb: rand(-0.05, 0.02) };
       });
       back = Array.from({ length: 12 }, (_, i) => log(false, i, 12));
-      front = Array.from({ length: 7 }, (_, i) => log(true, i, 7));
+      front = Array.from({ length: 4 }, (_, i) => log(true, i, 4));
       backL = layerOf(w, h);
       frontL = layerOf(w, h);
       back.forEach((l) => logBody(ctx(backL), l));
@@ -229,9 +231,6 @@ function fire(): Painter {
       });
       g.globalAlpha = 1;
       g.globalCompositeOperation = 'source-over';
-      // 뒤쪽 통나무
-      g.drawImage(backL, 0, 0, w, h);
-      back.forEach((l) => drawRim(g, l, t));
       // 불길: 끝이 뾰족한 불 줄기 22개를 겹쳐 그림
       const amp = s.reduced ? 0.35 : 1;
       fx.globalCompositeOperation = 'source-over';
@@ -273,8 +272,17 @@ function fire(): Painter {
       g.drawImage(fl, 0, 0, w, h);
       g.restore();
       g.drawImage(fl, 0, 0, w, h);
+      // 뒤쪽 통나무: 반투명한 불길 너머로 어둡게 비쳐 보임
       g.globalCompositeOperation = 'source-over';
-      // 앞쪽 통나무 (불길 일부를 가림)
+      g.drawImage(backL, 0, 0, w, h);
+      back.forEach((l) => drawRim(g, l, t));
+      // 통나무 앞으로 넘실대는 불길을 한 번 더 옅게
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = 0.3;
+      g.drawImage(fl, 0, 0, w, h);
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      // 앞쪽 통나무 (바닥에 눕혀 불길 아래쪽만 가림)
       g.drawImage(frontL, 0, 0, w, h);
       front.forEach((l) => drawRim(g, l, t));
       // 날리는 불티
