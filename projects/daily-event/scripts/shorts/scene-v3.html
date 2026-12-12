@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 쇼츠 장면 틀 v3: 첫 장면부터 오늘의 할 일 → 봉투 열림 → 소인 → 다시 봉투로 (9초 반복) -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#f7f3ea;color:#23201b;font-family:'Pretendard',sans-serif;word-break:keep-all}
+/* 위: 고정 머리말 (첫 장면부터 보임) */
+.top{position:absolute;left:96px;right:96px;top:140px;display:flex;justify-content:space-between;font-size:34px;font-weight:700}
+.top span:last-child{font-weight:400;color:#55504a}
+.hook{position:absolute;left:96px;right:96px;top:250px}
+.hook .q{font-size:44px;font-weight:700;color:{{C}}}
+.hook h1{margin-top:18px;font-family:'Gowun Batang',serif;font-weight:700;font-size:{{HSIZE}}px;line-height:1.28}
+.hook .ask{margin-top:22px;font-size:46px;font-weight:700}
+.hook .ask em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,{{C}} 22%,transparent) 62%)}
+/* 봉투 */
+.env{position:absolute;left:150px;top:1080px;width:780px;height:520px;perspective:1600px}
+.env .back{position:absolute;inset:0;background:#e3d8bf;border-radius:18px}
+.env .front{position:absolute;inset:0;z-index:3;background:#efe6d2;border-radius:18px;clip-path:polygon(0 18%,50% 62%,100% 18%,100% 100%,0 100%)}
+.env .front:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.6%,#c9b998 49.8%,#c9b998 50.2%,transparent 50.4%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.6%,#c9b998 49.8%,#c9b998 50.2%,transparent 50.4%) right/50% 100% no-repeat;opacity:.6}
+.env .flap{position:absolute;left:0;right:0;top:0;height:330px;transform-origin:top;background:#f3ebda;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:18px 18px 0 0}
+.env .seal{position:absolute;z-index:5;left:340px;top:270px;width:100px;height:100px;border-radius:50%;background:#98211a;display:flex;align-items:center;justify-content:center}
+.env .seal span{width:64px;height:64px;border-radius:50%;border:3px solid #f7e9e4;color:#f7e9e4;font-family:'Gowun Batang',serif;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.env .stamp{position:absolute;right:40px;top:380px;width:96px;height:112px;background:#fffdf8;border:3px dashed {{C}};display:flex;align-items:center;justify-content:center}
+/* 초대장 카드 (봉투에서 올라옴) */
+.wrap{position:absolute;left:84px;right:84px;top:650px;z-index:2}
+.edge{padding:14px;background:radial-gradient(circle at 14px 14px,#f7f3ea 8px,transparent 8.5px) -14px -14px/28px 28px,#fffdf8;box-shadow:0 20px 56px rgba(35,32,27,.10)}
+.card{position:relative;background:#fffdf8;padding:56px 64px;display:flex;flex-direction:column;gap:26px}
+.stampbox{position:absolute;top:44px;right:48px;width:96px;height:112px;border:3px dashed {{C}};display:flex;align-items:center;justify-content:center}
+.label{font-size:30px;font-weight:700;color:{{C}};letter-spacing:.04em}
+.desc{font-size:40px;line-height:1.55;color:#3d3933;padding-right:110px}
+.tags{display:flex;gap:14px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:28px;padding:10px 24px;border-radius:999px;background:color-mix(in srgb,{{C}} 12%,#fffdf8)}
+.cut{border-top:3px dashed #8c857a;margin-top:8px}
+.foot{display:flex;justify-content:space-between;align-items:center}
+.foot p{font-size:32px;line-height:1.5;color:#55504a}
+.spot{position:relative;width:170px;height:170px;border-radius:50%;border:3px dashed #8c857a;display:flex;align-items:center;justify-content:center;font-size:26px;color:#55504a}
+.post{position:absolute;inset:-8px;border-radius:50%;border:6px solid #98211a;padding:8px;background:#fffdf8;opacity:0}
+.post i{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #98211a;color:#98211a;font-style:normal}
+.post b{font-size:22px}.post strong{font-size:34px;font-variant-numeric:tabular-nums;line-height:1.1}.post em{font-style:normal;font-size:22px;font-weight:700}
+/* 아래: 안내 */
+.cta{position:absolute;left:96px;right:96px;bottom:170px;display:flex;justify-content:space-between;align-items:flex-end;font-size:34px;color:#55504a;line-height:1.5;opacity:0}
+.cta b{color:#24407a;font-size:44px}
+</style></head><body>
+<div class="top"><span>소소 우체국</span><span>No.{{NO}}</span></div>
+<div class="hook">
+  <p class="q">오늘의 초대장</p>
+  <h1>{{TITLE}}</h1>
+  <p class="ask"><em>오늘, 해 볼래요?</em></p>
+</div>
+<div class="env" id="env">
+  <div class="back"></div>
+  <div class="front"><div class="stamp"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{C}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ICON}}</svg></div></div>
+  <div class="flap" id="flap"></div>
+  <div class="seal" id="seal"><span>소</span></div>
+</div>
+<div class="wrap" id="wrap"><div class="edge"><div class="card">
+  <div class="stampbox"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="{{C}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ICON}}</svg></div>
+  <p class="label">어떻게 하냐면</p>
+  <p class="desc">{{DESC}}</p>
+  <div class="tags">{{TAGS}}</div>
+  <div class="cut"></div>
+  <div class="foot"><p>해낸 날엔<br>소인 하나 쾅.</p>
+    <div class="spot">소인 자리<div class="post" id="post"><i><b>소소 우체국</b><strong>No.{{NO}}</strong><em>완료</em></i></div></div></div>
+</div></div></div>
+<div class="cta" id="cta"><span>매일 아침 7:30<br>새 초대장 한 통</span><b>tinyevent.kr</b></div>
+<script>
+const clamp=(x)=>Math.max(0,Math.min(1,x));
+const ease=(x)=>1-Math.pow(1-clamp(x),3);
+const $=(id)=>document.getElementById(id);
+const DUR=9;
+/* 봉투 열기 진행도 o (0 닫힘 → 1 카드가 다 나옴) */
+function envelope(o){
+  const sl=clamp(o/0.2);
+  $('seal').style.opacity=1-sl; $('seal').style.transform=`scale(${1+sl*0.3})`;
+  const f=clamp((o-0.1)/0.35);
+  $('flap').style.transform=`rotateX(${f*180}deg)`;
+  $('flap').style.zIndex=f>0.5?0:4; $('flap').style.background=f>0.5?'#e9dfc9':'#f3ebda';
+  const c=ease((o-0.35)/0.65);
+  $('wrap').style.opacity=o<0.36?0:1;
+  $('wrap').style.transform=`translateY(${(1-c)*420}px) scale(${0.88+0.12*c})`;
+  $('wrap').style.zIndex=c>0.6?6:2;
+  $('env').style.opacity=1-ease((o-0.6)/0.35);
+  $('env').style.transform=`translateY(${ease((o-0.6)/0.4)*260}px)`;
+}
+window.setT=(T)=>{
+  /* 0.2~1.4 열림, 7.9~8.9 다시 닫힘 → 9초째 = 첫 장면 */
+  const open=clamp((T-0.2)/1.2), close=clamp((T-7.9)/1.0);
+  envelope(ease(open)*(1-ease(close)));
+  const s=clamp((T-3.4)/0.35);           /* 소인 쾅 (3.4초) */
+  const sc=T<3.4?1.6:1+0.6*(1-ease(s));
+  const fade=1-clamp((T-7.6)/0.4);
+  $('post').style.opacity=(T<3.4?0:Math.min(1,s*3)*0.92)*fade;
+  $('post').style.transform=`scale(${sc}) rotate(-8deg)`;
+  const sh=(T>=3.75&&T<3.95)?Math.sin((T-3.75)*90)*6*(1-(T-3.75)/0.2):0;
+  $('wrap').style.transform+=` translateX(${sh}px)`;
+  const c=ease((T-4.6)/0.6)*(1-clamp((T-7.6)/0.4));  /* 안내 */
+  $('cta').style.opacity=c; $('cta').style.transform=`translateY(${(1-c)*20}px)`;
+};
+/* 렌더러가 같은 화면을 다시 찍지 않게 (움직임 없는 구간) */
+window.isStill=(T)=>(T>=1.45&&T<3.4)||(T>=3.96&&T<4.6)||(T>=5.25&&T<7.6);
+window.DUR=DUR;
+window.setT(0);
+</script>
+</body></html>

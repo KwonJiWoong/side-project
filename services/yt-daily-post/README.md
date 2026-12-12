@@ -29,6 +29,12 @@ node get-yt-token.mjs "C:\경로\client_secret_xxx.json"
 - 순서: START_DATE `2026-12-08`부터 하루 1편(1편은 12/8 08:1x 수동 실행으로 공개: https://youtube.com/shorts/BNolsqVS4C8) → 75번째 2027-02-20. 그 뒤엔 영상이 없으면 그냥 건너뜀
 - 공개 범위: 매일 모드는 공개, 직접 실행(`{videoUrl,title,...}`)은 기본 일부 공개
 
+## 3안 (2026-12-13 교체)
+- No.06~75를 3안으로 바꿔 `yt-shorts` 브랜치에 덮어씀 (No.01~05는 2안 그대로, 이미 올라감). manifest · 제목은 같음
+- 3안: 첫 장면부터 제목 + "오늘, 해 볼래요?", 봉투 1초 안에 열림, 소인 쾅, 카드가 봉투로 돌아가 9초 반복, 직접 합성한 낮은 건반 소리
+- 만들기: `python3 scripts/shorts/make-audio.py` → `SCENE=scene-v3.html AUDIO=marketing/shorts/bed-v3.wav OUT_DIR=marketing/shorts/out-v3 node scripts/shorts/gen-shorts.mjs`
+- 근거: 쇼츠는 첫 2초 넘김 비율 · 시청 지속이 확산을 정함, 반복 템플릿은 수익화 제한 위험 → 일주일에 1~2편은 다른 형식 섞기(직접 해 본 영상 · 주간 모음 · 질문형) 검토
+
 ## 테스트 (2026-12-08)
 - 1편 일부 공개 업로드 → 스튜디오에서 잠김 없음 확인: https://youtube.com/shorts/-uErQ1UVGLo
 

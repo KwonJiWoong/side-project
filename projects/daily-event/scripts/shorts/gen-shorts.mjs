@@ -3,6 +3,7 @@
 // 결과: marketing/shorts/out/001.mp4 … + manifest.json (올리는 순서 · 제목 · 설명)
 // 필요: playwright, ffmpeg, Gowun Batang · Pretendard 글꼴 설치
 //   PW=플레이라이트 경로, CHROME_PATH=크롬 경로, ONLY=3 (한 편만), WORKERS=2
+//   SCENE=scene-v3.html (장면 틀, 기본 scene.html), AUDIO=배경음.m4a (넣으면 소리 합침), OUT_DIR=marketing/shorts/out-v3
 
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -12,13 +13,15 @@ import { pathToFileURL } from 'node:url';
 
 const { chromium } = await import(process.env.PW ?? 'playwright');
 const ROOT = process.cwd();
-const OUT = path.join(ROOT, 'marketing/shorts/out');
+const OUT = path.join(ROOT, process.env.OUT_DIR ?? 'marketing/shorts/out');
+const SCENE = process.env.SCENE ?? 'scene.html';
+const AUDIO = process.env.AUDIO ? path.resolve(process.env.AUDIO) : null;
 const FPS = 30;
-const DUR = 11.4;
+const DUR_V2 = 11.4; // scene.html 길이. 다른 틀은 페이지의 window.DUR
 
 // ---------- 데이터 (순서 · 색 · 우표는 gen-ig-images.mjs와 같게) ----------
 const { meta, events } = JSON.parse(await readFile(path.join(ROOT, 'public/data/events.json'), 'utf8'));
-const TPL = await readFile(path.join(ROOT, 'scripts/shorts/scene.html'), 'utf8');
+const TPL = await readFile(path.join(ROOT, 'scripts/shorts', SCENE), 'utf8');
 
 const TYPE_COLOR = { student: '#0e5a60', worker: '#24407a', free: '#5a3d8a', common: '#24407a' };
 const COMMON_SLOT = { morning: '아침', day: '낮', evening: '저녁' };
@@ -70,7 +73,7 @@ function sceneHtml(e, no) {
   const tags = [slotName(e), e.category, e.level]
     .map((t) => `<span class="tag">${t === '살짝 용기' ? STAR : ''}${esc(t)}</span>`).join('');
   const fill = { C: TYPE_COLOR[kindOf(e)], ICON: ICON[e.category], NO: no, TITLE: esc(e.title), DESC: esc(e.desc), TAGS: tags,
-    TSIZE: n > 14 ? 58 : n > 10 ? 64 : 68, PSIZE: n > 14 ? 38 : 44 };
+    TSIZE: n > 14 ? 58 : n > 10 ? 64 : 68, PSIZE: n > 14 ? 38 : 44, HSIZE: n > 14 ? 76 : n > 10 ? 84 : 92 };
   return TPL.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k]);
 }
 
@@ -96,22 +99,28 @@ async function render(page, e, i) {
   await writeFile(html, sceneHtml(e, no));
   await page.goto(pathToFileURL(html).href);
   await page.evaluate(() => document.fonts.ready);
-  // 카드가 아래 문구와 겹치면 경고
-  await page.evaluate(() => setT(10));
+  const { dur, pageStill } = await page.evaluate(() => ({ dur: window.DUR ?? null, pageStill: typeof window.isStill === 'function' }));
+  const DUR = dur ?? DUR_V2;
+  // 카드가 아래 문구와 겹치면 경고 (v2: 아래 문구 #bot, v3: 안내 #cta · 위 #hook)
+  await page.evaluate((t) => setT(t), dur ? 6 : 10);
   const clash = await page.evaluate(() => {
-    document.getElementById('s3').style.opacity = 0;
-    return document.getElementById('wrap').getBoundingClientRect().bottom > document.getElementById('bot').getBoundingClientRect().top - 24;
+    const r = (id) => document.getElementById(id)?.getBoundingClientRect();
+    if (document.getElementById('s3')) document.getElementById('s3').style.opacity = 0;
+    const w = r('wrap'), b = r('bot') ?? r('cta'), h = document.querySelector('.hook')?.getBoundingClientRect();
+    return w.bottom > b.top - 24 || (h && h.bottom > w.top - 24);
   });
-  if (clash) console.warn(`⚠ ${no} ${e.title}: 카드가 아래 문구와 겹쳐요`);
+  if (clash) console.warn(`⚠ ${no} ${e.title}: 카드가 다른 글자와 겹쳐요`);
 
   const tmp = path.join(OUT, `.${file}`);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+  const audio = AUDIO ? ['-i', AUDIO, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '128k', '-shortest'] : [];
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', ...audio,
     '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-f', 'mp4', tmp]);
   const done = new Promise((ok, no) => ff.on('close', (c) => (c === 0 ? ok() : no(new Error(`ffmpeg ${c}`)))));
   let last = null;
   for (let f = 0; f < Math.round(FPS * DUR); f++) {
     const T = f / FPS;
-    if (!(last && still(T))) {
+    const same = pageStill ? await page.evaluate((t) => isStill(t), T) : still(T);
+    if (!(last && same)) {
       await page.evaluate((t) => setT(t), T);
       last = await page.screenshot({ type: 'jpeg', quality: 92 });
     }
@@ -142,4 +151,4 @@ await Promise.all(Array.from({ length: Number(process.env.WORKERS ?? 2) }, async
 await browser.close();
 results.sort((a, b) => a.no - b.no);
 if (!process.env.ONLY) await writeFile(path.join(OUT, 'manifest.json'), JSON.stringify({ count: results.length, videos: results }, null, 2));
-console.log(`완료: ${results.length}편 → marketing/shorts/out/`);
+console.log(`완료: ${results.length}편 → ${path.relative(ROOT, OUT)}/`);
