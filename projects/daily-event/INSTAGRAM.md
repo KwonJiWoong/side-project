@@ -20,6 +20,8 @@
 - 토큰: Meta 앱(사용 사례 Instagram API → **API setup with Unified login**) · 비즈니스 포트폴리오 `Tinyevent` · 구성 `tinyevent-publish`(시스템 사용자 토큰 **SUAT, 만료 없음** → 갱신 안 함) · 호출 주소 `graph.facebook.com/v25.0`. 확인: `{check:true}` → kjwworks92 (IG ID 17841475755424522)
   - 겪은 일: 계정 추가 시 "기존 소유권 제거 실패", Instagram 테스터 추가 "Invalid id" → 1단계 '구성'을 만든 뒤 2단계에서 토큰이 나옴
 - 이미지: `public/ig/` 75장 + manifest, 12/9 배포됨
+- **12/11 · 12/12 게시 실패** (Instagram `400 OAuthException API access blocked`, 새 앱 일시 제한으로 추정) → No.07 · No.08 건너뜀, 12/13부터 정상(No.09~)
+- 실패 알림 메일: 첫 구독 확인을 3일 안에 안 눌러 구독이 지워졌었음 → 12/14 다시 구독 · 확인 · 시험 알림 보냄
 - 예약표 아티팩트(https://claude.ai/artifact/FoY6RfG8PUurpgd7bRfLBR)는 이제 안 써도 됨 (수동 예약이 남아 있으면 지워서 두 번 올라가지 않게)
 - 확인 · 조작: Lambda 테스트 이벤트 `{"dryRun":true}`(오늘 번호), `{"check":true}`(토큰), `{"force":true}`(같은 날 다시)
 
