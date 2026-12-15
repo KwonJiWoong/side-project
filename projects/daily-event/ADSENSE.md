@@ -6,11 +6,11 @@
 
 | 항목 | 상태 |
 |---|---|
-| 애드센스 신청 | 아직 안 함 (콘텐츠를 늘린 뒤 신청) |
-| 게시자 ID (`ca-pub-…`) | 없음 → 받으면 `src/config.js`의 `ADS.client`, `public/ads.txt` 두 곳에 넣기 |
+| 애드센스 신청 | **2026-12-15 신청** (확인 메타 태그 `index.html`) — 심사 중 |
+| 게시자 ID (`ca-pub-…`) | `ca-pub-7672607002636101` — `ADS.client`, `public/ads.txt`, `index.html` 메타에 넣음 (12/15) |
 | 광고 단위 ID | 없음 → `ADS.slots.bottom` |
 | `ADS.domain` | 비어 있음 → 승인 뒤 `tinyevent.kr` |
-| `public/ads.txt` | 자리만 있음 (`pub-0000000000000000`) |
+| `public/ads.txt` | 실제 ID 넣음 (12/15) |
 | CSP | 애드센스 도메인 이미 허용 (BACKEND.md 보안 헤더). 새 광고 도메인이 필요하면 CloudFront 응답 헤더 정책에 더하기 |
 | 개인정보 처리방침 | 광고·쿠키·GA 안내 있음 (`privacy.html` 5장, 12/15 사서함 3장 추가로 번호 밀림) |
 | 문의처 | kjwworks92@naver.com (처리방침 · 소개 페이지) |

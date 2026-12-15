@@ -12,7 +12,7 @@ export const SITE = {
 
 /* 광고 (구글 애드센스) — 셋 다 채우고, 사이트 주소가 domain일 때만 광고 자리가 보임 */
 export const ADS = {
-  client: '',   /* 예: 'ca-pub-1234567890123456' */
+  client: 'ca-pub-7672607002636101',   /* 12/15 신청 · 승인 뒤 domain을 채워야 광고가 보임 */
   domain: '',   /* 예: 'example.com' (www 포함 여부 상관없음) */
   slots: {
     bottom: ''  /* 애드센스 '디스플레이 광고' 단위 ID */
