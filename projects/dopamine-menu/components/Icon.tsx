@@ -2,7 +2,7 @@
 export type IconName =
   | 'draw' | 'next' | 'check' | 'change' | 'back' | 'stamp' | 'retry' | 'alert' | 'share' | 'info'
   | 'guide' | 'list' | 'book' | 'question' | 'heart' | 'lock' | 'news' | 'mail'
-  | 'insta' | 'youtube';
+  | 'insta' | 'youtube' | 'menu' | 'close';
 
 export function Icon({ name, className = 'ico' }: { name: IconName; className?: string }) {
   return (

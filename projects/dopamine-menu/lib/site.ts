@@ -24,3 +24,14 @@ export const PATHS = {
 } as const;
 
 export const pageUrl = (path: string) => (path === '/' ? SITE_URL : `${SITE_URL}${path.replace(/^\//, '')}`);
+
+/* 전체 메뉴 (헤더 [메뉴] · 푸터 안내 창구가 같은 목록·순서를 씀) */
+export const NAV = [
+  { href: PATHS.guide, label: '이용 방법', icon: 'guide' },
+  { href: PATHS.list, label: '딴짓 전체 목록', icon: 'list' },
+  { href: PATHS.guides, label: '읽을거리', icon: 'book' },
+  { href: PATHS.faq, label: '자주 묻는 질문', icon: 'question' },
+  { href: PATHS.about, label: '만든 이유', icon: 'heart' },
+  { href: PATHS.privacy, label: '개인정보 처리방침', icon: 'lock' },
+  { href: PATHS.news, label: '메뉴판 소식', icon: 'news' }
+] as const;
