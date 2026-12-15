@@ -12,7 +12,8 @@ const CLEARED_FLAG = 'box-cleared';
 function resetLocal() {
   try {
     const d = JSON.parse(localStorage.getItem('daily-event') || '{}');
-    localStorage.setItem('daily-event', JSON.stringify({ ...d, days: {}, boxKeySaved: false, boxNudgeStamp: false, boxIntroSeen: true }));
+    /* 사서함에 함께 보관되는 것(고른 하루 · 기록 · 스티커)은 모두 비우고 처음부터. 화면 설정(테마 등)만 남김 */
+    localStorage.setItem('daily-event', JSON.stringify({ ...d, type: null, days: {}, stk: {}, stkSeen: [], weeklySeen: null, boxKeySaved: false, boxNudgeStamp: false, boxIntroSeen: true }));
     localStorage.removeItem('daily-event-box');
   } catch { /* 없음 */ }
 }
@@ -21,9 +22,10 @@ function wipeAndReload() {
   try { sessionStorage.setItem(CLEARED_FLAG, '1'); } catch { /* 없음 */ }
   location.replace(location.pathname + location.search);
 }
+/* 지운 뒤 다시 열 때 안내: '1' = 다른 기기에서 지움, 'self' = 이 기기에서 지움 */
 const readClearedFlag = () => {
   try {
-    const v = sessionStorage.getItem(CLEARED_FLAG) === '1';
+    const v = sessionStorage.getItem(CLEARED_FLAG) || false;
     sessionStorage.removeItem(CLEARED_FLAG);
     return v;
   } catch {
@@ -178,6 +180,7 @@ export default function useBox(data, setData) {
     clearPrev();
     track('box_clear');
     resetLocal();
+    try { sessionStorage.setItem(CLEARED_FLAG, 'self'); } catch { /* 없음 */ }
     location.replace(location.pathname + location.search);
     return true;
   }, [box]);
@@ -188,7 +191,7 @@ export default function useBox(data, setData) {
   return {
     on, box, state, message, setMessage, openOther, clearAll, markKeySaved,
     keyRequested, requestKey: () => setKeyRequested(true), keyShown: () => setKeyRequested(false),
-    clearedElsewhere, closeClearedNotice: () => setClearedElsewhere(false),
+    cleared: clearedElsewhere, clearedElsewhere: clearedElsewhere === '1', closeClearedNotice: () => setClearedElsewhere(false),
     pending, confirmOther: () => pending && apply(pending), cancelOther: () => setPending(null),
     qrNotice, closeQrNotice: () => setQrNotice(''), appliedAt,
     prev, undoOther

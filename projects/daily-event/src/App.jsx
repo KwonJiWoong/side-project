@@ -393,13 +393,6 @@ export default function App() {
         <button type="button" className="btn btn--block" onClick={sync.closeQrNotice}>확인했어요</button>
       </section>
     )}
-    {sync.clearedElsewhere && (
-      <section className="box-intro" aria-labelledby="clearedTitle">
-        <h2 className="box-intro__title" id="clearedTitle">기록을 모두 지웠어요</h2>
-        <p className="box-intro__text">같은 사서함을 쓰는 다른 기기에서 [기록 모두 지우기]를 해서, 이 기기의 기록도 함께 지웠어요. 새 사서함으로 다시 시작해요.</p>
-        <button type="button" className="btn btn--block" onClick={sync.closeClearedNotice}>확인했어요</button>
-      </section>
-    )}
     {!record?.done && stickerCard}
     {weekly && <WeeklyLetter letter={weekly} onClose={closeWeekly} onKey={sync.on && !data.boxKeySaved ? goKey : null} />}
     {sync.on && !sync.pending && !data.boxIntroSeen && Object.keys(data.days).length > 0 && (
@@ -493,8 +486,21 @@ export default function App() {
 
           {showHandoff && !deskToday && <HandoffCard onClose={closeHandoff} />}
 
+          {picking && sync.cleared && (
+            <section className="box-intro" aria-labelledby="clearedTitle">
+              <h2 className="box-intro__title" id="clearedTitle">기록을 모두 지웠어요</h2>
+              <p className="box-intro__text">
+                {sync.clearedElsewhere
+                  ? '같은 사서함을 쓰는 다른 기기에서 [기록 모두 지우기]를 해서, 이 기기의 기록과 스티커도 함께 지웠어요.'
+                  : '고른 하루, 소인, 한 줄 기록, 스티커를 모두 지웠어요.'}
+                {' '}내 하루를 다시 고르면 새 사서함으로 시작해요.
+              </p>
+            </section>
+          )}
+
           {picking ? (
             <TypePicker
+              restart={Boolean(sync.cleared)}
               headingRef={headingRef}
               current={data.type}
               theme={theme}

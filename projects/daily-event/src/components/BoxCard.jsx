@@ -229,7 +229,7 @@ export default function BoxCard({ sync, days }) {
       </button>
       {view === 'clear' && (
         <div className="box__panel" id="boxClear">
-          <p className="box__desc"><strong>이 기기와 사서함의 기록이 모두 지워지고, 새 사서함으로 다시 시작해요.</strong> 지운 기록은 우리도 되살릴 수 없어요. 같은 사서함을 쓰는 다른 기기의 기록도 그 기기를 다음에 열 때 지워져요.</p>
+          <p className="box__desc"><strong>이 기기와 사서함의 고른 하루 · 소인 · 한 줄 기록 · 스티커가 모두 지워지고, 처음부터 다시 시작해요.</strong> 지운 기록은 우리도 되살릴 수 없어요. 같은 사서함을 쓰는 다른 기기의 기록도 그 기기를 다음에 열 때 지워져요.</p>
           {error && <p className="box__error" role="alert">{error}</p>}
           <button type="button" className="btn btn--danger btn--block" onClick={clear} disabled={busy}>
             <Icon name="i-trash" />

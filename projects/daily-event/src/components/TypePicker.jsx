@@ -4,7 +4,7 @@ import ThemeSwitch from './ThemeSwitch.jsx';
 import { TYPES } from '../lib/meta.js';
 
 /* 유형 고르기 (첫 방문 · 헤더의 바꾸기) */
-export default function TypePicker({ headingRef, current, theme, onTheme, onPreview, onChoose, onCancel }) {
+export default function TypePicker({ headingRef, current, restart, theme, onTheme, onPreview, onChoose, onCancel }) {
   const [picked, setPicked] = useState(current ?? null);
   const [error, setError] = useState(false);
 
@@ -25,7 +25,7 @@ export default function TypePicker({ headingRef, current, theme, onTheme, onPrev
 
   return (
     <section className="picker" aria-labelledby="pickerTitle">
-      <p className="picker__eyebrow">{current ? '내 하루 바꾸기' : '처음 오셨네요'}</p>
+      <p className="picker__eyebrow">{current ? '내 하루 바꾸기' : restart ? '다시 시작해요' : '처음 오셨네요'}</p>
       <h2 className="picker__title" id="pickerTitle" ref={headingRef} tabIndex={-1}>
         당신의 하루는<br />어떤 모습인가요?
       </h2>
