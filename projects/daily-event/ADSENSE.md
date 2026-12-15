@@ -12,7 +12,7 @@
 | `ADS.domain` | 비어 있음 → 승인 뒤 `tinyevent.kr` |
 | `public/ads.txt` | 자리만 있음 (`pub-0000000000000000`) |
 | CSP | 애드센스 도메인 이미 허용 (BACKEND.md 보안 헤더). 새 광고 도메인이 필요하면 CloudFront 응답 헤더 정책에 더하기 |
-| 개인정보 처리방침 | 광고·쿠키·GA 안내 있음 (`privacy.html` 4장) |
+| 개인정보 처리방침 | 광고·쿠키·GA 안내 있음 (`privacy.html` 5장, 12/15 사서함 3장 추가로 번호 밀림) |
 | 문의처 | kjwworks92@naver.com (처리방침 · 소개 페이지) |
 | Google Analytics | 켜짐 (`G-1VG5MVW0S7`) |
 | 검색 등록 | Google Search Console · 네이버 서치어드바이저 · Bing 인증 완료 |

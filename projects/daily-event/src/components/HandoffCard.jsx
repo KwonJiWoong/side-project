@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
-import { SITE } from '../config.js';
+import { SITE, BOX } from '../config.js';
 
 const QUERY = '(min-width: 1024px), (pointer: fine)';
 
@@ -44,7 +44,9 @@ export default function HandoffCard({ onClose }) {
       <div className="handoff__body">
         <h2 className="handoff__title" id="handoffTitle">휴대폰으로 이어서 하기</h2>
         <p className="handoff__desc">
-          기록은 이 기기에만 저장돼요. {SITE.url ? '카메라로 QR을 찍거나 ' : ''}링크를 복사해 매일 쓰는 휴대폰에서 열어 보세요.
+          {BOX.enabled
+            ? `${SITE.url ? '카메라로 QR을 찍거나 ' : ''}링크를 복사해 휴대폰에서 열어 보세요. 지금까지의 기록은 [이벤트 달력]의 사서함 열쇠로 이어져요.`
+            : `기록은 이 기기에만 저장돼요. ${SITE.url ? '카메라로 QR을 찍거나 ' : ''}링크를 복사해 매일 쓰는 휴대폰에서 열어 보세요.`}
         </p>
         <div className="handoff__actions">
           <button type="button" className="btn" onClick={copy}>

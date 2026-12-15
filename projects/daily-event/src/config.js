@@ -34,6 +34,6 @@ export const THEME = {
 /* 사서함(기록 백업 · 동기화, SYNC.md) — 공개 날(처리방침 시행일) enabled: true.
    그 전에는 주소 끝 ?box 로만 시험 */
 export const BOX = {
-  enabled: false,
+  enabled: true, /* 2026-12-15 공개 */
   api: '/api/box'
 };
