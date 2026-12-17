@@ -14,7 +14,7 @@ const t = {
       ManagedPolicyArns: ['arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'],
       Policies: [{ PolicyName: 'ssm', PolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: 'ssm:GetParameters', Resource: `arn:aws:ssm:${R}:${ACC}:parameter/phonedownplz/yt/*` }] } }] } },
     Fn: { Type: 'AWS::Lambda::Function', Properties: {
-      FunctionName: 'phonedownplz-yt-post', Runtime: 'nodejs22.x', Architectures: ['arm64'], Handler: 'index.handler',
+      FunctionName: 'phonedownplz-yt-post', Runtime: 'nodejs24.x', Architectures: ['arm64'], Handler: 'index.handler',
       Role: { 'Fn::GetAtt': ['Role', 'Arn'] }, Timeout: 180, MemorySize: 512,
       Environment: { Variables: { SITE_URL: 'https://phonedownplz.com/' } }, Code: { ZipFile: code } } },
     SchedRole: { Type: 'AWS::IAM::Role', Properties: {

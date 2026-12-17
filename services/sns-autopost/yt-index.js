@@ -1,4 +1,4 @@
-// 도파민 메뉴판 유튜브 쇼츠 업로드 (Node 22, 추가 패키지 없음, CloudFormation 인라인 코드라 4KB 이하)
+// 도파민 메뉴판 유튜브 쇼츠 업로드 (Node 24, 추가 패키지 없음, CloudFormation 인라인 코드라 4KB 이하)
 // 매일 { daily: true }: 오늘(KST) 날짜가 sns/yt-queue.json에 있으면 공개로 올림, 없으면 건너뜀
 // 직접 { videoUrl, title, description, privacy? }: privacy 기본 unlisted (테스트용)
 const { SSMClient, GetParametersCommand } = require('@aws-sdk/client-ssm');
