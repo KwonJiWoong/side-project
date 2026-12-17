@@ -36,7 +36,7 @@ Meta 쪽: 앱 `phonedownplz autopost`(ID 1450284023759315, Tinyevent 비즈니�
 | 무엇 | 이름 |
 | --- | --- |
 | CloudFormation 스택 | `phonedownplz-yt-post` (템플릿 `yt-template.json` ← `node build-yt-template.mjs`, 코드는 `yt-index.js` 인라인, 4KB 이하) |
-| Lambda (Node 22 · arm64) | `phonedownplz-yt-post` |
+| Lambda (Node 24 · arm64) | `phonedownplz-yt-post` |
 | 예약 실행 | Scheduler `phonedownplz-yt-daily` — `cron(30 21 * * ? *)` Asia/Seoul, `{"daily":true}`, 재시도 0 (중복 업로드 방지) |
 | 토큰 | SSM SecureString `/phonedownplz/yt/client-id` · `client-secret` · `refresh-token` (`get-yt-token.mjs`로 받음) |
 | 실패 알림 | SNS `phonedownplz-sns-alerts` → kjwworks94@gmail.com (구독 확인 메일을 눌러야 받음). 경보 `phonedownplz-yt-post-failed`, `phonedownplz-instagram-post-failed` |
