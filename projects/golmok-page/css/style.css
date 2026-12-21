@@ -252,3 +252,14 @@ html[data-contrast="high"] .contact { background: #000; border-top: var(--border
 
 /* ===== 없는 페이지 (404) ===== */
 .notfound { display: grid; gap: 1rem; justify-items: center; align-content: center; min-height: 80vh; padding: 2rem 1.25rem; text-align: center; }
+
+/* 처리방침 문서 */
+.doc { max-width: 42rem; margin: 0 auto; padding: 2rem var(--page-pad) 3rem; }
+.doc__title { font-size: 1.75rem; font-weight: 700; line-height: 1.35; }
+.doc__date { margin-top: 0.5rem; color: var(--color-text-sub); }
+.doc__section { margin-top: 2rem; }
+.doc__section h2 { font-size: 1.1875rem; font-weight: 700; margin-bottom: 0.625rem; }
+.doc__section p + p { margin-top: 0.5rem; }
+.doc__section ul { display: grid; gap: 0.5rem; padding-left: 1.25rem; list-style: disc; }
+.doc__link { color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.doc__home { margin-top: 2.5rem; }
