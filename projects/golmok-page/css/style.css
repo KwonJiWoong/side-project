@@ -72,10 +72,14 @@
 /* 골목 그림 + 휴대폰 */
 .hero__visual { position: relative; padding-top: 6rem; }
 .hero__alley {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1600 / 792;
+  object-fit: cover;
   border-radius: var(--radius);
 }
+.hero__note { margin-top: 0.5rem; font-size: 0.875rem; color: var(--color-text-sub); }
 .phone.phone--hero {
   position: absolute;
   top: 0;
