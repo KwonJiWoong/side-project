@@ -1,22 +1,23 @@
-/* 디자인 토큰 (시니어) */
+/* 디자인 토큰 (일반 대상 · 아이콘 색: 초록·주황·크림) */
 :root {
   --color-bg: #ffffff;
-  --color-soft: #eef3f9;        /* 블록 바탕 */
-  --color-text: #141a22;
-  --color-text-sub: #3d4654;
-  --color-primary: #0f3d75;     /* 남색 */
-  --color-primary-hover: #0a2c57;
+  --color-soft: #f6f1e7;        /* 블록 바탕 (크림) */
+  --color-text: #1b2420;
+  --color-text-sub: #46524b;
+  --color-primary: #2e483b;     /* 골목 초록 */
+  --color-primary-hover: #213529;
   --color-on-primary: #ffffff;
-  --color-line: #5d6877;
+  --color-line: #6b766f;
   --color-error: #a3200f;
   --color-ok: #17602e;
-  --color-focus: #c2410c;
-  --color-accent: #f2b53a;     /* 노랑 (남색 위에서만) */
+  --color-focus: #c2410c;     /* 주황 (아이콘 차양색 계열) */
+  --color-accent: #f4b08f;     /* 연주황 (초록 위에서만) */
+  --color-orange: #b44a24;     /* 강조 글자 (흰 바탕 5.3:1) */
 
   --font-sans: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   --border-w: 0.125rem;
   --radius: 0.75rem;
-  --touch: 3.5rem;
+  --touch: 3rem;
   --page-pad: clamp(1rem, 5vw, 1.5rem);
 }
 
@@ -36,13 +37,13 @@ html[data-contrast="high"] {
 }
 
 /* 글자 크기 3단계 */
-html { font-size: 112.5%; }
+html { font-size: 100%; }
 html[data-size="1"] { font-size: 125%; }
 html[data-size="2"] { font-size: 137.5%; }
 
 body {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--color-text);
   background: var(--color-bg);
