@@ -13,12 +13,14 @@
 .top__logo {
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: var(--touch);
   font-size: 1.375rem;
   font-weight: 900;
   letter-spacing: -0.04em;
   color: var(--color-primary);
 }
+.top__mark { width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; }
 .view { display: flex; gap: 0.5rem; }
 .view__btn {
   display: inline-flex;
