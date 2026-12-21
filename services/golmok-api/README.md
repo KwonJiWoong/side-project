@@ -1,0 +1,101 @@
+# 골목페이지 휴무 입력 서버
+
+사장님이 휴대폰 관리 화면(`projects/golmok-page/admin/`)에서 **임시 휴무 · 일찍 닫는 날**을 넣으면,
+가게 페이지 맨 위 알림 띠와 영업 상태가 바로 바뀌게 해 주는 서버예요. 사이트와 따로 AWS에 올려요.
+
+## 구성
+
+```
+사장님 휴대폰 ─(PIN 로그인 · 휴무 등록)─▶ API Gateway ─▶ ApiFunction ─▶ DynamoDB
+손님 휴대폰(가게 페이지) ─(휴무 목록 읽기)──▶      〃           〃            〃
+```
+
+| 주소 | 누가 | 하는 일 |
+|---|---|---|
+| `GET /shops/{가게}/closures` | 누구나 | 아직 안 끝난 휴무 목록 (30초 캐시) |
+| `POST /shops/{가게}/login` | 사장님 | `{ pin }` → 30일 동안 쓰는 토큰 |
+| `POST /shops/{가게}/closures` | 사장님(토큰) | 휴무 등록 `{ from, to?, type: closed/early, until?, message? }` |
+| `DELETE /shops/{가게}/closures/{id}` | 사장님(토큰) | 휴무 지우기 |
+
+| 파일 | 하는 일 |
+|---|---|
+| `src/api.mjs` | 위 4개 주소 처리 |
+| `src/rules.mjs` | 입력 검사 (한국 시간 기준 날짜, 6개월 안, 한 번에 31일까지, 문구 60자) |
+| `src/auth.mjs` | PIN 해시(scrypt), 로그인 토큰 서명·확인 |
+| `src/db.mjs` | DynamoDB 읽기 · 쓰기 |
+| `src/add-shop.mjs` | 가게 등록 · 비밀번호 바꾸기 (내 PC에서 실행) |
+| `template.yaml` | AWS에 한 번에 만드는 설정 (SAM) |
+
+### 지키는 것
+- PIN은 그대로 저장하지 않고 해시만 저장해요.
+- 5번 틀리면 15분 잠겨요.
+- 비밀번호를 바꾸면 예전에 로그인한 휴대폰은 모두 다시 들어와야 해요.
+- 끝난 휴무는 마지막 날 이틀 뒤 자동으로 지워져요.
+- 저장하는 것: 가게 코드·이름, PIN 해시, 휴무 날짜·종류·한 줄 안내. 사장님 개인정보는 저장하지 않아요.
+
+## 올리는 순서
+
+### 1. 준비 (한 번만)
+- AWS CLI, SAM CLI, Node.js 22 설치
+- KwonOtter-Team 멤버 계정 `golmok-page` (ID `486559661935`, `kjwworks92+golmokpage@gmail.com`, 2026-12-21 생성). 리전 `ap-northeast-2`
+
+### 2. 토큰 비밀 문자열 만들기 (한 번만)
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+나온 글자를 적어 두세요. 저장소 · 카톡 등에 올리지 마세요. 바꾸면 모든 사장님이 다시 로그인해야 해요.
+
+### 3. 올리기
+```bash
+cd services/golmok-api
+sam build
+sam deploy --guided
+```
+| 항목 | 넣을 값 |
+|---|---|
+| Stack Name | `golmok-api` |
+| AWS Region | `ap-northeast-2` |
+| SiteOrigins | 관리 화면·가게 페이지 주소, 쉼표로 (예: `https://golmokpage.kr,https://kwonjiwoong.github.io`) |
+| TokenSecret | 2번 글자 |
+| 나머지 | 엔터, `ApiFunction has no authentication` 질문은 `y` (토큰 확인은 함수 안에서 해요) |
+
+끝나면 Outputs에 `ApiBase`, `TableName`이 나와요.
+
+### 4. 가게 등록 (가게마다)
+```bash
+cd services/golmok-api/src
+npm install
+node add-shop.mjs --table <TableName> --shop demo-cafe --name "모래시계 커피" --pin 123456
+```
+- 가게 코드: 영문 소문자·숫자·`-` 3~40자. 가게 페이지와 관리 화면 주소에 들어가요.
+- PIN: 숫자 6자리. 사장님께 직접 알려 드리고, 카톡에는 남기지 않기.
+- 같은 명령을 다시 실행하면 PIN이 바뀌어요.
+
+### 5. 사이트에 연결
+- `projects/golmok-page/admin/js/main.js` 의 `API_BASE`
+- 각 가게 페이지 `js/main.js` 의 `API_BASE`, `SHOP_ID`
+
+에 3번 `ApiBase` 주소와 가게 코드를 넣어요. 비워 두면 관리 화면은 **예시 모드**(이 휴대폰에만 저장)로, 가게 페이지는 `data/closures.json`으로 움직여요.
+
+## 고칠 때
+```bash
+cd services/golmok-api/src && npm test   # 입력 검사 · 로그인 · 등록 흐름 테스트
+cd .. && sam build && sam deploy         # 다시 올리기
+```
+
+## 비용 (참고)
+가게 수십 곳까지는 거의 무료예요.
+- Lambda · DynamoDB: 상시 무료 한도 안
+- API Gateway(HTTP API): 첫 12개월 무료, 이후 100만 건당 약 $1 (가게 페이지 방문 때마다 1번 읽음, 30초 캐시)
+
+## 현재 배포 (2026-12-21)
+- 계정 `golmok-page` (486559661935), **리전 `ap-southeast-2` (시드니)** — 조직 SCP가 서울을 막고 시드니만 허용
+- 스택 `golmok-api`
+  - ApiBase: `https://u3tny8gba7.execute-api.ap-southeast-2.amazonaws.com`
+  - 테이블: `golmok-api-ShopsTable-15DQS1S6RYW4L`
+  - SiteOrigins: `https://kwonjiwoong.github.io` (사이트 주소가 정해지면 스택 업데이트로 추가)
+- TokenSecret은 배포 때 무작위로 만들어 스택 파라미터(NoEcho)에만 있음. 어디에도 적지 않음
+- 코드는 esbuild로 한 파일(CommonJS)로 묶어 `InlineCode`로 올림
+  - 묶기: `npx esbuild src/api.mjs --bundle --platform=node --format=cjs --external:@aws-sdk/* --minify --charset=ascii --outfile=index.js`
+  - 핸들러 `index.handler`. 다시 올릴 때는 템플릿의 InlineCode 줄만 바꿔 변경 세트로 업데이트 (파라미터는 UsePreviousValue)
+- 배포 후 확인: 로그인(틀림 401 / 맞음 200) → 등록 → 목록 → 토큰 없이 등록 401 → 삭제 (테스트 가게는 지움)

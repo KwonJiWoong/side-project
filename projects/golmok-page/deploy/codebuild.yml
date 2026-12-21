@@ -1,0 +1,77 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 골목페이지 배포용 CodeBuild - 공개 저장소를 받아 deploy/buildspec.yml 실행
+
+Parameters:
+  BucketName:
+    Type: String
+  DistributionId:
+    Type: String
+  RepoUrl:
+    Type: String
+    Default: https://github.com/KwonJiWoong/side-project.git
+  Branch:
+    Type: String
+    Default: main
+
+Resources:
+  # 이 버킷 쓰기 + 캐시 비우기 + 로그만 허용
+  BuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: golmok-page-codebuild-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: codebuild.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: golmok-page-deploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject, s3:DeleteObject]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/*'
+              - Effect: Allow
+                Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/golmok-page-deploy*'
+              - Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}'
+
+  DeployProject:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: golmok-page-deploy
+      Description: 골목페이지 S3 업로드
+      ServiceRole: !GetAtt BuildRole.Arn
+      TimeoutInMinutes: 10
+      Source:
+        Type: GITHUB
+        Location: !Ref RepoUrl
+        GitCloneDepth: 1
+        BuildSpec: projects/golmok-page/deploy/buildspec.yml
+      SourceVersion: !Ref Branch
+      Artifacts:
+        Type: NO_ARTIFACTS
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/standard:7.0
+        EnvironmentVariables:
+          - Name: SITE_BUCKET
+            Value: !Ref BucketName
+          - Name: DISTRIBUTION_ID
+            Value: !Ref DistributionId
+      LogsConfig:
+        CloudWatchLogs:
+          Status: ENABLED
+          GroupName: /aws/codebuild/golmok-page-deploy
+
+Outputs:
+  ProjectName:
+    Value: !Ref DeployProject

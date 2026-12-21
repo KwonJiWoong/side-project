@@ -81,9 +81,11 @@
 │  ├─ dopamine-menu/    도파민 메뉴판 (실서비스·메인 카드 없음, **Next.js 예외**, 주소 phonedownplz.com, 배포는 scripts/deploy-dopamine-menu.sh(빌드 포함). 광고 설정은 public/js/ads.js. 숏폼 대신 고르는 딴짓 메뉴판. 노약자 전용이 아니라 스마트폰에 익숙한 세대 대상 — 심플한 앱 느낌, 글자 크기·고대비 대신 기기 다크 모드를 따름. 활동 목록은 data/activities.json에서 고침. 디자인 기준은 DESIGN.md, 코드 구조는 FRONTEND.md, 호스팅·배포는 BACKEND.md, 방문 통계 설정은 ANALYTICS.md)
 │  ├─ phone-timer/      자라는 시간 (실서비스·메인 카드 없음. 폰 내려놓기 타이머. 식물 종류·해금 기준은 js/plants.js, 배지는 js/badges.js에서 고침, 주소 끝 ?fast로 1분=1초 확인. 디자인 기준은 DESIGN.md, 코드 구조는 FRONTEND.md)
 │  ├─ meongtime/        멍타임 / Space Out (실서비스·메인 카드 없음, **Next.js 예외**, 한국어 + 영어(/en/). 모닥불·비·눈 풍경을 켜두고 보는 멍때리기 사이트. 풍경은 src/lib/scenes.ts, 소리(Web Audio)는 src/lib/audio.ts, 문구는 src/lib/i18n.ts. AWS 계정 meongtime · 시드니, 배포는 CodeBuild `meongtime-deploy`가 scripts/deploy-meongtime.sh 실행. 작업 시작 전 SESSION_NOTES.md → README.md · DEPLOY.md)
+│  ├─ golmok-page/      골목페이지 (동네 카페·식당 한 장짜리 가게 페이지 제작 서비스, 주소 golmokpage.com. 홍보 사이트는 시니어·실서비스, 예시 가게는 demo/cafe · demo/restaurant (가상 가게, 일반), 사장님용 소식 올리기 도구는 post-tool/, 디지털 명함은 card/, 사장님 휴무 관리 화면은 admin/ (셋 다 시니어). AWS 계정 golmok-page · 시드니, 배포는 CodeBuild `golmok-page-deploy`가 buildspec.yml 실행. 휴무 서버는 services/golmok-api. 기획은 PLAN.md)
 │  └─ workout-planner/  핏루틴 (운동 루틴 플래너. 첫 화면에서 일반용/노약자용과 화면 밝기(자동=기기 다크 모드 설정 따름 / 밝게·어둡게 직접 고정) 선택. 루틴·자세 팁은 각 HTML에서 직접 고침)
 ├─ services/
 │  ├─ pill-push/       아 맞다 약! 웹 푸시 알림 서버 (AWS SAM · Lambda, 올리는 법은 README.md)
+│  ├─ golmok-api/      골목페이지 휴무 입력 서버 (AWS SAM · Lambda · DynamoDB, 시드니. 올리는 법은 README.md)
 │  └─ sns-autopost/    도파민 메뉴판 인스타그램 자동 게시 (Lambda + 매일 21:30 예약, 게시물은 사이트 버킷 sns/queue.json, 자세한 건 README.md)
 ├─ docs/                작업 규칙 문서 (포트폴리오에는 노출하지 않음)
 │  ├─ CODING_GUIDE.md
