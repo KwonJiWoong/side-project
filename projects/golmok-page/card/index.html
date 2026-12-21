@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="골목페이지 권지웅 — 동네 카페·식당의 휴대폰용 한 장짜리 가게 페이지를 만들고 계속 관리해 드려요.">
-  <meta name="theme-color" content="#0f3d75">
+  <meta name="theme-color" content="#2e483b">
   <title>권지웅 | 골목페이지 디지털 명함</title>
   <!-- 공유 미리보기 (주소가 바뀌면 og:url도 함께 고치기) -->
   <meta property="og:type" content="profile">
@@ -19,7 +19,6 @@
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/page.js"></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -27,8 +26,6 @@
 
   <!-- 아이콘 모음 -->
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
-    <symbol id="i-text" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 19 9 5l5 14M5.8 14h6.4M16 19l2.5-7 2.5 7M16.8 17h3.4"/></symbol>
-    <symbol id="i-contrast" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 4c5 0 8.5 3 8.5 7s-3.5 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 20l1.2-3.6C4.5 15 3.5 13.1 3.5 11c0-4 3.5-7 8.5-7z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="18" cy="5.5" r="2.5"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="6" cy="12" r="2.5"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="18" cy="18.5" r="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
@@ -39,28 +36,10 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </svg>
 
-  <!-- 보기 설정 -->
-  <div class="viewbar">
-    <div class="viewbar__inner" role="group" aria-label="보기 설정">
-      <button class="view__btn" type="button" id="size-btn" aria-label="글자 크기 바꾸기 (지금: 보통)">
-        <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span id="size-label">보통</span>
-      </button>
-      <button class="view__btn" type="button" id="contrast-btn" aria-pressed="false">
-        <svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>고대비
-      </button>
-    </div>
-  </div>
-
   <!-- 명함 -->
   <header class="card">
     <div class="card__inner">
-      <div class="card__sheet" aria-hidden="true">
-        <span class="card__line card__line--head"></span>
-        <span class="card__line"></span>
-        <span class="card__line card__line--short"></span>
-        <span class="card__line"></span>
-        <span class="card__btn"></span>
-      </div>
+      <img class="card__mark" src="images/favicon.svg" alt="" width="72" height="72">
       <p class="card__brand">골목페이지</p>
       <h1 class="card__name">권지웅</h1>
       <p class="card__role">가게 페이지 제작·관리</p>

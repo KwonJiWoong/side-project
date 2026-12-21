@@ -44,7 +44,7 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 | 도파민 메뉴판 `dopamine-menu` | 일반 | 실서비스 | 없음 |
 | 자라는 시간 `phone-timer` | 일반 | 실서비스 | 없음 |
 | 멍타임 (Space Out) `meongtime` | 일반 (한국어 + 영어) | 실서비스 | 없음 |
-| 골목페이지 `golmok-page` (예시 가게 `demo/`는 일반) | 시니어 | 실서비스 | 없음 |
+| 골목페이지 `golmok-page` (사장님 도구 `admin/`·`post-tool/`은 시니어) | 일반 (가게 홈페이지를 맡길 사장님 연령대) | 실서비스 | 없음 |
 
 - 기술 예외: **도파민 메뉴판 · 멍타임만 Next.js 16 + React 19 + TypeScript**(정적 내보내기, `out/`을 S3에 올림). 다른 사이트는 HTML · CSS · Vanilla JS 그대로
 
