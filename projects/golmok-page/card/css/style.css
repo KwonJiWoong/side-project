@@ -111,6 +111,8 @@ html[data-contrast="high"] .card__brand { color: var(--color-on-primary); }
   color: var(--color-text-sub);
 }
 
+.footer__link { text-decoration: underline; text-underline-offset: 0.2em; }
+
 /* 알림 */
 .toast {
   position: fixed;
