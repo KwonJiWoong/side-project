@@ -10,6 +10,9 @@
 - 배포: CodeBuild `golmok-page-deploy` (스택 `golmok-page-deploy` = `deploy/codebuild.yml`)가 공개 저장소 main을 받아 `deploy/buildspec.yml` 실행
   - 올리지 않는 것: PLAN.md, DEPLOY.md, deploy/, scripts/, images/brand/, _old/
 - 휴무 서버: `services/golmok-api/README.md` (스택 `golmok-api`)
+- 요금: **CloudFront 정액 무료 플랜**(구독 `sub_3NmOi15fXeFvTEMjIYghYPWEM94`) — 배포·WAF·Route 53 호스팅 영역까지 월 $0 (요청 100만·전송 100GB까지)
+  - 필수 조건: WAF 웹 ACL `golmok-page-plan-acl`(us-east-1) 연결, PriceClass_All. 이 둘을 바꾸면 플랜이 깨질 수 있음
+  - 예산 알림 `golmok-page-monthly-5usd`: 실제 4달러(80%) 넘거나 5달러 넘을 것으로 예상되면 kjwworks92@gmail.com 으로 메일
 
 ## 사이트 고친 뒤 올리기
 1. 변경을 main에 머지

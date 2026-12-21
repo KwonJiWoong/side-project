@@ -23,13 +23,18 @@ Parameters:
     Type: String
     Default: ''
     Description: 다른 계정(예 조직 관리 계정)에서 파일을 올릴 때 그 계정 ID. 비우면 이 계정에서만 업로드
+  WebAclArn:
+    Type: String
+    Default: ''
+    Description: CloudFront 정액 요금제(무료 플랜)에 필요한 WAF 웹 ACL ARN (us-east-1, CLOUDFRONT 범위)
   PriceClass:
     Type: String
-    Default: PriceClass_200
+    Default: PriceClass_All
     AllowedValues: [PriceClass_100, PriceClass_200, PriceClass_All]
-    Description: PriceClass_200은 한국·일본을 포함하고 남미·호주 등 일부 지역을 뺀 등급
+    Description: CloudFront 정액 요금제(무료 플랜)는 PriceClass_All이어야 가입돼요
 
 Conditions:
+  HasWebAcl: !Not [!Equals [!Ref WebAclArn, '']]
   HasBucketName: !Not [!Equals [!Ref BucketName, '']]
   HasUploader: !Not [!Equals [!Ref UploaderAccountId, '']]
   HasDomain: !And
@@ -103,6 +108,7 @@ Resources:
         Enabled: true
         Comment: !Sub '${SiteName} golmokpage.com'
         DefaultRootObject: index.html
+        WebACLId: !If [HasWebAcl, !Ref WebAclArn, !Ref 'AWS::NoValue']
         HttpVersion: http2and3
         IPV6Enabled: true
         PriceClass: !Ref PriceClass
