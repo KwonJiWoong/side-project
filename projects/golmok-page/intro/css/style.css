@@ -1,0 +1,216 @@
+/* ===== 소개 화면 틀: 위 막대 · 장 · 아래 넘기기를 화면 높이에 딱 맞춤 ===== */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.deck {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+/* 위 막대 */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem var(--page-pad);
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--color-line);
+}
+.bar__view { display: flex; gap: 0.5rem; }
+.bar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--touch);
+  padding: 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-bg);
+  border: var(--border-w) solid var(--color-primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.bar__btn:hover { background: var(--color-soft); }
+.bar__btn[aria-pressed="true"] { color: var(--color-on-primary); background: var(--color-primary); }
+
+/* ===== 장 ===== */
+.slides { position: relative; overflow: hidden; }
+.slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 1.5rem var(--page-pad);
+  overflow-y: auto; /* 글자를 아주 크게 했을 때만 장 안에서 내려 보기 */
+}
+.slide[hidden] { display: none; }
+.slide__title {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  color: var(--color-primary);
+}
+.slide__lead { font-size: 1.25rem; }
+.slide__note { font-size: 1rem; color: var(--color-text-sub); }
+
+/* 1장: 사진 + 남색 글 상자 */
+.slide--cover { justify-content: flex-start; gap: 0; padding: 0; }
+.slide__photo {
+  flex: 1 1 auto;
+  min-height: 8rem;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.cover {
+  flex: none;
+  padding: 1.5rem var(--page-pad) 1.75rem;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+.cover__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.cover__brand img { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; }
+.cover__title {
+  margin-top: 0.75rem;
+  font-size: clamp(2.25rem, 10vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+.cover__desc { margin-top: 0.75rem; font-size: 1.125rem; }
+
+/* 2·4장: 큰 항목 3개 */
+.points { display: grid; gap: 1rem; }
+.point {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-soft);
+  border-radius: var(--radius);
+}
+.point__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-radius: 50%;
+  box-sizing: content-box;
+}
+.point span { display: grid; font-size: 1rem; color: var(--color-text-sub); }
+.point strong { font-size: 1.25rem; color: var(--color-text); }
+
+/* 3장: 휴대폰 미리보기 (남은 높이에 맞춤) */
+.slide--demo { align-items: center; text-align: center; gap: 1rem; }
+.slide--demo .phone {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 34rem;
+  padding: 0.5rem;
+  background: #14202e;
+  border-radius: 1.75rem;
+  box-shadow: 0 0.75rem 2rem rgb(15 61 117 / 0.25);
+}
+.phone__screen {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 375 / 740;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 1.25rem;
+}
+.phone__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 740px;
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 0.6));
+  pointer-events: none;
+}
+.slide__link { flex: none; }
+
+/* 5장: 요금 */
+.prices { display: grid; gap: 0.75rem; }
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: var(--border-w) solid var(--color-primary);
+  border-radius: var(--radius);
+}
+.price-row--add { border-style: dashed; }
+.price-row__name { font-size: 1.25rem; font-weight: 800; color: var(--color-primary); }
+.price-row__money { font-size: 1rem; text-align: right; line-height: 1.5; }
+.price-row__money strong { font-size: 1.25rem; }
+
+/* 6장: 상담 */
+.end__btns { display: grid; gap: 0.75rem; }
+
+/* ===== 아래: 넘기기 ===== */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem var(--page-pad);
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-line);
+}
+.pager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: var(--touch);
+  padding: 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-bg);
+  border: var(--border-w) solid var(--color-primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.pager__btn--next { color: var(--color-on-primary); background: var(--color-primary); }
+.pager__btn:disabled { visibility: hidden; }
+.pager__count { font-size: 1.125rem; font-weight: 700; min-width: 4rem; text-align: center; }
+
+/* 큰 화면: 글을 조금 키움 */
+@media (min-width: 768px) {
+  .slide { padding: 2rem 2.5rem; gap: 2rem; }
+  .cover { padding: 2rem 2.5rem 2.25rem; }
+}
+
+/* 고대비 */
+html[data-contrast="high"] .slide--demo .phone { box-shadow: none; border: var(--border-w) solid #fff; }
+
+/* 키가 작은 휴대폰 (아이폰 SE 등): 여백만 줄여 한 화면에 */
+@media (max-height: 720px) {
+  .slide { gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+  .slide__title { font-size: 1.625rem; }
+  .price-row__money { line-height: 1.4; }
+  .points, .prices { gap: 0.625rem; }
+  .point, .price-row { padding: 0.75rem 1rem; }
+  .point__icon { width: 2rem; height: 2rem; }
+  .cover { padding-top: 1rem; padding-bottom: 1.25rem; }
+  .pager { padding-top: 0.5rem; padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+}
