@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="동네 카페·식당의 메뉴·가격·영업시간·길찾기를 휴대폰 한 장에 담아 드려요. QR 하나로 열리고, 바뀌면 계속 고쳐 드려요.">
+  <meta name="theme-color" content="#0f3d75">
+  <title>골목페이지 | QR 하나로 끝나는 우리 가게 페이지</title>
+  <!-- 공유 미리보기 (도메인이 정해지면 og:url · og:image 고치기) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="골목페이지">
+  <meta property="og:title" content="골목페이지 - 우리 가게 페이지, QR 하나로">
+  <meta property="og:description" content="메뉴·가격·영업시간·길찾기를 휴대폰 한 장에. 만들고 끝이 아니라 계속 고쳐 드려요.">
+  <meta property="og:url" content="https://golmokpage.com/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/page.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 아이콘 모음 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+    <symbol id="i-text" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 19 9 5l5 14M5.8 14h6.4M16 19l2.5-7 2.5 7M16.8 17h3.4"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 4c5 0 8.5 3 8.5 7s-3.5 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 20l1.2-3.6C4.5 15 3.5 13.1 3.5 11c0-4 3.5-7 8.5-7z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3" y="5.5" width="18" height="13" rx="2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 6h14M5 12h14M5 18h9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M5 3.5h3.5l1.8 4.6-2.4 1.6a11 11 0 0 0 6.4 6.4l1.6-2.4 4.6 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M14 14h2.5v2.5M20 14v6h-6M17 20v.1"/></symbol>
+  </svg>
+
+  <!-- 머리말 -->
+  <header class="top">
+    <div class="top__inner">
+      <a class="top__logo" href="./" aria-label="골목페이지 처음으로">골목페이지</a>
+      <div class="view" role="group" aria-label="보기 설정">
+        <button class="view__btn" type="button" id="size-btn" aria-label="글자 크기 바꾸기 (지금: 보통)">
+          <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span id="size-label">보통</span>
+        </button>
+        <button class="view__btn" type="button" id="contrast-btn" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>고대비
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 첫 화면 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title" id="hero-title">우리 가게 페이지,<br>QR 하나로.</h1>
+          <p class="hero__desc">메뉴·가격·영업시간·길찾기를 휴대폰 한 장에 담아 드려요. 만들고 끝이 아니라, 바뀌면 계속 고쳐 드려요.</p>
+          <div class="hero__btns">
+            <a class="btn btn--main" href="#contact">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>상담하기
+            </a>
+            <a class="btn btn--line" href="#examples">예시 가게 보기</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <img class="hero__alley" src="images/alley.svg" alt="" width="640" height="340">
+          <div class="phone phone--hero" aria-hidden="true">
+            <div class="phone__screen" data-scale>
+              <iframe class="phone__frame" src="demo/cafe/" title="예시 카페 페이지 미리보기" tabindex="-1" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 예시 가게 -->
+    <section class="section" id="examples" aria-labelledby="ex-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="ex-title">손님 휴대폰에는 이렇게 보여요</h2>
+        <p class="section__desc">예시용 가상 가게예요. 휴대폰 화면 아래 버튼을 눌러 직접 써 보세요.</p>
+        <ul class="examples">
+          <li class="example">
+            <div class="phone" aria-hidden="true">
+              <div class="phone__screen" data-scale>
+                <iframe class="phone__frame" src="demo/cafe/" title="예시 카페 페이지" tabindex="-1" loading="lazy"></iframe>
+              </div>
+            </div>
+            <h3 class="example__name">모래시계 커피</h3>
+            <p class="example__desc">카페 · 메뉴 그림, 가게 사진, 영업 중 표시</p>
+            <a class="btn btn--line btn--block" href="demo/cafe/">카페 예시 열기<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="example">
+            <div class="phone" aria-hidden="true">
+              <div class="phone__screen" data-scale>
+                <iframe class="phone__frame" src="demo/restaurant/" title="예시 식당 페이지" tabindex="-1" loading="lazy"></iframe>
+              </div>
+            </div>
+            <h3 class="example__name">솥밥집 고요</h3>
+            <p class="example__desc">식당 · 예약 버튼, 쉬는 시간 표시</p>
+            <a class="btn btn--line btn--block" href="demo/restaurant/">식당 예시 열기<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 들어가는 것 -->
+    <section class="section section--soft" aria-labelledby="inc-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="inc-title">한 장에 이만큼 들어가요</h2>
+        <ul class="features">
+          <li class="feature"><svg class="icon feature__icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="feature__name">메뉴·가격</span></li>
+          <li class="feature"><svg class="icon feature__icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="feature__name">영업시간·쉬는 날</span></li>
+          <li class="feature"><svg class="icon feature__icon" aria-hidden="true"><use href="#i-map"/></svg><span class="feature__name">길찾기 (네이버·카카오)</span></li>
+          <li class="feature"><svg class="icon feature__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="feature__name">전화·카톡 버튼</span></li>
+          <li class="feature"><svg class="icon feature__icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="feature__name">예약 버튼</span></li>
+          <li class="feature"><svg class="icon feature__icon" aria-hidden="true"><use href="#i-qr"/></svg><span class="feature__name">테이블·전단지 QR</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 요금 -->
+    <section class="section" id="price" aria-labelledby="price-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="price-title">요금</h2>
+        <p class="section__desc">처음 만들 때 한 번 내는 돈과, 매달 고쳐 드리는 관리비가 있어요.</p>
+        <table class="price">
+          <caption class="sr-only">단계별 요금</caption>
+          <thead>
+            <tr><th scope="col">단계</th><th scope="col">만들 때</th><th scope="col">매달</th><th scope="col">한 달 수정</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">기본<span class="price__inc">메뉴·영업시간·길찾기·전화·QR</span></th><td data-label="만들 때">20만 원</td><td data-label="매달">1만 원</td><td data-label="한 달 수정">2번</td></tr>
+            <tr><th scope="row">예약 연결<span class="price__inc">기본 + 네이버 예약·카톡 채널</span></th><td data-label="만들 때">25만 원</td><td data-label="매달">2만 원</td><td data-label="한 달 수정">4번</td></tr>
+            <tr><th scope="row">여러 나라 말<span class="price__inc">예약 연결 + 영어·중국어·일본어</span></th><td data-label="만들 때">30만 원</td><td data-label="매달">3만 원</td><td data-label="한 달 수정">4번</td></tr>
+          </tbody>
+        </table>
+        <ul class="notes">
+          <li>호스팅비는 따로 받지 않아요.</li>
+          <li>수정 1번은 한 번에 보내 주신 묶음이에요. 메뉴 여러 개를 같이 바꿔도 1번이에요.</li>
+          <li>임시 휴무·일찍 닫는 날 안내는 횟수에 넣지 않아요.</li>
+          <li>내 가게 주소(도메인)를 원하시면 1년에 약 2만 원을 따로 내요. 사장님 이름으로 등록해요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 진행 순서 -->
+    <section class="section section--soft" aria-labelledby="step-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="step-title">이렇게 진행돼요</h2>
+        <ol class="steps">
+          <li class="step"><span class="step__num" aria-hidden="true">1</span><div><h3 class="step__name">상담</h3><p>가게로 찾아가거나 카톡으로 이야기 나눠요.</p></div></li>
+          <li class="step"><span class="step__num" aria-hidden="true">2</span><div><h3 class="step__name">사진·메뉴 받기</h3><p>메뉴판 사진만 보내 주셔도 돼요.</p></div></li>
+          <li class="step"><span class="step__num" aria-hidden="true">3</span><div><h3 class="step__name">시안 보여 드리기</h3><p>휴대폰으로 직접 눌러 보실 수 있게 보내 드려요.</p></div></li>
+          <li class="step"><span class="step__num" aria-hidden="true">4</span><div><h3 class="step__name">고치기</h3><p>마음에 들 때까지 고쳐요.</p></div></li>
+          <li class="step"><span class="step__num" aria-hidden="true">5</span><div><h3 class="step__name">공개 · QR 전달</h3><p>테이블과 전단지에 붙일 QR을 드려요.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="faq-title">자주 묻는 질문</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary class="faq__q">네이버 플레이스만 있으면 안 되나요?</summary>
+            <p class="faq__a">플레이스는 그대로 두세요. 골목페이지는 플레이스·인스타·테이블 QR에서 들어오는 손님에게 메뉴와 예약을 가장 빨리 보여 주는 한 장이에요. 플레이스에 이 주소를 걸어 두셔도 돼요.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">메뉴나 가격은 어떻게 고치나요?</summary>
+            <p class="faq__a">카톡으로 바뀐 내용을 보내 주시면 평일 하루 안에 고쳐 드려요. 사장님이 직접 만질 필요는 없어요.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">도메인 비용은 꼭 내야 하나요?</summary>
+            <p class="faq__a">아니요. 골목페이지 주소를 쓰시면 따로 낼 돈이 없어요. 내 가게만의 주소를 원하실 때만 1년에 약 2만 원이에요.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">그만두면 페이지는 어떻게 되나요?</summary>
+            <p class="faq__a">페이지 파일을 넘겨 드리고, 내 가게 주소가 있으면 옮겨 드려요. 위약금은 없어요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상담 -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="section__inner">
+        <h2 class="contact__title" id="contact-title">부담 없이 물어보세요</h2>
+        <p class="contact__desc">우리 가게에 맞는지 먼저 이야기 나눠요. 상담은 무료예요.</p>
+        <div class="contact__btns">
+          <!-- 카카오톡 채널을 만들면 href에 주소 넣기 -->
+          <a class="btn btn--accent btn--block" href="mailto:kjwworks92@naver.com?subject=%EA%B3%A8%EB%AA%A9%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%83%81%EB%8B%B4">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>메일로 상담하기
+          </a>
+          <a class="btn btn--ghost btn--block" href="card/">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>명함 보기
+          </a>
+        </div>
+        <p class="contact__note">카카오톡 상담은 곧 열어요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>골목페이지 · 운영 권지웅 · 문의 <a class="footer__link" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a></p>
+  </footer>
+</body>
+</html>

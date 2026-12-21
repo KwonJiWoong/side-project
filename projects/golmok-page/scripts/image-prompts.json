@@ -1,0 +1,41 @@
+{
+  "_설명": "예시 가게 사진 목록. file은 golmok-page 폴더 기준 경로. ratio는 1:1, 4:3, 4:5 중 하나. width는 저장할 가로 픽셀.",
+  "shops": [
+    {
+      "name": "모래시계 커피",
+      "style": "Photorealistic food and interior photography for a small neighborhood specialty coffee shop in Seoul. Calm, slow, minimal mood. Color palette: deep navy blue (#1b2a3a), warm sand beige (#d9b36c), cream, natural light wood. Soft natural window light from the left, gentle shadows, shallow depth of field, shot on 50mm. Clean matte ceramic cups in navy or off-white, light oak table. No text, no letters, no logos, no signage, no watermarks, no brand names. No people's faces (hands only if needed).",
+      "items": [
+        {"file": "demo/cafe/images/menu/americano.jpg", "ratio": "1:1", "width": 600, "prompt": "Top-down view of a hot americano in a navy ceramic cup on a saucer, light oak table.", "focus": "The glossy dark surface of the coffee with a soft light reflection."},
+        {"file": "demo/cafe/images/menu/latte.jpg", "ratio": "1:1", "width": 600, "prompt": "Top-down view of a cafe latte with a heart latte art in an off-white cup.", "focus": "The clean, centered heart latte art."},
+        {"file": "demo/cafe/images/menu/handdrip.jpg", "ratio": "1:1", "width": 600, "prompt": "Top-down view of black filter coffee in a clear glass cup, a few coffee beans beside it.", "focus": "The clear amber color of the coffee through the glass."},
+        {"file": "demo/cafe/images/menu/vanilla.jpg", "ratio": "1:1", "width": 600, "prompt": "Top-down view of an iced vanilla bean latte in a short glass, visible vanilla specks.", "focus": "The tiny vanilla bean specks in the milk."},
+        {"file": "demo/cafe/images/menu/yuja.jpg", "ratio": "1:1", "width": 600, "prompt": "Top-down view of hot Korean yuja citron ginger tea with citron peel slices in a cream cup.", "focus": "The bright yellow citron peel slices floating in the tea."},
+        {"file": "demo/cafe/images/menu/chocolate.jpg", "ratio": "1:1", "width": 600, "prompt": "Top-down view of hot chocolate with a few small marshmallows in a navy cup.", "focus": "The thick, velvety texture of the chocolate."},
+        {"file": "demo/cafe/images/menu/chamomile.jpg", "ratio": "1:1", "width": 600, "prompt": "Top-down view of chamomile tea in a glass teacup with dried chamomile flowers floating.", "focus": "The small dried chamomile flowers floating on the surface."},
+        {"file": "demo/cafe/images/menu/financier.jpg", "ratio": "1:1", "width": 600, "prompt": "Two golden French financiers on a small off-white plate, top-down.", "focus": "The golden, crisp edges of the financiers."},
+        {"file": "demo/cafe/images/menu/cheesecake.jpg", "ratio": "1:1", "width": 600, "prompt": "One slice of Basque burnt cheesecake with a dark caramelized top on a plate, 45-degree angle.", "focus": "The dark caramelized top against the creamy inside."},
+        {"file": "demo/cafe/images/menu/scone.jpg", "ratio": "1:1", "width": 600, "prompt": "A butter scone split open with strawberry jam on the side, on a plate, top-down.", "focus": "The flaky inside of the split scone."},
+        {"file": "demo/cafe/images/gallery/window.jpg", "ratio": "4:3", "width": 1200, "prompt": "Quiet window seat inside the cafe: arched window, small wooden table for two, a potted plant, afternoon sunlight, empty seats.", "focus": "The soft afternoon sunlight falling on the empty window seat."},
+        {"file": "demo/cafe/images/gallery/drip.jpg", "ratio": "4:3", "width": 1200, "prompt": "Close-up of a gooseneck kettle pouring hot water into a pour-over dripper on a glass server, steam, navy background.", "focus": "The thin stream of water pouring into the dripper, with steam."},
+        {"file": "demo/cafe/images/gallery/financier.jpg", "ratio": "4:3", "width": 1200, "prompt": "A metal baking tray of freshly baked golden financiers in neat rows on a counter, morning light.", "focus": "The neat rows of freshly baked financiers."}
+      ]
+    },
+    {
+      "name": "솥밥집 고요",
+      "style": "Photorealistic Korean food photography for a quiet, small sotbap (iron pot rice) restaurant in Seoul. Calm, traditional yet modern mood. Color palette: warm hanji paper beige (#f3ecdc), ink black (#1e1a16), muted vermilion red accents (#a8301f), dark walnut wood. Soft overhead natural light, gentle shadows, steam rising from hot dishes, shot on 50mm. Black cast-iron or dark stone pots, simple ceramic side dish plates, dark wooden table. No text, no letters, no logos, no signage, no watermarks, no brand names. No people's faces (hands only if needed).",
+      "items": [
+        {"file": "demo/restaurant/images/hero.jpg", "ratio": "4:5", "width": 1080, "prompt": "One-person sotbap table set: a black iron pot of rice with grilled sea bream on top, four small Korean side dishes, a small bowl of doenjang stew, chopsticks and spoon, top-down.", "focus": "The steam rising from the iron pot of rice with grilled sea bream."},
+        {"file": "demo/restaurant/images/menu/domi.jpg", "ratio": "1:1", "width": 600, "prompt": "Close-up of a black iron pot of rice topped with grilled sea bream fillet and chopped scallions, steam rising.", "focus": "The crispy grilled skin of the sea bream on top of the rice."},
+        {"file": "demo/restaurant/images/menu/gul.jpg", "ratio": "1:1", "width": 600, "prompt": "Close-up of an iron pot of rice topped with fresh oysters and thin radish slices, steam.", "focus": "The plump, glossy fresh oysters."},
+        {"file": "demo/restaurant/images/menu/beef.jpg", "ratio": "1:1", "width": 600, "prompt": "Close-up of an iron pot of rice topped with sliced beef, shiitake and oyster mushrooms.", "focus": "The juicy sliced beef and mushrooms."},
+        {"file": "demo/restaurant/images/menu/veg.jpg", "ratio": "1:1", "width": 600, "prompt": "Close-up of an iron pot of rice topped with colorful seasonal vegetables, no meat.", "focus": "The colorful seasonal vegetables arranged on the rice."},
+        {"file": "demo/restaurant/images/menu/egg.jpg", "ratio": "1:1", "width": 600, "prompt": "Korean rolled omelette (gyeran-mari) with lots of green onion, sliced, on a rectangular plate.", "focus": "The soft layered cross-section of the rolled omelette."},
+        {"file": "demo/restaurant/images/menu/tofu.jpg", "ratio": "1:1", "width": 600, "prompt": "Korean braised tofu (dubu-jorim) with red chili sauce and scallions in a shallow bowl.", "focus": "The glossy red sauce coating the tofu."},
+        {"file": "demo/restaurant/images/menu/stew.jpg", "ratio": "1:1", "width": 600, "prompt": "Small earthenware bowl of bubbling doenjang stew with tofu and zucchini.", "focus": "The bubbling surface of the stew."},
+        {"file": "demo/restaurant/images/menu/makgeolli.jpg", "ratio": "1:1", "width": 600, "prompt": "A pale makgeolli in a brass bowl with an unlabeled white bottle beside it.", "focus": "The milky texture of the makgeolli in the brass bowl."},
+        {"file": "demo/restaurant/images/menu/barley.jpg", "ratio": "1:1", "width": 600, "prompt": "Warm roasted barley tea in a simple ceramic cup.", "focus": "The warm golden color of the tea and a light wisp of steam."},
+        {"file": "demo/restaurant/images/gallery/inside.jpg", "ratio": "4:3", "width": 1200, "prompt": "Quiet interior: a long wooden counter with a few seats, paper lanterns, hanji paper walls, warm evening light, no people.", "focus": "The warm glow of the paper lanterns over the wooden counter."}
+      ]
+    }
+  ]
+}

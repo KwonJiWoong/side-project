@@ -1,0 +1,12 @@
+# 골목페이지 배포: projects/golmok-page → S3 → CloudFront 캐시 비우기 (CodeBuild golmok-page-deploy)
+version: 0.2
+phases:
+  build:
+    commands:
+      - cd projects/golmok-page
+      - >-
+        aws s3 sync . "s3://$SITE_BUCKET" --delete
+        --exclude "PLAN.md" --exclude "deploy/*" --exclude "scripts/*" --exclude "images/brand/*"
+        --exclude "_old/*" --exclude "*/_old/*" --exclude ".*"
+        --cache-control "public, max-age=300"
+      - aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
