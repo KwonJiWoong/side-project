@@ -120,7 +120,7 @@ projects/golmok-page/
 - [x] 가상 식당 데모 (demo/restaurant) — 예약 버튼 포함
 - [x] 소식 올리기 도구 시제품 (post-tool) — 아이폰 Safari·안드로이드 Chrome 실기기 공유 확인 필요
 - [x] 종이 명함 디자인 (claude.ai 디자인 '골목페이지 명함', QR → 예시 카페)
-- [x] 디지털 명함 (card/) — 카카오톡 채널 생기면 버튼 주석 풀기
+- [x] 디지털 명함 (card/) — 카카오톡 채널 `골목페이지` (pf.kakao.com/_NivDX) 연결 완료
 - [x] 홍보 사이트 초안 (index.html) — 카톡 채널·개인정보처리방침·sitemap/robots·OG 이미지는 아직
 - [x] 사장님 관리 화면 (admin/) + 휴무 서버 코드 (services/golmok-api, 테스트 13개 통과)
 - [ ] golmok-api 배포 (골목페이지 AWS 멤버 계정 만든 뒤 sam deploy → API_BASE 연결)
