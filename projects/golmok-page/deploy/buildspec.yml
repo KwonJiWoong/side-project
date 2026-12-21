@@ -6,7 +6,7 @@ phases:
       - cd projects/golmok-page
       - >-
         aws s3 sync . "s3://$SITE_BUCKET" --delete
-        --exclude "PLAN.md" --exclude "deploy/*" --exclude "scripts/*" --exclude "images/brand/*"
+        --exclude "PLAN.md" --exclude "DEPLOY.md" --exclude "deploy/*" --exclude "scripts/*" --exclude "images/brand/*"
         --exclude "_old/*" --exclude "*/_old/*" --exclude ".*"
         --cache-control "public, max-age=300"
       - aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
