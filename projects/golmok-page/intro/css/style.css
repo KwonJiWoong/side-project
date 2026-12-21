@@ -20,7 +20,6 @@ body { overflow: hidden; }
   padding-top: max(0.5rem, env(safe-area-inset-top));
   border-bottom: 1px solid var(--color-line);
 }
-.bar__view { display: flex; gap: 0.5rem; }
 .bar__btn {
   display: inline-flex;
   align-items: center;
@@ -36,7 +35,6 @@ body { overflow: hidden; }
   cursor: pointer;
 }
 .bar__btn:hover { background: var(--color-soft); }
-.bar__btn[aria-pressed="true"] { color: var(--color-on-primary); background: var(--color-primary); }
 
 /* ===== 장 ===== */
 .slides { position: relative; overflow: hidden; }
@@ -200,8 +198,6 @@ body { overflow: hidden; }
   .cover { padding: 2rem 2.5rem 2.25rem; }
 }
 
-/* 고대비 */
-html[data-contrast="high"] .slide--demo .phone { box-shadow: none; border: var(--border-w) solid #fff; }
 
 /* 키가 작은 휴대폰 (아이폰 SE 등): 여백만 줄여 한 화면에 */
 @media (max-height: 720px) {
@@ -212,5 +208,7 @@ html[data-contrast="high"] .slide--demo .phone { box-shadow: none; border: var(-
   .point, .price-row { padding: 0.75rem 1rem; }
   .point__icon { width: 2rem; height: 2rem; }
   .cover { padding-top: 1rem; padding-bottom: 1.25rem; }
+  .slide__photo { min-height: 5rem; }
+  .cover__title { font-size: 2.125rem; }
   .pager { padding-top: 0.5rem; padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
 }
