@@ -36,6 +36,14 @@
         {"file": "demo/restaurant/images/menu/barley.jpg", "ratio": "1:1", "width": 600, "prompt": "Warm roasted barley tea in a simple ceramic cup.", "focus": "The warm golden color of the tea and a light wisp of steam."},
         {"file": "demo/restaurant/images/gallery/inside.jpg", "ratio": "4:3", "width": 1200, "prompt": "Quiet interior: a long wooden counter with a few seats, paper lanterns, hanji paper walls, warm evening light, no people.", "focus": "The warm glow of the paper lanterns over the wooden counter."}
       ]
+    },
+    {
+      "name": "둥근솥국밥",
+      "style": "Photorealistic Korean food photography for an ordinary, busy neighborhood gukbap (pork and rice soup) diner in Korea. Honest, hearty, everyday mood, not fine dining. Warm indoor light, thick steam rising, rich contrast, dark background, shot on 50mm. Black earthenware ttukbaegi bowls, stainless steel spoon, worn wooden table. No text, no letters, no logos, no signage, no watermarks, no brand names. No people's faces.",
+      "items": [
+        {"file": "demo/gukbap/images/hero.jpg", "ratio": "4:3", "width": 1200, "prompt": "Close-up, slightly high angle, of one black ttukbaegi of dwaeji-gukbap: milky white pork bone broth, thin slices of boiled pork, a heap of chopped green onion. Small dishes of kkakdugi and seasoned chives behind it. Place the bowl in the upper half of the frame and leave the lower third as plain dark wooden table.", "focus": "Thick steam rising from the milky broth and the fresh green onion on top."},
+        {"file": "demo/gukbap/images/suyuk.jpg", "ratio": "4:3", "width": 1200, "prompt": "A generous plate of sliced boiled pork suyuk, glossy and tender, with kimchi, salted shrimp and garlic in small dishes, 45-degree angle.", "focus": "The moist, glossy cut surface of the pork slices."}
+      ]
     }
   ]
 }
