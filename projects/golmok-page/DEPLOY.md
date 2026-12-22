@@ -40,3 +40,7 @@
   3. `node scripts/build-shops.mjs` → 틀린 곳이 있으면 알려 줌
   4. main에 머지하고 배포 → `https://golmokpage.com/shops/<가게코드>/` (관리 화면의 [내 가게 페이지 보기]는 자동 연결), `sitemap.xml`에 주소 추가
 - 예시 가게(demo-cafe, demo-restaurant)는 비밀번호가 공개돼 있어서 서버가 있어도 항상 예시 모드
+
+## 방문 통계에서 내 방문 빼기
+- `https://golmokpage.com/my-visit/`를 열고 [이 기기 빼기] 누르기 (기기·브라우저마다 한 번, 검색에는 안 나옴)
+- 빼 둔 기기로 통계를 시험할 때는 주소 끝에 `?ga-test`
