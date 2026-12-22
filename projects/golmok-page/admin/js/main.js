@@ -3,7 +3,7 @@
 // ===== 설정 =====
 // 휴무 서버(services/golmok-api) 주소. 비워 두면 모든 가게가 예시 모드(이 휴대폰에만 저장)
 const API_BASE = 'https://u3tny8gba7.execute-api.ap-southeast-2.amazonaws.com';
-// 가게 코드 → 가게 페이지 주소 ([내 가게 페이지 보기] 버튼)
+// 예시 가게의 페이지 주소. 실제 가게는 ../shops/<가게 코드>/ 로 자동 연결
 const SHOP_PAGES = {
   'demo-cafe': '../demo/cafe/',
   'demo-restaurant': '../demo/restaurant/',
@@ -171,7 +171,7 @@ async function showManage() {
   $('login-screen').hidden = true;
   $('manage-screen').hidden = false;
   $('shop-name').textContent = session.name;
-  $('page-link').href = SHOP_PAGES[session.shop] || '../';
+  $('page-link').href = SHOP_PAGES[session.shop] || `../shops/${session.shop}/`;
   $('shop-name').focus();
   await refresh();
 }

@@ -1,0 +1,20 @@
+{
+  "id": "",
+  "name": "여기에 가게 이름",
+  "type": "cafe",
+  "theme": "navy",
+  "phone": "여기에 전화번호",
+  "business": "여기에 대표자 이름 · 사업자등록번호",
+  "hero": { "desc": "여기에 한두 줄 소개" },
+  "notice": "",
+  "links": { "naverMap": "", "kakaoMap": "", "kakaoTalk": "" },
+  "menu": {
+    "categories": [
+      { "name": "여기에 메뉴 종류", "items": [{ "name": "여기에 메뉴 이름", "desc": "", "price": 0 }] }
+    ],
+    "note": "가격은 모두 부가세가 포함된 금액이에요."
+  },
+  "hours": { "월": [], "화": ["10:00-21:00"], "수": ["10:00-21:00"], "목": ["10:00-21:00"], "금": ["10:00-21:00"], "토": ["10:00-21:00"], "일": ["10:00-21:00"] },
+  "lastOrderMinutes": 30,
+  "place": { "address": "여기에 주소", "directions": "", "parking": "" }
+}

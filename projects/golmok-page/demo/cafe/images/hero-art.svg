@@ -1,0 +1,9 @@
+<svg class="hourglass" viewBox="0 0 160 220" aria-hidden="true">
+  <rect class="hourglass__frame" x="8" y="6" width="144" height="12" rx="3"/>
+  <rect class="hourglass__frame" x="8" y="202" width="144" height="12" rx="3"/>
+  <path class="hourglass__post" d="M22 18v184M138 18v184"/>
+  <path class="hourglass__glass" d="M40 18Q40 80 76 110Q40 140 40 202H120Q120 140 84 110Q120 80 120 18Z"/>
+  <path class="hourglass__sand" d="M48 52Q58 86 78 106H82Q102 86 112 52Z"/>
+  <path class="hourglass__stream" d="M80 108V196"/>
+  <path class="hourglass__sand" d="M44 202Q80 150 116 202Z"/>
+</svg>

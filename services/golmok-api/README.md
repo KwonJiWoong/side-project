@@ -73,9 +73,9 @@ node add-shop.mjs --table <TableName> --shop demo-cafe --name "모래시계 커�
 
 ### 5. 사이트에 연결
 - `projects/golmok-page/admin/js/main.js` 의 `API_BASE`
-- 각 가게 페이지 `js/main.js` 의 `API_BASE`, `SHOP_ID`
+- `projects/golmok-page/scripts/shop-config.mjs` 의 `API_BASE` (모든 가게 페이지가 함께 씀)
 
-에 3번 `ApiBase` 주소와 가게 코드를 넣어요. 비워 두면 관리 화면은 **예시 모드**(이 휴대폰에만 저장)로, 가게 페이지는 `data/closures.json`으로 움직여요.
+에 3번 `ApiBase` 주소를 넣고 `node scripts/build-shops.mjs`를 실행해요. 가게 코드는 각 `shop.json`의 `id`예요. 예시 가게(`demo: true`)는 서버를 쓰지 않아요.
 
 ## 고칠 때
 ```bash
