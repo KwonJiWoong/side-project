@@ -28,7 +28,7 @@ function initSlides() {
     prev.disabled = now === 0;
     next.disabled = now === total - 1;
     $('count').innerHTML = `<span class="sr-only">지금 </span>${now + 1} / ${total}`;
-    history.replaceState(null, '', now ? `#${now + 1}` : location.pathname);
+    history.replaceState(null, '', now ? `#${now + 1}` : location.pathname + location.search);
     if (focus) {
       const title = cur.querySelector('h1, h2');
       if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
