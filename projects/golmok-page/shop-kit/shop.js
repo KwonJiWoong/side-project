@@ -1,11 +1,18 @@
-// ===== 영업시간 (요일: 0=일 ~ 6=토, [여는 시각, 닫는 시각] 분 단위, 쉬는 시간은 구간을 나눔) =====
-const WEEKDAY = [[11 * 60 + 30, 15 * 60], [17 * 60, 21 * 60 + 30]];
-const HOURS = { 0: null, 1: WEEKDAY, 2: WEEKDAY, 3: WEEKDAY, 4: WEEKDAY, 5: WEEKDAY, 6: WEEKDAY };
+// 가게 페이지 공용 스크립트 (모든 가게가 이 파일 하나를 함께 씀)
+// 가게마다 다른 값은 shop.json → 페이지의 #shop-data 로 들어온다. 여기에 가게 정보를 적지 않는다
+const SHOP = JSON.parse(document.getElementById('shop-data').textContent);
+const HOURS = SHOP.hours; // 요일(0=일 ~ 6=토) → [[여는 시각, 닫는 시각]] 분 단위, 쉬는 날은 빈 배열
 const DAY_NAMES = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 const DAY_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 
+// 지금 (휴대폰 시간대와 상관없이 한국 시간)
+function nowKST() {
+  return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+}
+
 // 분 → "오전 11시 30분"
 function formatTime(min) {
+  if (min === 24 * 60) return '밤 12시';
   const h = Math.floor(min / 60);
   const m = min % 60;
   const ampm = h < 12 ? '오전' : '오후';
@@ -14,9 +21,6 @@ function formatTime(min) {
 }
 
 // ===== 임시 휴무·일찍 닫는 날 =====
-// 서버(services/golmok-api)를 올리면 API_BASE에 주소를 넣기. 비워 두면 data/closures.json + 예시 모드
-const API_BASE = '';
-const SHOP_ID = 'demo-restaurant';
 let CLOSURES = [];
 
 function dateKey(d) {
@@ -65,7 +69,7 @@ function updateStatus() {
   const box = document.getElementById('open-status');
   if (!box) return;
   const text = box.querySelector('.status__text');
-  const now = new Date();
+  const now = nowKST();
   const day = now.getDay();
   const min = now.getHours() * 60 + now.getMinutes();
   const today = rangesOn(now);
@@ -106,7 +110,7 @@ function updateStatus() {
 function renderClosureAlert() {
   const box = document.getElementById('closure-alert');
   if (!box) return;
-  const now = new Date();
+  const now = nowKST();
   const todayKey = dateKey(now);
   const limitKey = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14));
   const items = CLOSURES
@@ -136,27 +140,20 @@ function renderClosureAlert() {
 }
 
 async function loadClosures() {
-  let fromServer = false;
-  if (API_BASE) {
-    // 사장님이 관리 화면에서 넣은 휴무 (서버)
+  CLOSURES = SHOP.closures;
+  if (SHOP.demo) {
+    // 예시 가게: 같은 휴대폰의 관리 화면(admin)에서 넣은 휴무도 함께 보여 줌
+    try { CLOSURES = CLOSURES.concat(JSON.parse(localStorage.getItem(`gp-demo-closures-${SHOP.id}`) || '[]')); } catch (e) { /* 무시 */ }
+    // 확인용: 주소 끝에 ?closed 를 붙이면 오늘을 임시 휴무로 보여 줌
+    if (new URLSearchParams(location.search).has('closed')) {
+      CLOSURES = CLOSURES.concat({ from: dateKey(nowKST()), type: 'closed', message: '가게 사정이 있어요.' });
+    }
+  } else {
+    // 사장님이 관리 화면에서 넣은 휴무 (서버에 못 닿으면 shop.json의 closures를 씀)
     try {
-      const res = await fetch(`${API_BASE}/shops/${SHOP_ID}/closures`);
-      if (res.ok) { CLOSURES = (await res.json()).closures || []; fromServer = true; }
-    } catch (e) { /* 서버에 못 닿으면 아래 파일로 */ }
-  }
-  if (!fromServer) {
-    try {
-      const res = await fetch('data/closures.json', { cache: 'no-store' });
+      const res = await fetch(`${SHOP.api}/shops/${SHOP.id}/closures`);
       if (res.ok) CLOSURES = (await res.json()).closures || [];
-    } catch (e) { /* 파일이 없거나 못 읽으면 평소 영업시간으로 */ }
-  }
-  if (!API_BASE) {
-    // 예시 모드: 같은 휴대폰의 관리 화면(admin)에서 넣은 휴무도 함께 보여 줌
-    try { CLOSURES = CLOSURES.concat(JSON.parse(localStorage.getItem(`gp-demo-closures-${SHOP_ID}`) || '[]')); } catch (e) { /* 무시 */ }
-  }
-  // 확인용: 주소 끝에 ?closed 를 붙이면 오늘을 임시 휴무로 보여 줌
-  if (new URLSearchParams(location.search).has('closed')) {
-    CLOSURES.push({ from: dateKey(new Date()), type: 'closed', message: '가게 사정이 있어요.' });
+    } catch (e) { /* 위에서 넣어 둔 값 그대로 */ }
   }
   updateStatus();
   renderClosureAlert();
@@ -212,6 +209,7 @@ function initDemoLinks() {
   });
 }
 
+updateStatus();
 loadClosures();
 setInterval(updateStatus, 60 * 1000);
 initTabs();

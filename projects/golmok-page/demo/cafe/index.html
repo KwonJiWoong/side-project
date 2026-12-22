@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 자동으로 만든 파일이에요. 직접 고치지 말고 shop.json을 고친 뒤 node scripts/build-shops.mjs 를 실행하세요 -->
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -15,20 +16,18 @@
   <meta property="og:url" content="https://golmokpage.com/demo/cafe/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://golmokpage.com/images/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="골목페이지 - 우리 가게 페이지, QR 하나로">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;800&family=Nanum+Pen+Script&display=swap">
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../../shop-kit/reset.css">
+  <link rel="stylesheet" href="../../shop-kit/themes/navy/common.css">
+  <link rel="stylesheet" href="../../shop-kit/themes/navy/style.css">
   <script src="../../js/analytics.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="../../shop-kit/shop.js" defer></script>
+  <script type="application/json" id="shop-data">{"id":"demo-cafe","demo":true,"api":"","hours":[[[660,1320]],[],[[600,1260]],[[600,1260]],[[600,1260]],[[600,1260]],[[660,1320]]],"closures":[{"from":"2026-12-24","type":"early","until":"18:00","message":"크리스마스 이브예요."},{"from":"2027-01-01","type":"closed","message":"새해 첫날이에요."}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -42,6 +41,8 @@
     <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 16v-4l2-5h12l2 5v4zM4 16v2.5h3V16M17 16v2.5h3V16M4 12h16"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 11v5.5M12 7.6v.1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </svg>
 
   <!-- 예시 안내 -->
@@ -50,7 +51,7 @@
     <p><strong>예시 페이지예요.</strong> 골목페이지가 만든 가상의 가게라서 전화·지도·카카오톡은 실제로 연결되지 않아요. 사진은 예시용 AI 이미지예요.</p>
   </aside>
 
-  <!-- 임시 휴무 알림 (data/closures.json이 있으면 자동으로 보임) -->
+  <!-- 임시 휴무 알림 (휴무가 있으면 자동으로 보임) -->
   <section class="alert" id="closure-alert" aria-labelledby="closure-title" hidden>
     <div class="alert__inner">
       <h2 class="alert__title" id="closure-title">
@@ -62,6 +63,7 @@
 
   <!-- 가게 소개 -->
   <header class="hero">
+    <img class="hero__bg" src="images/gallery/window.jpg" alt="">
     <div class="hero__inner">
       <div class="hero__text">
         <h1 class="hero__name">모래시계<br>커피</h1>
@@ -123,23 +125,22 @@
     <section class="section" aria-labelledby="menu-title">
       <h2 class="section__title" id="menu-title">메뉴</h2>
       <div class="tabs" role="tablist" aria-label="메뉴 종류">
-        <button class="tabs__btn" type="button" role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="true">커피</button>
-        <button class="tabs__btn" type="button" role="tab" id="tab-drink" aria-controls="panel-drink" aria-selected="false" tabindex="-1">음료·차</button>
-        <button class="tabs__btn" type="button" role="tab" id="tab-dessert" aria-controls="panel-dessert" aria-selected="false" tabindex="-1">디저트</button>
+        <button class="tabs__btn" type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">커피</button>
+        <button class="tabs__btn" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">음료·차</button>
+        <button class="tabs__btn" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">디저트</button>
       </div>
-
-      <ul class="menu-list" role="tabpanel" id="panel-coffee" aria-labelledby="tab-coffee" tabindex="0">
+      <ul class="menu-list" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
         <li class="menu-item"><img class="menu-item__img" src="images/menu/americano.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">아메리카노 <span class="badge">인기</span></p><p class="menu-item__desc">고소한 블렌드 원두, 따뜻하게·차갑게</p><p class="menu-item__price">4,000원</p></li>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/latte.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">카페라테</p><p class="menu-item__desc">우유를 귀리우유로 바꿀 수 있어요 (+500원)</p><p class="menu-item__price">4,800원</p></li>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/handdrip.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">오늘의 핸드드립</p><p class="menu-item__desc">원두는 매주 바뀌어요. 직원에게 물어보세요</p><p class="menu-item__price">5,500원</p></li>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/vanilla.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">바닐라 빈 라테</p><p class="menu-item__desc">직접 만든 바닐라 시럽</p><p class="menu-item__price">5,300원</p></li>
       </ul>
-      <ul class="menu-list" role="tabpanel" id="panel-drink" aria-labelledby="tab-drink" tabindex="0" hidden>
+      <ul class="menu-list" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/yuja.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">유자 생강차 <span class="badge">새 메뉴</span></p><p class="menu-item__desc">겨울에만 팔아요</p><p class="menu-item__price">5,500원</p></li>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/chocolate.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">따뜻한 초콜릿</p><p class="menu-item__desc">덜 달게 요청할 수 있어요</p><p class="menu-item__price">5,000원</p></li>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/chamomile.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">캐모마일 차</p><p class="menu-item__desc">카페인이 없어요</p><p class="menu-item__price">4,500원</p></li>
       </ul>
-      <ul class="menu-list" role="tabpanel" id="panel-dessert" aria-labelledby="tab-dessert" tabindex="0" hidden>
+      <ul class="menu-list" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/financier.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">휘낭시에 <span class="badge">인기</span></p><p class="menu-item__desc">매일 아침 구워요. 오후엔 떨어질 수 있어요</p><p class="menu-item__price">2,800원</p></li>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/cheesecake.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">바스크 치즈케이크</p><p class="menu-item__desc">한 조각</p><p class="menu-item__price">6,500원</p></li>
         <li class="menu-item"><img class="menu-item__img" src="images/menu/scone.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">버터 스콘</p><p class="menu-item__desc">딸기잼과 함께 나와요</p><p class="menu-item__price">3,800원</p></li>

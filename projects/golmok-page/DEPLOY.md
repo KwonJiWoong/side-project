@@ -8,7 +8,8 @@
   - 인증서: ACM us-east-1 (`golmokpage.com`, `www.golmokpage.com`)
   - DNS: Route 53 호스팅 영역 `Z074265727ZTAIC9YOVB` (A·AAAA 별칭 → CloudFront)
 - 배포: CodeBuild `golmok-page-deploy` (스택 `golmok-page-deploy` = `deploy/codebuild.yml`)가 공개 저장소 main을 받아 `deploy/buildspec.yml` 실행
-  - 올리지 않는 것: PLAN.md, DEPLOY.md, deploy/, scripts/, images/brand/, _old/
+  - 올리기 전에 `scripts/build-shops.mjs`로 가게 페이지를 다시 만든다. shop.json이 틀리면 배포가 멈추고 지금 사이트는 그대로 남음
+  - 올리지 않는 것: PLAN.md, DEPLOY.md, deploy/, scripts/, shop.json, images/brand/, _old/
 - 휴무 서버: `services/golmok-api/README.md` (스택 `golmok-api`)
 - 요금: **CloudFront 정액 무료 플랜**(구독 `sub_3NmOi15fXeFvTEMjIYghYPWEM94`) — 배포·WAF·Route 53 호스팅 영역까지 월 $0 (요청 100만·전송 100GB까지)
   - 필수 조건: WAF 웹 ACL `golmok-page-plan-acl`(us-east-1) 연결, PriceClass_All. 이 둘을 바꾸면 플랜이 깨질 수 있음
@@ -23,7 +24,19 @@
 - 지금: `https://golmokpage.com`, CloudFront 기본 주소, `https://kwonjiwoong.github.io`
 - SAM 템플릿이라 **파라미터만 바꾸면 "변경 없음"으로 무시됨** → 템플릿 Description 한 글자를 같이 바꿔서 변경 세트로 업데이트
 
+## 가게 정보 고치기 (메뉴·가격·영업시간)
+- 그 가게의 `shop.json`만 고치고 `node scripts/build-shops.mjs` → 머지 → 배포. `index.html`은 자동으로 만든 파일이라 직접 고치지 않기
+- `hours`: `"화": ["10:00-21:00"]`, 쉬는 시간이 있으면 `["11:30-15:00", "17:00-21:30"]`, 쉬는 날은 `[]`. 영업시간 표, "지금 영업 중", 쉬는 시간 안내가 모두 여기서 나옴 (밤 12시를 넘는 영업은 아직 못 넣음)
+- `price`: `4000`처럼 숫자, 또는 `"무료"`. 글 안에서 `\n`은 줄바꿈, `**굵게**`는 굵은 글씨
+- 없는 항목(`notice`, `reserve`, `gallery`, `place.photo`, `links.kakaoTalk` 등)은 지우거나 비우면 화면에서도 빠짐
+- 모든 가게에 같이 적용할 것: 동작은 `shop-kit/shop.js`, 디자인은 `shop-kit/themes/`, 화면 구조는 `scripts/shop-template.mjs`
+- 저장소가 공개라서 shop.json에 비밀번호나 공개하지 않을 연락처는 적지 않기
+
 ## 새 가게 등록
 - `services/golmok-api/src`에서 `node add-shop.mjs --table golmok-api-ShopsTable-15DQS1S6RYW4L --shop <가게코드> --name "<가게 이름>" --pin <6자리>` (AWS 로그인, 리전 ap-southeast-2)
-- 관리 화면 `admin/js/main.js`의 `SHOP_PAGES`에 가게 코드 → 가게 페이지 주소 추가
+- 가게 페이지: `projects/golmok-page`에서
+  1. `node scripts/build-shops.mjs --new <가게코드> navy` (테마는 navy 또는 paper, 가게 코드는 위와 같게)
+  2. `shops/<가게코드>/shop.json`에서 "여기에"라고 적힌 곳을 채우고 사진은 `images/`에 넣기
+  3. `node scripts/build-shops.mjs` → 틀린 곳이 있으면 알려 줌
+  4. main에 머지하고 배포 → `https://golmokpage.com/shops/<가게코드>/` (관리 화면의 [내 가게 페이지 보기]는 자동 연결), `sitemap.xml`에 주소 추가
 - 예시 가게(demo-cafe, demo-restaurant)는 비밀번호가 공개돼 있어서 서버가 있어도 항상 예시 모드

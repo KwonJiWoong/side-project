@@ -1,0 +1,67 @@
+{
+  "id": "demo-cafe",
+  "demo": true,
+  "name": "모래시계 커피",
+  "type": "cafe",
+  "theme": "navy",
+  "phone": "000-0000-0000",
+  "hero": {
+    "title": "모래시계\n커피",
+    "desc": "원두를 천천히 내리는 동안,\n휘낭시에가 구워져요.",
+    "hand": "한 잔에 3분, 천천히 내려요",
+    "photo": { "src": "images/gallery/window.jpg" },
+    "art": "images/hero-art.svg"
+  },
+  "notice": "겨울 메뉴 **유자 생강차**가 나왔어요. 12월 24일(목)은 오후 6시에 일찍 닫아요.",
+  "closures": [
+    { "from": "2026-12-24", "type": "early", "until": "18:00", "message": "크리스마스 이브예요." },
+    { "from": "2027-01-01", "type": "closed", "message": "새해 첫날이에요." }
+  ],
+  "hours": {
+    "월": [],
+    "화": ["10:00-21:00"],
+    "수": ["10:00-21:00"],
+    "목": ["10:00-21:00"],
+    "금": ["10:00-21:00"],
+    "토": ["11:00-22:00"],
+    "일": ["11:00-22:00"]
+  },
+  "lastOrderMinutes": 30,
+  "menu": {
+    "categories": [
+      {
+        "name": "커피",
+        "items": [
+          { "name": "아메리카노", "badge": "인기", "desc": "고소한 블렌드 원두, 따뜻하게·차갑게", "price": 4000, "image": "images/menu/americano.jpg" },
+          { "name": "카페라테", "desc": "우유를 귀리우유로 바꿀 수 있어요 (+500원)", "price": 4800, "image": "images/menu/latte.jpg" },
+          { "name": "오늘의 핸드드립", "desc": "원두는 매주 바뀌어요. 직원에게 물어보세요", "price": 5500, "image": "images/menu/handdrip.jpg" },
+          { "name": "바닐라 빈 라테", "desc": "직접 만든 바닐라 시럽", "price": 5300, "image": "images/menu/vanilla.jpg" }
+        ]
+      },
+      {
+        "name": "음료·차",
+        "items": [
+          { "name": "유자 생강차", "badge": "새 메뉴", "desc": "겨울에만 팔아요", "price": 5500, "image": "images/menu/yuja.jpg" },
+          { "name": "따뜻한 초콜릿", "desc": "덜 달게 요청할 수 있어요", "price": 5000, "image": "images/menu/chocolate.jpg" },
+          { "name": "캐모마일 차", "desc": "카페인이 없어요", "price": 4500, "image": "images/menu/chamomile.jpg" }
+        ]
+      },
+      {
+        "name": "디저트",
+        "items": [
+          { "name": "휘낭시에", "badge": "인기", "desc": "매일 아침 구워요. 오후엔 떨어질 수 있어요", "price": 2800, "image": "images/menu/financier.jpg" },
+          { "name": "바스크 치즈케이크", "desc": "한 조각", "price": 6500, "image": "images/menu/cheesecake.jpg" },
+          { "name": "버터 스콘", "desc": "딸기잼과 함께 나와요", "price": 3800, "image": "images/menu/scone.jpg" }
+        ]
+      }
+    ],
+    "note": "가격은 모두 부가세가 포함된 금액이에요."
+  },
+  "gallery": [
+    { "src": "images/gallery/window.jpg", "alt": "아치형 창 옆, 햇빛이 드는 2인용 나무 탁자와 화분", "caption": "오후 햇빛이 드는 창가 자리 4석" },
+    { "src": "images/gallery/drip.jpg", "alt": "주전자로 드리퍼에 뜨거운 물을 붓는 핸드드립, 김이 오르는 모습", "caption": "주문하면 한 잔씩 내려요" },
+    { "src": "images/gallery/financier.jpg", "alt": "오븐 판 위에 줄지어 놓인 갓 구운 휘낭시에", "caption": "매일 아침 9시에 구워요" }
+  ],
+  "place": { "address": "예시시 햇살구 모래길 12, 1층", "directions": "예시역 2번 출구에서 걸어서 5분", "parking": "가게 앞 주차 2대 (1시간 무료)" },
+  "links": { "naverMap": "https://map.naver.com/", "kakaoMap": "https://map.kakao.com/", "kakaoTalk": "https://pf.kakao.com/" }
+}

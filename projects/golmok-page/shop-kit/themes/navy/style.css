@@ -13,13 +13,27 @@
 :root { --alert-bg: var(--color-closed); }
 /* 첫 화면 */
 .hero {
+  position: relative;
   color: #fff;
-  background:
-    linear-gradient(rgb(27 42 58 / 0.86), rgb(27 42 58 / 0.92)),
-    url("../images/gallery/window.jpg") center / cover no-repeat,
-    var(--color-navy);
+  background: var(--color-navy);
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgb(27 42 58 / 0.86), rgb(27 42 58 / 0.92));
 }
 .hero__inner {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: end;
@@ -342,3 +356,24 @@
 .alert__title { display: flex; align-items: center; gap: 0.375rem; font-size: 1.125rem; font-weight: 800; }
 .alert__list { display: grid; gap: 0.25rem; margin-top: 0.375rem; }
 .alert__list li { line-height: 1.5; }
+
+/* 예약: 남색 판 */
+.reserve { padding: 1.75rem 1.5rem; color: #fff; background: var(--color-navy); border-radius: var(--radius); }
+.reserve .section__title { margin-bottom: 0.5rem; }
+.reserve__list { display: grid; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+.reserve__list li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.reserve__list .icon { margin-top: 0.15rem; color: var(--color-sand); }
+.reserve__btns { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.btn--main { color: var(--color-navy); background: var(--color-sand); border: var(--border-w) solid var(--color-sand); }
+.btn--main:hover { background: #e6c88d; }
+.reserve .btn--line { color: #fff; background: none; border-color: #fff; }
+.reserve .btn--line:hover { background: var(--color-navy-hover); }
+
+/* 오시는 길 사진 */
+.place__photo { margin: 0 0 1.25rem; }
+.place__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.place__cap { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-text-sub); }
+
+/* 사진 없는 메뉴 */
+.menu-item--text { grid-template-columns: 0 1fr auto; column-gap: 0; }
+.menu-item--text .menu-item__price { margin-left: 0.875rem; }
