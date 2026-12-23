@@ -29,7 +29,7 @@ EventBridge Scheduler (5분마다) ─▶ SenderFunction ───────�
 ## 올리는 순서
 
 ### 1. 준비 (한 번만)
-- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), [SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html), Node.js 22 설치
+- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), [SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html), Node.js 24 설치
 - `aws configure` 로 로그인 (리전: `ap-northeast-2` 서울)
 
 ### 2. VAPID 키 만들기 (한 번만)

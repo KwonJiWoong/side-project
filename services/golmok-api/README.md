@@ -36,7 +36,7 @@
 ## 올리는 순서
 
 ### 1. 준비 (한 번만)
-- AWS CLI, SAM CLI, Node.js 22 설치
+- AWS CLI, SAM CLI, Node.js 24 설치
 - KwonOtter-Team 멤버 계정 `golmok-page` (ID `486559661935`, `kjwworks92+golmokpage@gmail.com`, 2026-12-21 생성). 리전 `ap-northeast-2`
 
 ### 2. 토큰 비밀 문자열 만들기 (한 번만)
