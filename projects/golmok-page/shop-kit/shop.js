@@ -205,7 +205,8 @@ function initTrial() {
     sheet.close();
     toast.querySelector('.trial-toast__how').textContent = how;
     toast.hidden = false;
-    if (target) target.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0);
+    // scrollIntoView는 바깥 페이지까지 움직여서 직접 계산한다 (메인 페이지 휴대폰 틀 안에서도 쓰임)
+    window.scrollTo(0, target ? target.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2 : 0);
   };
   const setFresh = (on) => {
     document.querySelectorAll('[data-fresh]').forEach((el) => { el.hidden = !on; });
@@ -274,5 +275,8 @@ function initDemoLinks() {
 updateStatus();
 loadClosures();
 setInterval(updateStatus, 60 * 1000);
+// 다른 페이지의 휴대폰 틀 안에 들어가 있으면 체험 버튼·알림을 숨긴다 (바깥에서 대신 누름)
+if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
+
 initTrial();
 initDemoLinks();

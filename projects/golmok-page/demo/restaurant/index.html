@@ -52,6 +52,15 @@
     <button class="demo-bar__btn" type="button" aria-haspopup="dialog" data-trial-open>사장님 체험하기</button>
   </aside>
 
+  <!-- 쉬는 날 안내 (휴무가 있으면 자동으로 보임) -->
+  <section class="closure" id="closure-alert" aria-label="쉬는 날 안내" hidden>
+    <div class="closure__today" hidden>
+      <p class="closure__title"></p>
+      <p class="closure__sub"></p>
+    </div>
+    <ul class="closure__list" hidden></ul>
+  </section>
+
   <!-- 가게 소개 -->
   <header class="hero">
     <div class="hero__inner">
@@ -68,14 +77,6 @@
     </div>
   </header>
 
-  <!-- 쉬는 날 안내 (휴무가 있으면 자동으로 보임) -->
-  <section class="closure" id="closure-alert" aria-label="쉬는 날 안내" hidden>
-    <div class="closure__today" hidden>
-      <p class="closure__title"></p>
-      <p class="closure__sub"></p>
-    </div>
-    <ul class="closure__list" hidden></ul>
-  </section>
 
   <main id="main" class="page">
     <!-- 가게 소식 -->

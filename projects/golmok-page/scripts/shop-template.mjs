@@ -292,6 +292,17 @@ ${shop.gallery.map((g) => `        <li class="gallery__item">
     ${call(' action-bar__btn--main', '전화하기')}
   </nav>`;
 
+  // 쉬는 날 안내. 첫 화면이 긴 paper 테마는 그 위에, 나머지는 사진 바로 아래에 둔다
+  const closure = `  <!-- 쉬는 날 안내 (휴무가 있으면 자동으로 보임) -->
+  <section class="closure" id="closure-alert" aria-label="쉬는 날 안내" hidden>
+    <div class="closure__today" hidden>
+      <p class="closure__title"></p>
+      <p class="closure__sub"></p>
+    </div>
+    <ul class="closure__list" hidden></ul>
+  </section>
+`;
+
   const data = { id: shop.id, demo: Boolean(shop.demo), api: shop.demo ? '' : API_BASE, hours, closures: shop.closures || [] };
 
   return `<!DOCTYPE html>
@@ -328,18 +339,10 @@ ${shop.demo ? '' : `  <script type="application/ld+json">${embed(structuredData(
   <!-- 아이콘 모음 -->
   ${icons.trim().replace(/\n/g, '\n  ')}
 
-${demoBar}  <!-- 가게 소개 -->
+${demoBar}${shop.theme === 'paper' ? closure + '\n' : ''}  <!-- 가게 소개 -->
 ${heroHtml(shop, art)}
 
-  <!-- 쉬는 날 안내 (휴무가 있으면 자동으로 보임) -->
-  <section class="closure" id="closure-alert" aria-label="쉬는 날 안내" hidden>
-    <div class="closure__today" hidden>
-      <p class="closure__title"></p>
-      <p class="closure__sub"></p>
-    </div>
-    <ul class="closure__list" hidden></ul>
-  </section>
-
+${shop.theme === 'paper' ? '' : closure}
   <main id="main" class="page">
 ${notice}${featuredHtml(shop)}${menuHtml(shop.menu)}${calloutHtml}${reserveHtml}${gallery}    <!-- 영업시간 -->
     <section class="section section--hours" aria-labelledby="hours-title">

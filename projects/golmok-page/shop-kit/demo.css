@@ -104,3 +104,7 @@
   border-radius: var(--radius);
 }
 .trial-toast__btn:focus-visible { outline-color: #fff; }
+
+/* 다른 페이지의 휴대폰 틀 안에 들어갔을 때: 바깥 버튼이 대신 누른다 */
+.is-embedded .demo-bar__btn,
+.is-embedded .trial-toast { display: none; }
