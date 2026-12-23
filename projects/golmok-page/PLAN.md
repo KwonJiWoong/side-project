@@ -145,7 +145,7 @@ projects/golmok-page/
 - [x] golmok-api 배포 (시드니, 2026-12-21)
 - [x] S3/CloudFront 배포 (golmokpage.com)
 - [x] 가게 정보를 shop.json 하나로 모으기 (2026-12-22)
-- [x] 예시 가게 개편: 사진 첫 화면·많이 찾는 메뉴·사장님 체험하기·둥근솥국밥 (2026-12-23) — 아이폰 Safari·안드로이드 Chrome 실기기 확인 필요
+- [x] 예시 가게 개편: 사진 첫 화면·많이 찾는 메뉴·사장님 체험하기·둥근솥국밥 (2026-12-23) — 안드로이드·PC 확인함, 아이폰 Safari는 아직
 - [ ] 크몽 상품 등록
 - [x] CLAUDE.md 목록, docs/CODING_GUIDE.md 0-1 표에 추가
 - [ ] 사업자등록·세금계산서 여부 확인
