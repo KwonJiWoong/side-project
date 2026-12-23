@@ -22,6 +22,7 @@ function formatTime(min) {
 
 // ===== 임시 휴무·일찍 닫는 날 =====
 let CLOSURES = [];
+let BASE_CLOSURES = []; // 체험하기로 바꾸기 전 값
 
 function dateKey(d) {
   const p = (n) => String(n).padStart(2, '0');
@@ -101,47 +102,79 @@ function updateStatus() {
   text.textContent = msg;
   box.classList.toggle('status--open', Boolean(current));
   box.classList.toggle('status--closed', !current);
+  // 오늘 임시 휴무면 아래 빨간 띠가 대신 알려 준다
+  box.hidden = Boolean(closure && closure.type === 'closed');
 
-  const row = document.querySelector(`.hours tr[data-day="${day}"]`);
-  if (row) row.classList.add('is-today');
+  document.querySelectorAll('.hours tr[data-days]').forEach((row) => {
+    row.classList.toggle('is-today', row.dataset.days.split(' ').includes(String(day)));
+  });
 }
 
-// ===== 임시 휴무 알림 띠 (오늘부터 14일 안의 일정) =====
+// ===== 쉬는 날 안내 (오늘이면 큰 띠, 14일 안의 예정은 한 줄씩) =====
+// 이번 주·다음 주 (월요일 시작)
+function weekWord(now, key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const monday = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate() - ((date.getDay() + 6) % 7));
+  const weeks = Math.round((monday(new Date(y, m - 1, d)) - monday(now)) / (7 * 24 * 60 * 60 * 1000));
+  return weeks === 0 ? '이번 주 ' : weeks === 1 ? '다음 주 ' : '';
+}
+
 function renderClosureAlert() {
   const box = document.getElementById('closure-alert');
   if (!box) return;
   const now = nowKST();
   const todayKey = dateKey(now);
   const limitKey = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14));
-  const items = CLOSURES
-    .filter((c) => (c.to || c.from) >= todayKey && c.from <= limitKey)
-    .sort((a, b) => a.from.localeCompare(b.from));
-  if (!items.length) { box.hidden = true; return; }
-
   const todayItem = closureOn(now);
-  let title = '미리 알려 드려요';
-  if (todayItem && todayItem.type === 'closed') title = '오늘은 임시 휴무예요';
-  else if (todayItem && todayItem.type === 'early') title = `오늘은 ${formatTime(toMin(todayItem.until))}까지만 열어요`;
-  box.querySelector('.alert__text').textContent = title;
+  const later = CLOSURES
+    .filter((c) => c.from > todayKey && c.from <= limitKey)
+    .sort((a, b) => a.from.localeCompare(b.from));
 
-  const list = box.querySelector('.alert__list');
+  const today = box.querySelector('.closure__today');
+  today.hidden = !todayItem;
+  if (todayItem) {
+    const closed = todayItem.type === 'closed';
+    const sub = [todayItem.message || ''];
+    if (closed) {
+      const next = nextOpen(now);
+      if (next) sub.push(`${next.after === 1 ? '내일' : dateLabel(dateKey(next.date))} ${formatTime(next.open)}에 열어요.`);
+    }
+    today.querySelector('.closure__title').textContent = `${dateLabel(todayKey)} 오늘은 ${closed ? '쉬어요' : `${formatTime(toMin(todayItem.until))}까지만 열어요`}`;
+    today.querySelector('.closure__sub').textContent = sub.filter(Boolean).join(' ');
+  }
+
+  const list = box.querySelector('.closure__list');
   list.innerHTML = '';
-  items.forEach((c) => {
+  later.forEach((c) => {
     const li = document.createElement('li');
-    const when = c.to && c.to !== c.from ? `${dateLabel(c.from)} ~ ${dateLabel(c.to)}` : dateLabel(c.from);
-    const what = c.type === 'closed' ? '쉬어요' : `${formatTime(toMin(c.until))}까지만 열어요`;
     const strong = document.createElement('strong');
-    strong.textContent = `${when} ${what}`;
+    const range = c.to && c.to !== c.from;
+    strong.textContent = weekWord(now, c.from) + (range ? `${dateLabel(c.from)} ~ ${dateLabel(c.to)}` : dateLabel(c.from));
     li.appendChild(strong);
-    if (c.message) li.appendChild(document.createTextNode(` · ${c.message}`));
+    const what = c.type === 'closed' ? '쉬어요' : `${formatTime(toMin(c.until))}에 일찍 닫아요`;
+    li.appendChild(document.createTextNode(`은 ${what}${c.message ? ` · ${c.message}` : ''}`));
     list.appendChild(li);
   });
-  box.hidden = false;
+  list.hidden = !later.length;
+  box.hidden = !todayItem && !later.length;
+}
+
+// 예시 가게: "다음 주 목요일"로 적은 휴무를 날짜로 바꾼다 (예시 날짜가 지나지 않게)
+function resolveDemoDates(list) {
+  const now = nowKST();
+  const toNextMonday = 7 - ((now.getDay() + 6) % 7);
+  return list.map((c) => {
+    if (!c.nextWeekDay) return c;
+    const offset = (DAY_SHORT.indexOf(c.nextWeekDay) + 6) % 7;
+    const from = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + toNextMonday + offset));
+    return { ...c, from };
+  });
 }
 
 async function loadClosures() {
   CLOSURES = SHOP.closures;
   if (SHOP.demo) {
+    CLOSURES = resolveDemoDates(CLOSURES);
     // 예시 가게: 같은 휴대폰의 관리 화면(admin)에서 넣은 휴무도 함께 보여 줌
     try { CLOSURES = CLOSURES.concat(JSON.parse(localStorage.getItem(`gp-demo-closures-${SHOP.id}`) || '[]')); } catch (e) { /* 무시 */ }
     // 확인용: 주소 끝에 ?closed 를 붙이면 오늘을 임시 휴무로 보여 줌
@@ -155,38 +188,67 @@ async function loadClosures() {
       if (res.ok) CLOSURES = (await res.json()).closures || [];
     } catch (e) { /* 위에서 넣어 둔 값 그대로 */ }
   }
+  BASE_CLOSURES = CLOSURES;
   updateStatus();
   renderClosureAlert();
 }
 
-// ===== 메뉴 탭 (화살표 키 이동) =====
-function initTabs() {
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  if (!tabs.length) return;
+// ===== 사장님 체험하기 (예시 가게) =====
+// 버튼을 누르면 손님 화면이 바로 바뀐다. 새로 고치면 처음으로 돌아간다
+function initTrial() {
+  const sheet = document.getElementById('trial');
+  const toast = document.getElementById('trial-toast');
+  if (!sheet || !toast || !sheet.showModal) return;
+  const prices = new Map(); // 처음 가격 기억
 
-  function select(tab) {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
+  const show = (how, target) => {
+    sheet.close();
+    toast.querySelector('.trial-toast__how').textContent = how;
+    toast.hidden = false;
+    if (target) target.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0);
+  };
+  const setFresh = (on) => {
+    document.querySelectorAll('[data-fresh]').forEach((el) => { el.hidden = !on; });
+    document.querySelectorAll('[data-fresh-out]').forEach((el) => { el.hidden = on; });
+  };
+  const actions = {
+    closed(btn) {
+      CLOSURES = BASE_CLOSURES.concat({ from: dateKey(nowKST()), type: 'closed', message: btn.dataset.message });
+      updateStatus();
+      renderClosureAlert();
+      show('휴무는 휴대폰에서 직접 넣어요.');
+    },
+    price(btn) {
+      const tags = [...document.querySelectorAll('[data-price]')].filter((el) => el.dataset.price === btn.dataset.name);
+      tags.forEach((el) => {
+        if (!prices.has(el)) prices.set(el, el.textContent);
+        el.textContent = btn.dataset.to;
+        el.classList.add('is-changed');
+      });
+      show('카톡만 주시면 저희가 고쳐요.', tags.find((el) => el.offsetParent));
+    },
+    fresh() {
+      setFresh(true);
+      show('카톡만 주시면 저희가 올려요.', [...document.querySelectorAll('[data-fresh]')].find((el) => el.offsetParent));
+    },
+    reset() {
+      CLOSURES = BASE_CLOSURES;
+      updateStatus();
+      renderClosureAlert();
+      prices.forEach((text, el) => { el.textContent = text; el.classList.remove('is-changed'); });
+      prices.clear();
+      setFresh(false);
+      sheet.close();
+      toast.hidden = true;
+      window.scrollTo(0, 0);
+    },
+  };
 
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', (e) => {
-      let next = null;
-      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === 'Home') next = tabs[0];
-      if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (!next) return;
-      e.preventDefault();
-      select(next);
-      next.focus();
-    });
-  });
+  document.querySelectorAll('[data-trial-open]').forEach((btn) => btn.addEventListener('click', () => sheet.showModal()));
+  sheet.querySelector('[data-trial-close]').addEventListener('click', () => sheet.close());
+  // 바깥(어두운 곳)을 누르면 닫기
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  sheet.querySelectorAll('[data-trial]').forEach((btn) => btn.addEventListener('click', () => actions[btn.dataset.trial](btn)));
 }
 
 // ===== 예시 링크 안내 =====
@@ -212,5 +274,5 @@ function initDemoLinks() {
 updateStatus();
 loadClosures();
 setInterval(updateStatus, 60 * 1000);
-initTabs();
+initTrial();
 initDemoLinks();

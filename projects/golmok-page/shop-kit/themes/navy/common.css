@@ -2,28 +2,31 @@
 :root {
   color-scheme: light;
   --color-bg: #ffffff;
-  --color-soft: #eef1f3;        /* 블록 바탕 (차가운 회색) */
+  --color-soft: #eef1f3;        /* 눌렀을 때 바탕 */
   --color-text: #17202b;
-  --color-text-sub: #4b5664;
-  --color-navy: #1b2a3a;        /* 첫 화면·버튼 */
+  --color-text-sub: #3b4653;
+  --color-navy: #1b2a3a;        /* 첫 화면·버튼·사진 구역 */
   --color-navy-hover: #2a3d52;
-  --color-sand: #d9b36c;        /* 모래 (남색 위에서만 글자로 사용) */
-  --color-sand-deep: #7d5518;   /* 흰 바탕 위 모래색 글자 */
-  --color-sand-soft: #f6ecd8;   /* 배지·오늘 표시 */
-  --color-open: #17602e;
-  --color-closed: #9b2c1c;
-  --color-line: #7f8a96;
-  --color-divider: #d7dce1;
+  --color-cream: #f6ecd8;       /* 안내 줄·오늘 표시·오시는 길 */
+  --color-apricot: #f7cfb2;     /* 강조 하나: 많이 찾는 메뉴·카톡 버튼 */
+  --color-sand: #d9b36c;        /* 모래시계 그림 */
+  --color-open: #6fd08c;        /* 영업 중 점 (남색 위) */
+  --color-closed: #9b2c1c;      /* 오늘 쉬는 날 띠에만 */
+  --color-divider: #c6ccd3;
   --color-focus: #0b57d0;
 
   --font-sans: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   --font-title: 'Hahmlet', 'Nanum Myeongjo', serif;
-  --font-hand: 'Nanum Pen Script', cursive;
   --border-w: 0.125rem;
   --radius: 0.75rem;
   --touch: 3rem;
   --page-pad: clamp(1.25rem, 6vw, 2rem);
   --bar-h: 4.75rem;
+  --gutter: max(var(--page-pad), calc(50vw - 24rem + var(--page-pad)));  /* 화면 끝까지 칠한 띠의 안쪽 여백 */
+  /* 예시 안내 띠·체험 창 (shop-kit/demo.css) */
+  --demo-ink: #17202b;
+  --demo-line: #8b98a6;
+  --demo-accent: var(--color-apricot);
 }
 
 /* 기본 */
@@ -37,7 +40,6 @@ body {
   background: var(--color-bg);
   word-break: keep-all;
   overflow-wrap: break-word;
-  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -95,3 +97,9 @@ body {
   border: var(--border-w) solid var(--color-navy);
 }
 .btn--line:hover { background: var(--color-soft); }
+.btn--main {
+  color: var(--color-text);
+  background: var(--color-apricot);
+  border: var(--border-w) solid var(--color-apricot);
+}
+.btn--main:hover { background: #f2bd98; }

@@ -21,13 +21,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;800&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;800&display=swap">
   <link rel="stylesheet" href="../../shop-kit/reset.css">
   <link rel="stylesheet" href="../../shop-kit/themes/navy/common.css">
   <link rel="stylesheet" href="../../shop-kit/themes/navy/style.css">
+  <link rel="stylesheet" href="../../shop-kit/demo.css">
   <script src="../../js/analytics.js" defer></script>
   <script src="../../shop-kit/shop.js" defer></script>
-  <script type="application/json" id="shop-data">{"id":"demo-cafe","demo":true,"api":"","hours":[[[660,1320]],[],[[600,1260]],[[600,1260]],[[600,1260]],[[600,1260]],[[660,1320]]],"closures":[{"from":"2026-12-24","type":"early","until":"18:00","message":"크리스마스 이브예요."},{"from":"2027-01-01","type":"closed","message":"새해 첫날이에요."}]}</script>
+  <script type="application/json" id="shop-data">{"id":"demo-cafe","demo":true,"api":"","hours":[[[660,1320]],[],[[600,1260]],[[600,1260]],[[600,1260]],[[600,1260]],[[660,1320]]],"closures":[{"nextWeekDay":"목","type":"early","until":"18:00"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -46,39 +47,28 @@
   </svg>
 
   <!-- 예시 안내 -->
-  <aside class="demo-note" aria-label="예시 페이지 안내">
-    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-    <p><strong>예시 페이지예요.</strong> 골목페이지가 만든 가상의 가게라서 전화·지도·카카오톡은 실제로 연결되지 않아요. 사진은 예시용 AI 이미지예요.</p>
+  <aside class="demo-bar" aria-label="예시 페이지 안내">
+    <p class="demo-bar__text">예시 가게예요</p>
+    <button class="demo-bar__btn" type="button" aria-haspopup="dialog" data-trial-open>사장님 체험하기</button>
   </aside>
-
-  <!-- 임시 휴무 알림 (휴무가 있으면 자동으로 보임) -->
-  <section class="alert" id="closure-alert" aria-labelledby="closure-title" hidden>
-    <div class="alert__inner">
-      <h2 class="alert__title" id="closure-title">
-        <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="alert__text">미리 알려 드려요</span>
-      </h2>
-      <ul class="alert__list"></ul>
-    </div>
-  </section>
 
   <!-- 가게 소개 -->
   <header class="hero">
-    <img class="hero__bg" src="images/gallery/window.jpg" alt="">
+    <img class="hero__bg" src="images/hero.jpg" alt="주전자로 천천히 물을 붓는 핸드드립, 김이 오르는 모습" width="1200" height="900">
     <div class="hero__inner">
-      <div class="hero__text">
-        <h1 class="hero__name">모래시계<br>커피</h1>
-        <p class="hero__desc">원두를 천천히 내리는 동안,<br>휘낭시에가 구워져요.</p>
-        <p class="hero__hand">한 잔에 3분, 천천히 내려요</p>
+      <div class="hero__head">
+        <h1 class="hero__name">모래시계 커피</h1>
+        <svg class="hourglass" viewBox="0 0 160 220" aria-hidden="true">
+          <rect class="hourglass__frame" x="8" y="6" width="144" height="12" rx="3"/>
+          <rect class="hourglass__frame" x="8" y="202" width="144" height="12" rx="3"/>
+          <path class="hourglass__post" d="M22 18v184M138 18v184"/>
+          <path class="hourglass__glass" d="M40 18Q40 80 76 110Q40 140 40 202H120Q120 140 84 110Q120 80 120 18Z"/>
+          <path class="hourglass__sand" d="M48 52Q58 86 78 106H82Q102 86 112 52Z"/>
+          <path class="hourglass__stream" d="M80 108V196"/>
+          <path class="hourglass__sand" d="M44 202Q80 150 116 202Z"/>
+        </svg>
       </div>
-      <svg class="hourglass" viewBox="0 0 160 220" aria-hidden="true">
-        <rect class="hourglass__frame" x="8" y="6" width="144" height="12" rx="3"/>
-        <rect class="hourglass__frame" x="8" y="202" width="144" height="12" rx="3"/>
-        <path class="hourglass__post" d="M22 18v184M138 18v184"/>
-        <path class="hourglass__glass" d="M40 18Q40 80 76 110Q40 140 40 202H120Q120 140 84 110Q120 80 120 18Z"/>
-        <path class="hourglass__sand" d="M48 52Q58 86 78 106H82Q102 86 112 52Z"/>
-        <path class="hourglass__stream" d="M80 108V196"/>
-        <path class="hourglass__sand" d="M44 202Q80 150 116 202Z"/>
-      </svg>
+      <p class="hero__desc">천천히 내리는 동안, 휘낭시에가 구워져요.</p>
       <p class="status" id="open-status" aria-live="polite">
         <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
         <span class="status__text">영업 정보를 확인하는 중이에요</span>
@@ -86,29 +76,84 @@
     </div>
   </header>
 
+  <!-- 쉬는 날 안내 (휴무가 있으면 자동으로 보임) -->
+  <section class="closure" id="closure-alert" aria-label="쉬는 날 안내" hidden>
+    <div class="closure__today" hidden>
+      <p class="closure__title"></p>
+      <p class="closure__sub"></p>
+    </div>
+    <ul class="closure__list" hidden></ul>
+  </section>
+
   <main id="main" class="page">
-    <!-- 가게 소식 -->
-    <section class="notice" aria-labelledby="notice-title">
-      <h2 class="notice__title" id="notice-title">
-        <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>가게 소식
-      </h2>
-      <p>겨울 메뉴 <strong>유자 생강차</strong>가 나왔어요. 12월 24일(목)은 오후 6시에 일찍 닫아요.</p>
+    <!-- 많이 찾는 메뉴 -->
+    <section class="section section--featured" aria-labelledby="featured-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="featured-title">많이 찾는 메뉴</h2>
+        <ul class="featured">
+        <li class="featured__item">
+          <img class="featured__img" src="images/menu/americano.jpg" alt="" width="400" height="300" loading="lazy">
+          <p class="featured__name">아메리카노</p>
+          <p class="featured__price"><span data-price="아메리카노">4,000원</span></p>
+        </li>
+        <li class="featured__item" data-fresh-out>
+          <img class="featured__img" src="images/menu/financier.jpg" alt="" width="400" height="300" loading="lazy">
+          <p class="featured__name">휘낭시에</p>
+          <p class="featured__price"><span data-price="휘낭시에">2,800원</span></p>
+        </li>
+        <li class="featured__item" data-fresh hidden>
+          <img class="featured__img" src="images/menu/yuja.jpg" alt="" width="400" height="300" loading="lazy">
+          <p class="featured__name">유자 생강차 <span class="badge">새 메뉴</span></p>
+          <p class="featured__price"><span data-price="유자 생강차">5,500원</span></p>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 메뉴 -->
+    <section class="section section--menu" aria-labelledby="menu-title">
+      <div class="section__inner">
+        <div class="menu-board">
+          <h2 class="section__title" id="menu-title">전체 메뉴</h2>
+          <div class="menu-group">
+            <h3 class="menu-group__name">커피</h3>
+            <ul class="menu-list">
+              <li class="menu-item menu-item--text"><p class="menu-item__name">아메리카노</p><p class="menu-item__desc">고소한 블렌드, 따뜻하게·차갑게</p><p class="menu-item__price"><span data-price="아메리카노">4,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">카페라테</p><p class="menu-item__desc">귀리우유로 바꾸면 +500원</p><p class="menu-item__price"><span data-price="카페라테">4,800원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">오늘의 핸드드립</p><p class="menu-item__desc">원두는 매주 바뀌어요</p><p class="menu-item__price"><span data-price="오늘의 핸드드립">5,500원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">바닐라 빈 라테</p><p class="menu-item__desc">직접 만든 바닐라 시럽</p><p class="menu-item__price"><span data-price="바닐라 빈 라테">5,300원</span></p></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3 class="menu-group__name">음료·차</h3>
+            <ul class="menu-list">
+              <li class="menu-item menu-item--text" data-fresh hidden><p class="menu-item__name">유자 생강차 <span class="badge">새 메뉴</span></p><p class="menu-item__desc">겨울에만 팔아요</p><p class="menu-item__price"><span data-price="유자 생강차">5,500원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">따뜻한 초콜릿</p><p class="menu-item__desc">덜 달게 해 드려요</p><p class="menu-item__price"><span data-price="따뜻한 초콜릿">5,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">캐모마일 차</p><p class="menu-item__desc">카페인이 없어요</p><p class="menu-item__price"><span data-price="캐모마일 차">4,500원</span></p></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3 class="menu-group__name">디저트</h3>
+            <ul class="menu-list">
+              <li class="menu-item menu-item--text"><p class="menu-item__name">휘낭시에</p><p class="menu-item__desc">매일 아침 구워요</p><p class="menu-item__price"><span data-price="휘낭시에">2,800원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">바스크 치즈케이크</p><p class="menu-item__desc">한 조각</p><p class="menu-item__price"><span data-price="바스크 치즈케이크">6,500원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">버터 스콘</p><p class="menu-item__desc">딸기잼과 함께 나와요</p><p class="menu-item__price"><span data-price="버터 스콘">3,800원</span></p></li>
+            </ul>
+          </div>
+        </div>
+        <p class="section__note">가격은 모두 부가세가 포함된 금액이에요.</p>
+      </div>
     </section>
 
     <!-- 가게 둘러보기 -->
-    <section class="section" aria-labelledby="look-title">
+    <section class="section section--gallery" aria-labelledby="look-title">
+      <div class="section__inner">
       <h2 class="section__title" id="look-title">가게 둘러보기</h2>
-      <ul class="gallery" tabindex="0" aria-label="가게 사진 (옆으로 넘겨 보세요)">
+      <ul class="gallery">
         <li class="gallery__item">
           <figure>
             <img class="gallery__img" src="images/gallery/window.jpg" alt="아치형 창 옆, 햇빛이 드는 2인용 나무 탁자와 화분" width="400" height="300" loading="lazy">
-            <figcaption class="gallery__cap">오후 햇빛이 드는 창가 자리 4석</figcaption>
-          </figure>
-        </li>
-        <li class="gallery__item">
-          <figure>
-            <img class="gallery__img" src="images/gallery/drip.jpg" alt="주전자로 드리퍼에 뜨거운 물을 붓는 핸드드립, 김이 오르는 모습" width="400" height="300" loading="lazy">
-            <figcaption class="gallery__cap">주문하면 한 잔씩 내려요</figcaption>
+            <figcaption class="gallery__cap">오후 햇빛이 드는 창가 자리</figcaption>
           </figure>
         </li>
         <li class="gallery__item">
@@ -118,56 +163,28 @@
           </figure>
         </li>
       </ul>
-      <p class="section__note">예시용 AI 이미지예요. 실제 가게 페이지에는 사장님 가게 사진이 들어가요.</p>
-    </section>
-
-    <!-- 메뉴 -->
-    <section class="section" aria-labelledby="menu-title">
-      <h2 class="section__title" id="menu-title">메뉴</h2>
-      <div class="tabs" role="tablist" aria-label="메뉴 종류">
-        <button class="tabs__btn" type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">커피</button>
-        <button class="tabs__btn" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">음료·차</button>
-        <button class="tabs__btn" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">디저트</button>
       </div>
-      <ul class="menu-list" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/americano.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">아메리카노 <span class="badge">인기</span></p><p class="menu-item__desc">고소한 블렌드 원두, 따뜻하게·차갑게</p><p class="menu-item__price">4,000원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/latte.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">카페라테</p><p class="menu-item__desc">우유를 귀리우유로 바꿀 수 있어요 (+500원)</p><p class="menu-item__price">4,800원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/handdrip.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">오늘의 핸드드립</p><p class="menu-item__desc">원두는 매주 바뀌어요. 직원에게 물어보세요</p><p class="menu-item__price">5,500원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/vanilla.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">바닐라 빈 라테</p><p class="menu-item__desc">직접 만든 바닐라 시럽</p><p class="menu-item__price">5,300원</p></li>
-      </ul>
-      <ul class="menu-list" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/yuja.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">유자 생강차 <span class="badge">새 메뉴</span></p><p class="menu-item__desc">겨울에만 팔아요</p><p class="menu-item__price">5,500원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/chocolate.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">따뜻한 초콜릿</p><p class="menu-item__desc">덜 달게 요청할 수 있어요</p><p class="menu-item__price">5,000원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/chamomile.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">캐모마일 차</p><p class="menu-item__desc">카페인이 없어요</p><p class="menu-item__price">4,500원</p></li>
-      </ul>
-      <ul class="menu-list" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/financier.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">휘낭시에 <span class="badge">인기</span></p><p class="menu-item__desc">매일 아침 구워요. 오후엔 떨어질 수 있어요</p><p class="menu-item__price">2,800원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/cheesecake.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">바스크 치즈케이크</p><p class="menu-item__desc">한 조각</p><p class="menu-item__price">6,500원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/scone.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">버터 스콘</p><p class="menu-item__desc">딸기잼과 함께 나와요</p><p class="menu-item__price">3,800원</p></li>
-      </ul>
-      <p class="section__note">가격은 모두 부가세가 포함된 금액이에요.</p>
     </section>
 
     <!-- 영업시간 -->
-    <section class="section" aria-labelledby="hours-title">
+    <section class="section section--hours" aria-labelledby="hours-title">
+      <div class="section__inner">
       <h2 class="section__title" id="hours-title">영업시간</h2>
       <table class="hours">
         <caption class="sr-only">요일별 영업시간</caption>
         <tbody>
-          <tr data-day="1"><th scope="row">월요일</th><td>쉬는 날</td></tr>
-          <tr data-day="2"><th scope="row">화요일</th><td>오전 10시 ~ 오후 9시</td></tr>
-          <tr data-day="3"><th scope="row">수요일</th><td>오전 10시 ~ 오후 9시</td></tr>
-          <tr data-day="4"><th scope="row">목요일</th><td>오전 10시 ~ 오후 9시</td></tr>
-          <tr data-day="5"><th scope="row">금요일</th><td>오전 10시 ~ 오후 9시</td></tr>
-          <tr data-day="6"><th scope="row">토요일</th><td>오전 11시 ~ 오후 10시</td></tr>
-          <tr data-day="0"><th scope="row">일요일</th><td>오전 11시 ~ 오후 10시</td></tr>
+          <tr data-days="1"><th scope="row">월요일</th><td>쉬는 날</td></tr>
+          <tr data-days="2 3 4 5"><th scope="row">화 ~ 금</th><td>오전 10시 ~ 오후 9시</td></tr>
+          <tr data-days="6 0"><th scope="row">토 · 일</th><td>오전 11시 ~ 오후 10시</td></tr>
         </tbody>
       </table>
       <p class="section__note">마지막 주문은 문 닫기 30분 전까지 받아요.</p>
+      </div>
     </section>
 
     <!-- 오시는 길 -->
-    <section class="section" aria-labelledby="map-title">
+    <section class="section section--map" aria-labelledby="map-title">
+      <div class="section__inner">
       <h2 class="section__title" id="map-title">오시는 길</h2>
       <address class="place">
         <p class="place__addr">예시시 햇살구 모래길 12, 1층</p>
@@ -176,18 +193,19 @@
       </address>
       <div class="map-btns">
         <a class="btn btn--line" href="https://map.naver.com/" data-demo>
-          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>네이버 지도로 길찾기
+          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>네이버 지도
         </a>
         <a class="btn btn--line" href="https://map.kakao.com/" data-demo>
-          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>카카오맵으로 길찾기
+          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>카카오맵
         </a>
+      </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <p>모래시계 커피 · 사업자 정보는 실제 가게 페이지에서 표시돼요</p>
-    <p>이 페이지는 <a class="footer__link" href="../../">골목페이지</a>의 예시예요.</p>
+    <p><a class="footer__link" href="../../">골목페이지</a>가 만든 가상 가게예요. 전화·지도·카카오톡은 실제로 연결되지 않고, 사진은 예시용 AI 이미지예요.</p>
   </footer>
 
   <!-- 바로가기 버튼 -->
@@ -196,12 +214,32 @@
       <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>전화
     </a>
     <a class="action-bar__btn" href="#map-title">
-      <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>위치
+      <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>길찾기
     </a>
     <a class="action-bar__btn action-bar__btn--main" href="https://pf.kakao.com/" data-demo>
       <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카톡 문의
     </a>
   </nav>
+
+  <!-- 사장님 체험하기 -->
+  <dialog class="trial" id="trial" aria-labelledby="trial-title">
+    <div class="trial__body">
+    <div class="trial__head">
+      <h2 class="trial__title" id="trial-title">사장님이라면 눌러 보세요</h2>
+      <button class="trial__close" type="button" data-trial-close>닫기</button>
+    </div>
+    <ul class="trial__list">
+      <li><button class="trial__btn" type="button" data-trial="closed" data-message="가게 사정이 있어요."><strong>오늘 갑자기 쉬어요</strong><span class="trial__how">직접 입력</span></button></li>
+      <li><button class="trial__btn" type="button" data-trial="price" data-name="아메리카노" data-to="4,500원"><strong>아메리카노를 4,500원으로</strong><span class="trial__how">카톡 한 통</span></button></li>
+      <li><button class="trial__btn" type="button" data-trial="fresh" data-name="유자 생강차"><strong>겨울 새 메뉴가 나왔어요</strong><span class="trial__how">카톡 한 통</span></button></li>
+    </ul>
+    <button class="trial__reset" type="button" data-trial="reset">처음 화면으로 되돌리기</button>
+    </div>
+  </dialog>
+  <div class="trial-toast" id="trial-toast" role="status" hidden>
+    <p><strong>손님 화면이 바뀌었어요.</strong><br><span class="trial-toast__how"></span></p>
+    <button class="trial-toast__btn" type="button" data-trial-open>더 해 보기</button>
+  </div>
 
   <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 </body>

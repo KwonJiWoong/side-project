@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* 가게 페이지 만들기: demo/*·shops/* 의 shop.json → index.html
    node scripts/build-shops.mjs                          모든 가게 다시 만들기
-   node scripts/build-shops.mjs --new <가게코드> [navy|paper]   새 가게 폴더 만들기 */
+   node scripts/build-shops.mjs --new <가게코드> [navy|sign|paper]   새 가게 폴더 만들기 */
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +27,7 @@ function check(shop, dir, folder, parent) {
   if (!['cafe', 'restaurant'].includes(shop.type)) bad.push('type: cafe 또는 restaurant');
   if (!THEMES[shop.theme]) bad.push(`theme: ${Object.keys(THEMES).join(' 또는 ')}`);
   need(shop.hero?.desc, 'hero.desc');
-  if (shop.hero?.photo) { file(shop.hero.photo.src, 'hero.photo'); if (shop.theme === 'paper') need(shop.hero.photo.alt, 'hero.photo.alt (사진 설명)'); }
+  photo(shop.hero?.photo, 'hero.photo');
   if (shop.hero?.art) file(shop.hero.art, 'hero.art');
   need(shop.place?.address, 'place.address');
   photo(shop.place?.photo, 'place.photo');
@@ -39,6 +39,7 @@ function check(shop, dir, folder, parent) {
   if (!shop.links?.naverMap && !shop.links?.kakaoMap) bad.push('links: naverMap이나 kakaoMap 중 하나는 있어야 해요');
   if (shop.reserve) { need(shop.reserve.lead, 'reserve.lead'); need(shop.reserve.url, 'reserve.url'); url(shop.reserve.url, 'reserve.url'); }
   (shop.gallery || []).forEach((g, i) => photo(g, `gallery ${i + 1}번째`));
+  if (shop.callout) { need(shop.callout.title, 'callout.title'); need(shop.callout.text, 'callout.text'); }
 
   // 영업시간
   DAYS.forEach((d) => {
@@ -64,13 +65,40 @@ function check(shop, dir, folder, parent) {
       need(m.name, `menu ${c.name} 메뉴 이름`);
       if (!(Number.isInteger(m.price) && m.price >= 0) && !(typeof m.price === 'string' && m.price.trim())) bad.push(`menu ${m.name}: 가격은 4000 같은 숫자나 "무료" 같은 글자`);
       if (m.image) file(m.image, `menu ${m.name} 사진`);
+      if (m.trial && !shop.demo) bad.push(`menu ${m.name}: trial은 예시 가게에만 써요`);
     });
   });
+  photo(shop.menu?.photo, 'menu.photo');
+
+  // 많이 찾는 메뉴·사장님 체험
+  const items = (shop.menu?.categories || []).flatMap((c) => c.items || []);
+  const item = (name) => items.find((m) => m.name === name);
+  (shop.menu?.featured || []).forEach((name) => {
+    const m = item(name);
+    if (!m) bad.push(`menu.featured: "${name}" 메뉴가 없어요`);
+    else if (!m.image) bad.push(`menu.featured: "${name}"에 사진(image)이 있어야 해요`);
+    else if (m.trial) bad.push(`menu.featured: "${name}"은 체험용 새 메뉴라 넣을 수 없어요`);
+  });
+  if ((shop.menu?.featured || []).length > 4) bad.push('menu.featured: 4개까지만 넣어요');
+  const t = shop.trial;
+  if (t && !shop.demo) bad.push('trial: 예시 가게에만 써요');
+  if (t?.price && (!item(t.price.name) || !Number.isInteger(t.price.to))) bad.push('trial.price: name은 있는 메뉴 이름, to는 숫자');
+  if (t?.fresh) {
+    const m = item(t.fresh.name);
+    need(t.fresh.label, 'trial.fresh.label');
+    if (!m || !m.trial) bad.push('trial.fresh.name: "trial": true 로 적어 둔 메뉴 이름이어야 해요');
+    if (t.fresh.replaces && !(shop.menu?.featured || []).includes(t.fresh.replaces)) bad.push('trial.fresh.replaces: menu.featured에 있는 이름이어야 해요');
+    if (t.fresh.replaces && m && !m.image) bad.push('trial.fresh: 많이 찾는 메뉴에 넣으려면 새 메뉴에 사진이 있어야 해요');
+  }
+  if (items.some((m) => m.trial) && !t?.fresh) bad.push('menu: "trial": true 메뉴가 있으면 trial.fresh가 필요해요');
 
   // 휴무
   (shop.closures || []).forEach((c) => {
     const date = /^\d{4}-\d{2}-\d{2}$/;
-    if (!date.test(c.from || '') || (c.to && (!date.test(c.to) || c.to < c.from))) bad.push(`closures ${c.from}: 날짜를 확인해 주세요 (2026-12-24 모양)`);
+    // 예시 가게는 "다음 주 목요일"처럼 요일로 적을 수 있다 (날짜가 지나지 않게)
+    if (c.nextWeekDay) {
+      if (!shop.demo || !DAYS.includes(c.nextWeekDay) || c.from) bad.push('closures nextWeekDay: 예시 가게에만, 월~일 중 하나로 (from과 함께 쓰지 않아요)');
+    } else if (!date.test(c.from || '') || (c.to && (!date.test(c.to) || c.to < c.from))) bad.push(`closures ${c.from}: 날짜를 확인해 주세요 (2026-12-24 모양)`);
     if (!['closed', 'early'].includes(c.type)) bad.push(`closures ${c.from}: type은 closed(쉼) 또는 early(일찍 닫음)`);
     if (c.type === 'early' && !TIME.test(c.until || '')) bad.push(`closures ${c.from}: until에 닫는 시각이 필요해요`);
   });
