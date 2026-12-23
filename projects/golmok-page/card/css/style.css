@@ -101,6 +101,7 @@ html[data-contrast="high"] .card__brand { color: var(--color-on-primary); }
 }
 .example--cafe .example__kind::before { background: #1b2a3a; }
 .example--food .example__kind::before { background: #a8301f; }
+.example--sign .example__kind::before { background: #ffcb1f; }
 
 /* 푸터 */
 .footer {

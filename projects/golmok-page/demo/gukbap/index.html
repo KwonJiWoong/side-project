@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- 자동으로 만든 파일이에요. 직접 고치지 말고 shop.json을 고친 뒤 node scripts/build-shops.mjs 를 실행하세요 -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="둥근솥국밥의 메뉴·가격, 영업시간, 오시는 길을 한 장에서 확인하세요. (골목페이지 예시 페이지 · 가상 가게)">
+  <meta name="theme-color" content="#1c1a17">
+  <meta name="robots" content="noindex">
+  <title>둥근솥국밥 | 골목페이지 예시 페이지</title>
+  <!-- 공유 미리보기 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="골목페이지">
+  <meta property="og:title" content="둥근솥국밥 - 골목페이지 예시 식당 페이지">
+  <meta property="og:description" content="골목페이지가 만든 가상 가게예요. 휴대폰으로 직접 눌러 보세요.">
+  <meta property="og:url" content="https://golmokpage.com/demo/gukbap/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://golmokpage.com/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+  <link rel="stylesheet" href="../../shop-kit/reset.css">
+  <link rel="stylesheet" href="../../shop-kit/themes/sign/common.css">
+  <link rel="stylesheet" href="../../shop-kit/themes/sign/style.css">
+  <link rel="stylesheet" href="../../shop-kit/demo.css">
+  <script src="../../js/analytics.js" defer></script>
+  <script src="../../shop-kit/shop.js" defer></script>
+  <script type="application/json" id="shop-data">{"id":"demo-gukbap","demo":true,"api":"","hours":[[],[[600,900],[990,1260]],[[600,900],[990,1260]],[[600,900],[990,1260]],[[600,900],[990,1260]],[[600,900],[990,1260]],[[600,900],[990,1260]]],"closures":[{"nextWeekDay":"금","type":"closed"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 아이콘 모음 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M5 3.5h3.5l1.8 4.6-2.4 1.6a11 11 0 0 0 6.4 6.4l1.6-2.4 4.6 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 4c5 0 8.5 3 8.5 7s-3.5 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 20l1.2-3.6C4.5 15 3.5 13.1 3.5 11c0-4 3.5-7 8.5-7z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 16v-4l2-5h12l2 5v4zM4 16v2.5h3V16M17 16v2.5h3V16M4 12h16"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 11v5.5M12 7.6v.1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <!-- 예시 안내 -->
+  <aside class="demo-bar" aria-label="예시 페이지 안내">
+    <p class="demo-bar__text">예시 가게예요</p>
+    <button class="demo-bar__btn" type="button" aria-haspopup="dialog" data-trial-open>사장님 체험하기</button>
+  </aside>
+
+  <!-- 가게 소개 -->
+  <header class="hero">
+    <img class="hero__bg" src="images/hero.jpg" alt="대파를 듬뿍 올린 돼지국밥, 깍두기와 부추무침" width="1200" height="900">
+    <div class="hero__inner">
+      <div class="hero__head">
+        <h1 class="hero__name">둥근솥국밥</h1>
+      </div>
+      <p class="hero__desc">새벽부터 푹 끓인 국물</p>
+      <p class="status" id="open-status" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span class="status__text">영업 정보를 확인하는 중이에요</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- 쉬는 날 안내 (휴무가 있으면 자동으로 보임) -->
+  <section class="closure" id="closure-alert" aria-label="쉬는 날 안내" hidden>
+    <div class="closure__today" hidden>
+      <p class="closure__title"></p>
+      <p class="closure__sub"></p>
+    </div>
+    <ul class="closure__list" hidden></ul>
+  </section>
+
+  <main id="main" class="page">
+    <!-- 메뉴 -->
+    <section class="section section--menu" aria-labelledby="menu-title">
+      <div class="section__inner">
+        <div class="menu-board">
+          <h2 class="section__title" id="menu-title">차림표</h2>
+          <div class="menu-group">
+            <h3 class="menu-group__name">국밥</h3>
+            <ul class="menu-list">
+              <li class="menu-item menu-item--text" data-fresh hidden><p class="menu-item__name">굴국밥 <span class="badge">겨울 새 메뉴</span></p><p class="menu-item__price"><span data-price="굴국밥">11,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">돼지국밥</p><p class="menu-item__price"><span data-price="돼지국밥">9,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">순대국밥</p><p class="menu-item__price"><span data-price="순대국밥">9,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">섞어국밥</p><p class="menu-item__price"><span data-price="섞어국밥">10,000원</span></p></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3 class="menu-group__name">곁들임</h3>
+            <ul class="menu-list">
+              <li class="menu-item menu-item--text"><p class="menu-item__name">수육 (2~3명)</p><p class="menu-item__price"><span data-price="수육 (2~3명)">25,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">모둠순대</p><p class="menu-item__price"><span data-price="모둠순대">13,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">공깃밥</p><p class="menu-item__price"><span data-price="공깃밥">1,000원</span></p></li>
+              <li class="menu-item menu-item--text"><p class="menu-item__name">소주 · 맥주</p><p class="menu-item__price"><span data-price="소주 · 맥주">5,000원</span></p></li>
+            </ul>
+          </div>
+        </div>
+        <img class="menu-photo" src="images/suyuk.jpg" alt="접시에 가지런히 담은 돼지 수육과 김치, 새우젓" width="1200" height="675" loading="lazy">
+        <p class="section__note">김치와 부추는 셀프예요. 더 드셔도 돼요.<br>원산지: 돼지고기 · 쌀 · 배추 모두 국내산</p>
+      </div>
+    </section>
+
+    <!-- 포장·단체 같은 안내 -->
+    <section class="section section--callout" aria-labelledby="callout-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="callout-title">포장 · 단체</h2>
+        <p class="callout__text">포장은 전화 주시면 미리 담아 둘게요.<br>10명 넘게 오실 때도 전화 주세요.</p>
+        <a class="btn btn--main callout__btn" href="tel:000-0000-0000" data-demo>
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>전화로 주문하기
+        </a>
+      </div>
+    </section>
+
+    <!-- 영업시간 -->
+    <section class="section section--hours" aria-labelledby="hours-title">
+      <div class="section__inner">
+      <h2 class="section__title" id="hours-title">영업시간</h2>
+      <table class="hours">
+        <caption class="sr-only">요일별 영업시간</caption>
+        <tbody>
+          <tr data-days="1 2 3 4 5 6"><th scope="row">월 ~ 토</th><td>오전 10시 ~ 오후 9시</td></tr>
+          <tr data-days="0"><th scope="row">일요일</th><td>쉬는 날</td></tr>
+        </tbody>
+      </table>
+      <p class="section__note">쉬는 시간: 매일 오후 3시 ~ 오후 4:30</p>
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section class="section section--map" aria-labelledby="map-title">
+      <div class="section__inner">
+      <h2 class="section__title" id="map-title">오시는 길</h2>
+      <address class="place">
+        <p class="place__addr">예시시 장터구 시장길 21, 1층</p>
+        <p class="place__row"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>예시시장 남문 바로 앞</p>
+        <p class="place__row"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>시장 공영주차장 (1시간 무료)</p>
+      </address>
+      <div class="map-btns">
+        <a class="btn btn--line" href="https://map.naver.com/" data-demo>
+          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>네이버 지도
+        </a>
+        <a class="btn btn--line" href="https://map.kakao.com/" data-demo>
+          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>카카오맵
+        </a>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>둥근솥국밥 · 사업자 정보는 실제 가게 페이지에서 표시돼요</p>
+    <p><a class="footer__link" href="../../">골목페이지</a>가 만든 가상 가게예요. 전화·지도는 실제로 연결되지 않고, 사진은 예시용 AI 이미지예요.</p>
+  </footer>
+
+  <!-- 바로가기 버튼 -->
+  <nav class="action-bar action-bar--two" aria-label="가게에 연락하기">
+    <a class="action-bar__btn" href="#map-title">
+      <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>길찾기
+    </a>
+    <a class="action-bar__btn action-bar__btn--main" href="tel:000-0000-0000" data-demo>
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>전화하기
+    </a>
+  </nav>
+
+  <!-- 사장님 체험하기 -->
+  <dialog class="trial" id="trial" aria-labelledby="trial-title">
+    <div class="trial__body">
+    <div class="trial__head">
+      <h2 class="trial__title" id="trial-title">사장님이라면 눌러 보세요</h2>
+      <button class="trial__close" type="button" data-trial-close>닫기</button>
+    </div>
+    <ul class="trial__list">
+      <li><button class="trial__btn" type="button" data-trial="closed" data-message="집안일이 있어요."><strong>오늘 갑자기 쉬어요</strong><span class="trial__how">직접 입력</span></button></li>
+      <li><button class="trial__btn" type="button" data-trial="price" data-name="돼지국밥" data-to="9,500원"><strong>돼지국밥을 9,500원으로</strong><span class="trial__how">카톡 한 통</span></button></li>
+      <li><button class="trial__btn" type="button" data-trial="fresh" data-name="굴국밥"><strong>굴국밥을 시작했어요</strong><span class="trial__how">카톡 한 통</span></button></li>
+    </ul>
+    <button class="trial__reset" type="button" data-trial="reset">처음 화면으로 되돌리기</button>
+    </div>
+  </dialog>
+  <div class="trial-toast" id="trial-toast" role="status" hidden>
+    <p><strong>손님 화면이 바뀌었어요.</strong><br><span class="trial-toast__how"></span></p>
+    <button class="trial-toast__btn" type="button" data-trial-open>더 해 보기</button>
+  </div>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

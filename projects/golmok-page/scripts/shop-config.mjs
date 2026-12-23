@@ -7,6 +7,7 @@ const font = (q) => `${PRECONNECT}\n  <link rel="stylesheet" href="https://fonts
 
 /* 디자인 테마: shop-kit/themes/<이름>/ 의 CSS와 짝 */
 export const THEMES = {
-  navy: { color: '#1b2a3a', fonts: font('family=Hahmlet:wght@500;800&family=Nanum+Pen+Script') },   // 남색 + 모래색 (모래시계 커피)
+  navy: { color: '#1b2a3a', fonts: font('family=Hahmlet:wght@500;800') },   // 남색 + 크림 + 살구 (모래시계 커피)
+  sign: { color: '#1c1a17', fonts: font('family=Black+Han+Sans') },          // 간판 노랑 + 검정 + 부추 초록 (둥근솥국밥)
   paper: { color: '#f3ecdc', fonts: font('family=Song+Myung') },                                      // 한지 + 도장 빨강 (솥밥집 고요)
 };

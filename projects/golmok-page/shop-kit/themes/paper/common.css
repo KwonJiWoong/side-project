@@ -19,6 +19,11 @@
   --touch: 3rem;
   --page-pad: clamp(1.25rem, 6vw, 2rem);
   --bar-h: 4.75rem;
+  --gutter: max(var(--page-pad), calc(50vw - 24rem + var(--page-pad)));  /* 화면 끝까지 칠한 띠의 안쪽 여백 */
+  /* 예시 안내 띠·체험 창 (shop-kit/demo.css) */
+  --demo-ink: #1e1a16;
+  --demo-line: #a89b86;
+  --demo-accent: #f0c9a0;
 }
 
 /* 기본 */

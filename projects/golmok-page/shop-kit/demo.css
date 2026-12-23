@@ -1,0 +1,106 @@
+/* 예시 가게에만 쓰는 화면: 맨 위 안내 띠, 사장님 체험하기 창, 바뀜 알림
+   색은 테마의 --demo-ink · --demo-line · --demo-accent 를 따른다 */
+
+/* 맨 위 안내 띠 */
+.demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding: 0.375rem var(--gutter);
+  font-size: 1rem;
+  color: #fff;
+  background: var(--demo-ink);
+}
+.demo-bar__btn {
+  flex: none;
+  min-height: 3rem;
+  padding: 0 1.125rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  border: 0.125rem solid var(--demo-line);
+  border-radius: var(--radius);
+  transition: background-color 0.15s;
+}
+.demo-bar__btn:hover { background: rgb(255 255 255 / 0.12); }
+.demo-bar__btn:focus-visible { outline-color: #fff; }
+
+/* 사장님 체험하기: 아래에서 올라오는 창 */
+.trial {
+  top: auto;
+  width: 100%;
+  max-width: 30rem;
+  max-height: 90vh;
+  margin: auto auto 0;
+  padding: 0;
+  overflow-y: auto;
+  color: var(--demo-ink);
+  background: #fff;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+.trial::backdrop { background: rgb(0 0 0 / 0.55); }
+.trial__body { padding: 1.25rem 1.25rem calc(1.125rem + env(safe-area-inset-bottom)); }
+.trial__head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.trial__title { font-size: 1.3125rem; font-weight: 700; line-height: 1.35; }
+.trial__close { flex: none; min-height: 3rem; padding: 0 0.75rem; font-size: 1rem; font-weight: 700; }
+.trial__list { display: grid; gap: 0.625rem; margin-top: 0.625rem; }
+.trial__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  border: 0.125rem solid var(--demo-ink);
+  border-radius: var(--radius);
+  transition: background-color 0.15s;
+}
+.trial__btn:hover { background: #f1f1f1; }
+.trial__how { flex: none; font-size: 1rem; font-weight: 700; opacity: 0.8; }
+.trial__reset {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.625rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 바뀜 알림 */
+.trial-toast {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(var(--bar-h) + 0.75rem + env(safe-area-inset-bottom));
+  left: 0.75rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 0.75rem 1.125rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #fff;
+  background: var(--demo-ink);
+  border-radius: var(--radius);
+  box-shadow: 0 0.375rem 1.25rem rgb(0 0 0 / 0.3);
+}
+.trial-toast p { flex: 1; }
+.trial-toast strong { color: var(--demo-accent); }
+.trial-toast__btn {
+  flex: none;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  border: 0.125rem solid #fff;
+  border-radius: var(--radius);
+}
+.trial-toast__btn:focus-visible { outline-color: #fff; }

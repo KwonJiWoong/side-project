@@ -25,9 +25,10 @@
   <link rel="stylesheet" href="../../shop-kit/reset.css">
   <link rel="stylesheet" href="../../shop-kit/themes/paper/common.css">
   <link rel="stylesheet" href="../../shop-kit/themes/paper/style.css">
+  <link rel="stylesheet" href="../../shop-kit/demo.css">
   <script src="../../js/analytics.js" defer></script>
   <script src="../../shop-kit/shop.js" defer></script>
-  <script type="application/json" id="shop-data">{"id":"demo-restaurant","demo":true,"api":"","hours":[[],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]]],"closures":[{"from":"2026-12-31","type":"early","until":"15:00","message":"저녁 장사는 쉬어요."},{"from":"2027-01-01","to":"2027-01-02","type":"closed","message":"새해 연휴예요."}]}</script>
+  <script type="application/json" id="shop-data">{"id":"demo-restaurant","demo":true,"api":"","hours":[[],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]],[[690,900],[1020,1290]]],"closures":[{"nextWeekDay":"목","type":"early","until":"15:00","message":"저녁 장사는 쉬어요."}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -46,20 +47,10 @@
   </svg>
 
   <!-- 예시 안내 -->
-  <aside class="demo-note" aria-label="예시 페이지 안내">
-    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-    <p><strong>예시 페이지예요.</strong> 골목페이지가 만든 가상의 가게라서 전화·예약·지도는 실제로 연결되지 않아요. 사진은 예시용 AI 이미지예요.</p>
+  <aside class="demo-bar" aria-label="예시 페이지 안내">
+    <p class="demo-bar__text">예시 가게예요</p>
+    <button class="demo-bar__btn" type="button" aria-haspopup="dialog" data-trial-open>사장님 체험하기</button>
   </aside>
-
-  <!-- 임시 휴무 알림 (휴무가 있으면 자동으로 보임) -->
-  <section class="alert" id="closure-alert" aria-labelledby="closure-title" hidden>
-    <div class="alert__inner">
-      <h2 class="alert__title" id="closure-title">
-        <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="alert__text">미리 알려 드려요</span>
-      </h2>
-      <ul class="alert__list"></ul>
-    </div>
-  </section>
 
   <!-- 가게 소개 -->
   <header class="hero">
@@ -77,17 +68,67 @@
     </div>
   </header>
 
+  <!-- 쉬는 날 안내 (휴무가 있으면 자동으로 보임) -->
+  <section class="closure" id="closure-alert" aria-label="쉬는 날 안내" hidden>
+    <div class="closure__today" hidden>
+      <p class="closure__title"></p>
+      <p class="closure__sub"></p>
+    </div>
+    <ul class="closure__list" hidden></ul>
+  </section>
+
   <main id="main" class="page">
     <!-- 가게 소식 -->
-    <section class="notice" aria-labelledby="notice-title">
-      <h2 class="notice__title" id="notice-title">
-        <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>가게 소식
-      </h2>
-      <p>겨울 한정 <strong>굴 솥밥</strong>을 시작했어요. 12월 31일(목)은 점심만 열어요.</p>
+    <section class="section section--notice" aria-labelledby="notice-title">
+      <div class="section__inner">
+        <div class="notice">
+          <h2 class="notice__title" id="notice-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>가게 소식
+          </h2>
+          <p>겨울 한정 <strong>굴 솥밥</strong>을 시작했어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 메뉴 -->
+    <section class="section section--menu" aria-labelledby="menu-title">
+      <div class="section__inner">
+        <div class="menu-board">
+          <h2 class="section__title" id="menu-title">메뉴</h2>
+          <div class="menu-group">
+            <h3 class="menu-group__name">솥밥</h3>
+            <ul class="menu-list">
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/domi.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">도미 솥밥 <span class="badge">인기</span></p><p class="menu-item__desc">구운 도미를 올려 지어요</p><p class="menu-item__price"><span data-price="도미 솥밥">16,000원</span></p></li>
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/gul.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">굴 솥밥 <span class="badge">겨울 한정</span></p><p class="menu-item__desc">겨울에만 팔아요</p><p class="menu-item__price"><span data-price="굴 솥밥">15,000원</span></p></li>
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/beef.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">소고기 버섯 솥밥</p><p class="menu-item__desc">표고·느타리와 소고기</p><p class="menu-item__price"><span data-price="소고기 버섯 솥밥">14,000원</span></p></li>
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/veg.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">채소 솥밥</p><p class="menu-item__desc">고기 없이, 제철 채소만</p><p class="menu-item__price"><span data-price="채소 솥밥">11,000원</span></p></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3 class="menu-group__name">곁들임</h3>
+            <ul class="menu-list">
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/egg.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">계란말이</p><p class="menu-item__desc">대파를 듬뿍 넣었어요</p><p class="menu-item__price"><span data-price="계란말이">6,000원</span></p></li>
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/tofu.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">두부 조림</p><p class="menu-item__desc">반찬보다 넉넉한 양</p><p class="menu-item__price"><span data-price="두부 조림">7,000원</span></p></li>
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/stew.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">된장찌개 추가</p><p class="menu-item__desc">솥밥에 작은 찌개가 기본으로 나와요</p><p class="menu-item__price"><span data-price="된장찌개 추가">3,000원</span></p></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3 class="menu-group__name">음료</h3>
+            <ul class="menu-list">
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/barley.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">보리차</p><p class="menu-item__desc">따뜻하게 드려요</p><p class="menu-item__price"><span data-price="보리차">무료</span></p></li>
+              <li class="menu-item"><img class="menu-item__img" src="images/menu/makgeolli.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">막걸리</p><p class="menu-item__desc">지역 막걸리 750ml</p><p class="menu-item__price"><span data-price="막걸리">7,000원</span></p></li>
+              <li class="menu-item"><p class="menu-item__name">탄산음료</p><p class="menu-item__desc">콜라·사이다</p><p class="menu-item__price"><span data-price="탄산음료">2,500원</span></p></li>
+            </ul>
+          </div>
+        </div>
+        <p class="section__note">모든 솥밥에 반찬 4가지와 작은 찌개가 함께 나와요. 가격은 부가세 포함이에요.</p>
+      </div>
     </section>
 
     <!-- 예약 -->
-    <section class="reserve" aria-labelledby="reserve-title">
+    <section class="section section--reserve" aria-labelledby="reserve-title">
+      <div class="section__inner">
+      <div class="reserve">
       <h2 class="section__title" id="reserve-title">예약</h2>
       <p class="reserve__lead">솥밥은 20분쯤 걸려요. 미리 예약하시면 도착 시간에 맞춰 지어 드려요.</p>
       <ul class="reserve__list">
@@ -103,55 +144,28 @@
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>전화로 예약하기
         </a>
       </div>
-    </section>
-
-    <!-- 메뉴 -->
-    <section class="section" aria-labelledby="menu-title">
-      <h2 class="section__title" id="menu-title">메뉴</h2>
-      <div class="tabs" role="tablist" aria-label="메뉴 종류">
-        <button class="tabs__btn" type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">솥밥</button>
-        <button class="tabs__btn" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">곁들임</button>
-        <button class="tabs__btn" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">음료</button>
       </div>
-      <ul class="menu-list" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/domi.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">도미 솥밥 <span class="badge">인기</span></p><p class="menu-item__desc">구운 도미를 올려 지어요</p><p class="menu-item__price">16,000원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/gul.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">굴 솥밥 <span class="badge">겨울 한정</span></p><p class="menu-item__desc">겨울에만 팔아요</p><p class="menu-item__price">15,000원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/beef.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">소고기 버섯 솥밥</p><p class="menu-item__desc">표고·느타리와 소고기</p><p class="menu-item__price">14,000원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/veg.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">채소 솥밥</p><p class="menu-item__desc">고기 없이, 제철 채소만</p><p class="menu-item__price">11,000원</p></li>
-      </ul>
-      <ul class="menu-list" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/egg.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">계란말이</p><p class="menu-item__desc">대파를 듬뿍 넣었어요</p><p class="menu-item__price">6,000원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/tofu.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">두부 조림</p><p class="menu-item__desc">반찬보다 넉넉한 양</p><p class="menu-item__price">7,000원</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/stew.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">된장찌개 추가</p><p class="menu-item__desc">솥밥에 작은 찌개가 기본으로 나와요</p><p class="menu-item__price">3,000원</p></li>
-      </ul>
-      <ul class="menu-list" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/barley.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">보리차</p><p class="menu-item__desc">따뜻하게 드려요</p><p class="menu-item__price">무료</p></li>
-        <li class="menu-item"><img class="menu-item__img" src="images/menu/makgeolli.jpg" alt="" width="120" height="120" loading="lazy"><p class="menu-item__name">막걸리</p><p class="menu-item__desc">지역 막걸리 750ml</p><p class="menu-item__price">7,000원</p></li>
-        <li class="menu-item"><p class="menu-item__name">탄산음료</p><p class="menu-item__desc">콜라·사이다</p><p class="menu-item__price">2,500원</p></li>
-      </ul>
-      <p class="section__note">모든 솥밥에 반찬 4가지와 작은 찌개가 함께 나와요. 가격은 부가세 포함이에요.</p>
+      </div>
     </section>
 
     <!-- 영업시간 -->
-    <section class="section" aria-labelledby="hours-title">
+    <section class="section section--hours" aria-labelledby="hours-title">
+      <div class="section__inner">
       <h2 class="section__title" id="hours-title">영업시간</h2>
       <table class="hours">
         <caption class="sr-only">요일별 영업시간</caption>
         <tbody>
-          <tr data-day="1"><th scope="row">월요일</th><td>오전 11:30 ~ 오후 9:30</td></tr>
-          <tr data-day="2"><th scope="row">화요일</th><td>오전 11:30 ~ 오후 9:30</td></tr>
-          <tr data-day="3"><th scope="row">수요일</th><td>오전 11:30 ~ 오후 9:30</td></tr>
-          <tr data-day="4"><th scope="row">목요일</th><td>오전 11:30 ~ 오후 9:30</td></tr>
-          <tr data-day="5"><th scope="row">금요일</th><td>오전 11:30 ~ 오후 9:30</td></tr>
-          <tr data-day="6"><th scope="row">토요일</th><td>오전 11:30 ~ 오후 9:30</td></tr>
-          <tr data-day="0"><th scope="row">일요일</th><td>쉬는 날</td></tr>
+          <tr data-days="1 2 3 4 5 6"><th scope="row">월 ~ 토</th><td>오전 11:30 ~ 오후 9:30</td></tr>
+          <tr data-days="0"><th scope="row">일요일</th><td>쉬는 날</td></tr>
         </tbody>
       </table>
       <p class="section__note">쉬는 시간: 매일 오후 3시 ~ 오후 5시 · 마지막 주문은 문 닫기 1시간 전까지 받아요.</p>
+      </div>
     </section>
 
     <!-- 오시는 길 -->
-    <section class="section" aria-labelledby="map-title">
+    <section class="section section--map" aria-labelledby="map-title">
+      <div class="section__inner">
       <h2 class="section__title" id="map-title">오시는 길</h2>
       <figure class="place__photo">
         <img src="images/gallery/inside.jpg" alt="종이 등이 켜진 긴 나무 바 자리와 의자들" width="1184" height="864" loading="lazy">
@@ -164,18 +178,19 @@
       </address>
       <div class="map-btns">
         <a class="btn btn--line" href="https://map.naver.com/" data-demo>
-          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>네이버 지도로 길찾기
+          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>네이버 지도
         </a>
         <a class="btn btn--line" href="https://map.kakao.com/" data-demo>
-          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>카카오맵으로 길찾기
+          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>카카오맵
         </a>
+      </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <p>솥밥집 고요 · 사업자 정보는 실제 가게 페이지에서 표시돼요</p>
-    <p>이 페이지는 <a class="footer__link" href="../../">골목페이지</a>의 예시예요.</p>
+    <p><a class="footer__link" href="../../">골목페이지</a>가 만든 가상 가게예요. 전화·예약·지도는 실제로 연결되지 않고, 사진은 예시용 AI 이미지예요.</p>
   </footer>
 
   <!-- 바로가기 버튼 -->
@@ -184,12 +199,31 @@
       <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>전화
     </a>
     <a class="action-bar__btn" href="#map-title">
-      <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>위치
+      <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>길찾기
     </a>
     <a class="action-bar__btn action-bar__btn--main" href="#reserve-title">
       <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>예약하기
     </a>
   </nav>
+
+  <!-- 사장님 체험하기 -->
+  <dialog class="trial" id="trial" aria-labelledby="trial-title">
+    <div class="trial__body">
+    <div class="trial__head">
+      <h2 class="trial__title" id="trial-title">사장님이라면 눌러 보세요</h2>
+      <button class="trial__close" type="button" data-trial-close>닫기</button>
+    </div>
+    <ul class="trial__list">
+      <li><button class="trial__btn" type="button" data-trial="closed" data-message="가게 사정이 있어요."><strong>오늘 갑자기 쉬어요</strong><span class="trial__how">직접 입력</span></button></li>
+      <li><button class="trial__btn" type="button" data-trial="price" data-name="도미 솥밥" data-to="17,000원"><strong>도미 솥밥을 17,000원으로</strong><span class="trial__how">카톡 한 통</span></button></li>
+    </ul>
+    <button class="trial__reset" type="button" data-trial="reset">처음 화면으로 되돌리기</button>
+    </div>
+  </dialog>
+  <div class="trial-toast" id="trial-toast" role="status" hidden>
+    <p><strong>손님 화면이 바뀌었어요.</strong><br><span class="trial-toast__how"></span></p>
+    <button class="trial-toast__btn" type="button" data-trial-open>더 해 보기</button>
+  </div>
 
   <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 </body>
