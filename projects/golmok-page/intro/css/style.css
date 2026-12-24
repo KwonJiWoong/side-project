@@ -78,7 +78,7 @@ body { overflow: hidden; }
   align-items: center;
   gap: 0.5rem;
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 900;
 }
 .cover__brand img { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; }
 .cover__title {
@@ -121,7 +121,7 @@ body { overflow: hidden; }
   padding: 0.5rem;
   background: #14202e;
   border-radius: 1.75rem;
-  box-shadow: 0 0.75rem 2rem rgb(15 61 117 / 0.25);
+  box-shadow: 0 0.75rem 2rem rgb(23 32 43 / 0.25);
 }
 .phone__screen {
   position: relative;
@@ -156,7 +156,7 @@ body { overflow: hidden; }
   border-radius: var(--radius);
 }
 .price-row--add { border-style: dashed; }
-.price-row__name { font-size: 1.25rem; font-weight: 800; color: var(--color-primary); }
+.price-row__name { font-size: 1.25rem; font-weight: 900; color: var(--color-primary); }
 .price-row__money { font-size: 1rem; text-align: right; line-height: 1.5; }
 .price-row__money strong { font-size: 1.25rem; }
 

@@ -1,16 +1,16 @@
 /* 디자인 토큰 (시니어) */
 :root {
   --color-bg: #ffffff;
-  --color-soft: #eef3f9;        /* 블록 바탕 */
-  --color-text: #141a22;
+  --color-soft: #eef0f2;        /* 블록 바탕 (연회색) */
+  --color-text: #17202b;
   --color-text-sub: #3d4654;
-  --color-primary: #0f3d75;     /* 남색 */
-  --color-primary-hover: #0a2c57;
+  --color-primary: #17202b;     /* 먹남색 (메인과 같음) */
+  --color-primary-hover: #000000;
   --color-on-primary: #ffffff;
   --color-line: #5d6877;
   --color-error: #a3200f;
   --color-ok: #17602e;
-  --color-focus: #c2410c;
+  --color-focus: #0b57d0;
 
   --font-sans: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   --border-w: 0.125rem;
