@@ -48,7 +48,7 @@ body[data-shop="restaurant"] { --shop-bg: #efe6d6; --shop-fg: #1e1a16; --shop-sh
   font-size: 1.1875rem;
   font-weight: 900;
 }
-.top__mark { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; }
+.top__mark { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; box-shadow: 0 0 0 0.125rem rgb(255 255 255 / 0.85); }
 .top__nav { display: flex; align-items: center; gap: 0.25rem; }
 .top__link {
   display: none;
