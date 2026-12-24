@@ -115,8 +115,8 @@ function initPrice() {
 
   // 금액 단위: 만 원
   const PRICE = {
-    basic: { make: 30, monthly: 2, edits: 2, desc: '메뉴·영업시간·길찾기·전화·QR' },
-    reserve: { make: 35, monthly: 3, edits: 4, desc: '기본 + 네이버 예약·카톡 채널' },
+    basic: { make: 30, monthly: 2, edits: 4, desc: '메뉴·영업시간·길찾기·전화·QR' },
+    reserve: { make: 35, monthly: 3, edits: 8, desc: '기본 + 네이버 예약·카톡 채널' },
     lang: { make: 10, monthly: 1 },
   };
   let plan = 'basic';
