@@ -32,8 +32,19 @@
   line-height: 1.2;
 }
 .card__role { font-size: 1.125rem; font-weight: 700; }
+.card__soon {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.875rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-accent);
+  border-radius: 62rem;
+}
 .card__tag { margin-top: 1rem; max-width: 22rem; }
 html[data-contrast="high"] .card__brand { color: var(--color-on-primary); }
+html[data-contrast="high"] .card__soon { color: var(--color-primary); background: var(--color-on-primary); }
 
 /* 본문 */
 .page {
