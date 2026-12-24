@@ -1,0 +1,94 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  골목페이지 사장님 관리 화면 API - 임시 휴무·일찍 닫는 날 등록 (서울 리전 권장)
+
+Parameters:
+  SiteOrigins:
+    Type: CommaDelimitedList
+    Description: 관리 화면 · 가게 페이지 주소들 (쉼표로 구분, 끝에 / 없이). 예) https://golmokpage.kr,https://kwonjiwoong.github.io
+  TokenSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: 로그인 토큰 서명용 비밀 문자열 (32자 이상, 다른 곳에 올리지 말 것)
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 10
+    CodeUri: src/
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref ShopsTable
+        TOKEN_SECRET: !Ref TokenSecret
+
+Resources:
+  # 가게 정보(PIN 해시) · 휴무 일정 (끝난 일정은 이틀 뒤 자동 삭제)
+  ShopsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: expireAt
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  # 관리 화면 · 가게 페이지에서 부르는 주소 (정한 사이트에서만, 초당 요청 제한)
+  GolmokApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: !Ref SiteOrigins
+        AllowMethods: [GET, POST, DELETE]
+        AllowHeaders: [content-type, authorization]
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.handler
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ShopsTable }
+      Events:
+        List:
+          Type: HttpApi
+          Properties: { ApiId: !Ref GolmokApi, Path: '/shops/{shop}/closures', Method: GET }
+        Login:
+          Type: HttpApi
+          Properties: { ApiId: !Ref GolmokApi, Path: '/shops/{shop}/login', Method: POST }
+        Add:
+          Type: HttpApi
+          Properties: { ApiId: !Ref GolmokApi, Path: '/shops/{shop}/closures', Method: POST }
+        Remove:
+          Type: HttpApi
+          Properties: { ApiId: !Ref GolmokApi, Path: '/shops/{shop}/closures/{id}', Method: DELETE }
+
+  # 실행 기록은 14일만 보관
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ApiFunction}
+      RetentionInDays: 14
+
+Outputs:
+  ApiBase:
+    Description: 관리 화면 admin/js/main.js 와 가게 페이지 js/main.js 의 API_BASE 에 넣을 주소
+    Value: !Sub https://${GolmokApi}.execute-api.${AWS::Region}.amazonaws.com
+  TableName:
+    Description: 가게 등록(add-shop.mjs)에 쓸 테이블 이름
+    Value: !Ref ShopsTable

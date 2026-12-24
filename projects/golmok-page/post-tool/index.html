@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="사진과 몇 줄만 넣으면 인스타그램에 올릴 글과 사진을 맞춰 드려요. 가게 사장님을 위한 무료 소식 올리기 도구예요.">
+  <meta name="theme-color" content="#0f3d75">
+  <title>소식 올리기 | 골목페이지</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/page.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 아이콘 모음 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 19 9 5l5 14M5.8 14h6.4M16 19l2.5-7 2.5 7M16.8 17h3.4"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3" y="5" width="18" height="14" rx="2.5"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="9" cy="10" r="1.8"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="8" y="8" width="12" height="12" rx="2"/><path fill="none" stroke="currentColor" stroke-width="2.2" d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M21 3 3 10.5l7 3 3 7.5z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m10 13.5 4.5-4.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 7.5v5.5M12 16.5v.1"/></symbol>
+  </svg>
+
+  <!-- 머리말 -->
+  <header class="top">
+    <div class="top__inner">
+      <a class="top__home" href="./">
+        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>처음으로
+      </a>
+      <div class="view" role="group" aria-label="보기 설정">
+        <button class="view__btn" type="button" id="size-btn" aria-label="글자 크기 바꾸기 (지금: 보통)">
+          <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span id="size-label">보통</span>
+        </button>
+        <button class="view__btn" type="button" id="contrast-btn" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>고대비
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="intro">
+      <h1 class="intro__title">가게 소식 올리기</h1>
+      <p class="intro__desc">세 가지만 채우면 인스타그램에 올릴 글과 사진을 맞춰 드려요.</p>
+    </div>
+
+    <form class="form" id="post-form" novalidate>
+      <!-- 1. 종류 -->
+      <fieldset class="step">
+        <legend class="step__title"><span class="step__num">1</span>무엇을 알릴까요?</legend>
+        <div class="kinds">
+          <label class="kind"><input class="kind__input" type="radio" name="kind" value="menu"><span class="kind__box">새 메뉴</span></label>
+          <label class="kind"><input class="kind__input" type="radio" name="kind" value="closed"><span class="kind__box">쉬는 날</span></label>
+          <label class="kind"><input class="kind__input" type="radio" name="kind" value="event"><span class="kind__box">할인·행사</span></label>
+          <label class="kind"><input class="kind__input" type="radio" name="kind" value="daily"><span class="kind__box">오늘의 가게</span></label>
+        </div>
+        <p class="field__error" id="kind-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>알릴 종류를 하나 골라 주세요.</p>
+      </fieldset>
+
+      <!-- 2. 내용 -->
+      <fieldset class="step">
+        <legend class="step__title"><span class="step__num">2</span>내용을 적어 주세요</legend>
+
+        <div class="field">
+          <label class="field__label" for="title" id="title-label">제목</label>
+          <p class="field__hint" id="title-hint">예: 유자 생강차</p>
+          <input class="field__input" type="text" id="title" name="title" maxlength="40" aria-describedby="title-hint">
+          <p class="field__error" id="title-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>제목을 적어 주세요. 짧아도 괜찮아요.</p>
+        </div>
+
+        <div class="field" id="field-price">
+          <label class="field__label" for="price">가격 <span class="field__opt">(적지 않아도 돼요)</span></label>
+          <input class="field__input" type="text" id="price" name="price" inputmode="numeric" placeholder="예: 5500">
+        </div>
+
+        <div class="field" id="field-date" hidden>
+          <label class="field__label" for="date">날짜·기간</label>
+          <input class="field__input" type="text" id="date" name="date" placeholder="예: 12월 24일(목)">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="desc">하고 싶은 말 <span class="field__opt">(적지 않아도 돼요)</span></label>
+          <textarea class="field__input field__input--area" id="desc" name="desc" rows="3" maxlength="300" placeholder="예: 겨울에만 팔아요. 따뜻하게 드세요."></textarea>
+        </div>
+
+        <details class="shop" id="shop-box">
+          <summary class="shop__sum">가게 정보 (한 번만 적으면 기억해요)</summary>
+          <div class="field">
+            <label class="field__label" for="shop">가게 이름</label>
+            <input class="field__input" type="text" id="shop" name="shop" maxlength="30" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label class="field__label" for="town">동네 이름</label>
+            <input class="field__input" type="text" id="town" name="town" maxlength="20" placeholder="예: 망원동">
+          </div>
+          <div class="field">
+            <label class="field__label" for="type">가게 종류</label>
+            <select class="field__input" id="type" name="type">
+              <option value="카페">카페</option>
+              <option value="맛집">식당</option>
+              <option value="빵집">빵집</option>
+            </select>
+          </div>
+        </details>
+      </fieldset>
+
+      <!-- 3. 사진 -->
+      <fieldset class="step">
+        <legend class="step__title"><span class="step__num">3</span>사진을 골라 주세요</legend>
+        <p class="step__desc">최대 10장이에요. 사진이 없으면 글자 카드를 만들어 드려요.</p>
+        <label class="btn btn--line btn--block" for="photos">
+          <svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>사진 고르기
+        </label>
+        <input class="sr-only" type="file" id="photos" accept="image/*" multiple>
+        <div class="ratio" role="radiogroup" aria-label="사진 모양">
+          <label class="ratio__item"><input class="kind__input" type="radio" name="ratio" value="1350" checked><span class="ratio__box">세로 (추천)</span></label>
+          <label class="ratio__item"><input class="kind__input" type="radio" name="ratio" value="1080"><span class="ratio__box">정사각형</span></label>
+        </div>
+        <ul class="thumbs" id="thumbs" aria-label="고른 사진"></ul>
+        <p class="field__error" id="photo-error" hidden></p>
+      </fieldset>
+
+      <button class="btn btn--main btn--block btn--big" type="submit">
+        <svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>글과 사진 만들기
+      </button>
+    </form>
+
+    <!-- 결과 -->
+    <section class="result" id="result" aria-labelledby="result-title" hidden>
+      <h2 class="result__title" id="result-title" tabindex="-1">다 만들었어요</h2>
+
+      <div class="field">
+        <label class="field__label" for="caption">올릴 글 <span class="field__opt">(고쳐도 돼요)</span></label>
+        <textarea class="field__input field__input--area field__input--caption" id="caption" rows="9"></textarea>
+      </div>
+
+      <ul class="preview" id="preview" aria-label="올릴 사진"></ul>
+
+      <ol class="howto">
+        <li class="howto__step">
+          <p class="howto__text">먼저 글을 복사해요.</p>
+          <button class="btn btn--line btn--block" type="button" id="copy-btn">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>글 복사하기
+          </button>
+        </li>
+        <li class="howto__step" id="share-step">
+          <p class="howto__text">사진을 인스타그램으로 보내요. 인스타그램이 열리면 <strong>피드</strong>를 고르세요.</p>
+          <button class="btn btn--main btn--block" type="button" id="share-btn">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>인스타그램으로 사진 보내기
+          </button>
+        </li>
+        <li class="howto__step" id="save-step" hidden>
+          <p class="howto__text">이 휴대폰은 바로 보내기가 안 돼요. 사진을 저장한 뒤 인스타그램에서 골라 주세요.</p>
+          <div class="downloads" id="downloads"></div>
+        </li>
+        <li class="howto__step">
+          <p class="howto__text">글 칸을 누르고 <strong>붙여넣기</strong>를 누른 뒤, <strong>공유</strong>를 누르면 끝이에요.</p>
+        </li>
+      </ol>
+
+      <button class="btn btn--line btn--block" type="button" id="again-btn">새 소식 만들기</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>골목페이지가 만든 무료 도구예요. 사진은 이 휴대폰 안에서만 맞추고, 어디에도 올리지 않아요.</p>
+  </footer>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

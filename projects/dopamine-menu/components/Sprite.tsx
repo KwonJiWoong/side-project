@@ -22,6 +22,10 @@ export default function Sprite() {
       <symbol id="i-heart" viewBox="0 0 24 24"><path {...line} strokeWidth="2" d="M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6z" /></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" strokeWidth="2" x="5" y="10.5" width="14" height="10" rx="2" /><path {...line} strokeWidth="2" d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></symbol>
       <symbol id="i-news" viewBox="0 0 24 24"><path {...line} strokeWidth="2" d="M4 10v4h3l6 4.5V5.5L7 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" /></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" strokeWidth="2" x="3.5" y="3.5" width="17" height="17" rx="5" /><circle fill="none" stroke="currentColor" strokeWidth="2" cx="12" cy="12" r="4" /><circle fill="currentColor" cx="17" cy="7" r="1.2" /></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" x="2.5" y="5.5" width="19" height="13" rx="4" /><path fill="currentColor" d="M10 9v6l5.2-3z" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path {...line} strokeWidth="2.2" d="M4 6.5h16M4 12h16M4 17.5h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path {...line} strokeWidth="2.4" d="m6 6 12 12M18 6 6 18" /></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" strokeWidth="2" x="3.5" y="5.5" width="17" height="13" rx="2" /><path {...line} strokeWidth="2" d="m4 7 8 6 8-6" /></symbol>
       {/* 완료 도장 · 로고 */}
       <symbol id="s-done" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" strokeWidth="3.5" cx="32" cy="32" r="28" /><circle fill="none" stroke="currentColor" strokeWidth="1.6" cx="32" cy="32" r="22.5" /><path {...line} strokeWidth="5" d="m20 33 8 8 16-17" /></symbol>

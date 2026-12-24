@@ -1,0 +1,118 @@
+/* 디자인 토큰 (일반 대상 · 아이콘 색: 초록·주황·크림) */
+:root {
+  --color-bg: #ffffff;
+  --color-soft: #f6f1e7;        /* 블록 바탕 (크림) */
+  --color-text: #1b2420;
+  --color-text-sub: #46524b;
+  --color-primary: #2e483b;     /* 골목 초록 */
+  --color-primary-hover: #213529;
+  --color-on-primary: #ffffff;
+  --color-line: #6b766f;
+  --color-error: #a3200f;
+  --color-ok: #17602e;
+  --color-focus: #c2410c;     /* 주황 (아이콘 차양색 계열) */
+  --color-accent: #f4b08f;     /* 연주황 (초록 위에서만) */
+  --color-orange: #b44a24;     /* 강조 글자 (흰 바탕 5.3:1) */
+
+  --font-sans: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --border-w: 0.125rem;
+  --radius: 0.75rem;
+  --touch: 3rem;
+  --page-pad: clamp(1rem, 5vw, 1.5rem);
+}
+
+/* 고대비 */
+html[data-contrast="high"] {
+  --color-bg: #000000;
+  --color-soft: #1a1a1a;
+  --color-text: #ffffff;
+  --color-text-sub: #f0f0f0;
+  --color-primary: #ffe14d;
+  --color-primary-hover: #fff08a;
+  --color-on-primary: #000000;
+  --color-line: #ffffff;
+  --color-error: #ff9e8a;
+  --color-ok: #8ff0a4;
+  --color-focus: #66b3ff;
+}
+
+/* 글자 크기 3단계 */
+html { font-size: 100%; }
+html[data-size="1"] { font-size: 125%; }
+html[data-size="2"] { font-size: 137.5%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-bg);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* 키보드 포커스 */
+:focus-visible {
+  outline: 0.25rem solid var(--color-focus);
+  outline-offset: 0.2rem;
+}
+
+/* 본문 바로가기 */
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-radius: var(--radius);
+}
+.skip-link:focus { top: 1rem; }
+
+/* 스크린리더 전용 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.icon { flex: none; width: 1.375rem; height: 1.375rem; }
+
+/* 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch);
+  padding: 0.75rem 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.btn--block { display: flex; width: 100%; }
+.btn--big { min-height: 4rem; font-size: 1.25rem; }
+.btn--main {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: var(--border-w) solid var(--color-primary);
+}
+.btn--main:hover { background: var(--color-primary-hover); }
+.btn--line {
+  color: var(--color-primary);
+  background: var(--color-bg);
+  border: var(--border-w) solid var(--color-primary);
+}
+.btn--line:hover { background: var(--color-soft); }

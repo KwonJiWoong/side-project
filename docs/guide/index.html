@@ -88,9 +88,9 @@ CSS 세부 규칙은 <a class="doc__link" href="css.html">CSS 가이드</a>에 �
 <section class="doc__section" aria-labelledby="기본-원칙">
 <h2 class="doc__h2" id="기본-원칙" tabindex="-1">0. 기본 원칙</h2>
 <blockquote class="doc__quote">
-<p class="doc__text"><strong class="doc__strong">"노약자도 쉽게 쓸 수 있는 UI/UX"</strong>
-기본 기준은 고령자와 시력·운동 능력이 낮은 사용자다. 화려함보다 명확함과 편안함이 먼저다.
-대상이 다른 사이트(0-1)도 <strong class="doc__strong">6-1 공통 기준은 줄이지 않는다.</strong></p>
+<p class="doc__text"><strong class="doc__strong">"노약자도 쉽게 쓸 수 있는 UI/UX"</strong> — 시니어 사이트의 모토
+시니어 사이트는 고령자와 시력·운동 능력이 낮은 사용자가 기준이다. 화려함보다 명확함과 편안함이 먼저다.
+일반 사이트는 <strong class="doc__strong">6-1 공통 기준을 줄이지 않으면서</strong> 구성과 분위기를 그 사이트답게 만든다 (<code class="doc__inline-code">CLAUDE.md</code> 디자인).</p>
 </blockquote>
 <ol class="doc__list doc__list--num">
 <li class="doc__item"><strong class="doc__strong">한 화면에 한 가지 목적.</strong> 정보는 적게, 여백은 넉넉하게 둔다.</li>
@@ -99,7 +99,7 @@ CSS 세부 규칙은 <a class="doc__link" href="css.html">CSS 가이드</a>에 �
 <li class="doc__item"><strong class="doc__strong">즉시 알려 준다.</strong> 누르거나 제출하면 결과를 바로 보여 준다.</li>
 <li class="doc__item"><strong class="doc__strong">되돌릴 수 없는 일은 한 번 더 묻는다.</strong></li>
 <li class="doc__item"><strong class="doc__strong">표준을 먼저 쓴다.</strong> 직접 만들기 전에 HTML 기본 요소(<code class="doc__inline-code">button</code>, <code class="doc__inline-code">details</code>, <code class="doc__inline-code">dialog</code>, <code class="doc__inline-code">form</code>)로 되는지 확인한다.</li>
-<li class="doc__item"><strong class="doc__strong">프레임워크 없이.</strong> HTML5 / CSS3 / Vanilla JS (예외: 도파민 메뉴판은 Next.js — 0-1 표). 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다.</li>
+<li class="doc__item"><strong class="doc__strong">스택은 사이트마다 정한다.</strong> 기존 사이트는 지금 쓰는 스택을 유지한다 (대부분 HTML5 / CSS3 / Vanilla JS, 예외는 0-1 표). 새 사이트는 시작할 때 묻고 정한다 — 간단하면 Vanilla, 화면과 기능이 많으면 React나 Next.js. 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다.</li>
 </ol>
 <h3 class="doc__h3" id="사이트-유형" tabindex="-1">0-1. 사이트 유형</h3>
 <p class="doc__text">사이트마다 <strong class="doc__strong">대상</strong>과 <strong class="doc__strong">운영 방식</strong>을 정하고, 아래 표와 <code class="doc__inline-code">CLAUDE.md</code> 폴더 구조에 적는다.</p>
@@ -194,14 +194,26 @@ CSS 세부 규칙은 <a class="doc__link" href="css.html">CSS 가이드</a>에 �
 <td class="doc__td">실서비스</td>
 <td class="doc__td">없음</td>
 </tr>
+<tr>
+<td class="doc__td">멍타임 (Space Out) <code class="doc__inline-code">meongtime</code></td>
+<td class="doc__td">일반 (한국어 + 영어)</td>
+<td class="doc__td">실서비스</td>
+<td class="doc__td">없음</td>
+</tr>
+<tr>
+<td class="doc__td">골목페이지 <code class="doc__inline-code">golmok-page</code> (사장님 도구 <code class="doc__inline-code">admin/</code>·<code class="doc__inline-code">post-tool/</code>은 시니어)</td>
+<td class="doc__td">일반 (가게 홈페이지를 맡길 사장님 연령대)</td>
+<td class="doc__td">실서비스</td>
+<td class="doc__td">없음</td>
+</tr>
 </tbody>
 </table></div>
 <ul class="doc__list">
 <li class="doc__item">
-<p class="doc__text">기술 예외: <strong class="doc__strong">도파민 메뉴판만 Next.js 16 + React 19 + TypeScript</strong>(정적 내보내기, <code class="doc__inline-code">out/</code>을 S3에 올림). 다른 사이트는 HTML · CSS · Vanilla JS 그대로</p>
+<p class="doc__text">기술 예외: <strong class="doc__strong">도파민 메뉴판 · 멍타임은 Next.js 16 + React 19 + TypeScript</strong>(정적 내보내기, <code class="doc__inline-code">out/</code>을 S3에 올림), <strong class="doc__strong">소소 우체국 <code class="doc__inline-code">daily-event</code>(<code class="doc__inline-code">feature/daily-event</code> 브랜치)는 Vite + React</strong>. 다른 사이트는 HTML · CSS · Vanilla JS 그대로</p>
 </li>
 <li class="doc__item">
-<p class="doc__text">대상이 애매하면 <strong class="doc__strong">시니어</strong>로 정한다.</p>
+<p class="doc__text">새 사이트의 대상은 추측하지 않고 시작할 때 묻고 정한다.</p>
 </li>
 <li class="doc__item">두 대상을 다 받는 사이트(핏루틴)는 첫 화면에서 고르게 하고, 고른 쪽 기준을 화면 전체에 적용한다.</li>
 </ul>
@@ -1116,7 +1128,7 @@ refactor: 태그 선택자를 BEM 클래스로 변경
 <tr>
 <td class="doc__td">실서비스 (오픈 후)</td>
 <td class="doc__td">자체 도메인 + S3 + CloudFront + WAF</td>
-<td class="doc__td">본인 컴퓨터에서 <code class="doc__inline-code">scripts/deploy-사이트.sh</code></td>
+<td class="doc__td">CodeBuild에서 빌드 시작 (기본) 또는 본인 컴퓨터에서 <code class="doc__inline-code">scripts/deploy-사이트.sh</code>. 순서는 사이트의 <code class="doc__inline-code">DEPLOY.md</code> · <code class="doc__inline-code">BACKEND.md</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1125,7 +1137,7 @@ refactor: 태그 선택자를 BEM 클래스로 변경
 <li class="doc__item"><strong class="doc__strong">localStorage는 도메인마다 따로다.</strong> 주소를 옮기면 이용자 기록이 따라가지 않으니, 이용자가 적을 때 일찍 옮긴다. 옛 주소는 "옮겼어요" 안내로 바꾸거나 Pages에서 뺀다.</li>
 <li class="doc__item">S3는 퍼블릭 차단 + CloudFront OAC로만 읽는다. WAF는 IP당 5분 1,000건 넘으면 차단한다.</li>
 <li class="doc__item">CloudFront: 자동 압축 켜기, 403 · 404 → <code class="doc__inline-code">/404.html</code>(응답 코드 404), 인증서는 ACM <code class="doc__inline-code">us-east-1</code>.</li>
-<li class="doc__item">배포는 GitHub Actions에 AWS 권한을 주지 않고 <strong class="doc__strong">본인 컴퓨터에서</strong> 한다 (<code class="doc__inline-code">aws configure</code> 로그인 후 스크립트 실행).</li>
+<li class="doc__item">배포는 GitHub Actions에 AWS 권한을 주지 않는다. <strong class="doc__strong">CodeBuild</strong>(그 사이트 AWS 계정에서 <code class="doc__inline-code">main</code>을 받아 올림)가 기본이고, 본인 컴퓨터에서 스크립트로 올릴 수도 있다 (<code class="doc__inline-code">aws configure</code> 로그인 후 실행).</li>
 </ul>
 <h3 class="doc__h3" id="캐시와-버전" tabindex="-1">9-3. 캐시와 버전</h3>
 <div class="doc__table-wrap" role="region" aria-label="표" tabindex="0"><table class="doc__table">

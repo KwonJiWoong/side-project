@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="골목페이지 권지웅 — 동네 카페·식당의 휴대폰용 한 장짜리 가게 페이지를 만들고 계속 관리해 드려요.">
+  <meta name="theme-color" content="#2e483b">
+  <title>권지웅 | 골목페이지 디지털 명함</title>
+  <!-- 공유 미리보기 -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="골목페이지">
+  <meta property="og:title" content="골목페이지 권지웅 - 우리 가게 페이지, QR 하나로">
+  <meta property="og:description" content="동네 카페·식당의 휴대폰용 가게 페이지를 만들고, 메뉴·가격이 바뀌면 계속 고쳐 드려요.">
+  <meta property="og:url" content="https://golmokpage.com/card/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://golmokpage.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="골목페이지 - 우리 가게 페이지, QR 하나로">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../js/analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 아이콘 모음 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 4c5 0 8.5 3 8.5 7s-3.5 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 20l1.2-3.6C4.5 15 3.5 13.1 3.5 11c0-4 3.5-7 8.5-7z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="18" cy="5.5" r="2.5"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="6" cy="12" r="2.5"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="18" cy="18.5" r="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-page" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="6" y="2.5" width="12" height="19" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 7.5h5M9.5 11h5M9.5 17.5h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <!-- 명함 -->
+  <header class="card">
+    <div class="card__inner">
+      <img class="card__mark" src="images/favicon.svg" alt="" width="72" height="72">
+      <p class="card__brand">골목페이지</p>
+      <h1 class="card__name">권지웅</h1>
+      <p class="card__role">가게 페이지 제작·관리</p>
+      <p class="card__tag">QR 하나로 끝나는 우리 가게 페이지를 만들고, 메뉴·가격이 바뀌면 계속 고쳐 드려요.</p>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <!-- 연락하기 -->
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 class="sr-only" id="contact-title">연락하기</h2>
+      <a class="btn btn--main btn--block btn--big" href="https://pf.kakao.com/_NivDX/chat" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡으로 상담하기 <span class="btn__sub">채널 골목페이지</span>
+      </a>
+      <a class="btn btn--line btn--block" href="mailto:kjwworks92@naver.com?subject=%EA%B3%A8%EB%AA%A9%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%83%81%EB%8B%B4">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>메일로 상담하기
+      </a>
+    </section>
+
+    <!-- 해 드리는 일 -->
+    <section class="section" aria-labelledby="do-title">
+      <h2 class="section__title" id="do-title">이런 걸 해 드려요</h2>
+      <ul class="services">
+        <li class="service">
+          <svg class="icon service__icon" aria-hidden="true"><use href="#i-page"/></svg>
+          <div>
+            <h3 class="service__name">휴대폰용 가게 페이지</h3>
+            <p class="service__desc">메뉴·가격·영업시간·길찾기·전화를 한 장에. 테이블과 전단지에 붙일 QR도 드려요.</p>
+          </div>
+        </li>
+        <li class="service">
+          <svg class="icon service__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+          <div>
+            <h3 class="service__name">예약 연결</h3>
+            <p class="service__desc">네이버 예약 설정을 같이 해 드리고, 페이지에 예약 버튼을 달아 드려요.</p>
+          </div>
+        </li>
+        <li class="service">
+          <svg class="icon service__icon" aria-hidden="true"><use href="#i-pen"/></svg>
+          <div>
+            <h3 class="service__name">계속 고쳐 드려요</h3>
+            <p class="service__desc">메뉴가 바뀌거나 쉬는 날이 생기면 연락만 주세요. 직접 찾아가서 설명도 해 드려요.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 예시 -->
+    <section class="section" aria-labelledby="ex-title">
+      <h2 class="section__title" id="ex-title">이렇게 만들어 드려요</h2>
+      <p class="section__desc">예시용 가상 가게예요. 눌러서 직접 보세요.</p>
+      <ul class="examples">
+        <li>
+          <a class="example example--cafe" href="../demo/cafe/">
+            <span class="example__kind">카페</span>
+            <span class="example__name">모래시계 커피</span>
+            <svg class="icon example__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="example example--sign" href="../demo/gukbap/">
+            <span class="example__kind">국밥집 · 차림표</span>
+            <span class="example__name">둥근솥국밥</span>
+            <svg class="icon example__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="example example--food" href="../demo/restaurant/">
+            <span class="example__kind">식당 · 예약 연결</span>
+            <span class="example__name">솥밥집 고요</span>
+            <svg class="icon example__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 공유 -->
+    <section class="section" aria-labelledby="share-title">
+      <h2 class="sr-only" id="share-title">명함 보내기</h2>
+      <button class="btn btn--line btn--block" type="button" id="share-btn">
+        <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>이 명함 다른 사장님께 보내기
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>골목페이지 · 동네 카페·식당 가게 페이지 · <a class="footer__link" href="../privacy/">개인정보 처리방침</a></p>
+  </footer>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

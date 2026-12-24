@@ -1,0 +1,69 @@
+{
+  "id": "demo-restaurant",
+  "demo": true,
+  "name": "솥밥집 고요",
+  "type": "restaurant",
+  "theme": "paper",
+  "phone": "000-0000-0000",
+  "hero": { "desc": "주문을 받으면\n그때 솥에 밥을 지어요.\n제철 반찬 네 가지와 함께.", "seal": "고요", "photo": { "src": "images/hero.jpg", "alt": "도미를 올린 무쇠 솥밥과 반찬 네 가지, 된장찌개가 차려진 1인 상" } },
+  "notice": "겨울 한정 **굴 솥밥**을 시작했어요.",
+  "closures": [
+    { "nextWeekDay": "목", "type": "early", "until": "15:00", "message": "저녁 장사는 쉬어요." }
+  ],
+  "trial": {
+    "closedMessage": "가게 사정이 있어요.",
+    "price": { "name": "도미 솥밥", "to": 17000 }
+  },
+  "reserve": {
+    "lead": "솥밥은 20분쯤 걸려요. 미리 예약하시면 도착 시간에 맞춰 지어 드려요.",
+    "rules": ["1~4명은 네이버 예약으로 바로 예약돼요", "5명 이상·단체는 전화로 문의해 주세요", "15분 넘게 늦으시면 예약이 취소될 수 있어요"],
+    "url": "https://booking.naver.com/"
+  },
+  "hours": {
+    "월": ["11:30-15:00", "17:00-21:30"],
+    "화": ["11:30-15:00", "17:00-21:30"],
+    "수": ["11:30-15:00", "17:00-21:30"],
+    "목": ["11:30-15:00", "17:00-21:30"],
+    "금": ["11:30-15:00", "17:00-21:30"],
+    "토": ["11:30-15:00", "17:00-21:30"],
+    "일": []
+  },
+  "lastOrderMinutes": 60,
+  "menu": {
+    "categories": [
+      {
+        "name": "솥밥",
+        "items": [
+          { "name": "도미 솥밥", "badge": "인기", "desc": "구운 도미를 올려 지어요", "price": 16000, "image": "images/menu/domi.jpg" },
+          { "name": "굴 솥밥", "badge": "겨울 한정", "desc": "겨울에만 팔아요", "price": 15000, "image": "images/menu/gul.jpg" },
+          { "name": "소고기 버섯 솥밥", "desc": "표고·느타리와 소고기", "price": 14000, "image": "images/menu/beef.jpg" },
+          { "name": "채소 솥밥", "desc": "고기 없이, 제철 채소만", "price": 11000, "image": "images/menu/veg.jpg" }
+        ]
+      },
+      {
+        "name": "곁들임",
+        "items": [
+          { "name": "계란말이", "desc": "대파를 듬뿍 넣었어요", "price": 6000, "image": "images/menu/egg.jpg" },
+          { "name": "두부 조림", "desc": "반찬보다 넉넉한 양", "price": 7000, "image": "images/menu/tofu.jpg" },
+          { "name": "된장찌개 추가", "desc": "솥밥에 작은 찌개가 기본으로 나와요", "price": 3000, "image": "images/menu/stew.jpg" }
+        ]
+      },
+      {
+        "name": "음료",
+        "items": [
+          { "name": "보리차", "desc": "따뜻하게 드려요", "price": "무료", "image": "images/menu/barley.jpg" },
+          { "name": "막걸리", "desc": "지역 막걸리 750ml", "price": 7000, "image": "images/menu/makgeolli.jpg" },
+          { "name": "탄산음료", "desc": "콜라·사이다", "price": 2500 }
+        ]
+      }
+    ],
+    "note": "모든 솥밥에 반찬 4가지와 작은 찌개가 함께 나와요. 가격은 부가세 포함이에요."
+  },
+  "place": {
+    "address": "예시시 초록구 느티나무길 8, 1층",
+    "directions": "예시시청역 4번 출구에서 걸어서 3분",
+    "parking": "건물 뒤 공영주차장 (주차 지원 없음)",
+    "photo": { "src": "images/gallery/inside.jpg", "alt": "종이 등이 켜진 긴 나무 바 자리와 의자들", "caption": "혼자 와도 편한 바 자리가 있어요" }
+  },
+  "links": { "naverMap": "https://map.naver.com/", "kakaoMap": "https://map.kakao.com/" }
+}
