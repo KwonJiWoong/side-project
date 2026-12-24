@@ -80,7 +80,7 @@ body { overflow: hidden; }
   font-size: 1.125rem;
   font-weight: 900;
 }
-.cover__brand img { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; }
+.cover__brand img { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; box-shadow: 0 0 0 0.125rem rgb(255 255 255 / 0.85); }
 .cover__title {
   margin-top: 0.75rem;
   font-size: clamp(2.25rem, 10vw, 3.25rem);
