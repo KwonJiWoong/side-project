@@ -1,18 +1,18 @@
-/* 디자인 토큰 (일반 대상 · 아이콘 색: 초록·주황·크림) */
+/* 디자인 토큰 (일반 대상 · 메인과 같은 흰 바탕 + 먹남색 + 주황) */
 :root {
   --color-bg: #ffffff;
-  --color-soft: #f6f1e7;        /* 블록 바탕 (크림) */
-  --color-text: #1b2420;
-  --color-text-sub: #46524b;
-  --color-primary: #2e483b;     /* 골목 초록 */
-  --color-primary-hover: #213529;
+  --color-soft: #eef0f2;        /* 블록 바탕 (연회색) */
+  --color-text: #17202b;
+  --color-text-sub: #4b5664;
+  --color-primary: #17202b;     /* 먹남색 (메인과 같음) */
+  --color-primary-hover: #000000;
   --color-on-primary: #ffffff;
-  --color-line: #6b766f;
+  --color-line: #6b7684;
   --color-error: #a3200f;
   --color-ok: #17602e;
-  --color-focus: #c2410c;     /* 주황 (아이콘 차양색 계열) */
-  --color-accent: #f4b08f;     /* 연주황 (초록 위에서만) */
-  --color-orange: #b44a24;     /* 강조 글자 (흰 바탕 5.3:1) */
+  --color-focus: #0b57d0;
+  --color-accent: #ff7a45;     /* 주황 (먹남색 글자 7:1) */
+  --color-orange: #c2410c;     /* 흰 바탕 위 주황 글자 5.2:1 */
 
   --font-sans: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   --border-w: 0.125rem;
@@ -116,3 +116,19 @@ body {
   border: var(--border-w) solid var(--color-primary);
 }
 .btn--line:hover { background: var(--color-soft); }
+
+/* 메인과 같은 버튼 모양 (알약, 주 버튼은 주황 + 아래 그림자) */
+.btn { border-radius: 62rem; }
+.btn--main {
+  font-weight: 900;
+  color: #17202b;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 0.3125rem 0 #b8501f;
+}
+.btn--main:hover { background: #ff9468; }
+.btn--main:active { transform: translateY(0.1875rem); box-shadow: 0 0.125rem 0 #b8501f; }
+html[data-contrast="high"] .btn--main { color: var(--color-on-primary); background: var(--color-primary); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .btn--main:active { transform: none; }
+}
