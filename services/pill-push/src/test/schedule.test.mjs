@@ -103,7 +103,7 @@ test('알림 암호화 (실제 키로 요청 만들기)', () => {
   const sub = { endpoint: 'https://fcm.googleapis.com/fcm/send/test', keys: {
     p256dh: ecdh.getPublicKey().toString('base64url'), auth: crypto.randomBytes(16).toString('base64url') } };
   const r = webpush.generateRequestDetails(sub, JSON.stringify({ title: 't' }), {
-    vapidDetails: { subject: 'mailto:kjobaba@naver.com', publicKey: v.publicKey, privateKey: v.privateKey }, TTL: 3600 });
+    vapidDetails: { subject: 'mailto:kjwworks92@naver.com', publicKey: v.publicKey, privateKey: v.privateKey }, TTL: 3600 });
   assert.equal(r.method, 'POST');
   assert.ok(r.headers.Authorization.startsWith('vapid '));
   assert.equal(r.headers['Content-Encoding'], 'aes128gcm');

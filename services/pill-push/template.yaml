@@ -17,7 +17,7 @@ Parameters:
     Description: VAPID 비밀 키 (Private Key, 다른 곳에 올리지 말 것)
   VapidSubject:
     Type: String
-    Default: mailto:kjobaba@naver.com
+    Default: mailto:kjwworks92@naver.com
     Description: 푸시 서비스가 문제 있을 때 연락할 주소
 
 Globals:

@@ -11,9 +11,9 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 
 ## 0. 기본 원칙
 
-> **"노약자도 쉽게 쓸 수 있는 UI/UX"**
-> 기본 기준은 고령자와 시력·운동 능력이 낮은 사용자다. 화려함보다 명확함과 편안함이 먼저다.
-> 대상이 다른 사이트(0-1)도 **6-1 공통 기준은 줄이지 않는다.**
+> **"노약자도 쉽게 쓸 수 있는 UI/UX"** — 시니어 사이트의 모토
+> 시니어 사이트는 고령자와 시력·운동 능력이 낮은 사용자가 기준이다. 화려함보다 명확함과 편안함이 먼저다.
+> 일반 사이트는 **6-1 공통 기준을 줄이지 않으면서** 구성과 분위기를 그 사이트답게 만든다 (`CLAUDE.md` 디자인).
 
 1. **한 화면에 한 가지 목적.** 정보는 적게, 여백은 넉넉하게 둔다.
 2. **보이는 것이 곧 기능.** 누를 수 있는 것은 누를 수 있게 생겨야 하고, 모든 버튼에는 아이콘과 글자가 함께 있다.
@@ -21,7 +21,7 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 4. **즉시 알려 준다.** 누르거나 제출하면 결과를 바로 보여 준다.
 5. **되돌릴 수 없는 일은 한 번 더 묻는다.**
 6. **표준을 먼저 쓴다.** 직접 만들기 전에 HTML 기본 요소(`button`, `details`, `dialog`, `form`)로 되는지 확인한다.
-7. **프레임워크 없이.** HTML5 / CSS3 / Vanilla JS. 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다. (예외: `daily-event`는 Vite + React로 빌드한다. 마크업·CSS 규칙은 같다)
+7. **스택은 사이트마다 정한다.** 기존 사이트는 지금 쓰는 스택을 유지한다 (대부분 HTML5 / CSS3 / Vanilla JS, 예외는 0-1 표). 새 사이트는 시작할 때 묻고 정한다 — 간단하면 Vanilla, 화면과 기능이 많으면 React나 Next.js. 외부 라이브러리는 꼭 필요할 때만, CDN 1~2개 이내로 쓴다. 지금은 글꼴 CDN(Pretendard, 필요하면 꾸밈 글꼴 1개)만 쓴다.
 
 ### 0-1. 사이트 유형
 
@@ -41,11 +41,15 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 | 쉬운 폰 배우기 `easy-phone` | 시니어 | 포트폴리오 | 있음 |
 | 아 맞다 약! `pill-check` | 시니어 | 실서비스 | 있음 |
 | 핏루틴 `workout-planner` | 일반 + 시니어 (첫 화면에서 고름) | 포트폴리오 | 있음 |
-| 딴짓 메뉴 `dopamine-menu` | 일반 | 실서비스 | 없음 |
+| 도파민 메뉴판 `dopamine-menu` | 일반 | 실서비스 | 없음 |
 | 자라는 시간 `phone-timer` | 일반 | 실서비스 | 없음 |
 | 소소 우체국 `daily-event` (Vite + React) | 일반 | 실서비스 | 없음 |
+| 멍타임 (Space Out) `meongtime` | 일반 (한국어 + 영어) | 실서비스 | 없음 |
+| 골목페이지 `golmok-page` (사장님 도구 `admin/`·`post-tool/`은 시니어) | 일반 (가게 홈페이지를 맡길 사장님 연령대) | 실서비스 | 없음 |
 
-- 대상이 애매하면 **시니어**로 정한다.
+- 기술 예외: **도파민 메뉴판 · 멍타임은 Next.js 16 + React 19 + TypeScript**(정적 내보내기, `out/`을 S3에 올림), **소소 우체국 `daily-event`(`feature/daily-event` 브랜치)는 Vite + React**. 다른 사이트는 HTML · CSS · Vanilla JS 그대로
+
+- 새 사이트의 대상은 추측하지 않고 시작할 때 묻고 정한다.
 - 두 대상을 다 받는 사이트(핏루틴)는 첫 화면에서 고르게 하고, 고른 쪽 기준을 화면 전체에 적용한다.
 
 ---
@@ -64,7 +68,7 @@ side-project/                    GitHub Pages로 공개 (main 브랜치)
 │  ├─ easy-phone/                쉬운 폰 배우기 (+ guides/)
 │  ├─ pill-check/                아 맞다 약! (실서비스, + privacy·terms·sw.js)
 │  ├─ workout-planner/           핏루틴 (페이지 여러 개)
-│  ├─ dopamine-menu/             딴짓 메뉴 (실서비스, + privacy.html, data/)
+│  ├─ dopamine-menu/             도파민 메뉴판 (실서비스, Next.js — app/ · components/ · lib/ · public/, 구조는 FRONTEND.md)
 │  └─ phone-timer/               자라는 시간 (실서비스, JS 역할별 파일)
 ├─ services/                     서버 쪽 코드 (pill-push: 웹 푸시 알림, AWS)
 ├─ docs/                         작업 규칙 문서와 가이드 뷰어
@@ -682,13 +686,13 @@ refactor: 태그 선택자를 BEM 클래스로 변경
 |---|---|---|
 | 포트폴리오 | GitHub Pages (`main` 브랜치 그대로) | `main`에 병합하면 자동 |
 | 실서비스 (오픈 전) | GitHub Pages | 같음 |
-| 실서비스 (오픈 후) | 자체 도메인 + S3 + CloudFront + WAF | 본인 컴퓨터에서 `scripts/deploy-사이트.sh` |
+| 실서비스 (오픈 후) | 자체 도메인 + S3 + CloudFront + WAF | CodeBuild에서 빌드 시작 (기본) 또는 본인 컴퓨터에서 `scripts/deploy-사이트.sh`. 순서는 사이트의 `DEPLOY.md` · `BACKEND.md` |
 
 - **광고(애드센스)는 자체 도메인에서만** 켠다. `ads.txt`가 도메인 맨 위(`https://도메인/ads.txt`)에 있어야 해서 github.io 하위 폴더로는 안 된다.
 - **localStorage는 도메인마다 따로다.** 주소를 옮기면 이용자 기록이 따라가지 않으니, 이용자가 적을 때 일찍 옮긴다. 옛 주소는 "옮겼어요" 안내로 바꾸거나 Pages에서 뺀다.
 - S3는 퍼블릭 차단 + CloudFront OAC로만 읽는다. WAF는 IP당 5분 1,000건 넘으면 차단한다.
 - CloudFront: 자동 압축 켜기, 403 · 404 → `/404.html`(응답 코드 404), 인증서는 ACM `us-east-1`.
-- 배포는 GitHub Actions에 AWS 권한을 주지 않고 **본인 컴퓨터에서** 한다 (`aws configure` 로그인 후 스크립트 실행).
+- 배포는 GitHub Actions에 AWS 권한을 주지 않는다. **CodeBuild**(그 사이트 AWS 계정에서 `main`을 받아 올림)가 기본이고, 본인 컴퓨터에서 스크립트로 올릴 수도 있다 (`aws configure` 로그인 후 실행).
 
 ### 9-3. 캐시와 버전
 

@@ -1,0 +1,343 @@
+/* 첫 화면: 대표 사진 위에 가게 이름 */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(16.5rem, 68vw, 26rem);
+  overflow: hidden;
+  color: #fff;
+  background: var(--color-navy);
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 85%;
+  background: linear-gradient(rgb(20 32 46 / 0), rgb(20 32 46 / 0.86) 48%, rgb(20 32 46 / 0.96));
+}
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem var(--page-pad) 1rem;
+}
+.hero__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.hero__name {
+  font-family: var(--font-title);
+  font-size: clamp(2.125rem, 10.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.hero__desc {
+  margin-top: 0.5rem;
+  line-height: 1.45;
+  color: var(--color-cream);
+}
+
+/* 모래시계 (처음 한 번만 모래가 떨어짐) */
+.hourglass { flex: none; width: 2.875rem; height: auto; }
+.hourglass__frame { fill: var(--color-sand); }
+.hourglass__post { stroke: var(--color-sand); stroke-width: 4; }
+.hourglass__glass { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+.hourglass__sand { fill: var(--color-sand); }
+.hourglass__stream {
+  stroke: var(--color-sand);
+  stroke-width: 3;
+  stroke-dasharray: 88;
+  stroke-dashoffset: 88;
+  animation: sand-fall 1.2s 0.4s ease-in forwards;
+}
+@keyframes sand-fall { to { stroke-dashoffset: 0; } }
+
+/* 영업 상태: 점 + 글자 */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+.status .icon { display: none; }
+.status::before {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0.125rem solid #fff;
+  border-radius: 50%;
+}
+.status--open::before { background: var(--color-open); border-color: var(--color-open); }
+
+/* 쉬는 날 안내: 오늘이면 빨간 띠, 예정은 크림색 한 줄 */
+.closure__today {
+  padding: 1rem var(--gutter);
+  color: #fff;
+  background: var(--color-closed);
+}
+.closure__title { font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
+.closure__list {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.6875rem var(--gutter);
+  font-size: 1rem;
+  background: var(--color-cream);
+}
+
+/* 본문 구역 */
+.section__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem var(--page-pad) 1.75rem;
+}
+.section__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-title);
+  font-size: 1.5625rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.section__note { margin-top: 0.75rem; font-size: 1rem; color: var(--color-text-sub); }
+
+/* 가게 소식 */
+.section--notice .section__inner { padding-bottom: 0; }
+.notice { padding: 1rem 1.25rem; background: var(--color-cream); border-radius: var(--radius); }
+.notice__title { display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 1rem; font-weight: 700; }
+
+/* 많이 찾는 메뉴: 살구색 바탕에 사진 두 장 */
+.section--featured { background: var(--color-apricot); }
+.section--featured .section__inner { padding-top: 1.5rem; padding-bottom: 1.625rem; }
+.featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.75rem;
+}
+.featured__item { position: relative; }
+.featured__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.featured__name { margin-top: 0.625rem; font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
+.featured__price { margin-top: 0.125rem; font-size: 1.125rem; font-weight: 500; }
+.featured .badge { position: absolute; top: 0.5rem; left: 0.5rem; }
+.badge {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+  background: var(--color-navy);
+  border-radius: 0.375rem;
+}
+/* 체험하기로 바뀐 가격 */
+.is-changed {
+  color: #fff;
+  background: var(--color-navy);
+  border-radius: 0.125rem;
+  box-shadow: 0 0 0 0.25rem var(--color-navy);
+}
+
+/* 전체 메뉴: 종류별로 모두 펼침 */
+.section--menu .section__title { margin-bottom: 1rem; }
+.menu-group + .menu-group { margin-top: 1.875rem; }
+.menu-group__name {
+  padding-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-bottom: 0.1875rem solid var(--color-navy);
+}
+.menu-item {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  column-gap: 0.875rem;
+  padding: 0.8125rem 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.menu-item--text { grid-template-columns: 1fr auto; column-gap: 1rem; }
+.menu-item__img {
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.menu-item__name { font-weight: 700; }
+.menu-item__desc { grid-row: 2; font-size: 1rem; color: var(--color-text-sub); }
+.menu-item:not(.menu-item--text) .menu-item__name,
+.menu-item:not(.menu-item--text) .menu-item__desc { grid-column: 2; }
+.menu-item__price {
+  grid-row: 1;
+  grid-column: -2 / -1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.menu-photo { width: 100%; height: auto; margin-top: 1.25rem; border-radius: var(--radius); }
+
+/* 포장·단체 같은 안내, 예약 */
+.section--callout { color: #fff; background: var(--color-navy); }
+.callout__text { margin-bottom: 1rem; }
+.callout__btn { width: 100%; }
+.reserve { padding: 1.75rem 1.5rem; color: #fff; background: var(--color-navy); border-radius: var(--radius); }
+.reserve__list { display: grid; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+.reserve__list li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.reserve__list .icon { margin-top: 0.15rem; color: var(--color-apricot); }
+.reserve__btns { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.reserve .btn--line { color: #fff; background: none; border-color: #fff; }
+.reserve .btn--line:hover { background: var(--color-navy-hover); }
+
+/* 가게 둘러보기: 남색 바탕에 사진 */
+.section--gallery { color: #fff; background: var(--color-navy); }
+.section--gallery .section__inner { padding-top: 1.875rem; padding-bottom: 1.875rem; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.625rem;
+}
+.gallery__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.gallery__cap { margin-top: 0.375rem; font-size: 1rem; line-height: 1.5; }
+
+/* 영업시간: 같은 시간인 요일끼리 묶음 */
+.hours { width: 100%; border-collapse: collapse; }
+.hours th,
+.hours td { padding: 0.75rem; text-align: left; vertical-align: top; }
+.hours th { width: 7.25rem; font-weight: 700; white-space: nowrap; }
+.hours .is-today { background: var(--color-cream); }
+.hours .is-today th { border-radius: 0.625rem 0 0 0.625rem; }
+.hours .is-today td { border-radius: 0 0.625rem 0.625rem 0; }
+.hours .is-today td::after {
+  content: "오늘";
+  margin-left: 0.5rem;
+  padding: 0.0625rem 0.375rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-navy);
+  border-radius: 0.25rem;
+}
+
+/* 오시는 길: 크림색 바탕 */
+.section--map { background: var(--color-cream); }
+.section--map .section__inner { padding-bottom: 1.25rem; }
+.place { display: grid; gap: 0.25rem; font-style: normal; }
+.place__addr { font-weight: 700; }
+.place__row { display: flex; align-items: flex-start; gap: 0.5rem; color: var(--color-text-sub); }
+.place__row .icon { margin-top: 0.2rem; }
+.place__photo { margin: 0 0 1.25rem; }
+.place__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.place__cap { margin-top: 0.5rem; font-size: 1rem; color: var(--color-text-sub); }
+.map-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+.map-btns .btn { min-height: 3.25rem; }
+
+/* 푸터 */
+.footer {
+  padding: 0.5rem var(--gutter) calc(var(--bar-h) + 1.5rem + env(safe-area-inset-bottom));  /* 아래 바로가기 바에 가리지 않게 */
+  font-size: 1rem;
+  color: var(--color-text-sub);
+  background: var(--color-cream);
+}
+.footer__link { font-weight: 700; color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* 바로가기 바 */
+.action-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 0.5rem;
+  padding: 0.625rem var(--page-pad) calc(0.625rem + env(safe-area-inset-bottom));
+  background: var(--color-navy);
+}
+.action-bar--two { grid-template-columns: 1fr 1.6fr; }
+.action-bar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 3.375rem;
+  font-weight: 700;
+  color: #fff;
+  border: var(--border-w) solid #8b98a6;
+  border-radius: var(--radius);
+  transition: background-color 0.15s;
+}
+.action-bar__btn:hover { background: var(--color-navy-hover); }
+.action-bar__btn--main {
+  color: var(--color-text);
+  background: var(--color-apricot);
+  border-color: var(--color-apricot);
+}
+.action-bar__btn--main:hover { background: #f2bd98; }
+.action-bar :focus-visible,
+.hero :focus-visible,
+.section--gallery :focus-visible { outline-color: #fff; }
+
+/* 알림 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bar-h) + 1rem + env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(90%, 26rem);
+  padding: 0.875rem 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: var(--color-text);
+  border-radius: var(--radius);
+  transform: translateX(-50%);
+}
+
+/* 좁은 화면: 버튼 글자 아래로 */
+@media (max-width: 359px) {
+  .action-bar__btn { flex-direction: column; gap: 0; font-size: 1rem; }
+}
+
+/* 태블릿 */
+@media (min-width: 768px) {
+  .hero__inner { padding-bottom: 1.5rem; }
+  .featured__img { aspect-ratio: 16 / 9; }
+  .gallery { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  .reserve__btns { grid-template-columns: 1fr 1fr; }
+  .action-bar {
+    grid-template-columns: repeat(2, minmax(0, 10rem)) minmax(0, 13rem);
+    justify-content: center;
+  }
+  .action-bar--two { grid-template-columns: minmax(0, 10rem) minmax(0, 16rem); }
+}

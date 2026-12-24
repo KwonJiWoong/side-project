@@ -56,7 +56,7 @@ sam deploy --guided
 | SiteOrigin | 사이트 주소, 끝에 `/` 없이 (예: `https://example.com`) |
 | VapidPublicKey | 2번의 Public Key |
 | VapidPrivateKey | 2번의 Private Key |
-| VapidSubject | 그대로 엔터 (`mailto:kjobaba@naver.com`) |
+| VapidSubject | 그대로 엔터 (`mailto:kjwworks92@naver.com`) |
 | 나머지 | 엔터 (기본값), `ApiFunction has no authentication` 질문은 `y` |
 
 끝나면 **Outputs**에 `PushEndpoint` 주소가 나와요.

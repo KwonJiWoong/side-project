@@ -1,0 +1,54 @@
+{
+  "id": "demo-gukbap",
+  "demo": true,
+  "name": "둥근솥국밥",
+  "type": "restaurant",
+  "theme": "sign",
+  "phone": "000-0000-0000",
+  "hero": { "desc": "새벽부터 푹 끓인 국물", "photo": { "src": "images/hero.jpg", "alt": "대파를 듬뿍 올린 돼지국밥, 깍두기와 부추무침" } },
+  "closures": [
+    { "nextWeekDay": "금", "type": "closed" }
+  ],
+  "trial": {
+    "closedMessage": "집안일이 있어요.",
+    "price": { "name": "돼지국밥", "to": 9500 },
+    "fresh": { "name": "굴국밥", "label": "굴국밥을 시작했어요" }
+  },
+  "hours": {
+    "월": ["10:00-15:00", "16:30-21:00"],
+    "화": ["10:00-15:00", "16:30-21:00"],
+    "수": ["10:00-15:00", "16:30-21:00"],
+    "목": ["10:00-15:00", "16:30-21:00"],
+    "금": ["10:00-15:00", "16:30-21:00"],
+    "토": ["10:00-15:00", "16:30-21:00"],
+    "일": []
+  },
+  "menu": {
+    "title": "차림표",
+    "categories": [
+      {
+        "name": "국밥",
+        "items": [
+          { "name": "굴국밥", "badge": "겨울 새 메뉴", "price": 11000, "trial": true },
+          { "name": "돼지국밥", "price": 9000 },
+          { "name": "순대국밥", "price": 9000 },
+          { "name": "섞어국밥", "price": 10000 }
+        ]
+      },
+      {
+        "name": "곁들임",
+        "items": [
+          { "name": "수육 (2~3명)", "price": 25000 },
+          { "name": "모둠순대", "price": 13000 },
+          { "name": "공깃밥", "price": 1000 },
+          { "name": "소주 · 맥주", "price": 5000 }
+        ]
+      }
+    ],
+    "photo": { "src": "images/suyuk.jpg", "alt": "접시에 가지런히 담은 돼지 수육과 김치, 새우젓" },
+    "note": "김치와 부추는 셀프예요. 더 드셔도 돼요.\n원산지: 돼지고기 · 쌀 · 배추 모두 국내산"
+  },
+  "callout": { "title": "포장 · 단체", "text": "포장은 전화 주시면 미리 담아 둘게요.\n10명 넘게 오실 때도 전화 주세요.", "label": "전화로 주문하기" },
+  "place": { "address": "예시시 장터구 시장길 21, 1층", "directions": "예시시장 남문 바로 앞", "parking": "시장 공영주차장 (1시간 무료)" },
+  "links": { "naverMap": "https://map.naver.com/", "kakaoMap": "https://map.kakao.com/" }
+}

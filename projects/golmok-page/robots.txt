@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /post-tool/
+
+Sitemap: https://golmokpage.com/sitemap.xml

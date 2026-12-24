@@ -1,0 +1,15 @@
+{
+  "name": "golmok-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "골목페이지 사장님 관리 화면 API - 임시 휴무 등록 (AWS Lambda)",
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1163.0",
+    "@aws-sdk/lib-dynamodb": "^3.1163.0",
+    "aws-sdk-client-mock": "^4.1.0"
+  },
+  "scripts": {
+    "test": "TABLE_NAME=test TOKEN_SECRET=test-secret-1234567890 AWS_REGION=ap-northeast-2 node --test test/*.test.mjs"
+  }
+}

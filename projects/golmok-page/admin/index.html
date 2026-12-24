@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="골목페이지 사장님 전용 화면이에요. 임시 휴무와 일찍 닫는 날을 휴대폰으로 바로 알릴 수 있어요.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f3d75">
+  <title>가게 소식 관리 | 골목페이지</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/page.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 아이콘 모음 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 19 9 5l5 14M5.8 14h6.4M16 19l2.5-7 2.5 7M16.8 17h3.4"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="5" y="10.5" width="14" height="10" rx="2"/><path fill="none" stroke="currentColor" stroke-width="2.2" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-close-shop" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3.5 10h17M9 13.5l6 5M15 13.5l-6 5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 7.5v5.5M12 16.5v.1"/></symbol>
+  </svg>
+
+  <!-- 머리말 -->
+  <header class="top">
+    <div class="top__inner">
+      <a class="top__home" href="./">
+        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>처음으로
+      </a>
+      <div class="view" role="group" aria-label="보기 설정">
+        <button class="view__btn" type="button" id="size-btn" aria-label="글자 크기 바꾸기 (지금: 보통)">
+          <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span id="size-label">보통</span>
+        </button>
+        <button class="view__btn" type="button" id="contrast-btn" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>고대비
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <p class="demo-banner" id="demo-banner" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <span><strong>예시 모드예요.</strong> 등록한 내용은 이 휴대폰에만 저장되고, 같은 휴대폰에서 연 예시 가게 페이지에만 보여요.</span>
+    </p>
+
+    <!-- 들어가기 -->
+    <section class="screen" id="login-screen" aria-labelledby="login-title">
+      <h1 class="screen__title" id="login-title">가게 소식 관리</h1>
+      <p class="screen__desc">임시 휴무와 일찍 닫는 날을 손님에게 바로 알려요.</p>
+
+      <form class="form" id="login-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="shop-code">가게 코드</label>
+          <input class="field__input" type="text" id="shop-code" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="shop-code-hint" maxlength="40">
+          <p class="field__hint" id="shop-code-hint">골목페이지가 알려 드린 영어 코드예요.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="shop-pin">비밀번호 (숫자 6자리)</label>
+          <input class="field__input field__input--pin" type="password" id="shop-pin" inputmode="numeric" autocomplete="current-password" maxlength="6" pattern="[0-9]*">
+        </div>
+        <p class="field__error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn--main btn--block btn--big" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>들어가기
+        </button>
+        <p class="field__hint" id="demo-hint" hidden>예시: 가게 코드 <strong>demo-cafe</strong> 또는 <strong>demo-restaurant</strong>, 비밀번호 <strong>000000</strong></p>
+      </form>
+    </section>
+
+    <!-- 관리 -->
+    <section class="screen" id="manage-screen" aria-labelledby="shop-name" hidden>
+      <h1 class="screen__title" id="shop-name" tabindex="-1">우리 가게</h1>
+      <p class="screen__desc">누르면 가게 페이지 맨 위에 바로 알려요.</p>
+
+      <h2 class="sub-title">빠르게 알리기</h2>
+      <div class="quick">
+        <button class="quick__btn quick__btn--red" type="button" data-quick="today">
+          <svg class="icon" aria-hidden="true"><use href="#i-close-shop"/></svg>오늘 쉬어요
+        </button>
+        <button class="quick__btn quick__btn--red" type="button" data-quick="tomorrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-close-shop"/></svg>내일 쉬어요
+        </button>
+        <button class="quick__btn" type="button" data-quick="early">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>오늘 일찍 닫아요
+        </button>
+        <button class="quick__btn" type="button" data-quick="pick">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>다른 날 고르기
+        </button>
+      </div>
+
+      <!-- 직접 고르기 -->
+      <form class="form pick" id="pick-form" novalidate hidden>
+        <h2 class="sub-title" id="pick-title" tabindex="-1">날짜 고르기</h2>
+        <fieldset class="kinds">
+          <legend class="field__label">어떻게 하나요?</legend>
+          <label class="kind"><input class="kind__input" type="radio" name="type" value="closed" checked><span class="kind__box">쉬어요</span></label>
+          <label class="kind"><input class="kind__input" type="radio" name="type" value="early"><span class="kind__box">일찍 닫아요</span></label>
+        </fieldset>
+        <div class="field">
+          <label class="field__label" for="from-date">날짜</label>
+          <input class="field__input" type="date" id="from-date" required>
+        </div>
+        <div class="field" id="to-field">
+          <label class="field__label" for="to-date">며칠 쉬면, 마지막 날 <span class="field__opt">(하루면 비워 두세요)</span></label>
+          <input class="field__input" type="date" id="to-date">
+        </div>
+        <div class="field" id="until-field" hidden>
+          <label class="field__label" for="until-time">몇 시에 닫나요?</label>
+          <input class="field__input" type="time" id="until-time" step="1800">
+        </div>
+        <div class="field">
+          <label class="field__label" for="message">손님께 한마디 <span class="field__opt">(적지 않아도 돼요)</span></label>
+          <input class="field__input" type="text" id="message" maxlength="60" placeholder="예: 가게 사정으로 쉬어요">
+        </div>
+        <p class="field__error" id="pick-error" role="alert" hidden></p>
+        <div class="pick__btns">
+          <button class="btn btn--main btn--block" type="submit">알리기</button>
+          <button class="btn btn--line btn--block" type="button" id="pick-cancel">닫기</button>
+        </div>
+      </form>
+
+      <h2 class="sub-title">지금 알리고 있는 일정</h2>
+      <p class="empty" id="empty" hidden>지금 알리고 있는 휴무가 없어요. 평소 영업시간대로 보여요.</p>
+      <p class="loading" id="loading" hidden>불러오는 중이에요…</p>
+      <ul class="list" id="list" aria-live="polite"></ul>
+
+      <div class="bottom">
+        <a class="btn btn--line btn--block" id="page-link" href="../" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>내 가게 페이지 보기
+        </a>
+        <button class="btn btn--text" type="button" id="logout-btn">나가기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 확인 창 -->
+  <dialog class="dialog" id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog__inner">
+      <h2 class="dialog__title" id="confirm-title">이대로 알릴까요?</h2>
+      <p class="dialog__text" id="confirm-text"></p>
+      <div class="dialog__btns">
+        <button class="btn btn--main btn--block" value="ok" id="confirm-ok">네, 알릴게요</button>
+        <button class="btn btn--line btn--block" value="cancel">아니요</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
