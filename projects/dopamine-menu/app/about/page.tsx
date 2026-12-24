@@ -62,7 +62,7 @@ export default function AboutPage() {
 
         <section className="article__section" aria-labelledby="a5">
           <h2 className="article__heading" id="a5">운영자와 문의</h2>
-          <p className="article__text">도파민 메뉴판은 웹 퍼블리셔 한 명이 직접 만들고 운영해요. 화면 설계부터 활동 목록 작성, 서버 운영까지 혼자 하고 있어요.</p>
+          <p className="article__text">도파민 메뉴판은 한 사람이 직접 만들고 운영해요. 화면 설계부터 활동 목록 작성, 서버 운영까지 혼자 하고 있어요.</p>
           <p className="article__text">오류 제보, 딴짓 제안, 그 밖의 문의는 <a className="policy__link" href="mailto:kjwworks92@naver.com">kjwworks92@naver.com</a>으로 보내 주세요. 보통 며칠 안에 답장해요.</p>
         </section>
 
