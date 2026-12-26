@@ -40,8 +40,8 @@ t = {
       'FunctionName': {'Ref': 'BoxFunction'}, 'Action': 'lambda:InvokeFunction',
       'Principal': 'cloudfront.amazonaws.com', 'SourceArn': DIST_ARN}},
     'BoxBudget': {'Type': 'AWS::Budgets::Budget', 'Properties': {
-      'Budget': {'BudgetName': 'tinyevent-monthly-1usd', 'BudgetType': 'COST', 'TimeUnit': 'MONTHLY',
-                 'BudgetLimit': {'Amount': 1, 'Unit': 'USD'}},
+      'Budget': {'BudgetName': 'tinyevent-monthly-1usd', 'BudgetType': 'COST', 'CostTypes': {'IncludeCredit': False, 'IncludeRefund': False}, 'TimeUnit': 'MONTHLY',
+                 'BudgetLimit': {'Amount': 10, 'Unit': 'USD'}},
       'NotificationsWithSubscribers': [{
         'Notification': {'NotificationType': 'ACTUAL', 'ComparisonOperator': 'GREATER_THAN', 'Threshold': 100, 'ThresholdType': 'PERCENTAGE'},
         'Subscribers': [{'SubscriptionType': 'EMAIL', 'Address': {'Ref': 'AlertEmail'}}]}]}}

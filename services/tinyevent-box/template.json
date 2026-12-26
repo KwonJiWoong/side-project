@@ -168,9 +168,13 @@
         "Budget": {
           "BudgetName": "tinyevent-monthly-1usd",
           "BudgetType": "COST",
+          "CostTypes": {
+            "IncludeCredit": false,
+            "IncludeRefund": false
+          },
           "TimeUnit": "MONTHLY",
           "BudgetLimit": {
-            "Amount": 1,
+            "Amount": 10,
             "Unit": "USD"
           }
         },

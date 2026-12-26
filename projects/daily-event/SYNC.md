@@ -21,7 +21,7 @@
 - Lambda 함수 URL은 `AWS_IAM` 인증 + CloudFront OAC → 함수 URL을 직접 부르면 거부
 - DynamoDB는 **프로비저닝 용량** 읽기 5 · 쓰기 5 (온디맨드는 무료가 없음). 시드니 `ap-southeast-2`
 - TTL: 마지막 저장 후 **400일** 지나면 자동 삭제 (DynamoDB TTL, 무료)
-- 비용 안전장치: AWS Budgets 월 1달러 알림
+- 비용 안전장치: AWS Budgets 월 10달러 알림, 크레딧을 빼지 않은 실제 사용 금액 기준 (2026-12-26에 1달러에서 바꿈. 이름은 `tinyevent-monthly-1usd` 그대로)
 - 코드 위치: `services/tinyevent-box/` (AWS SAM, `pill-push`와 같은 방식)
 
 ## 3. 열쇠
