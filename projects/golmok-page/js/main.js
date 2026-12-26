@@ -82,11 +82,13 @@ function initTry() {
     showActs(shop);
     mark('');
     status.textContent = TEXT.base;
+    if (window.gpTrack) window.gpTrack('shop_pick', { shop });
   }));
 
   acts.forEach((btn) => btn.addEventListener('click', () => {
     const act = btn.dataset.act;
     const shop = current();
+    if (window.gpTrack) window.gpTrack('trial_action', { action: act, shop, place: 'home' });
     press(frameOf(shop), act, (ok) => {
       if (shop !== current()) return;
       mark(ok ? act : '');
