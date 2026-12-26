@@ -83,7 +83,7 @@ function post(e, no) {
   return {
     title: `${e.title} | 오늘의 초대장 No.${no} #shorts`,
     description: [e.desc, '', `${who} · ${slotName(e)} · ${e.category} · ${e.level}`, '해낸 날엔 소인 하나 찍어 두세요.',
-      '매일 새 초대장 받기 → https://tinyevent.kr', '', `#소소우체국 #오늘의초대장 #${tag}`].join('\n'),
+      '매일 새 초대장은 채널 프로필 링크에서 받아요 · tinyevent.kr', '', `#소소우체국 #오늘의초대장 #${tag}`].join('\n'),
     tags: ['소소우체국', '오늘의초대장', '작은이벤트', tag, 'shorts'],
   };
 }
