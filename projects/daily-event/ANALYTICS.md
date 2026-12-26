@@ -69,6 +69,7 @@
 | Google 신호 | 끄기 (처리방침과 같게) | 꺼져 있음 확인 (2026-12-04) |
 | 내부 트래픽 정의 | 내 IP → `traffic_type = internal` | 완료 (2026-12-04) |
 | GA 속성 | `tinyevent` (속성 ID 566484037). 같은 계정의 도파민 메뉴판(566395681)과 헷갈리지 않기 | — |
+| GA 관리자 | `kjwworks92@gmail.com` 추가(계정 단위라 도파민 메뉴판도 함께). 예전 `kjobaba@gmail.com`도 아직 관리자 | 완료 (2026-12-26) |
 | 데이터 필터 | Internal Traffic · 제외 · 사용중 | 완료 (2026-12-04) |
 | Search Console 링크 | tinyevent.kr(도메인) ↔ 소소 우체국 스트림 | 완료 (2026-12-04) |
 | 주요 이벤트 | `stamp_done`, `pwa_installed` 별표 | 완료 (2026-12-04) |
