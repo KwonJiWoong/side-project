@@ -249,7 +249,12 @@ function initTrial() {
   sheet.querySelector('[data-trial-close]').addEventListener('click', () => sheet.close());
   // 바깥(어두운 곳)을 누르면 닫기
   sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
-  sheet.querySelectorAll('[data-trial]').forEach((btn) => btn.addEventListener('click', () => actions[btn.dataset.trial](btn)));
+  sheet.querySelectorAll('[data-trial]').forEach((btn) => btn.addEventListener('click', () => {
+    const name = btn.dataset.trial;
+    // 첫 화면 휴대폰 틀 안에서는 gpTrack이 아무 일도 안 해서 두 번 세지 않는다
+    if (name !== 'reset' && window.gpTrack) window.gpTrack('trial_action', { action: name, place: 'shop' });
+    actions[name](btn);
+  }));
 }
 
 // ===== 예시 링크 안내 =====
