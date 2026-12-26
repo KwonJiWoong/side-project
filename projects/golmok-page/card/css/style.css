@@ -98,7 +98,7 @@ html[data-contrast="high"] .card__soon { color: var(--color-primary); background
   transition: background-color 0.15s;
 }
 .example:hover { background: var(--color-soft); }
-.example__kind { grid-column: 1; font-size: 0.9375rem; font-weight: 700; color: var(--color-text-sub); }
+.example__kind { grid-column: 1; font-size: 1rem; font-weight: 700; color: var(--color-text-sub); }
 .example__name { grid-column: 1; font-size: 1.25rem; font-weight: 900; }
 .example__arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--color-primary); }
 .example__kind::before {
@@ -119,7 +119,7 @@ html[data-contrast="high"] .card__soon { color: var(--color-primary); background
   max-width: 30rem;
   margin: 0 auto;
   padding: 0 var(--page-pad) 2rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--color-text-sub);
 }
 

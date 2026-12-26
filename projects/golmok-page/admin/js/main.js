@@ -31,8 +31,8 @@ function initView() {
   const contrastBtn = $('contrast-btn');
   let size = Number(root.getAttribute('data-size')) || 0;
   const paintSize = () => {
-    $('size-label').textContent = SIZE_NAMES[size];
-    sizeBtn.setAttribute('aria-label', `글자 크기 바꾸기 (지금: ${SIZE_NAMES[size]})`);
+    $('size-label').textContent = `글자 ${SIZE_NAMES[size]}`;
+    sizeBtn.setAttribute('aria-label', `글자 ${SIZE_NAMES[size]}, 눌러서 크기 바꾸기`);
   };
   sizeBtn.addEventListener('click', () => {
     size = (size + 1) % 3;
