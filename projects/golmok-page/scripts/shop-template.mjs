@@ -48,7 +48,14 @@ function hoursInfo(shop) {
 
 const price = (p) => (typeof p === 'number' ? `${p.toLocaleString('ko-KR')}원` : esc(p));
 
-const priceTag = (m) => (m.sizes ? `${esc(m.sizes[0].label)} ${price(m.sizes[0].price)}부터` : `<span data-price="${esc(m.name)}">${price(m.price)}</span>`);
+/* 가격마다 이름표: 메뉴 이름, 크기가 있으면 "이름|소" (사장님이 바꾼 가격을 이 이름표로 찾아 넣는다) */
+export const priceKey = (m, z) => (z ? `${m.name}|${z.label}` : m.name);
+const priceSpan = (m, z) => `<span data-price="${esc(priceKey(m, z))}">${price((z || m).price)}</span>`;
+const priceTag = (m) => (m.sizes ? `${esc(m.sizes[0].label)} ${priceSpan(m, m.sizes[0])}부터` : priceSpan(m));
+/* 숫자 가격만 모은 목록 (관리 화면의 가격 바꾸기가 읽음) */
+const priceList = (menu) => menu.categories.flatMap((c) => c.items.filter((m) => !m.trial).flatMap((m) => (m.sizes || [null])
+  .map((z) => ({ key: priceKey(m, z), group: c.name, name: m.name, ...(z ? { size: z.label } : {}), price: (z || m).price }))))
+  .filter((p) => Number.isInteger(p.price));
 const allItems = (menu) => menu.categories.flatMap((c) => c.items);
 
 /* 많이 찾는 메뉴: 사진 카드 */
@@ -90,7 +97,7 @@ ${c.items.map((m) => {
     const desc = m.desc ? `<p class="menu-item__desc">${rich(m.desc)}</p>` : '';
     // 소·중·대처럼 크기별 가격이 있는 메뉴는 한 줄에 나란히
     if (m.sizes) {
-      const sizes = m.sizes.map((z) => `<div class="sizes__row"><dt>${esc(z.label)}</dt><dd>${price(z.price)}</dd></div>`).join('');
+      const sizes = m.sizes.map((z) => `<div class="sizes__row"><dt>${esc(z.label)}</dt><dd>${priceSpan(m, z)}</dd></div>`).join('');
       return `              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">${esc(m.name)}${badge}</p>${desc}<dl class="sizes">${sizes}</dl></li>`;
     }
     return `              <li class="menu-item${photos ? '' : ' menu-item--text'}"${m.trial ? ' data-fresh hidden' : ''}>${img}<p class="menu-item__name">${esc(m.name)}${badge}</p>${desc}<p class="menu-item__price">${priceTag(m)}</p></li>`;
@@ -308,7 +315,7 @@ ${shop.gallery.map((g) => `        <li class="gallery__item">
   </section>
 `;
 
-  const data = { id: shop.id, demo: Boolean(shop.demo), api: shop.demo ? '' : API_BASE, hours, closures: shop.closures || [] };
+  const data = { id: shop.id, demo: Boolean(shop.demo), api: shop.demo ? '' : API_BASE, hours, closures: shop.closures || [], prices: priceList(shop.menu) };
 
   return `<!DOCTYPE html>
 <!-- 자동으로 만든 파일이에요. 직접 고치지 말고 shop.json을 고친 뒤 node scripts/build-shops.mjs 를 실행하세요 -->

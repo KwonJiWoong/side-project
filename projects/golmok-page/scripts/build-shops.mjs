@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderShop, DAYS, toMin } from './shop-template.mjs';
+import { renderShop, priceKey, DAYS, toMin } from './shop-template.mjs';
 import { THEMES } from './shop-config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -77,6 +77,9 @@ function check(shop, dir, folder, parent) {
       if (m.trial && !shop.demo) bad.push(`menu ${m.name}: trial은 예시 가게에만 써요`);
     });
   });
+  const keys = (shop.menu?.categories || []).flatMap((c) => c.items || []).flatMap((m) => (Array.isArray(m.sizes) ? m.sizes.map((z) => priceKey(m, z)) : [priceKey(m)]));
+  keys.filter((k, i) => keys.indexOf(k) !== i).forEach((k) => bad.push(`menu ${k.replace('|', ' ')}: 같은 이름이 두 번 있어요 (가격을 바꿀 때 헷갈려요)`));
+  keys.filter((k) => k.length > 60).forEach((k) => bad.push(`menu ${k}: 이름은 60자까지`));
   photo(shop.menu?.photo, 'menu.photo');
 
   // 많이 찾는 메뉴·사장님 체험

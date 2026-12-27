@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../shop-kit/themes/navy/style.css">
   <script src="../../js/analytics.js" defer></script>
   <script src="../../shop-kit/shop.js" defer></script>
-  <script type="application/json" id="shop-data">{"id":"kodari-jongga-bonjeom","demo":false,"api":"https://u3tny8gba7.execute-api.ap-southeast-2.amazonaws.com","hours":[[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]]],"closures":[]}</script>
+  <script type="application/json" id="shop-data">{"id":"kodari-jongga-bonjeom","demo":false,"api":"https://u3tny8gba7.execute-api.ap-southeast-2.amazonaws.com","hours":[[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]],[[630,1290]]],"closures":[],"prices":[{"key":"매콤코다리조림|소","group":"조림","name":"매콤코다리조림","size":"소","price":32000},{"key":"매콤코다리조림|중","group":"조림","name":"매콤코다리조림","size":"중","price":42000},{"key":"매콤코다리조림|대","group":"조림","name":"매콤코다리조림","size":"대","price":52000},{"key":"시래기코다리조림|소","group":"조림","name":"시래기코다리조림","size":"소","price":35000},{"key":"시래기코다리조림|중","group":"조림","name":"시래기코다리조림","size":"중","price":45000},{"key":"시래기코다리조림|대","group":"조림","name":"시래기코다리조림","size":"대","price":55000},{"key":"매콤 가오리조림|중","group":"조림","name":"매콤 가오리조림","size":"중","price":45000},{"key":"매콤 가오리조림|대","group":"조림","name":"매콤 가오리조림","size":"대","price":55000},{"key":"안심돈까스","group":"그 밖에","name":"안심돈까스","price":10000}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"코다리종가 본점","url":"https://golmokpage.com/shops/kodari-jongga-bonjeom/","image":"https://golmokpage.com/images/og.jpg","telephone":"031-988-2070","address":{"@type":"PostalAddress","streetAddress":"경기 김포시 태장로 784 한강블루 2층","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:30","closes":"21:30"}]}</script>
 </head>
 <body>
@@ -79,17 +79,17 @@
         <li class="featured__item">
           <img class="featured__img" src="images/menu-kodari.jpg" alt="" width="400" height="300" loading="lazy">
           <p class="featured__name">매콤코다리조림</p>
-          <p class="featured__price">소 32,000원부터</p>
+          <p class="featured__price">소 <span data-price="매콤코다리조림|소">32,000원</span>부터</p>
         </li>
         <li class="featured__item">
           <img class="featured__img" src="images/menu-siraegi.jpg" alt="" width="400" height="300" loading="lazy">
           <p class="featured__name">시래기코다리조림</p>
-          <p class="featured__price">소 35,000원부터</p>
+          <p class="featured__price">소 <span data-price="시래기코다리조림|소">35,000원</span>부터</p>
         </li>
         <li class="featured__item">
           <img class="featured__img" src="images/menu-gaori.jpg" alt="" width="400" height="300" loading="lazy">
           <p class="featured__name">매콤 가오리조림</p>
-          <p class="featured__price">중 45,000원부터</p>
+          <p class="featured__price">중 <span data-price="매콤 가오리조림|중">45,000원</span>부터</p>
         </li>
         </ul>
         <p class="section__note">사진은 연출된 이미지예요. 실제 음식과 다를 수 있어요.</p>
@@ -104,9 +104,9 @@
           <div class="menu-group">
             <h3 class="menu-group__name">조림</h3>
             <ul class="menu-list">
-              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">매콤코다리조림</p><dl class="sizes"><div class="sizes__row"><dt>소</dt><dd>32,000원</dd></div><div class="sizes__row"><dt>중</dt><dd>42,000원</dd></div><div class="sizes__row"><dt>대</dt><dd>52,000원</dd></div></dl></li>
-              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">시래기코다리조림</p><dl class="sizes"><div class="sizes__row"><dt>소</dt><dd>35,000원</dd></div><div class="sizes__row"><dt>중</dt><dd>45,000원</dd></div><div class="sizes__row"><dt>대</dt><dd>55,000원</dd></div></dl></li>
-              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">매콤 가오리조림</p><dl class="sizes"><div class="sizes__row"><dt>중</dt><dd>45,000원</dd></div><div class="sizes__row"><dt>대</dt><dd>55,000원</dd></div></dl></li>
+              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">매콤코다리조림</p><dl class="sizes"><div class="sizes__row"><dt>소</dt><dd><span data-price="매콤코다리조림|소">32,000원</span></dd></div><div class="sizes__row"><dt>중</dt><dd><span data-price="매콤코다리조림|중">42,000원</span></dd></div><div class="sizes__row"><dt>대</dt><dd><span data-price="매콤코다리조림|대">52,000원</span></dd></div></dl></li>
+              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">시래기코다리조림</p><dl class="sizes"><div class="sizes__row"><dt>소</dt><dd><span data-price="시래기코다리조림|소">35,000원</span></dd></div><div class="sizes__row"><dt>중</dt><dd><span data-price="시래기코다리조림|중">45,000원</span></dd></div><div class="sizes__row"><dt>대</dt><dd><span data-price="시래기코다리조림|대">55,000원</span></dd></div></dl></li>
+              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">매콤 가오리조림</p><dl class="sizes"><div class="sizes__row"><dt>중</dt><dd><span data-price="매콤 가오리조림|중">45,000원</span></dd></div><div class="sizes__row"><dt>대</dt><dd><span data-price="매콤 가오리조림|대">55,000원</span></dd></div></dl></li>
             </ul>
           </div>
           <div class="menu-group">

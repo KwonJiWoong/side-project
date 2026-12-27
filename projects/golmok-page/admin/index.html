@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="골목페이지 사장님 전용 화면이에요. 임시 휴무와 일찍 닫는 날을 휴대폰으로 바로 알릴 수 있어요.">
+  <meta name="description" content="골목페이지 사장님 전용 화면이에요. 쉬는 날을 알리고 메뉴 가격을 휴대폰으로 바로 바꿀 수 있어요.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#17202b">
   <title>가게 소식 관리 | 골목페이지</title>
@@ -28,6 +28,10 @@
     <symbol id="i-close-shop" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3.5 10h17M9 13.5l6 5M15 13.5l-6 5"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2.2" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-price" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 6l3.5 12L12 7l4.5 11L20 6M3 11h18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8.5 5 4 9.5 8.5 14M4.5 9.5H14a5 5 0 0 1 0 10h-3"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle fill="none" stroke="currentColor" stroke-width="2.2" cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
@@ -60,7 +64,7 @@
     <!-- 들어가기 -->
     <section class="screen" id="login-screen" aria-labelledby="login-title">
       <h1 class="screen__title" id="login-title">가게 소식 관리</h1>
-      <p class="screen__desc">임시 휴무와 일찍 닫는 날을 손님에게 바로 알려요.</p>
+      <p class="screen__desc">쉬는 날을 알리고, 메뉴 가격을 바꿔요.</p>
 
       <form class="form" id="login-form" novalidate>
         <div class="field">
@@ -137,12 +141,46 @@
       <p class="loading" id="loading" hidden>불러오는 중이에요…</p>
       <ul class="list" id="list" aria-live="polite"></ul>
 
+      <h2 class="sub-title">메뉴 가격</h2>
+      <button class="btn btn--line btn--block btn--big btn--go" type="button" id="price-open">
+        <svg class="icon" aria-hidden="true"><use href="#i-price"/></svg>가격 바꾸기<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+      </button>
+
       <div class="bottom">
         <a class="btn btn--line btn--block" id="page-link" href="../" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>내 가게 페이지 보기
         </a>
         <button class="btn btn--text" type="button" id="logout-btn">나가기</button>
       </div>
+    </section>
+
+    <!-- 가격 바꾸기 -->
+    <section class="screen" id="price-screen" aria-labelledby="price-title" hidden>
+      <button class="btn btn--line" type="button" id="price-back">
+        <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>뒤로
+      </button>
+      <h1 class="screen__title price-title" id="price-title" tabindex="-1">가격 바꾸기</h1>
+      <p class="screen__desc">숫자를 고치고 맨 아래 [저장하기]를 누르세요.</p>
+      <p class="loading" id="price-loading" hidden>가격을 불러오는 중이에요…</p>
+      <div class="price-fail" id="price-fail" hidden>
+        <p class="field__error" id="price-fail-text" role="alert"></p>
+        <button class="btn btn--line btn--block" type="button" id="price-retry">다시 불러오기</button>
+      </div>
+      <div class="undo" id="price-undo" hidden>
+        <p class="undo__title">방금 바꾼 가격</p>
+        <ul class="undo__list" id="undo-list"></ul>
+        <button class="btn btn--line btn--block" type="button" id="undo-btn">
+          <svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>전 가격으로 되돌리기
+        </button>
+      </div>
+      <form id="price-form" novalidate hidden>
+        <div id="price-groups"></div>
+        <p class="field__hint price-help">메뉴를 새로 넣거나 빼는 것, 이름과 사진을 바꾸는 것은 골목페이지에 카톡으로 말씀해 주세요.</p>
+        <div class="save">
+          <p class="field__error" id="price-error" role="alert" hidden></p>
+          <button class="btn btn--main btn--block btn--big" type="submit" id="price-save">저장하기</button>
+        </div>
+      </form>
     </section>
   </main>
 

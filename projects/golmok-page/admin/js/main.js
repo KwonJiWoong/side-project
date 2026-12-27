@@ -13,6 +13,7 @@ const DEMO_SHOPS = {
   'demo-cafe': '모래시계 커피',
   'demo-restaurant': '솥밥집 고요',
 };
+const shopPage = (shop) => SHOP_PAGES[shop] || `../shops/${shop}/`;
 const DEMO_PIN = '000000';
 const isDemo = (shop) => !API_BASE || Boolean(DEMO_SHOPS[shop]);
 
@@ -91,7 +92,30 @@ function demoList(shop) {
   try { return JSON.parse(store.get(demoKey(shop)) || '[]'); } catch (e) { return []; }
 }
 
+// 예시 가게의 바꾼 가격 { prices, last } (서버와 같은 모양)
+const demoPriceKey = (shop) => `gp-demo-prices-${shop}`;
+function demoPrices(shop) {
+  try { return { prices: {}, last: [], ...JSON.parse(store.get(demoPriceKey(shop)) || '{}') }; } catch (e) { return { prices: {}, last: [] }; }
+}
+
 const api = {
+  async prices(session) {
+    if (isDemo(session.shop)) return demoPrices(session.shop);
+    return request('GET', `/shops/${session.shop}/prices`);
+  },
+  async setPrices(session, body) {
+    if (!isDemo(session.shop)) return request('POST', `/shops/${session.shop}/prices`, body, session.token);
+    const { prices, last } = demoPrices(session.shop);
+    let next = [];
+    if (body.undo) {
+      last.forEach((c) => { if (c.before) prices[c.key] = c.before; else delete prices[c.key]; });
+    } else {
+      next = body.changes.map(({ key, price, base }) => ({ key, before: prices[key] || null, after: { price, base } }));
+      body.changes.forEach(({ key, price, base }) => { if (price === base) delete prices[key]; else prices[key] = { price, base }; });
+    }
+    store.set(demoPriceKey(session.shop), JSON.stringify({ prices, last: next }));
+    return { prices, last: next };
+  },
   async login(shop, pin) {
     if (isDemo(shop)) {
       if (!DEMO_SHOPS[shop] || pin !== DEMO_PIN) throw new Error('가게 코드나 비밀번호가 맞지 않아요.');
@@ -161,6 +185,7 @@ function confirmBox(title, text, okLabel) {
 let session = null;
 
 function showLogin() {
+  $('price-screen').hidden = true;
   $('demo-banner').hidden = true;
   $('manage-screen').hidden = true;
   $('login-screen').hidden = false;
@@ -169,9 +194,10 @@ function showLogin() {
 async function showManage() {
   $('demo-banner').hidden = !isDemo(session.shop);
   $('login-screen').hidden = true;
+  $('price-screen').hidden = true;
   $('manage-screen').hidden = false;
   $('shop-name').textContent = session.name;
-  $('page-link').href = SHOP_PAGES[session.shop] || `../shops/${session.shop}/`;
+  $('page-link').href = shopPage(session.shop);
   $('shop-name').focus();
   await refresh();
 }
@@ -295,6 +321,190 @@ async function onPickSubmit(e) {
   if (await submitClosure(closure)) $('pick-form').hidden = true;
 }
 
+// ===== 가격 바꾸기 =====
+const won = (n) => `${n.toLocaleString('ko-KR')}원`;
+// 화살표에서 줄이 나뉘지 않게 붙여 쓴다
+const arrow = (a, b) => `${won(a)}\u00a0→\u00a0${won(b)}`;
+const priceName = (p) => (p.size ? `${p.name} ${p.size}` : p.name);
+const PRICE_MIN = 100;
+const PRICE_MAX = 1000000;
+let menu = []; // [{ key, name, size, group, price(파일 가격), now(지금 보이는 가격), input, note }]
+
+// 입력 칸의 숫자 ("33,000원"처럼 적어도 읽는다). 비었거나 숫자가 아니면 null
+function readPrice(p) {
+  const text = p.input.value.replace(/[,\s원]/g, '');
+  return /^\d{1,9}$/.test(text) ? Number(text) : null;
+}
+const changedPrices = () => menu.filter((p) => readPrice(p) !== p.now);
+
+function paintPrice(p) {
+  const value = readPrice(p);
+  const changed = value !== p.now;
+  p.row.classList.toggle('is-changed', changed);
+  p.note.textContent = changed && value !== null ? arrow(p.now, value) : '';
+  p.input.removeAttribute('aria-invalid');
+  const n = changedPrices().length;
+  $('price-save').textContent = n ? `바꾼 가격 ${n}개 저장하기` : '저장하기';
+  $('price-error').hidden = true;
+}
+
+function renderPrices(data) {
+  const box = $('price-groups');
+  box.innerHTML = '';
+  let group = null;
+  let list;
+  menu.forEach((p, i) => {
+    const c = data.prices[p.key];
+    p.now = c && c.base === p.price ? c.price : p.price;
+    if (p.group !== group) {
+      group = p.group;
+      const h = document.createElement('h2');
+      h.className = 'sub-title';
+      h.textContent = group;
+      list = document.createElement('ul');
+      list.className = 'prices';
+      box.append(h, list);
+    }
+    // 소·중·대가 있는 메뉴는 이름을 한 번만 적고 그 아래에 크기별로 놓는다
+    if (p.size && (i === 0 || menu[i - 1].name !== p.name || !menu[i - 1].size)) {
+      const head = document.createElement('li');
+      head.className = 'price-head';
+      head.textContent = p.name;
+      head.setAttribute('aria-hidden', 'true');
+      list.appendChild(head);
+    }
+    p.row = document.createElement('li');
+    p.row.className = p.size ? 'price price--size' : 'price';
+    const label = document.createElement('label');
+    label.className = 'price__name';
+    label.htmlFor = `price-${i}`;
+    if (p.size) {
+      const full = document.createElement('span');
+      full.className = 'sr-only';
+      full.textContent = `${p.name} `;
+      label.append(full, p.size);
+    } else label.textContent = p.name;
+    const field = document.createElement('span');
+    field.className = 'price__field';
+    p.input = document.createElement('input');
+    p.input.className = 'field__input price__input';
+    p.input.type = 'text';
+    p.input.inputMode = 'numeric';
+    p.input.autocomplete = 'off';
+    p.input.maxLength = 11;
+    p.input.id = `price-${i}`;
+    p.input.value = p.now.toLocaleString('ko-KR');
+    p.input.setAttribute('aria-describedby', `price-note-${i}`);
+    const unit = document.createElement('span');
+    unit.textContent = '원';
+    field.append(p.input, unit);
+    p.note = document.createElement('p');
+    p.note.className = 'price__note';
+    p.note.id = `price-note-${i}`;
+    p.row.append(label, field, p.note);
+    list.appendChild(p.row);
+    p.input.addEventListener('input', () => paintPrice(p));
+    p.input.addEventListener('blur', () => { const v = readPrice(p); if (v !== null) p.input.value = v.toLocaleString('ko-KR'); });
+  });
+  $('price-save').textContent = '저장하기';
+  $('price-error').hidden = true;
+
+  // 방금 바꾼 것 (그 뒤 파일 가격이 새로 올라갔으면 되돌릴 수 없어서 보이지 않는다)
+  const last = data.last.map((c) => ({ ...c, item: menu.find((p) => p.key === c.key) }));
+  const canUndo = last.length > 0 && last.every((c) => c.item && c.item.price === c.after.base);
+  $('price-undo').hidden = !canUndo;
+  $('undo-list').innerHTML = '';
+  if (canUndo) {
+    last.forEach((c) => {
+      const li = document.createElement('li');
+      const before = c.before && c.before.base === c.item.price ? c.before.price : c.item.price;
+      li.textContent = `${priceName(c.item)}\n${arrow(before, c.after.price)}`;
+      $('undo-list').appendChild(li);
+    });
+  }
+}
+
+async function openPrices() {
+  $('manage-screen').hidden = true;
+  $('price-screen').hidden = false;
+  $('price-form').hidden = true;
+  $('price-undo').hidden = true;
+  $('price-fail').hidden = true;
+  $('price-loading').hidden = false;
+  window.scrollTo(0, 0);
+  $('price-title').focus();
+  try {
+    // 메뉴 목록은 가게 페이지에 들어 있는 것을 그대로 읽는다
+    const res = await fetch(shopPage(session.shop), { cache: 'no-store' }).catch(() => null);
+    if (!res) throw new Error('인터넷 연결을 확인해 주세요.');
+    const el = res.ok && new DOMParser().parseFromString(await res.text(), 'text/html').getElementById('shop-data');
+    if (!el) throw new Error('가게 페이지가 아직 준비되지 않았어요. 골목페이지에 알려 주세요.');
+    const items = JSON.parse(el.textContent).prices || [];
+    if (!items.length) throw new Error('여기서 바꿀 수 있는 가격이 없어요. 골목페이지에 알려 주세요.');
+    const data = await api.prices(session);
+    menu = items;
+    renderPrices(data);
+    $('price-form').hidden = false;
+  } catch (e) {
+    if (!session) return;
+    $('price-fail-text').textContent = e.message;
+    $('price-fail').hidden = false;
+  } finally {
+    $('price-loading').hidden = true;
+  }
+}
+
+function priceError(p, msg) {
+  const e = $('price-error');
+  e.textContent = msg;
+  e.hidden = false;
+  p.input.setAttribute('aria-invalid', 'true');
+  p.input.focus();
+}
+
+async function onPriceSubmit(e) {
+  e.preventDefault();
+  const list = changedPrices();
+  if (!list.length) { showToast('바꾼 가격이 없어요.'); return; }
+  for (const p of list) {
+    const v = readPrice(p);
+    if (v === null) { priceError(p, `${priceName(p)}: 가격을 숫자로 넣어 주세요.`); return; }
+    if (v < PRICE_MIN || v > PRICE_MAX) { priceError(p, `${priceName(p)}: 100원부터 100만 원까지 넣을 수 있어요.`); return; }
+    if (v % 10) { priceError(p, `${priceName(p)}: 10원 단위로 넣어 주세요.`); return; }
+  }
+  // 0을 하나 빼먹거나 더 넣는 실수를 한 번 더 알려 준다
+  const far = list.filter((p) => readPrice(p) < p.now / 2 || readPrice(p) > p.now * 2);
+  const lines = list.map((p) => `${priceName(p)}\n${arrow(p.now, readPrice(p))}`);
+  if (far.length) lines.push(`※ ${far.map(priceName).join(', ')}: 값이 많이 바뀌어요. 0의 개수가 맞는지 봐 주세요.`);
+  if (!await confirmBox('이 가격으로 바꿀까요?', lines.join('\n\n'), '네, 바꿀게요')) return;
+  await savePrices({ changes: list.map((p) => ({ key: p.key, price: readPrice(p), base: p.price })) }, '가격을 바꿨어요. 가게 페이지에 바로 보여요.');
+}
+
+async function savePrices(body, done) {
+  const btns = [$('price-save'), $('undo-btn')];
+  btns.forEach((b) => { b.disabled = true; });
+  try {
+    renderPrices(await api.setPrices(session, body));
+    showToast(done);
+    window.scrollTo(0, 0);
+    $('price-title').focus();
+  } catch (e) {
+    showToast(e.message);
+  } finally {
+    btns.forEach((b) => { b.disabled = false; });
+  }
+}
+
+async function onUndo() {
+  const text = [...$('undo-list').children].map((li) => li.textContent).join('\n\n');
+  if (await confirmBox('전 가격으로 되돌릴까요?', `바꿨던 내용\n\n${text}`, '네, 되돌릴게요')) await savePrices({ undo: true }, '전 가격으로 되돌렸어요.');
+}
+
+async function onPriceBack() {
+  if (!$('price-form').hidden && changedPrices().length && !await confirmBox('저장하지 않고 나갈까요?', '고친 가격이 사라져요.', '네, 나갈게요')) return;
+  await showManage();
+}
+
 // ===== 들어가기 / 나가기 =====
 async function onLogin(e) {
   e.preventDefault();
@@ -331,6 +541,11 @@ $('pick-cancel').addEventListener('click', () => { $('pick-form').hidden = true;
 $('pick-form').querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', paintPick));
 $('from-date').addEventListener('change', () => { $('to-date').min = $('from-date').value; });
 document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => onQuick(b.dataset.quick)));
+$('price-open').addEventListener('click', openPrices);
+$('price-retry').addEventListener('click', openPrices);
+$('price-back').addEventListener('click', onPriceBack);
+$('price-form').addEventListener('submit', onPriceSubmit);
+$('undo-btn').addEventListener('click', onUndo);
 $('logout-btn').addEventListener('click', async () => {
   if (await confirmBox('나갈까요?', '다음에 들어올 때 비밀번호를 다시 넣어야 해요.', '나가기')) logout();
 });

@@ -10,7 +10,7 @@
 - 배포: CodeBuild `golmok-page-deploy` (스택 `golmok-page-deploy` = `deploy/codebuild.yml`)가 공개 저장소 main을 받아 `deploy/buildspec.yml` 실행
   - 올리기 전에 `scripts/build-shops.mjs`로 가게 페이지를 다시 만든다. shop.json이 틀리면 배포가 멈추고 지금 사이트는 그대로 남음
   - 올리지 않는 것: PLAN.md, DEPLOY.md, deploy/, scripts/, shop.json, images/brand/, _old/
-- 휴무 서버: `services/golmok-api/README.md` (스택 `golmok-api`)
+- 휴무 · 가격 서버: `services/golmok-api/README.md` (스택 `golmok-api`)
 - 요금: **CloudFront 정액 무료 플랜**(구독 `sub_3NmOi15fXeFvTEMjIYghYPWEM94`) — 배포·WAF·Route 53 호스팅 영역까지 월 $0 (요청 100만·전송 100GB까지)
   - 필수 조건: WAF 웹 ACL `golmok-page-plan-acl`(us-east-1) 연결, PriceClass_All. 이 둘을 바꾸면 플랜이 깨질 수 있음
   - 예산 알림 `golmok-page-monthly-5usd`: 실제 4달러(80%) 넘거나 5달러 넘을 것으로 예상되면 kjwworks92@gmail.com 으로 메일. 크레딧으로 깎기 전 실제 사용 금액 기준 (2026-12-26 변경 · 크레딧 때문에 사용액이 0으로 보여 알림이 안 울렸음 · 버린 안: 그대로 두기)
@@ -41,6 +41,12 @@
   - `notice`: 가게 소식 한 줄. 쉬는 날은 여기 적지 말고 휴무로 넣기 (날짜가 자동으로 붙음)
 - 테마: navy(남색·크림·살구, 카페) · sign(간판 노랑·검정·초록, 메뉴를 차림표로 크게) · paper(한지·도장, 예약 식당)
 - 예시 가게에만 쓰는 항목: `trial`(사장님 체험하기 버튼), 메뉴의 `"trial": true`(체험에서 나오는 새 메뉴), 휴무의 `nextWeekDay`(항상 다음 주 그 요일). 실제 가게에 쓰면 만들기가 멈춤
+
+## 사장님이 직접 바꾸는 가격
+- 관리 화면(admin) → [가격 바꾸기]. **숫자 가격만** 바꿀 수 있고, "가격 변동" 같은 글자 가격·메뉴 추가·이름·사진은 `shop.json`에서 고침
+- 바꾼 가격은 서버에 있고 가게 페이지가 열릴 때 덮어씀. 파일(`shop.json`)의 가격이 그 뒤에 바뀌면 파일 가격이 이김
+- 검색에는 파일 가격이 읽힐 수 있어서, 가게 페이지를 고쳐 배포할 때 먼저 `node scripts/sync-prices.mjs`로 바뀐 가격을 `shop.json`에 옮겨 적기
+- 메뉴 이름이나 크기 이름을 바꾸면 그 메뉴에 바꿔 둔 가격은 풀리므로, 이름을 바꾸기 전에도 위 명령을 먼저 실행
 
 ## 새 가게 등록
 - `services/golmok-api/src`에서 `node add-shop.mjs --table golmok-api-ShopsTable-15DQS1S6RYW4L --shop <가게코드> --name "<가게 이름>" --pin <6자리>` (AWS 로그인, 리전 ap-southeast-2)
