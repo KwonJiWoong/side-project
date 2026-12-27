@@ -68,7 +68,8 @@ function check(shop, dir, folder, parent) {
         if (!Array.isArray(m.sizes) || m.sizes.length < 2 || m.sizes.length > 4) bad.push(`menu ${m.name}: sizes는 2~4개 (예: [{ "label": "소", "price": 32000 }])`);
         else m.sizes.forEach((z) => { if (!z.label || !okPrice(z.price)) bad.push(`menu ${m.name}: sizes마다 label과 price가 있어야 해요`); });
         if (m.price !== undefined) bad.push(`menu ${m.name}: sizes가 있으면 price는 빼 주세요`);
-        if (m.image || m.trial) bad.push(`menu ${m.name}: sizes 메뉴에는 사진·trial을 못 써요`);
+        if (m.trial) bad.push(`menu ${m.name}: sizes 메뉴에는 trial을 못 써요`);
+        if (m.image) file(m.image, `menu ${m.name} 사진`);
         return;
       }
       if (!okPrice(m.price)) bad.push(`menu ${m.name}: 가격은 4000 같은 숫자나 "무료" 같은 글자`);

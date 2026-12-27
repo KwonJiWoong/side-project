@@ -47,7 +47,8 @@
   </svg>
 
   <!-- 가게 소개 -->
-  <header class="hero hero--plain">
+  <header class="hero">
+    <img class="hero__bg" src="images/placeholder-1.jpg" alt="사진 자리 1: 대표 사진" width="1200" height="900">
     <div class="hero__inner">
       <div class="hero__head">
         <h1 class="hero__name">코다리종가</h1>
@@ -70,11 +71,35 @@
   </section>
 
   <main id="main" class="page">
+    <!-- 많이 찾는 메뉴 -->
+    <section class="section section--featured" aria-labelledby="featured-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="featured-title">많이 찾는 메뉴</h2>
+        <ul class="featured">
+        <li class="featured__item">
+          <img class="featured__img" src="images/placeholder-2.jpg" alt="" width="400" height="300" loading="lazy">
+          <p class="featured__name">매콤코다리조림</p>
+          <p class="featured__price">소 32,000원부터</p>
+        </li>
+        <li class="featured__item">
+          <img class="featured__img" src="images/placeholder-3.jpg" alt="" width="400" height="300" loading="lazy">
+          <p class="featured__name">시래기코다리조림</p>
+          <p class="featured__price">소 35,000원부터</p>
+        </li>
+        <li class="featured__item">
+          <img class="featured__img" src="images/placeholder-4.jpg" alt="" width="400" height="300" loading="lazy">
+          <p class="featured__name">매콤 가오리조림</p>
+          <p class="featured__price">중 45,000원부터</p>
+        </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 메뉴 -->
     <section class="section section--menu" aria-labelledby="menu-title">
       <div class="section__inner">
         <div class="menu-board">
-          <h2 class="section__title" id="menu-title">메뉴</h2>
+          <h2 class="section__title" id="menu-title">전체 메뉴</h2>
           <div class="menu-group">
             <h3 class="menu-group__name">조림</h3>
             <ul class="menu-list">
@@ -106,6 +131,21 @@
       </div>
     </section>
 
+    <!-- 가게 둘러보기 -->
+    <section class="section section--gallery" aria-labelledby="look-title">
+      <div class="section__inner">
+      <h2 class="section__title" id="look-title">가게 둘러보기</h2>
+      <ul class="gallery">
+        <li class="gallery__item">
+          <figure>
+            <img class="gallery__img" src="images/placeholder-5.jpg" alt="사진 자리 5: 가게 안 모습" width="400" height="300" loading="lazy">
+            <figcaption class="gallery__cap">가게 안</figcaption>
+          </figure>
+        </li>
+      </ul>
+      </div>
+    </section>
+
     <!-- 영업시간 -->
     <section class="section section--hours" aria-labelledby="hours-title">
       <div class="section__inner">
@@ -124,6 +164,10 @@
     <section class="section section--map" aria-labelledby="map-title">
       <div class="section__inner">
       <h2 class="section__title" id="map-title">오시는 길</h2>
+      <figure class="place__photo">
+        <img src="images/placeholder-6.jpg" alt="사진 자리 6: 가게 입구와 간판" width="1184" height="864" loading="lazy">
+        
+      </figure>
       <address class="place">
         <p class="place__addr">경기 김포시 태장로 784 한강블루 2층</p>
         <p class="place__row"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>장기역 5번 출구에서 걸어서 15분</p>

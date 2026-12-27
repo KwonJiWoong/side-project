@@ -6,7 +6,11 @@
   "phone": "031-988-2070",
   "business": "사업자 정보 확인 중",
   "hero": {
-    "desc": "싱싱한 명태로 만드는 코다리조림"
+    "desc": "싱싱한 명태로 만드는 코다리조림",
+    "photo": {
+      "src": "images/placeholder-1.jpg",
+      "alt": "사진 자리 1: 대표 사진"
+    }
   },
   "links": {
     "naverMap": "https://naver.me/5PVDXo7b"
@@ -31,7 +35,8 @@
                 "label": "대",
                 "price": 52000
               }
-            ]
+            ],
+            "image": "images/placeholder-2.jpg"
           },
           {
             "name": "시래기코다리조림",
@@ -48,7 +53,8 @@
                 "label": "대",
                 "price": 55000
               }
-            ]
+            ],
+            "image": "images/placeholder-3.jpg"
           },
           {
             "name": "매콤 가오리조림",
@@ -61,7 +67,8 @@
                 "label": "대",
                 "price": 55000
               }
-            ]
+            ],
+            "image": "images/placeholder-4.jpg"
           }
         ]
       },
@@ -79,7 +86,12 @@
         ]
       }
     ],
-    "note": "고등어구이 · 우럭구이 · 삼치구이도 있어요. 가격은 가게에 물어봐 주세요."
+    "note": "고등어구이 · 우럭구이 · 삼치구이도 있어요. 가격은 가게에 물어봐 주세요.",
+    "featured": [
+      "매콤코다리조림",
+      "시래기코다리조림",
+      "매콤 가오리조림"
+    ]
   },
   "hours": {
     "월": [
@@ -108,11 +120,22 @@
   "place": {
     "address": "경기 김포시 태장로 784 한강블루 2층",
     "directions": "장기역 5번 출구에서 걸어서 15분",
-    "parking": "건물 주차장을 쓸 수 있어요"
+    "parking": "건물 주차장을 쓸 수 있어요",
+    "photo": {
+      "src": "images/placeholder-6.jpg",
+      "alt": "사진 자리 6: 가게 입구와 간판"
+    }
   },
   "callout": {
     "title": "포장 · 단체",
     "text": "포장과 단체 예약은 전화로 물어봐 주세요.",
     "label": "전화로 물어보기"
-  }
+  },
+  "gallery": [
+    {
+      "src": "images/placeholder-5.jpg",
+      "alt": "사진 자리 5: 가게 안 모습",
+      "caption": "가게 안"
+    }
+  ]
 }

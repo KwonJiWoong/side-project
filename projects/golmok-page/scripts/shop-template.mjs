@@ -48,7 +48,7 @@ function hoursInfo(shop) {
 
 const price = (p) => (typeof p === 'number' ? `${p.toLocaleString('ko-KR')}원` : esc(p));
 
-const priceTag = (m) => `<span data-price="${esc(m.name)}">${price(m.price)}</span>`;
+const priceTag = (m) => (m.sizes ? `${esc(m.sizes[0].label)} ${price(m.sizes[0].price)}부터` : `<span data-price="${esc(m.name)}">${price(m.price)}</span>`);
 const allItems = (menu) => menu.categories.flatMap((c) => c.items);
 
 /* 많이 찾는 메뉴: 사진 카드 */
