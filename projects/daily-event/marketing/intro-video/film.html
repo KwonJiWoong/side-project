@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>소소 우체국 소개 영상 촬영판</title>
+<style>
+  :root { --bg: #f6e6e1; --ink: #3a2a2e; --brand: #7b3345; --line: #e7cfd0; --s: 1.16; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { position: relative; font-family: 'Pretendard', sans-serif; color: var(--ink); }
+
+  /* ===== 폰 화면 ===== */
+  .phone { position: absolute; left: 240px; top: 26px; width: calc(390px * var(--s) + 28px); height: calc(844px * var(--s) + 28px);
+    padding: 14px; border-radius: 58px; background: #fffdf8; box-shadow: 0 0 0 2px var(--line), 0 30px 70px rgba(123, 51, 69, .18);
+    transition: opacity .6s, transform .6s; }
+  .phone__clip { width: calc(390px * var(--s)); height: calc(844px * var(--s)); border-radius: 44px; overflow: hidden; position: relative; background: #fff; }
+  .phone iframe { width: 390px; height: 844px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; position: absolute; left: 0; top: 0; transition: opacity .35s; }
+  .phone iframe.is-hidden { opacity: 0; }
+  .tap { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(123, 51, 69, .28);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); opacity: 0; transform: scale(1.5); pointer-events: none; z-index: 5; }
+  .tap--on { animation: tap .75s ease-out forwards; }
+  @keyframes tap { 0% { opacity: 0; transform: scale(1.6); } 35% { opacity: 1; transform: scale(1); } 60% { opacity: 1; transform: scale(.78); } 100% { opacity: 0; transform: scale(1.15); } }
+
+  /* ===== 자막 ===== */
+  .side { position: absolute; left: 860px; right: 110px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; transition: opacity .6s; }
+  .side__step { font-size: 30px; font-weight: 700; color: var(--brand); letter-spacing: .02em; margin-bottom: 28px; min-height: 40px; }
+  .side__text { font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 70px; line-height: 1.42; word-break: keep-all; min-height: 300px; }
+  .side__step, .side__text { transition: opacity .4s, transform .4s; }
+  .side--out .side__step, .side--out .side__text { opacity: 0; transform: translateY(14px); }
+  .side__brand { position: absolute; left: 0; bottom: 70px; font-size: 28px; font-weight: 700; color: var(--brand); }
+
+  /* ===== 끝 장면 ===== */
+  .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; transition: opacity .8s; }
+  .end__name { font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 124px; color: var(--brand); }
+  .end__line { font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 52px; margin-top: 34px; }
+  .end__url { margin-top: 64px; font-size: 60px; font-weight: 700; padding: 22px 56px; border: 3px solid var(--brand); border-radius: 999px; color: var(--brand); background: #fffdf8; }
+  body.is-end .phone { opacity: 0; transform: translateY(30px); }
+  body.is-end .side { opacity: 0; }
+  body.is-end .end { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="phone__clip">
+      <iframe id="app" title="소소 우체국"></iframe>
+      <iframe id="app2" title="소소 우체국 다음 화면" class="is-hidden"></iframe>
+      <span class="tap" id="tap"></span>
+    </div>
+  </div>
+
+  <div class="side side--out" id="side">
+    <p class="side__step" id="step"></p>
+    <p class="side__text" id="text"></p>
+    <p class="side__brand">소소 우체국 · tinyevent.kr</p>
+  </div>
+
+  <div class="end">
+    <p class="end__name">소소 우체국</p>
+    <p class="end__line">매일 새 초대장이 한 통씩,<br>가입 없이 바로 열어 볼 수 있어요</p>
+    <p class="end__url">tinyevent.kr</p>
+  </div>
+
+<script>
+/* ===== 장면 길이(초) — 목소리 길이에 맞춰 record.mjs가 ?d=... 로 바꿔 넣는다 ===== */
+const q = new URLSearchParams(location.search);
+const D = (q.get('d') || '7,8,7,11,7,7,9').split(',').map(Number);
+const S = 1.16;
+let app = document.getElementById('app');
+let next = document.getElementById('app2');
+const tapEl = document.getElementById('tap');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const key = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const SEEN = ['welcome', 'first-open', 'first-stamp', 'type-worker', 'stamp-3', 'stamp-5', 'stamp-7', 'stamp-10'];
+
+function seed(withHistory) {
+  const days = {};
+  const today = new Date();
+  if (withHistory) {
+    // 달력 장면용 예시 기록 (실제 사용자 기록이 아님)
+    const ids = ['w01', 'w03', 'w08', 'w11', 'w14', 'w17', 'w21', 'w25', 'w02', 'w09'];
+    [1, 2, 4, 5, 7, 8, 9, 12, 14, 15].forEach((n, i) => {
+      const x = new Date(today); x.setDate(today.getDate() - n);
+      days[key(x)] = { type: 'worker', eventId: ids[i], opened: true, accepted: true, done: true, memo: '' };
+    });
+    days[key(today)] = { type: 'worker', eventId: q.get('ev') || 'w06', opened: true, accepted: true, done: true, memo: '새소리가 들렸다' };
+  }
+  localStorage.setItem('daily-event', JSON.stringify({ v: 1, type: 'worker', introSeen: true, handoffClosed: true, homeTipClosed: true, days,
+    stkSeen: SEEN, stk: { welcome: key(today) }, weeklySeen: '9999-12-31',
+    boxIntroSeen: true, boxKeySaved: true, boxNudgeStamp: key(today) }));
+}
+
+function load(url, el = app) {
+  return new Promise((res) => {
+    el.onload = () => {
+      const st = el.contentDocument.createElement('style');
+      st.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}';
+      el.contentDocument.head.appendChild(st);
+      res();
+    };
+    el.src = url;
+  });
+}
+
+const doc = () => app.contentDocument;
+const win = () => app.contentWindow;
+const btn = (label) => [...doc().querySelectorAll('button')].find((b) => b.offsetParent && b.innerText.replace(/\s+/g, ' ').includes(label));
+
+async function tap(el) {
+  if (!el) { console.log('TAP_MISS'); return; }
+  const r = el.getBoundingClientRect();
+  tapEl.style.left = (r.left + r.width / 2) * S + 'px';
+  tapEl.style.top = (r.top + r.height / 2) * S + 'px';
+  tapEl.classList.remove('tap--on'); void tapEl.offsetWidth; tapEl.classList.add('tap--on');
+  await sleep(330);
+  el.click();
+}
+
+async function scrollTo(y, ms) {
+  const from = win().scrollY; const n = Math.max(1, Math.round(ms / 16));
+  for (let i = 1; i <= n; i++) {
+    const t = i / n; const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    win().scrollTo(0, from + (y - from) * e);
+    await sleep(16);
+  }
+}
+
+async function typeMemo(text) {
+  const input = doc().getElementById('memo'); if (!input) { console.log('MEMO_MISS'); return; }
+  const set = Object.getOwnPropertyDescriptor(win().HTMLInputElement.prototype, 'value').set;
+  for (let i = 1; i <= text.length; i++) {
+    set.call(input, text.slice(0, i));
+    const Ev = win().Event; input.dispatchEvent(new Ev('input', { bubbles: true }));
+    await sleep(130);
+  }
+}
+
+async function caption(step, text) {
+  const side = document.getElementById('side');
+  side.classList.add('side--out'); await sleep(380);
+  document.getElementById('step').textContent = step;
+  document.getElementById('text').innerHTML = text;
+  side.classList.remove('side--out');
+}
+
+/* 다음 화면은 숨은 틀에 미리 불러 두고, 넘어갈 때 겹쳐서 바꾼다 (빈 화면이 보이지 않게) */
+let pending = null;
+function preload(url, withHistory) {
+  if (withHistory) seed(true);
+  pending = load(url, next);
+}
+async function cut() {
+  await pending;
+  next.classList.remove('is-hidden'); app.classList.add('is-hidden');
+  [app, next] = [next, app];
+  await sleep(380);
+}
+
+window.ready = (async () => {
+  seed(false);
+  await load('/');
+  await sleep(1200);
+  // 봉투가 화면 가운데쯤 오도록
+  const box = doc().querySelector('.mailbox');
+  if (box) win().scrollTo(0, Math.max(0, box.getBoundingClientRect().top + win().scrollY - 150));
+  await document.fonts.ready;
+  return true;
+})();
+
+window.startFilm = async () => {
+  const t0 = Date.now();
+  const until = async (sec) => { const left = sec * 1000 - (Date.now() - t0); if (left > 0) await sleep(left); };
+  let at = 0;
+
+  // 1. 봉투 열기
+  caption('하루 한 통', '오늘의 초대장이<br>도착했어요');
+  await sleep(2400);
+  await tap(btn('초대장 열기'));
+  at += D[0]; await until(at);
+
+  // 2. 초대장 내용
+  caption('열어 보면', '오늘 해 볼 만한<br>작은 일이 하나.<br>거창하지 않아요');
+  at += D[1]; await until(at);
+
+  // 3. 초대 받기
+  caption('마음에 들면', '초대를 받고,<br>오늘 안에<br>한번 해 보세요');
+  await sleep(2200);
+  await tap(btn('도전할게요'));
+  at += D[2]; await until(at);
+
+  // 4. 소인 찍기 + 한 줄 기록
+  caption('해 봤다면', '소인을 꾹.<br>오늘이 편지 한 통으로<br>남아요');
+  await sleep(2000);
+  await tap(btn('완료 소인 찍기'));
+  await sleep(3200);
+  const memo = doc().getElementById('memo');
+  if (memo) await scrollTo(win().scrollY + memo.getBoundingClientRect().top - 420, 700);
+  await typeMemo('새소리가 들렸다');
+  await sleep(900);
+  preload('/?tab=calendar', true);
+  at += D[3]; await until(at);
+
+  // 5. 달력
+  await cut();
+  preload('/events.html', false);
+  caption('하루하루', '찍은 소인은<br>달력에 차곡차곡<br>쌓여요');
+  await sleep(1800);
+  await scrollTo(260, 1600);
+  at += D[4]; await until(at);
+
+  // 6. 초대장 모음
+  await cut();
+  caption('준비된 초대장', '길 바꾸기, 관찰하기…<br>모두 75가지예요');
+  await sleep(1200);
+  await scrollTo(1500, (D[5] - 2.2) * 1000);
+  at += D[5]; await until(at);
+
+  // 7. 끝
+  document.body.classList.add('is-end');
+  at += D[6]; await until(at);
+  window.filmDone = true;
+};
+</script>
+</body>
+</html>
