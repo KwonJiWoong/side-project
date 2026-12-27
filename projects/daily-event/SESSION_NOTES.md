@@ -10,7 +10,8 @@
 > 2026-12-27 · 유튜브 소개 영상(가로, 약 1분)을 만들기 시작 · 실제 사이트를 폰 화면 틀에 넣어 녹화 + 구글 TTS(Chirp 3 HD, 도파민 메뉴판의 Kore · Leda와 다른 목소리) + 자막. 조회수용이 아니라 대표 영상 · 사이트 · 블로그에 붙이는 자료 · 버린 안: AI 영상 생성(Veo, 초당 0.4달러 · 실제 화면과 다름), 1분 30초 길이
 >   - 녹화: `marketing/intro-video/film.html`(장면 · 자막) + `record.mjs`(가짜 시계로 한 프레임씩). `npm run build` → `npx vite preview --port 4180` → `node marketing/intro-video/record.mjs`. 달력 장면의 소인은 예시 기록
 >   - 목소리: 스택 `tinyevent-tts`(Lambda `tinyevent-tts` · 역할 `tinyevent-tts-role`), 키는 SSM `/tinyevent/tts/api-key`, 결과는 S3 `tinyevent-yt-videos/tts/`. 코드 `services/tinyevent-tts`
->   - **막힌 것**: 작업 공간과 PC 셸 둘 다 S3 주소가 막혀 음성 파일을 가져오지 못함 → 허용 도메인에 `s3.ap-southeast-2.amazonaws.com` 추가하거나, 사용자가 파일을 내려받아 연결된 폴더에 넣어 줘야 함. 목소리 후보 3개(Sulafat · Achernar · Vindemiatrix)는 `tts/sample/`에 있음
+>   - 음성 가져오기: 사용자가 claude.ai 설정 → 기능의 추가 허용 도메인에 `s3.ap-southeast-2.amazonaws.com`을 넣음(12/27). Lambda `{sign:[key]}`가 주는 경로형 주소로 내려받음
+>   - 소리: `marketing/intro-video/mix.py <목소리>`(배경음 합성 + 내레이션 배치), 장면 · 문장 길이는 `timing.json`. 목소리 후보 Sulafat · Achernar · Vindemiatrix 세 판을 만들어 사용자가 고르는 중
 
 ## 1. 서비스 한눈에
 

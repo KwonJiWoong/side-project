@@ -1,13 +1,13 @@
 // 소소 우체국 소개 영상 녹화 — 빌드한 사이트를 폰 화면 틀에 넣고, 시계를 한 프레임씩 넘기며 찍는다
 // 쓰는 법: npm run build && npx vite preview --port 4180 → node marketing/intro-video/record.mjs
-//   D=7,8,7,11,7,7,9 (장면 길이·초)  OUT=marketing/intro-video/out/silent.mp4  STILLS=3,10,20 (그 초의 화면만 저장)
+//   장면 길이는 timing.json의 scenes (D=... 로 바꿀 수 있음)  OUT=marketing/intro-video/out/silent.mp4  STILLS=3,10,20 (그 초의 화면만 저장)
 import fs from 'fs';
 import path from 'path';
 import { spawn } from 'child_process';
 const { chromium } = await import(process.env.PW ?? '/opt/npm-tools/node_modules/playwright/index.mjs');
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
-const D = process.env.D || '7,8,7,11,7,7,9';
+const D = process.env.D || JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'timing.json'), 'utf8')).scenes.join(',');
 const TOTAL = D.split(',').map(Number).reduce((a, b) => a + b, 0);
 const FPS = 30;
 const OUT = process.env.OUT || path.join(HERE, 'out/silent.mp4');
