@@ -11,7 +11,7 @@
 >   - 녹화: `marketing/intro-video/film.html`(장면 · 자막) + `record.mjs`(가짜 시계로 한 프레임씩). `npm run build` → `npx vite preview --port 4180` → `node marketing/intro-video/record.mjs`. 달력 장면의 소인은 예시 기록
 >   - 목소리: 스택 `tinyevent-tts`(Lambda `tinyevent-tts` · 역할 `tinyevent-tts-role`), 키는 SSM `/tinyevent/tts/api-key`, 결과는 S3 `tinyevent-yt-videos/tts/`. 코드 `services/tinyevent-tts`
 >   - 음성 가져오기: 사용자가 claude.ai 설정 → 기능의 추가 허용 도메인에 `s3.ap-southeast-2.amazonaws.com`을 넣음(12/27). Lambda `{sign:[key]}`가 주는 경로형 주소로 내려받음
->   - 소리: `marketing/intro-video/mix.py <목소리>`(배경음 합성 + 내레이션 배치), 장면 · 문장 길이는 `timing.json`. 목소리는 **Achernar**로 결정(12/27, 버린 안: Sulafat · Vindemiatrix). 말이 조금 느리다는 의견 → TTS `rate` 1.12는 빠르다고 해서 1.06으로 맞춰 확정(42.8초). 썸네일은 `marketing/intro-video/thumb.html`. 유튜브 업로드는 사용자 확인 뒤(링크는 `?utm_source=youtube&utm_medium=intro`)
+>   - 소리: `marketing/intro-video/mix.py <목소리>`(배경음 합성 + 내레이션 배치), 장면 · 문장 길이는 `timing.json`. 목소리는 **Achernar**로 결정(12/27, 버린 안: Sulafat · Vindemiatrix). 말이 조금 느리다는 의견 → TTS `rate` 1.12는 빠르다고 해서 1.06으로 맞춰 확정(42.8초). 썸네일은 `marketing/intro-video/thumb.html`. 12/27 일부 공개로 업로드 https://youtu.be/q0UeXVamPzo (Lambda `tinyevent-yt-daily-post` 직접 모드, 영상 파일은 `yt-shorts` 브랜치 `intro/`, 링크 `?utm_source=youtube&utm_medium=intro`). 남은 일: 사용자가 확인 뒤 공개 전환 · 썸네일 직접 넣기 · 대표 영상 지정
 
 ## 1. 서비스 한눈에
 
