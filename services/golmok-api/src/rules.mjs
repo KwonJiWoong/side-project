@@ -3,6 +3,10 @@ export const MAX_UPCOMING = 40;      // 가게 하나에 남겨 둘 수 있는 �
 export const MAX_AHEAD_DAYS = 180;   // 얼마나 먼 날까지 등록할 수 있나
 export const MAX_SPAN_DAYS = 31;     // 한 번에 쉬는 최대 일수
 export const MAX_MESSAGE = 60;
+export const MIN_PRICE = 100;
+export const MAX_PRICE = 1000000;
+export const MAX_CHANGES = 60;      // 한 번에 바꿀 수 있는 가격 수
+export const MAX_PRICES = 200;      // 가게 하나에 남겨 둘 수 있는 바꾼 가격 수
 
 export const validShop = (id) => typeof id === 'string' && /^[a-z0-9-]{3,40}$/.test(id);
 export const validPin = (pin) => typeof pin === 'string' && /^\d{6}$/.test(pin);
@@ -57,4 +61,24 @@ export function validClosure(input, now = new Date()) {
   if (until) closure.until = until;
   if (message) closure.message = message;
   return { closure };
+}
+
+/* 가격 바꾸기 검사 → { changes } 또는 { error }
+   key: 메뉴 이름 (크기가 있으면 "이름|소"), price: 새 가격, base: 가게 페이지 파일(shop.json)에 적힌 가격 */
+export function validPrices(input) {
+  const list = input && input.changes;
+  if (!Array.isArray(list) || !list.length) return { error: '바꾼 가격이 없어요.' };
+  if (list.length > MAX_CHANGES) return { error: `한 번에 ${MAX_CHANGES}개까지 바꿀 수 있어요.` };
+  const okPrice = (n) => Number.isInteger(n) && n >= MIN_PRICE && n <= MAX_PRICE;
+  const seen = new Set();
+  const changes = [];
+  for (const c of list) {
+    if (!c || typeof c.key !== 'string' || !c.key.trim() || c.key.length > 60 || /[\u0000-\u001f\u007f<>]/.test(c.key) || seen.has(c.key)) return { error: '메뉴를 찾을 수 없어요. 화면을 새로 열어 주세요.' };
+    if (!okPrice(c.price)) return { error: '가격은 100원부터 100만 원까지 넣을 수 있어요.' };
+    if (c.price % 10) return { error: '가격은 10원 단위로 넣어 주세요.' };
+    if (!Number.isInteger(c.base) || c.base < 0 || c.base > MAX_PRICE) return { error: '메뉴를 찾을 수 없어요. 화면을 새로 열어 주세요.' };
+    seen.add(c.key);
+    changes.push({ key: c.key, price: c.price, base: c.base });
+  }
+  return { changes };
 }

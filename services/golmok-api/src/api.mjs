@@ -1,14 +1,16 @@
-/* 골목페이지 휴무 API
+/* 골목페이지 휴무 · 가격 API
    GET    /shops/{shop}/closures          누구나: 오늘 이후 휴무 목록 (가게 페이지가 읽음)
    POST   /shops/{shop}/login             { pin } → { token, name }
    POST   /shops/{shop}/closures          (토큰) 휴무 등록
-   DELETE /shops/{shop}/closures/{id}     (토큰) 휴무 지우기 */
+   DELETE /shops/{shop}/closures/{id}     (토큰) 휴무 지우기
+   GET    /shops/{shop}/prices            누구나: 사장님이 바꾼 가격 (가게 페이지가 읽음)
+   POST   /shops/{shop}/prices            (토큰) 가격 바꾸기 { changes } 또는 방금 바꾼 것 되돌리기 { undo: true } */
 import { randomBytes } from 'node:crypto';
-import { validShop, validPin, validClosure, todayKST, addDays, MAX_UPCOMING } from './rules.mjs';
+import { validShop, validPin, validClosure, validPrices, todayKST, addDays, MAX_UPCOMING, MAX_PRICES } from './rules.mjs';
 import { checkPin, makeToken, readToken, MAX_FAILS, LOCK_MINUTES } from './auth.mjs';
 import * as db from './db.mjs';
 
-const MAX_BODY = 4 * 1024;
+const MAX_BODY = 16 * 1024;
 
 const reply = (status, body, cache = 'no-store') => ({
   statusCode: status,
@@ -49,6 +51,21 @@ async function authShop(event, shop) {
   const meta = await db.getShop(shop);
   if (!meta || (meta.tokenVersion || 1) !== data.v) return null;
   return meta;
+}
+
+/* 가격: base(파일에 적힌 가격)를 같이 둔다.
+   나중에 파일의 가격을 새로 고쳐 올리면 base와 달라져서, 예전에 바꾼 가격은 저절로 쓰이지 않는다 */
+const pricesOf = (p) => ({ ok: true, prices: p.items || {}, last: p.last || [] });
+function applyPrices(old, changes) {
+  const items = { ...(old.items || {}) };
+  const last = changes.map((c) => ({ key: c.key, before: items[c.key] || null, after: { price: c.price, base: c.base } }));
+  changes.forEach((c) => { if (c.price === c.base) delete items[c.key]; else items[c.key] = { price: c.price, base: c.base }; });
+  return { items, last };
+}
+function undoPrices(old) {
+  const items = { ...(old.items || {}) };
+  old.last.forEach((c) => { if (c.before) items[c.key] = c.before; else delete items[c.key]; });
+  return { items, last: [] };
 }
 
 /* Lambda는 (event, context, callback)으로 부르므로 시각은 따로 받는다 */
@@ -114,6 +131,26 @@ export async function route(event, now = new Date()) {
       if (!target) return fail(404, '이미 지워진 일정이에요.');
       await db.deleteClosure(shop, target.sk);
       return reply(200, { ok: true });
+    }
+
+    if (route === 'GET /shops/{shop}/prices') {
+      return reply(200, pricesOf(await db.getPrices(shop)), 'public, max-age=30');
+    }
+
+    if (route === 'POST /shops/{shop}/prices') {
+      const meta = await authShop(event, shop);
+      if (!meta) return fail(401, '다시 들어와 주세요.');
+      const body = readBody(event);
+      const undo = Boolean(body && body.undo === true);
+      const checked = undo ? {} : validPrices(body);
+      if (checked.error) return fail(400, checked.error);
+      const old = await db.getPrices(shop);
+      if (undo && !(old.last || []).length) return fail(400, '되돌릴 가격이 없어요.');
+      const next = undo ? undoPrices(old) : applyPrices(old, checked.changes);
+      if (Object.keys(next.items).length > MAX_PRICES) return fail(400, '바꾼 가격이 너무 많아요. 골목페이지에 알려 주세요.');
+      next.updatedAt = now.toISOString();
+      if (!await db.putPrices(shop, next, old.rev || 0)) return fail(409, '다른 휴대폰에서 먼저 바꿨어요. 화면을 새로 열어 주세요.');
+      return reply(200, pricesOf(next));
     }
 
     return fail(404, '없는 주소예요.');

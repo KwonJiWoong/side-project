@@ -1,7 +1,7 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: >-
-  골목페이지 사장님 관리 화면 API - 임시 휴무·일찍 닫는 날 등록 (서울 리전 권장)
+  골목페이지 사장님 관리 화면 API - 임시 휴무·일찍 닫는 날·가격 바꾸기 (서울 리전 권장)
 
 Parameters:
   SiteOrigins:
@@ -77,6 +77,12 @@ Resources:
         Remove:
           Type: HttpApi
           Properties: { ApiId: !Ref GolmokApi, Path: '/shops/{shop}/closures/{id}', Method: DELETE }
+        Prices:
+          Type: HttpApi
+          Properties: { ApiId: !Ref GolmokApi, Path: '/shops/{shop}/prices', Method: GET }
+        SetPrices:
+          Type: HttpApi
+          Properties: { ApiId: !Ref GolmokApi, Path: '/shops/{shop}/prices', Method: POST }
 
   # 실행 기록은 14일만 보관
   ApiLogs:
