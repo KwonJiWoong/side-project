@@ -63,7 +63,7 @@
 <script>
 /* ===== 장면 길이(초) — 목소리 길이에 맞춰 record.mjs가 ?d=... 로 바꿔 넣는다 ===== */
 const q = new URLSearchParams(location.search);
-const D = (q.get('d') || '4.8,6.2,4.5,8.8,4.8,5,8.2').split(',').map(Number);
+const D = (q.get('d') || '4.8,6.3,4.9,8.8,4.8,5,8.2').split(',').map(Number);
 const S = 1.16;
 let app = document.getElementById('app');
 let next = document.getElementById('app2');
