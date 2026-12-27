@@ -71,7 +71,7 @@ function featuredHtml(shop) {
         <ul class="featured">
 ${cards.join('\n')}
         </ul>
-      </div>
+${shop.photoNote ? `        <p class="section__note">${esc(shop.photoNote)}</p>\n` : ''}      </div>
     </section>
 
 `;
