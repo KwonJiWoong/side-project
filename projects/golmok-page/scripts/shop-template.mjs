@@ -22,7 +22,7 @@ function timeText(min) {
   const h12 = h % 12 || 12;
   return `${h < 12 ? '오전' : '오후'} ${m ? `${h12}:${String(m).padStart(2, '0')}` : `${h12}시`}`;
 }
-const span = ([a, b]) => `${timeText(a)} ~ ${timeText(b)}`;
+const span = ([a, b]) => `<span class="hours__time">${timeText(a)} ~ ${timeText(b)}</span>`;
 
 /* 영업시간 표 + 쉬는 시간·마지막 주문 안내를 hours 하나에서 만든다 */
 function hoursInfo(shop) {
@@ -156,7 +156,7 @@ function heroHtml(shop, art) {
 ${hero.photo ? `      <img class="hero__photo" src="${esc(hero.photo.src)}" alt="${esc(hero.photo.alt)}" width="1080" height="1350">\n` : ''}    </div>
   </header>`;
   }
-  return `  <header class="hero">
+  return `  <header class="hero${hero.photo ? '' : ' hero--plain'}">
 ${hero.photo ? `    <img class="hero__bg" src="${esc(hero.photo.src)}" alt="${esc(hero.photo.alt || '')}" width="1200" height="900">\n` : ''}    <div class="hero__inner">
       <div class="hero__head">
         ${name}

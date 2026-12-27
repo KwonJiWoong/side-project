@@ -341,3 +341,14 @@
   }
   .action-bar--two { grid-template-columns: minmax(0, 10rem) minmax(0, 16rem); }
 }
+
+/* 영업시간의 시각은 줄 중간에서 끊기지 않게 */
+.hours__time { white-space: nowrap; }
+@media (max-width: 22.4375rem) {
+  .hours__time { white-space: normal; }
+}
+
+/* 사진이 없는 가게: 첫 화면을 글자 높이만큼만 */
+.hero--plain { min-height: 0; }
+.hero--plain::after { display: none; }
+.hero--plain .hero__inner { padding-top: 2.5rem; padding-bottom: 1.25rem; }

@@ -353,3 +353,9 @@
 .menu-item--text { grid-template-columns: 0 auto 1fr auto; }
 .menu-item--text .menu-item__name { margin-left: -0.5rem; }
 .menu-item--text .menu-item__desc { margin-left: -0.5rem; }
+
+/* 영업시간의 시각은 줄 중간에서 끊기지 않게 */
+.hours__time { white-space: nowrap; }
+@media (max-width: 22.4375rem) {
+  .hours__time { white-space: normal; }
+}
