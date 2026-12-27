@@ -193,6 +193,27 @@ async function loadClosures() {
   renderClosureAlert();
 }
 
+// ===== 사장님이 바꾼 가격 =====
+// base는 바꿀 때 파일에 적혀 있던 가격. 그 뒤에 파일 가격을 새로 올렸으면 예전에 바꾼 값은 쓰지 않는다
+async function loadPrices() {
+  let changed = {};
+  try {
+    if (SHOP.demo) {
+      changed = (JSON.parse(localStorage.getItem(`gp-demo-prices-${SHOP.id}`) || '{}')).prices || {};
+    } else {
+      const res = await fetch(`${SHOP.api}/shops/${SHOP.id}/prices`);
+      if (res.ok) changed = (await res.json()).prices || {};
+    }
+  } catch (e) { return; /* 서버에 못 닿으면 파일에 적힌 가격 그대로 */ }
+  (SHOP.prices || []).forEach((p) => {
+    const c = changed[p.key];
+    if (!c || c.base !== p.price || !Number.isInteger(c.price)) return;
+    document.querySelectorAll('[data-price]').forEach((el) => {
+      if (el.dataset.price === p.key) el.textContent = `${c.price.toLocaleString('ko-KR')}원`;
+    });
+  });
+}
+
 // ===== 사장님 체험하기 (예시 가게) =====
 // 버튼을 누르면 손님 화면이 바로 바뀐다. 새로 고치면 처음으로 돌아간다
 function initTrial() {
@@ -279,6 +300,7 @@ function initDemoLinks() {
 
 updateStatus();
 loadClosures();
+loadPrices();
 setInterval(updateStatus, 60 * 1000);
 // 다른 페이지의 휴대폰 틀 안에 들어가 있으면 체험 버튼·알림을 숨긴다 (바깥에서 대신 누름)
 if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
