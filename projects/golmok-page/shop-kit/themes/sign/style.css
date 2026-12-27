@@ -344,3 +344,13 @@
 
 /* 긴 메뉴 이름이 가격을 밀어내지 않게 */
 .menu-item__name { min-width: 0; overflow-wrap: anywhere; }
+
+/* 크기별 가격 (소 · 중 · 대): 메뉴 이름 아래에 나란히 */
+.menu-item--sizes { grid-template-columns: 1fr; }
+.sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+.sizes__row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.375rem; padding: 0.4375rem 0.625rem; background: var(--color-soft, rgb(0 0 0 / 0.06)); border-radius: 0.5rem; }
+.sizes dt { font-weight: 700; color: var(--color-text-sub); }
+.sizes dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 22.4375rem) {
+  .sizes__row { flex-direction: column; align-items: flex-start; gap: 0; padding: 0.375rem 0.5rem; }
+}

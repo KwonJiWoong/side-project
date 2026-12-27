@@ -63,7 +63,15 @@ function check(shop, dir, folder, parent) {
     if (!c.items?.length) bad.push(`menu ${c.name}: 메뉴가 없어요`);
     (c.items || []).forEach((m) => {
       need(m.name, `menu ${c.name} 메뉴 이름`);
-      if (!(Number.isInteger(m.price) && m.price >= 0) && !(typeof m.price === 'string' && m.price.trim())) bad.push(`menu ${m.name}: 가격은 4000 같은 숫자나 "무료" 같은 글자`);
+      const okPrice = (v) => (Number.isInteger(v) && v >= 0) || (typeof v === 'string' && v.trim());
+      if (m.sizes) {
+        if (!Array.isArray(m.sizes) || m.sizes.length < 2 || m.sizes.length > 4) bad.push(`menu ${m.name}: sizes는 2~4개 (예: [{ "label": "소", "price": 32000 }])`);
+        else m.sizes.forEach((z) => { if (!z.label || !okPrice(z.price)) bad.push(`menu ${m.name}: sizes마다 label과 price가 있어야 해요`); });
+        if (m.price !== undefined) bad.push(`menu ${m.name}: sizes가 있으면 price는 빼 주세요`);
+        if (m.image || m.trial) bad.push(`menu ${m.name}: sizes 메뉴에는 사진·trial을 못 써요`);
+        return;
+      }
+      if (!okPrice(m.price)) bad.push(`menu ${m.name}: 가격은 4000 같은 숫자나 "무료" 같은 글자`);
       if (m.image) file(m.image, `menu ${m.name} 사진`);
       if (m.trial && !shop.demo) bad.push(`menu ${m.name}: trial은 예시 가게에만 써요`);
     });

@@ -88,6 +88,11 @@ ${c.items.map((m) => {
     const img = photos && m.image ? `<img class="menu-item__img" src="${esc(m.image)}" alt="" width="120" height="120" loading="lazy">` : '';
     const badge = m.badge ? ` <span class="badge">${esc(m.badge)}</span>` : '';
     const desc = m.desc ? `<p class="menu-item__desc">${rich(m.desc)}</p>` : '';
+    // 소·중·대처럼 크기별 가격이 있는 메뉴는 한 줄에 나란히
+    if (m.sizes) {
+      const sizes = m.sizes.map((z) => `<div class="sizes__row"><dt>${esc(z.label)}</dt><dd>${price(z.price)}</dd></div>`).join('');
+      return `              <li class="menu-item menu-item--text menu-item--sizes"><p class="menu-item__name">${esc(m.name)}${badge}</p>${desc}<dl class="sizes">${sizes}</dl></li>`;
+    }
     return `              <li class="menu-item${photos ? '' : ' menu-item--text'}"${m.trial ? ' data-fresh hidden' : ''}>${img}<p class="menu-item__name">${esc(m.name)}${badge}</p>${desc}<p class="menu-item__price">${priceTag(m)}</p></li>`;
   }).join('\n')}
             </ul>

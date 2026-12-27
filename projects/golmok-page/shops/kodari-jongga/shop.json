@@ -2,7 +2,7 @@
   "id": "kodari-jongga",
   "name": "코다리종가",
   "type": "restaurant",
-  "theme": "sign",
+  "theme": "navy",
   "phone": "031-988-2070",
   "business": "사업자 정보 확인 중",
   "hero": {
@@ -12,47 +12,56 @@
     "naverMap": "https://naver.me/5PVDXo7b"
   },
   "menu": {
-    "title": "차림표",
     "categories": [
       {
-        "name": "코다리조림",
+        "name": "조림",
         "items": [
           {
-            "name": "매콤코다리조림 (소)",
-            "price": 32000
+            "name": "매콤코다리조림",
+            "sizes": [
+              {
+                "label": "소",
+                "price": 32000
+              },
+              {
+                "label": "중",
+                "price": 42000
+              },
+              {
+                "label": "대",
+                "price": 52000
+              }
+            ]
           },
           {
-            "name": "매콤코다리조림 (중)",
-            "price": 42000
+            "name": "시래기코다리조림",
+            "sizes": [
+              {
+                "label": "소",
+                "price": 35000
+              },
+              {
+                "label": "중",
+                "price": 45000
+              },
+              {
+                "label": "대",
+                "price": 55000
+              }
+            ]
           },
           {
-            "name": "매콤코다리조림 (대)",
-            "price": 52000
-          },
-          {
-            "name": "시래기코다리조림 (소)",
-            "price": 35000
-          },
-          {
-            "name": "시래기코다리조림 (중)",
-            "price": 45000
-          },
-          {
-            "name": "시래기코다리조림 (대)",
-            "price": 55000
-          }
-        ]
-      },
-      {
-        "name": "가오리조림",
-        "items": [
-          {
-            "name": "매콤 가오리조림 (중)",
-            "price": 45000
-          },
-          {
-            "name": "매콤 가오리조림 (대)",
-            "price": 55000
+            "name": "매콤 가오리조림",
+            "sizes": [
+              {
+                "label": "중",
+                "price": 45000
+              },
+              {
+                "label": "대",
+                "price": 55000
+              }
+            ]
           }
         ]
       },
