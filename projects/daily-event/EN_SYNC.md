@@ -31,6 +31,7 @@
 | 12/13 | 공식 SNS 링크(푸터 · 만든 이유 · `Organization` `sameAs`) | `config.js` `SITE.sns`, `lib/footer.js`, `lib/menu.js`(아이콘), `about.html`, `vite.config.js` | 라벨 'Instagram' · 'YouTube' · 목록 이름 `t()`, 영어 about에 같은 한 줄, 영어 계정을 따로 만들면 `sns`를 언어별로 |
 | 12/15 | 사서함 공개 · 처리방침 시행 (사서함 3장 · 2장 표 3줄 · 6장 지우기, 공지 상자 삭제), 저장 안내 문구(FAQ storage · transfer · ios-lost · pc, 인트로, PC 안내, 소개 · 읽을거리 3편 · 개발자 노트 덧붙임), 소식 12/15 | `config.js` `BOX`, `privacy.html`, `faq.js`, `Intro.jsx`, `HandoffCard.jsx`, `about.html`, `story-record/small/stamp.html`, `note-local-save.html`, `vite.config.js`, `updates.js` | 영어 처리방침은 GDPR 문단(6장)과 장 번호 맞추기 + 사서함 장, 영어 단어 목록 열쇠 |
 | 12/15 | [기록 모두 지우기]가 고른 하루 · 스티커까지 지움 → 고르기 화면 '다시 시작해요' + 지웠다는 안내(이 기기 / 다른 기기) | `useBox.js`(`resetLocal`, 'self' 표시), `App.jsx`, `TypePicker.jsx`(`restart`), `BoxCard.jsx` 확인 문구, `privacy.html` 6장 | 안내 · 'Start again' 문구 `t()` |
+| 12/28 | 읽을거리 합치기(11편 → 8편, `story-day.html` 새로 · `story-stamp.html`에 오래 쓰는 법) + 날짜 · 글쓴이 줄 + 옛 주소 넘김 쪽지 | `story-day.html`, `story-stamp.html`, `stories.html`, `public/story-{student,worker,free,small}.html`, `vite.config.js`, `sitemap.xml`, `llms.txt` | 영어 읽을거리도 같은 구성으로, 날짜 줄 'Written · Updated · by' |
 
 ## 반영함
 (아직 없음)

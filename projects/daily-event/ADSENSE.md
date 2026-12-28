@@ -36,12 +36,9 @@
 | `story-look.html` 관찰하기 | 약 1,390 (1,920) | Article JSON-LD |
 | `story-talk.html` 말 걸기 | 약 1,430 (1,960) | Article JSON-LD |
 | `story-record.html` 기록하기 | 약 1,420 (1,970) | Article JSON-LD |
-| `story-student.html` 학생의 하루 | 약 1,310 (1,810) | Article JSON-LD |
-| `story-worker.html` 직장인의 하루 | 약 1,380 (1,880) | Article JSON-LD |
-| `story-free.html` 자유인의 하루 | 약 1,410 (1,950) | Article JSON-LD |
-| `story-stamp.html` 소인과 달력 | 약 1,560 (2,110) | Article JSON-LD · 2026-12-06 |
+| `story-day.html` 내 하루별 초대장 | 약 2,720 (공백 포함) | Article JSON-LD · 2026-12-28 학생 · 직장인 · 자유인 3편을 합침 |
+| `story-stamp.html` 소인과 달력 · 오래 쓰는 법 | 약 2,990 (공백 포함) | Article JSON-LD · 2026-12-28 `story-small`을 합침 |
 | `story-winter.html` 겨울 초대장 | 약 1,560 (2,130) | Article JSON-LD · 2026-12-06 |
-| `story-small.html` 오래 쓰는 법 | 약 1,370 (1,860) | Article JSON-LD · 2026-12-06 |
 | `news.html` 우체국 소식 | 약 780 (1,060) | 업데이트 이력 + 개발자 노트 목록 (CollectionPage). 작성 규칙 UPDATES.md |
 | `note-invitation.html` 개발자 노트 1 | 약 1,220 (1,640) | Article JSON-LD |
 | `note-local-save.html` 개발자 노트 2 | 약 1,190 (1,600) | Article JSON-LD |
@@ -103,3 +100,11 @@
 - 글 페이지 본문 사진 0장
 - 12월 6일 뒤로 새 읽을거리 없음
 - 방문이 적음 (12/20 기준 28일 동안 한국 28명)
+
+### 2026-12-28 읽을거리 정리 (거절 뒤 첫 조치)
+- 결정: 읽을거리 11편 → 8편. 하루별 3편은 `story-day.html` 한 편으로, `story-small`은 `story-stamp.html`에 합침. 갈래 5편과 겨울 글은 그대로
+- 이유: 같은 틀의 글이 여러 주소에 나뉘어 있어 서로 겹쳐 보임. 합친 글에서는 되풀이되던 '이렇게 해 봐요'와 지어낸 예시 한 줄을 뺌
+- 옛 주소 4개는 `public/story-*.html` 쪽지(바로 넘김 + noindex + canonical)로 남김. sitemap · llms.txt에서는 뺌
+- 읽을거리 8편 모두 제목 아래에 쓴 날 · 고친 날 · 글쓴이('소소 우체국 만든 사람', 만든 이유로 연결) 표시
+- 버린 안: 갈래 5편까지 한 편으로 합치기(검색으로 들어오는 주소가 사라짐), 옛 주소를 그냥 지우기(404)
+- 다음: 직접 해 본 후기 글(사진 포함)을 주 2편씩. 첫 후기 재료 12/28 '저녁은 안 먹던 쪽으로' → 한 줄 "평소에는 한식 위주로 먹다가 오랜만에 라면을 끓여먹었다"
