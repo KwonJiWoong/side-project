@@ -247,7 +247,7 @@ function initTrial() {
         el.textContent = btn.dataset.to;
         el.classList.add('is-changed');
       });
-      show('카톡만 주시면 저희가 고쳐요.', tags.find((el) => el.offsetParent));
+      show('가격은 휴대폰에서 직접 바꿔요.', tags.find((el) => el.offsetParent));
     },
     fresh() {
       setFresh(true);

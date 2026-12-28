@@ -82,6 +82,14 @@ function check(shop, dir, folder, parent) {
   keys.filter((k) => k.length > 60).forEach((k) => bad.push(`menu ${k}: 이름은 60자까지`));
   photo(shop.menu?.photo, 'menu.photo');
 
+  // 메뉴판형
+  if (shop.menu?.layout !== undefined) {
+    if (shop.menu.layout !== 'board') bad.push('menu.layout: "board"만 쓸 수 있어요');
+    if (shop.theme !== 'navy') bad.push('menu.layout: 메뉴판형은 아직 navy 테마에서만 써요');
+    if (shop.menu.featured?.length) bad.push('menu.layout: 메뉴판형에서는 featured를 빼 주세요 (같은 메뉴가 두 번 나와요)');
+    if (shop.trial) bad.push('menu.layout: 메뉴판형에서는 trial을 아직 못 써요');
+  }
+
   // 많이 찾는 메뉴·사장님 체험
   const items = (shop.menu?.categories || []).flatMap((c) => c.items || []);
   const item = (name) => items.find((m) => m.name === name);
