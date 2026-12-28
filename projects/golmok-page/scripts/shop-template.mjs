@@ -84,17 +84,28 @@ ${shop.photoNote ? `        <p class="section__note">${esc(shop.photoNote)}</p>\
 `;
 }
 
-function menuHtml(menu) {
+/* 메뉴판형(menu.layout: "board"): 사진 메뉴는 왼쪽 사진, 오른쪽 이름과 가격 */
+function dishHtml(m, badge, desc) {
+  const prices = m.sizes
+    ? `<dl class="dish__sizes">${m.sizes.map((z) => `<div class="dish__row"><dt>${esc(z.label)}</dt><dd>${priceSpan(m, z)}</dd></div>`).join('')}</dl>`
+    : `<p class="dish__price">${priceTag(m)}</p>`;
+  return `              <li class="dish"><img class="dish__img" src="${esc(m.image)}" alt="" width="240" height="240"><div class="dish__body"><p class="dish__name">${esc(m.name)}${badge}</p>${desc}${prices}</div></li>`;
+}
+
+function menuHtml(shop) {
+  const { menu } = shop;
+  const board = menu.layout === 'board';
   const withPhoto = !menu.featured; // 많이 찾는 메뉴에 사진이 있으면 목록은 글자만
   const groups = menu.categories.map((c) => {
     const photos = withPhoto && c.items.some((x) => x.image);
     return `          <div class="menu-group">
-            <h3 class="menu-group__name">${esc(c.name)}</h3>
+            <h3 class="menu-group__name${board ? ' sr-only' : ''}">${esc(c.name)}</h3>
             <ul class="menu-list">
 ${c.items.map((m) => {
     const img = photos && m.image ? `<img class="menu-item__img" src="${esc(m.image)}" alt="" width="120" height="120" loading="lazy">` : '';
     const badge = m.badge ? ` <span class="badge">${esc(m.badge)}</span>` : '';
     const desc = m.desc ? `<p class="menu-item__desc">${rich(m.desc)}</p>` : '';
+    if (board && m.image) return dishHtml(m, badge, desc);
     // 소·중·대처럼 크기별 가격이 있는 메뉴는 한 줄에 나란히
     if (m.sizes) {
       const sizes = m.sizes.map((z) => `<div class="sizes__row"><dt>${esc(z.label)}</dt><dd>${priceSpan(m, z)}</dd></div>`).join('');
@@ -108,11 +119,11 @@ ${c.items.map((m) => {
   return `    <!-- 메뉴 -->
     <section class="section section--menu" aria-labelledby="menu-title">
       <div class="section__inner">
-        <div class="menu-board">
+        <div class="menu-board${board ? ' menu-board--photo' : ''}">
           <h2 class="section__title" id="menu-title">${esc(menu.title || (menu.featured ? '전체 메뉴' : '메뉴'))}</h2>
 ${groups}
         </div>
-${menu.photo ? `        <img class="menu-photo" src="${esc(menu.photo.src)}" alt="${esc(menu.photo.alt)}" width="1200" height="675" loading="lazy">\n` : ''}${menu.note ? `        <p class="section__note">${rich(menu.note)}</p>\n` : ''}      </div>
+${menu.photo ? `        <img class="menu-photo" src="${esc(menu.photo.src)}" alt="${esc(menu.photo.alt)}" width="1200" height="675" loading="lazy">\n` : ''}${menu.note ? `        <p class="section__note">${rich(menu.note)}</p>\n` : ''}${board && shop.photoNote ? `        <p class="section__note">${esc(shop.photoNote)}</p>\n` : ''}      </div>
     </section>
 
 `;
@@ -126,7 +137,7 @@ function trialHtml(shop) {
   const { trial, menu } = shop;
   if (!trial) return '';
   const btns = [`<button class="trial__btn" type="button" data-trial="closed" data-message="${esc(trial.closedMessage || '가게 사정이 있어요.')}"><strong>오늘 갑자기 쉬어요</strong><span class="trial__how">직접 입력</span></button>`];
-  if (trial.price) btns.push(`<button class="trial__btn" type="button" data-trial="price" data-name="${esc(trial.price.name)}" data-to="${price(trial.price.to)}"><strong>${esc(trial.price.name)}${eul(trial.price.name)} ${price(trial.price.to)}으로</strong><span class="trial__how">카톡 한 통</span></button>`);
+  if (trial.price) btns.push(`<button class="trial__btn" type="button" data-trial="price" data-name="${esc(trial.price.name)}" data-to="${price(trial.price.to)}"><strong>${esc(trial.price.name)}${eul(trial.price.name)} ${price(trial.price.to)}으로</strong><span class="trial__how">직접 입력</span></button>`);
   if (trial.fresh) btns.push(`<button class="trial__btn" type="button" data-trial="fresh" data-name="${esc(trial.fresh.name)}"><strong>${esc(trial.fresh.label)}</strong><span class="trial__how">카톡 한 통</span></button>`);
   return `
   <!-- 사장님 체험하기 -->
@@ -356,7 +367,7 @@ ${heroHtml(shop, art)}
 
 ${shop.theme === 'paper' ? '' : closure}
   <main id="main" class="page">
-${notice}${featuredHtml(shop)}${menuHtml(shop.menu)}${calloutHtml}${reserveHtml}${gallery}    <!-- 영업시간 -->
+${notice}${featuredHtml(shop)}${menuHtml(shop)}${calloutHtml}${reserveHtml}${gallery}    <!-- 영업시간 -->
     <section class="section section--hours" aria-labelledby="hours-title">
       <div class="section__inner">
       <h2 class="section__title" id="hours-title">영업시간</h2>

@@ -97,9 +97,11 @@ cd .. && sam build && sam deploy         # 다시 올리기
 - 스택 `golmok-api`
   - ApiBase: `https://u3tny8gba7.execute-api.ap-southeast-2.amazonaws.com`
   - 테이블: `golmok-api-ShopsTable-15DQS1S6RYW4L`
-  - SiteOrigins: `https://kwonjiwoong.github.io` (사이트 주소가 정해지면 스택 업데이트로 추가)
+  - SiteOrigins: `https://golmokpage.com`, `https://d2qop232leapld.cloudfront.net`, `https://kwonjiwoong.github.io`
 - TokenSecret은 배포 때 무작위로 만들어 스택 파라미터(NoEcho)에만 있음. 어디에도 적지 않음
 - 코드는 esbuild로 한 파일(CommonJS)로 묶어 `InlineCode`로 올림
   - 묶기: `npx esbuild src/api.mjs --bundle --platform=node --format=cjs --external:@aws-sdk/* --minify --charset=ascii --outfile=index.js`
   - 핸들러 `index.handler`. 다시 올릴 때는 템플릿의 InlineCode 줄만 바꿔 변경 세트로 업데이트 (파라미터는 UsePreviousValue)
+- **2026-12-28 업데이트**: 가격 주소 2개(`GET`·`POST /shops/{가게}/prices`) 추가. 변경 세트 `owner-prices-20261228`, 테이블은 그대로. 사이트도 같은 날 배포함
+- 코드를 옮길 때 글자가 틀리지 않게 md5를 비교하고, 변경 세트에서 `ShopsTable`이 바뀌지 않는지 본 뒤 실행하기
 - 배포 후 확인: 로그인(틀림 401 / 맞음 200) → 등록 → 목록 → 토큰 없이 등록 401 → 삭제 (테스트 가게는 지움)
