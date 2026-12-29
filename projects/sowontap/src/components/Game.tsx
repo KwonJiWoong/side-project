@@ -2,6 +2,9 @@
 // ===== 쌓기 화면: 요소를 만들고 game.ts를 시작 · 정리 =====
 import { useEffect, useRef, useState } from 'react';
 
+// 소원 종류 (game.ts의 KINDS와 같은 순서)
+const KIND_LIST = [['health', '건강'], ['pass', '합격'], ['family', '가족'], ['love', '사랑'], ['work', '일'], ['just', '그냥']] as const;
+
 export default function Game() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -30,7 +33,38 @@ export default function Game() {
         <span className="game__hint" data-el="hint" />
         <span className="game__live" data-el="live" aria-live="polite" />
       </div>
-      <p className="game__stand" data-el="stand" role="status">3초 버텼어요. 여기서 계곡에 남길 수 있어요</p>
+      <p className="game__stand" data-el="stand" role="status" />
+      <button type="button" className="game__btn game__btn--drop game__leave" data-el="leave" hidden>계곡에 남기기</button>
+
+      {/* 남긴 탑을 눌렀을 때: 날짜 · 소원 종류 · 적어 둔 소원 (나만 봄) */}
+      <div className="game__card" data-el="card" hidden>
+        <p className="game__card-head" data-el="cardhead" />
+        <p className="game__card-wish" data-el="cardwish" />
+        <button type="button" className="game__btn" data-el="cardclose">닫기</button>
+      </div>
+
+      <dialog className="wish" data-el="wish" aria-labelledby="wish-title">
+        <form className="wish__form" data-el="wishform">
+          <h2 className="wish__title" id="wish-title">어떤 소원을 빌까요?</h2>
+          <fieldset className="wish__kinds">
+            <legend className="sr-only">소원 종류</legend>
+            {KIND_LIST.map(([value, label], i) => (
+              <label className="wish__kind" key={value}>
+                <input type="radio" name="kind" value={value} defaultChecked={i === KIND_LIST.length - 1} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </fieldset>
+          <label className="wish__label" htmlFor="wish-text">소원 적기 <span>(안 적어도 돼요)</span></label>
+          <textarea className="wish__text" id="wish-text" data-el="wishtext" rows={2} maxLength={60} />
+          <p className="wish__help">소원 글은 이 기기에만 남아요. 브라우저 기록을 지우면 사라져요.</p>
+          <p className="wish__help" data-el="wishreplace" hidden>오늘 남긴 탑이 있어요. 이 탑으로 바꿔요.</p>
+          <div className="wish__actions">
+            <button type="button" className="game__btn" data-el="wishcancel">돌아가기</button>
+            <button type="submit" className="game__btn game__btn--drop">등불 켜기</button>
+          </div>
+        </form>
+      </dialog>
       <div className="game__meter" data-el="meter" aria-hidden="true" />
       <p className="game__msg" data-el="msg" role="status">
         {failed ? '계곡을 불러오지 못했어요. 새로 고침해 보세요.' : '계곡을 준비하고 있어요'}

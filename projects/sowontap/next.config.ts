@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // 미리 보기용(폴더째 다른 곳에 올릴 때): PREVIEW=1 npm run build → 파일 주소가 상대 경로가 됨
+  ...(process.env.PREVIEW ? { assetPrefix: './' } : {}),
 };
 
 export default nextConfig;

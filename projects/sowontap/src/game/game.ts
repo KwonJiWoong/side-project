@@ -12,6 +12,13 @@ type Spin = { axis: THREE.Vector3; left: number };
 type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
 type Saved = { holdMode?: string; moveMode?: string };
 
+// 남긴 탑: 돌 모양·놓인 자리·소원. 소원 글은 이 기기에만 남아요
+export type TowerRec = { id: string; day: string; kind: string; wish: string; stones: { pts: number[]; color: string; t: number[] }[] };
+const TOWERS = 'sowontap:towers';
+export const KINDS: Record<string, string> = { health:'건강', pass:'합격', family:'가족', love:'사랑', work:'일', just:'그냥' };
+function loadTowers(): TowerRec[] { try { const v = JSON.parse(localStorage.getItem(TOWERS) || '[]'); return Array.isArray(v) ? v as TowerRec[] : []; } catch { return []; } }
+function saveTowers(v: TowerRec[]): boolean { try { localStorage.setItem(TOWERS, JSON.stringify(v)); return true; } catch { return false; } }
+
 const KEY = 'sowontap:settings';
 function loadSettings(): Saved { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved; } catch { return {}; } }
 function saveSettings(v: Saved) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장이 막힌 브라우저에서는 그냥 넘어가요 */ } }
@@ -119,18 +126,18 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     gr.addColorStop(0,'rgba(255,214,150,1)'); gr.addColorStop(.35,'rgba(255,180,95,.5)'); gr.addColorStop(1,'rgba(255,170,80,0)');
     g.fillStyle = gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
   })();
-  type Lantern = { g: THREE.Group; halo: THREE.Sprite; y: number; floats: boolean; ph: number };
+  type Lantern = { g: THREE.Group; halo: THREE.Sprite; y: number; k: number; floats: boolean; ph: number; born: number };
   const lanterns: Lantern[] = [];
   const lampDark = new THREE.MeshStandardMaterial({color:'#2a2622', roughness:1}), lampPaper = new THREE.MeshBasicMaterial({color:'#ffd49a'});
-  function lantern(x: number, y: number, z: number, k: number, floats: boolean){     // 작은 한지 등 + 옅은 빛무리
+  function lantern(x: number, y: number, z: number, k: number, floats: boolean, parent: THREE.Object3D = scene, born = 0): Lantern {     // 작은 한지 등 + 옅은 빛무리
     const g = new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(k);
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.12,0.035,10), lampDark); base.position.y = 0.018;
     const body = new THREE.Mesh(new THREE.BoxGeometry(0.15,0.2,0.15), lampPaper); body.position.y = 0.135;
     const cap = new THREE.Mesh(new THREE.BoxGeometry(0.2,0.025,0.2), lampDark); cap.position.y = 0.25;
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, opacity:0.5, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending}));
     halo.position.y = 0.16; halo.scale.setScalar(0.8); halo.renderOrder = 3;
-    g.add(base, body, cap, halo); scene.add(g);
-    lanterns.push({g, halo, y, floats, ph: far()*6.28});
+    g.add(base, body, cap, halo); parent.add(g);
+    const L: Lantern = {g, halo, y, k, floats, ph: far()*6.28, born}; lanterns.push(L); return L;
   }
   function cairn(x: number, z: number, n: number){
     let y = -0.12, sz = 0.62;
@@ -278,7 +285,13 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const hits = ray.intersectObjects(stones.map(s=>s.mesh), false);
     cv.setPointerCapture(e.pointerId);
     if(hits.length) grab(hits[0].object.userData.stone, e);
-    else { orbitId = e.pointerId; orbitX = e.clientX; orbitY = e.clientY; }      // 빈 곳을 끌면 둘러보기
+    else {
+      const mine = ray.intersectObjects(places.children, true)[0];
+      let o: THREE.Object3D | null = mine ? mine.object : null;
+      while(o && !o.userData.rec) o = o.parent;
+      if(o) showCard(o.userData.rec as TowerRec); else $('card').hidden = true;
+      orbitId = e.pointerId; orbitX = e.clientX; orbitY = e.clientY;                // 빈 곳을 끌면 둘러보기
+    }
   });
   listen<PointerEvent>(cv, 'pointermove', e=>{
     if(held && held.pointerId===e.pointerId){ const h = onWall(e), y = held.target.y; if(h){ held.target.copy(h).add(held.offset); if(moveMode==='ground') held.target.y = y; clampT(held.target); } }
@@ -297,6 +310,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   // 키보드: 글자 대신 자판 위치로 읽어서 한글 입력 상태여도 돼요
   const keys = new Set();
   listen<KeyboardEvent>(window, 'keydown', e=>{
+    if(wishDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
     if(e.code==='Space'){ e.preventDefault(); letGo(); return; }
     if(/^(Key[WASDQERFZC]|Arrow)/.test(e.code)){ keys.add(e.code); if(e.code.startsWith('Arrow')) e.preventDefault(); }
   });
@@ -472,6 +486,66 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     $('live').textContent = remotes.size ? `옆 바위에서 ${remotes.size}명이 쌓고 있어요` : '';
   }
 
+  /* ---------- 계곡에 남기기: 소원 종류 + 소원 적기 → 내 바위 뒤에 탑과 등이 남아요 ---------- */
+  let towerNow: Stone[] = [];
+  const wishDlg = root.querySelector<HTMLDialogElement>('[data-el="wish"]')!;
+  const wishForm = root.querySelector<HTMLFormElement>('[data-el="wishform"]')!;
+  const wishText = root.querySelector<HTMLTextAreaElement>('[data-el="wishtext"]')!;
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const places = new THREE.Group(); scene.add(places);
+  const SPOTS = [[0,-3.1],[-2.3,-3.3],[2.3,-3.3],[-4.5,-3.6],[4.5,-3.6]];        // 내 자리: 내 바위 바로 뒤, 새 탑이 가운데
+  let towers = loadTowers(), placeLanterns: Lantern[] = [];
+  function drawPlaces(newId = ''){
+    for(const L of placeLanterns){ const i = lanterns.indexOf(L); if(i>=0) lanterns.splice(i,1); }
+    placeLanterns = [];
+    for(const g of [...places.children]){ places.remove(g); g.traverse(o=>{ const m = o as THREE.Mesh; if(m.geometry && m.material!==lampDark && m.material!==lampPaper){ m.geometry.dispose(); (m.material as THREE.Material).dispose?.(); } }); }
+    towers.slice(-SPOTS.length).reverse().forEach((rec, i)=>{
+      const g = new THREE.Group(); g.position.set(SPOTS[i][0], 0, SPOTS[i][1]); g.userData.rec = rec;
+      const rock = decoStone(1.05, '#3b4744'); rock.scale.y = 0.3; rock.position.y = -0.3; g.add(rock);
+      const pile = new THREE.Group(); pile.scale.setScalar(0.62); pile.position.y = -0.14; g.add(pile);
+      for(const st of rec.stones){
+        const m = new THREE.Mesh(new ConvexGeometry(toVecs(Float32Array.from(st.pts))), new THREE.MeshStandardMaterial({color:st.color, roughness:0.93, flatShading:true, emissive:'#6a3d16', emissiveIntensity:0.18}));
+        m.position.set(st.t[0],st.t[1],st.t[2]); m.quaternion.set(st.t[3],st.t[4],st.t[5],st.t[6]); pile.add(m);
+      }
+      placeLanterns.push(lantern(0.72, -0.3, 0.42, 1.25, true, g, rec.id===newId && !reduce ? performance.now() : 0));
+      places.add(g);
+    });
+  }
+  drawPlaces();
+  function showCard(rec: TowerRec){
+    const [, m, d] = rec.day.split('-');
+    $('cardhead').textContent = `${Number(m)}월 ${Number(d)}일 · ${KINDS[rec.kind] ?? '그냥'}`;
+    $('cardwish').textContent = rec.wish || '적어 둔 소원이 없어요';
+    $('card').hidden = false;
+  }
+  $('cardclose').onclick = ()=>{ $('card').hidden = true; };
+  let toastT = 0;
+  function toast(text: string){ $('stand').textContent = text; $('stand').classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(()=> $('stand').classList.remove('on'), 5000); }
+
+  $('leave').onclick = ()=>{
+    if(!towerNow.length) return;
+    if(held) letGo(); keys.clear();
+    $('wishreplace').hidden = !towers.some(t=>t.day===today());
+    wishText.value = '';
+    wishDlg.showModal();
+  };
+  $('wishcancel').onclick = ()=> wishDlg.close();
+  listen(wishForm, 'submit', e=>{
+    e.preventDefault();
+    const members = towerNow; if(!members.length){ wishDlg.close(); return; }
+    const b = members[0].body.translation();
+    const rec: TowerRec = {
+      id: Date.now().toString(36), day: today(),
+      kind: String(new FormData(wishForm).get('kind') || 'just'), wish: wishText.value.trim().slice(0,60),
+      stones: members.map(s=>{ const p=s.body.translation(), q=s.body.rotation(); return {pts:Array.from(s.pts, r3), color:s.color, t:[r3(p.x-b.x),r3(p.y),r3(p.z-b.z),r3(q.x),r3(q.y),r3(q.z),r3(q.w)]}; }),
+    };
+    const next = [...towers.filter(t=>t.day!==rec.day), rec].slice(-40);       // 하루에 탑 하나. 오늘 것이 있으면 바꿔요
+    wishDlg.close();
+    if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
+    towers = next; drawPlaces(rec.id); build();
+    toast('등불을 켰어요. 내 바위 뒤에 탑이 남았어요');
+  });
+
   /* ---------- 떨어질 자리 표시 ---------- */
   const spot = new THREE.Mesh(new THREE.RingGeometry(0.16,0.2,28), new THREE.MeshBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.85, depthTest:false}));
   spot.rotation.x = -Math.PI/2; spot.renderOrder = 5; spot.visible = false; scene.add(spot);
@@ -537,7 +611,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   }
 
   function measure(dt: number){
-    let upper = 0, top = 0, calm = true;
+    let upper = 0, top = 0, calm = true; const ups: Stone[] = [], downs: Stone[] = [];
     for(const s of stones){
       if(held && held.s===s){ calm=false; continue; }
       const v = s.body.linvel(), w = s.body.angvel();
@@ -545,12 +619,19 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       let onSlab = false;
       for(const c of slabCols) world.contactPair(c, s.col, m=>{ if(m.numContacts()>0) onSlab = true; });
       if(!onSlab && s.body.translation().y > 0.1){
-        upper++; box.setFromObject(s.mesh); top = Math.max(top, box.max.y);
-      }
+        upper++; ups.push(s); box.setFromObject(s.mesh); top = Math.max(top, box.max.y);
+      } else downs.push(s);
     }
     const tall = upper ? upper+1 : 0;
     if(tall>=3 && calm){ standT += dt; bestStand = Math.max(bestStand, standT); } else standT = 0;
-    $('stand').classList.toggle('on', standT >= TUNE.standSeconds);
+    // 탑을 이루는 돌: 위에 얹힌 돌들 + 그 아래를 받치는 바닥 돌 하나
+    towerNow = [];
+    if(ups.length){
+      const cx = ups.reduce((a,s)=>a+s.body.translation().x,0)/ups.length, cz = ups.reduce((a,s)=>a+s.body.translation().z,0)/ups.length;
+      const base = downs.sort((a,b)=>{ const p=a.body.translation(), q=b.body.translation(); return Math.hypot(p.x-cx,p.z-cz)-Math.hypot(q.x-cx,q.z-cz); })[0];
+      towerNow = base ? [base, ...ups] : ups;
+    }
+    $('leave').hidden = !(standT >= TUNE.standSeconds) || wishDlg.open;
     $('count').textContent = tall ? `쌓은 돌 ${tall}개 · 높이 ${Math.round(top*TUNE.cmPerUnit)}cm` : '돌을 집어 바위 가운데에 올려 보세요';
     return {tall, calm};
   }
@@ -568,7 +649,8 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     }
     if(!reduce){                                    // 반딧불이 천천히 돌고, 물 위의 등이 살짝 흔들려요
       flies.rotation.y = t*0.00006; flies.position.y = Math.sin(t*0.0005)*0.15;
-      for(const L of lanterns){ const w = Math.sin(t*0.0012+L.ph); if(L.floats){ L.g.position.y = L.y + w*0.015; L.g.rotation.z = w*0.03; } L.halo.material.opacity = 0.46 + Math.sin(t*0.004+L.ph*3)*0.05; }
+      for(const L of lanterns){ const w = Math.sin(t*0.0012+L.ph);
+        if(L.born){ const a = Math.min(1, (t-L.born)/1400); L.g.scale.setScalar(L.k*(1-Math.pow(1-a,3))); if(a>=1) L.born = 0; } if(L.floats){ L.g.position.y = L.y + w*0.015; L.g.rotation.z = w*0.03; } L.halo.material.opacity = 0.46 + Math.sin(t*0.004+L.ph*3)*0.05; }
     }
     placeSpot();
     renderer.render(scene, camera);
@@ -587,7 +669,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const debug = location.search.includes('debug');
   $('meter').hidden = !debug;                       // 속도 숫자는 주소 끝에 ?debug를 붙였을 때만
   build(); label(); $('msg').hidden = true;
-  if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, get remotes(){return remotes}, camera, TUNE};
+  if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, get remotes(){return remotes}, get towers(){return towers}, camera, TUNE};
   let raf = requestAnimationFrame(frame);
   return ()=>{
     cancelAnimationFrame(raf); ctl.abort();
