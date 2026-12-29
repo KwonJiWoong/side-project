@@ -44,9 +44,10 @@ CSS 세부 규칙은 [`CSS_GUIDE.md`](CSS_GUIDE.md)에 따로 정리되어 있�
 | 도파민 메뉴판 `dopamine-menu` | 일반 | 실서비스 | 없음 |
 | 자라는 시간 `phone-timer` | 일반 | 실서비스 | 없음 |
 | 멍타임 (Space Out) `meongtime` | 일반 (한국어 + 영어) | 실서비스 | 없음 |
+| 소원탑 `sowontap` | 일반 | 실서비스 (오픈 전) | 없음 |
 | 골목페이지 `golmok-page` (사장님 도구 `admin/`·`post-tool/`은 시니어) | 일반 (가게 홈페이지를 맡길 사장님 연령대) | 실서비스 | 없음 |
 
-- 기술 예외: **도파민 메뉴판 · 멍타임은 Next.js 16 + React 19 + TypeScript**(정적 내보내기, `out/`을 S3에 올림), **소소 우체국 `daily-event`(`feature/daily-event` 브랜치)는 Vite + React**. 다른 사이트는 HTML · CSS · Vanilla JS 그대로
+- 기술 예외: **도파민 메뉴판 · 멍타임 · 소원탑은 Next.js 16 + React 19 + TypeScript**(정적 내보내기, `out/`을 S3에 올림), **소소 우체국 `daily-event`(`feature/daily-event` 브랜치)는 Vite + React**. 다른 사이트는 HTML · CSS · Vanilla JS 그대로
 
 - 새 사이트의 대상은 추측하지 않고 시작할 때 묻고 정한다.
 - 두 대상을 다 받는 사이트(핏루틴)는 첫 화면에서 고르게 하고, 고른 쪽 기준을 화면 전체에 적용한다.
