@@ -1,0 +1,462 @@
+// ===== 소원탑 게임: 돌 집기 · 옮기기 · 돌리기 · 쌓기 (three.js + Rapier) =====
+// 화면(Game.tsx)이 만든 요소를 data-el 이름으로 찾아 쓰고, 끝낼 때 부를 함수를 돌려줘요
+import * as THREE from 'three';
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
+import type { Collider, RigidBody, World } from '@dimforge/rapier3d-compat';
+
+type Stone = { mesh: THREE.Mesh<ConvexGeometry, THREE.MeshStandardMaterial>; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number };
+type Spin = { axis: THREE.Vector3; left: number };
+type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
+type Saved = { holdMode?: string; moveMode?: string };
+
+const KEY = 'sowontap:settings';
+function loadSettings(): Saved { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved; } catch { return {}; } }
+function saveSettings(v: Saved) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장이 막힌 브라우저에서는 그냥 넘어가요 */ } }
+
+export async function startGame(root: HTMLElement): Promise<() => void> {
+  const RAPIER = (await import('@dimforge/rapier3d-compat')).default;
+  await RAPIER.init();
+
+  const ctl = new AbortController();
+  const listen = <E extends Event = Event>(target: EventTarget, type: string, fn: (e: E) => void, opts: AddEventListenerOptions = {}) =>
+    target.addEventListener(type, fn as EventListener, { ...opts, signal: ctl.signal });
+  const $ = (name: string) => root.querySelector<HTMLElement>(`[data-el="${name}"]`)!;
+  const saved = loadSettings();
+
+  /* ---------- 조절해 볼 값 (손맛은 여기서 바꿔요) ---------- */
+  const TUNE = {
+    stones: 5,            // 돌 개수
+    flat: 0.7,            // 돌의 평평함 (1 = 둥글둥글해서 어려움, 0.5 = 납작해서 쉬움)
+    friction: 1.0,        // 미끄러움 (낮을수록 잘 미끄러져요)
+    density: 2.5,
+    linDamp: 0.2, angDamp: 1.4,
+    solverIters: 12,
+    follow: 14, maxSpeed: 9, grip: 0.45,   // 집은 돌이 손을 따라오는 세기
+    standSeconds: 3,
+    cmPerUnit: 30,
+  };
+
+  /* ---------- 날짜로 정해지는 돌 ---------- */
+  function rng(seed: number): () => number {let s=seed>>>0;return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  const now = new Date();
+  const daySeed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+  let seedShift = 0;
+
+  function stonePoints(r: () => number, size: number, flat = 1): Float32Array {
+    const a=size*(0.85+r()*0.5), b=size*(0.28+r()*0.22), c=size*(0.7+r()*0.45);
+    const pts=[];
+    for(let i=0;i<26;i++){
+      let u=r()*2-1; const th=r()*Math.PI*2, s=Math.sqrt(1-u*u), k=0.86+r()*0.22;
+      if(Math.abs(u)>flat) u=Math.sign(u)*flat*(0.93+r()*0.07);
+      pts.push(a*s*Math.cos(th)*k, b*u*k, c*s*Math.sin(th)*k);
+    }
+    return new Float32Array(pts);
+  }
+  const toVecs = (f: Float32Array) => { const v: THREE.Vector3[] = []; for(let i=0;i<f.length;i+=3) v.push(new THREE.Vector3(f[i],f[i+1],f[i+2])); return v; };
+
+  /* ---------- 화면 ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = root.querySelector<HTMLCanvasElement>('[data-el="canvas"]')!;
+  const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const MIST = new THREE.Color('#d9e2d6');
+  scene.background = MIST;
+  scene.fog = new THREE.Fog(MIST, 14, 44);
+
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 120);
+  let camD = 10, camTh = 0, camPh = (matchMedia('(pointer: coarse)').matches || innerWidth < 600) ? 0.42 : 0.16, lookY = 0.9;      // 거리, 좌우 각도, 위아래 각도
+  function placeCamera(){
+    camera.position.set(Math.sin(camTh)*Math.cos(camPh)*camD, lookY + Math.sin(camPh)*camD, Math.cos(camTh)*Math.cos(camPh)*camD);
+    camera.lookAt(0, lookY, 0);
+  }
+  function fit(){
+    const w=innerWidth, h=innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h;
+    const half = Math.tan(THREE.MathUtils.degToRad(17)) * camera.aspect;   // 가로 반폭
+    camD = Math.max(7.6, 2.75/half);                                         // 바위가 가로로 다 보이게
+    lookY = 0.9 + (w<h ? camD*0.02 : 0);
+    placeCamera(); camera.updateProjectionMatrix();
+  }
+  listen(window, 'resize', fit); fit();
+
+  scene.add(new THREE.HemisphereLight('#f4f1e4', '#6f8478', 1.15));
+  const sun = new THREE.DirectionalLight('#fff2d6', 1.9);
+  sun.position.set(-4, 9, 5); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera, {left:-5,right:5,top:6,bottom:-3,near:1,far:24});
+  sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+  scene.add(sun);
+
+  // 물
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(140,140),
+    new THREE.MeshStandardMaterial({color:'#6f9a98', roughness:0.3, metalness:0.15}));
+  water.rotation.x = -Math.PI/2; water.position.y = -0.3; water.receiveShadow = true; scene.add(water);
+
+  // 가운데 넓적한 바위 (윗면이 평평해요)
+  const slabGeo = new THREE.CylinderGeometry(2.45, 2.8, 0.55, 11, 1);
+  slabGeo.scale(1,1,0.8); slabGeo.translate(0,-0.275,0);
+  const slab = new THREE.Mesh(slabGeo.toNonIndexed(), new THREE.MeshStandardMaterial({color:'#8d918a', roughness:0.96, flatShading:true}));
+  slab.geometry.computeVertexNormals(); slab.receiveShadow = true; scene.add(slab);
+
+  // 멀리 보이는 바위와, 누군가 먼저 두고 간 돌탑 (장식)
+  const far = rng(77);
+  function decoStone(size: number, color: string){
+    const m = new THREE.Mesh(new ConvexGeometry(toVecs(stonePoints(far,size))),
+      new THREE.MeshStandardMaterial({color, roughness:1, flatShading:true}));
+    return m;
+  }
+  [[-7,-9,2.6],[6.5,-12,3.4],[-12,-18,4.2],[11,-22,5],[1,-26,4.5],[-4.5,-5,1.2],[5,-4.5,1.0]].forEach(([x,z,s])=>{
+    const m = decoStone(s,'#7f8a82'); m.position.set(x,-0.2,z); m.rotation.y = far()*6; scene.add(m);
+  });
+  [[-4.6,-4.6,5],[5.1,-4.2,4],[7.2,-11.4,6]].forEach(([x,z,n])=>{
+    let y = z>-5 ? 0.42 : 1.2, s = 0.42;
+    for(let i=0;i<n;i++){ const m=decoStone(s, i%2?'#a39f93':'#8e948c'); m.position.set(x+(far()-.5)*.08,y,z); m.rotation.y=far()*6; scene.add(m); y+=s*0.62; s*=0.8; }
+  });
+
+  /* ---------- 소리 (코드로 만들어요) ---------- */
+  let ac: AudioContext | null = null, master: GainNode | null = null, soundOn = false;
+  function startSound(){
+    if(!ac){
+      try{
+        ac = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+        master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
+        const len = ac.sampleRate*3, buf = ac.createBuffer(1,len,ac.sampleRate), d = buf.getChannelData(0);
+        let last=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; last=(last+0.03*w)/1.03; d[i]=last*3.2 + w*0.05; }
+        const src = ac.createBufferSource(); src.buffer=buf; src.loop=true;
+        const lp = ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1400;
+        const g = ac.createGain(); g.gain.value=0.22;
+        src.connect(lp).connect(g).connect(master); src.start();
+      }catch(e){ ac=null; return false; }
+    }
+    ac.resume?.(); return true;
+  }
+  function clack(strength: number, size: number){
+    if(!soundOn || !ac || !master) return;
+    const t = ac.currentTime, v = Math.min(0.9, strength*0.16);
+    const n = ac.createBufferSource(), len = Math.floor(ac.sampleRate*0.05), b = ac.createBuffer(1,len,ac.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+    n.buffer=b;
+    const bp = ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = 2600 - size*2400; bp.Q.value=1.4;
+    const g = ac.createGain(); g.gain.value=v;
+    n.connect(bp).connect(g).connect(master); n.start(t);
+    const o = ac.createOscillator(), og = ac.createGain();
+    o.frequency.setValueAtTime(260 - size*200, t); o.frequency.exponentialRampToValueAtTime(70, t+0.09);
+    og.gain.setValueAtTime(v*0.7, t); og.gain.exponentialRampToValueAtTime(0.001, t+0.1);
+    o.connect(og).connect(master); o.start(t); o.stop(t+0.12);
+  }
+
+  /* ---------- 물리 ---------- */
+  let world: World = new RAPIER.World({x:0,y:-9.81,z:0}), slabCols: Collider[] = [], stones: Stone[] = [];
+  const TONES = ['#a9a69b','#8f958f','#b3aa98','#9aa3a0','#7f8780','#bdb5a6','#8a8f96'];
+
+  function build(){
+    for(const s of stones){ scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }
+    stones = []; held = null; standT = 0; bestStand = 0;
+    world.free();
+    world = new RAPIER.World({x:0,y:-9.81,z:0});
+    world.integrationParameters.numSolverIterations = TUNE.solverIters;
+    // 바닥은 단순한 상자 두 개로 둬요. 큰 바위를 통째로 충돌 모양으로 쓰면 돌이 계속 떨려요 (시험으로 확인)
+    slabCols = [[2.3,0.7],[1.6,1.5]].map(([hx,hz])=> world.createCollider(
+      RAPIER.ColliderDesc.cuboid(hx,0.275,hz).setTranslation(0,-0.275,0).setFriction(1).setRestitution(0)));
+
+    const r = rng(daySeed*7 + seedShift*1013);
+    const n = TUNE.stones;
+    const sizes = Array.from({length:n},(_,i)=> 0.56 - i*(0.26/(n-1)));
+    const order = sizes.map((s,i)=>i).sort(()=>r()-0.5);            // 놓이는 자리는 섞어요
+    order.forEach((slot, i)=>{
+      const size = sizes[i], pts = stonePoints(r,size,TUNE.flat);
+      const geo = new ConvexGeometry(toVecs(pts));
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:TONES[Math.floor(r()*TONES.length)], roughness:0.93, flatShading:true}));
+      mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+      const ang = Math.PI*(0.04 + 0.92*slot/(n-1));                                  // 탑 자리를 비워 두고 앞쪽에 반원으로 놓아요
+      const home = new THREE.Vector3(-Math.cos(ang)*1.85, 0.5 + i*0.12, Math.sin(ang)*1.25);
+      const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(home.x,home.y,home.z)
+        .setLinearDamping(TUNE.linDamp).setAngularDamping(TUNE.angDamp).setCcdEnabled(true));
+      const col = world.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setFriction(TUNE.friction).setRestitution(0).setDensity(TUNE.density), body);
+      const s = {mesh, body, col, home, size, prevSpeed:0};
+      mesh.userData.stone = s; stones.push(s);
+    });
+    setHand();
+  }
+  function sendHome(s: Stone){
+    s.body.setTranslation({x:s.home.x,y:0.7,z:s.home.z}, true);
+    s.body.setRotation({x:0,y:0,z:0,w:1}, true);
+    s.body.setLinvel({x:0,y:0,z:0}, true); s.body.setAngvel({x:0,y:0,z:0}, true);
+  }
+
+  /* ---------- 집기 · 옮기기 · 돌리기 ---------- */
+  let held: Held | null = null;                    // {s, target:Vector3, pointerId, spin:[{axis,left}]}
+  const PHONE = matchMedia('(pointer: coarse)').matches || innerWidth < 600;
+  let holdMode: 'button' | 'release' = saved.holdMode === 'button' || saved.holdMode === 'release' ? saved.holdMode : (PHONE ? 'button' : 'release');
+  // 옮기는 방식: ground = 바닥을 따라 밀면 돌이 아래 있는 것 위로 알아서 떠요 (폰 기본) / free = 높이까지 직접 (PC 기본)
+  let moveMode: 'ground' | 'free' = saved.moveMode === 'ground' || saved.moveMode === 'free' ? saved.moveMode : (PHONE ? 'ground' : 'free');
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const plane = new THREE.Plane(), hit = new THREE.Vector3(), nrm = new THREE.Vector3();
+  const viewAxis = ()=> new THREE.Vector3(Math.sin(camTh),0,Math.cos(camTh));     // 화면에서 나를 향하는 방향
+  const rightAxis = ()=> new THREE.Vector3(Math.cos(camTh),0,-Math.sin(camTh));   // 화면 오른쪽
+  const UP = new THREE.Vector3(0,1,0);
+  const clampT = (v: THREE.Vector3) => v.set(THREE.MathUtils.clamp(v.x,-2.9,2.9), THREE.MathUtils.clamp(v.y,0.12,7), THREE.MathUtils.clamp(v.z,-2.4,2.4));
+
+  function aim(e: PointerEvent){ ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1); ray.setFromCamera(ndc, camera); }
+  // 끌 때는 '지금 보는 방향과 마주 선 벽' 위에서 움직여요. 벽은 돌의 깊이를 따라가요
+  function onWall(e: PointerEvent){
+    aim(e);
+    if(moveMode==='ground') plane.set(UP, 0); else plane.setFromNormalAndCoplanarPoint(nrm.copy(viewAxis()), held!.target);
+    return ray.ray.intersectPlane(plane, hit) ? hit : null;
+  }
+  function grab(s: Stone, e: PointerEvent){
+    if(held && held.s!==s) letGo();
+    if(!held){
+      s.body.setGravityScale(0,true); s.body.lockRotations(true,true); s.body.wakeUp();
+      const p = s.body.translation();
+      held = {s, target:new THREE.Vector3(p.x,p.y,p.z), offset:new THREE.Vector3(), pointerId:null, spin:[]}; knobAng = 0;
+    }
+    held.pointerId = e.pointerId;
+    const h = onWall(e);
+    if(h){
+      held.offset.copy(held.target).sub(h);
+      if(moveMode==='ground'){ held.offset.y = 0; if(e.pointerType==='touch') held.offset.addScaledVector(viewAxis(), -0.55); }   // 떨어질 자리가 손가락 위로 보이게
+      else if(e.pointerType==='touch') held.offset.y += 0.5;                                                            // 손가락에 가리지 않게 살짝 위로
+    }
+    setHand();
+  }
+  function letGo(){
+    if(!held) return;
+    const b = held.s.body, v = b.linvel();
+    b.setGravityScale(1,true); b.lockRotations(false,true);
+    b.setLinvel({x:v.x*0.15,y:Math.min(0,v.y)*0.15,z:v.z*0.15}, true); b.setAngvel({x:0,y:0,z:0}, true);
+    held = null; setHand();
+  }
+  function turn(axis: THREE.Vector3, angle: number){ if(held) held.spin.push({axis, left:angle}); }
+
+  let orbitId: number | null = null, orbitX = 0, orbitY = 0;
+  listen<PointerEvent>(cv, 'pointerdown', e=>{
+    aim(e);
+    const hits = ray.intersectObjects(stones.map(s=>s.mesh), false);
+    cv.setPointerCapture(e.pointerId);
+    if(hits.length) grab(hits[0].object.userData.stone, e);
+    else { orbitId = e.pointerId; orbitX = e.clientX; orbitY = e.clientY; }      // 빈 곳을 끌면 둘러보기
+  });
+  listen<PointerEvent>(cv, 'pointermove', e=>{
+    if(held && held.pointerId===e.pointerId){ const h = onWall(e), y = held.target.y; if(h){ held.target.copy(h).add(held.offset); if(moveMode==='ground') held.target.y = y; clampT(held.target); } }
+    else if(orbitId===e.pointerId){
+      camTh -= (e.clientX-orbitX)*0.006; camPh = THREE.MathUtils.clamp(camPh + (e.clientY-orbitY)*0.004, 0.05, 1.2);
+      orbitX = e.clientX; orbitY = e.clientY; placeCamera();
+    }
+  });
+  const up = (e: PointerEvent)=>{
+    if(orbitId===e.pointerId) orbitId = null;
+    if(held && held.pointerId===e.pointerId){ held.pointerId=null; if(holdMode==='release') letGo(); }
+  };
+  listen<PointerEvent>(cv, 'pointerup', up); listen<PointerEvent>(cv, 'pointercancel', up);
+  listen<WheelEvent>(cv, 'wheel', e=>{ e.preventDefault(); turn(viewAxis(), -e.deltaY*0.0022); }, {passive:false});
+
+  // 키보드: 글자 대신 자판 위치로 읽어서 한글 입력 상태여도 돼요
+  const keys = new Set();
+  listen<KeyboardEvent>(window, 'keydown', e=>{
+    if(e.code==='Space'){ e.preventDefault(); letGo(); return; }
+    if(/^(Key[WASDQERFZC]|Arrow)/.test(e.code)){ keys.add(e.code); if(e.code.startsWith('Arrow')) e.preventDefault(); }
+  });
+  listen<KeyboardEvent>(window, 'keyup', e=> keys.delete(e.code));
+  listen(window, 'blur', ()=> keys.clear());
+  function keyStep(dt: number){
+    const k = (c: string) => keys.has(c) ? 1 : 0;
+    const orbit = k('ArrowRight')-k('ArrowLeft'), lift = k('ArrowUp')-k('ArrowDown');
+    if(orbit || (lift && !held)){ camTh += orbit*dt*1.4; if(!held) camPh = THREE.MathUtils.clamp(camPh + lift*dt*0.8, 0.05, 1.2); placeCamera(); }
+    if(!held) return;
+    const side = k('KeyD')-k('KeyA'), depth = k('KeyW')-k('KeyS');
+    if(side || depth || lift){
+      const sp = 1.7*dt;
+      held.target.addScaledVector(rightAxis(), side*sp).addScaledVector(viewAxis(), -depth*sp);
+      if(moveMode==='free') held.target.y += lift*sp;
+      clampT(held.target);
+    }
+    const roll = k('KeyQ')-k('KeyE'), pitch = k('KeyF')-k('KeyR'), yaw = k('KeyC')-k('KeyZ');
+    if(roll)  turn(viewAxis(), roll*dt*1.9);
+    if(pitch) turn(rightAxis(), pitch*dt*1.9);
+    if(yaw)   turn(UP, yaw*dt*1.9);
+  }
+
+  // 돌리기 손잡이: 돌을 집으면 돌 둘레에 고리와 손잡이가 나타나요. 손잡이를 고리를 따라 끌면 돌이 같이 돌아요
+  const ring = $('ring'), knob = $('knob'); let knobId: number | null = null, knobAng=0, lastAng=0, ringC=[0,0];
+  const pv = new THREE.Vector3();
+  listen<PointerEvent>(knob, 'pointerdown', e=>{
+    knobId=e.pointerId; knob.setPointerCapture(e.pointerId);
+    lastAng=Math.atan2(e.clientY-ringC[1], e.clientX-ringC[0]); e.preventDefault(); e.stopPropagation();
+  });
+  listen<PointerEvent>(knob, 'pointermove', e=>{
+    if(e.pointerId!==knobId) return;
+    const a = Math.atan2(e.clientY-ringC[1], e.clientX-ringC[0]);
+    let d = a-lastAng; if(d>Math.PI) d-=Math.PI*2; if(d<-Math.PI) d+=Math.PI*2;
+    lastAng = a; knobAng += d; turn(viewAxis(), -d);          // 화면에서 시계 방향 = 돌도 시계 방향
+  });
+  const knobUp = (e: PointerEvent)=>{ if(e.pointerId===knobId) knobId=null; };
+  listen<PointerEvent>(knob, 'pointerup', knobUp); listen<PointerEvent>(knob, 'pointercancel', knobUp);
+  // 앞뒤로 기울이기: 위아래로 끌면 돌 윗부분이 앞(아래로 끌 때)이나 뒤(위로 끌 때)로 넘어가요
+  const tilt = $('tilt'); let tiltId: number | null = null, tiltY=0;
+  listen<PointerEvent>(tilt, 'pointerdown', e=>{ tiltId=e.pointerId; tiltY=e.clientY; tilt.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
+  listen<PointerEvent>(tilt, 'pointermove', e=>{ if(e.pointerId!==tiltId) return; const dy=e.clientY-tiltY; tiltY=e.clientY; turn(rightAxis(), dy*0.014); });
+  const tiltUp = (e: PointerEvent)=>{ if(e.pointerId===tiltId) tiltId=null; };
+  listen<PointerEvent>(tilt, 'pointerup', tiltUp); listen<PointerEvent>(tilt, 'pointercancel', tiltUp);
+  function placeRing(){
+    if(!held){ ring.style.display='none'; return; }
+    const p = held.s.mesh.position;
+    pv.set(p.x,p.y,p.z).project(camera); const cx=(pv.x+1)/2*innerWidth, cy=(1-pv.y)/2*innerHeight;
+    pv.set(p.x,p.y,p.z).add(rightAxis()).project(camera); const ppu=(pv.x+1)/2*innerWidth-cx;      // 1칸이 몇 픽셀인지
+    const r = Math.max(58, held.s.size*1.3*ppu + 30);
+    ringC=[cx,cy];
+    ring.style.display='block'; ring.style.width=ring.style.height=(r*2)+'px';
+    ring.style.transform=`translate(${cx-r}px,${cy-r}px)`;
+    knob.style.transform=`translate(${Math.cos(knobAng+0.7)*r}px,${Math.sin(knobAng+0.7)*r}px)`;
+    tilt.style.transform=`translate(0px,${-r}px)`;
+  }
+
+  $('drop').onclick = letGo;
+  $('again').onclick = build;
+  $('other').onclick = ()=>{ seedShift++; build(); label(); };
+  $('mode').onclick = ()=>{ holdMode = holdMode==='release' ? 'button' : 'release'; if(holdMode==='release' && held && held.pointerId===null) letGo(); setHand(); };
+  $('move').onclick = ()=>{ moveMode = moveMode==='ground' ? 'free' : 'ground'; setHand(); };
+  $('menu').onclick = ()=>{ const o = $('tools').classList.toggle('open'); $('menu').setAttribute('aria-expanded', String(o)); $('menu').textContent = o ? '닫기' : '메뉴'; };
+  $('sound').onclick = ()=>{
+    if(!soundOn){ soundOn = startSound(); } else { soundOn=false; ac?.suspend?.(); }
+    $('sound').textContent = soundOn ? '소리 끄기' : '소리 켜기';
+  };
+  function setHand(){
+    const on = !!held;
+    ($('drop') as HTMLButtonElement).disabled = !on; $('drop').style.visibility = (holdMode==='button' && (on || !PHONE)) ? 'visible' : 'hidden';
+    saveSettings({holdMode, moveMode});
+    $('mode').textContent = holdMode==='release' ? '놓기: 손 떼면' : '놓기: 버튼으로';
+    $('move').textContent = moveMode==='ground' ? '옮기기: 바닥 따라' : '옮기기: 자유롭게';
+    $('tip').textContent = !on ? '돌을 눌러서 집어요' : (moveMode==='ground' ? '끌어서 옮기고, 고리로 돌려요' : '끌어서 옮기고, 화면을 돌려 깊이를 맞춰요');
+    $('hint').textContent = !on ? '돌을 눌러 집어요 · 빈 곳을 끌면 둘러봐요'
+      : 'WASD 옮기기 · ' + (moveMode==='free' ? '방향키 위아래 올리고 내리기 · ' : '') + 'Q E 돌리기 · R F 기울이기 · Z C 팽이처럼 돌리기 · 방향키 좌우 둘러보기 · 스페이스 놓기';
+  }
+  function label(){
+    $('day').textContent = `오늘의 돌 · ${now.getMonth()+1}월 ${now.getDate()}일` + (seedShift ? ` (다른 돌 ${seedShift})` : '');
+  }
+
+  /* ---------- 떨어질 자리 표시 ---------- */
+  const spot = new THREE.Mesh(new THREE.RingGeometry(0.16,0.2,28), new THREE.MeshBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.85, depthTest:false}));
+  spot.rotation.x = -Math.PI/2; spot.renderOrder = 5; spot.visible = false; scene.add(spot);
+  const plumb = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0,-1,0)]),
+    new THREE.LineBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.55, depthTest:false}));
+  plumb.renderOrder = 5; plumb.visible = false; scene.add(plumb);
+  // 바닥 따라 옮기기: 돌 아래(가운데와 네 귀퉁이)를 내려다보고, 가장 높은 곳 바로 위에 돌을 띄워요
+  const DOWN = {x:0,y:-1,z:0};
+  function hover(){
+    if(!held || moveMode!=='ground') return;
+    box.setFromObject(held.s.mesh);
+    const half=(box.max.y-box.min.y)/2, hx=(box.max.x-box.min.x)*0.5, hz=(box.max.z-box.min.z)*0.5, t=held.target, p=held.s.body.translation();
+    let top = -0.3;
+    for(const f of [0,0.5,1]){                       // 지금 자리부터 가려는 자리까지, 가는 길 위도 같이 봐요 (탑 옆구리를 치지 않게)
+      const cx=p.x+(t.x-p.x)*f, cz=p.z+(t.z-p.z)*f;
+      for(const [ox,oz] of [[0,0],[hx,0],[-hx,0],[0,hz],[0,-hz]]){
+        const h = world.castRay(new RAPIER.Ray({x:cx+ox,y:9,z:cz+oz}, DOWN), 12, true, undefined, undefined, held.s.col);
+        if(h) top = Math.max(top, 9-h.timeOfImpact);
+      }
+    }
+    t.y += (top + half + 0.16 - t.y)*0.3;
+  }
+  function placeSpot(){
+    if(!held){ spot.visible = plumb.visible = false; return; }
+    const p = held.s.body.translation();
+    const h = world.castRay(new RAPIER.Ray({x:p.x,y:p.y,z:p.z},{x:0,y:-1,z:0}), 12, true, undefined, undefined, held.s.col);
+    const drop = h ? h.timeOfImpact : p.y + 0.3;
+    spot.visible = plumb.visible = true;
+    spot.position.set(p.x, p.y - drop + 0.012, p.z);
+    plumb.position.set(p.x, p.y, p.z); plumb.scale.set(1, drop, 1);
+  }
+
+  /* ---------- 매 순간 ---------- */
+  const q = new THREE.Quaternion(), dq = new THREE.Quaternion(), box = new THREE.Box3();
+  let standT = 0, bestStand = 0;
+
+  function physicsStep(){
+    if(held){
+      const b = held.s.body, p = b.translation(), cur = b.linvel();
+      let vx=(held.target.x-p.x)*TUNE.follow, vy=(held.target.y-p.y)*TUNE.follow, vz=(held.target.z-p.z)*TUNE.follow;
+      if(moveMode==='ground' && held.target.y-p.y > 0.12){ vx*=0.15; vz*=0.15; }     // 먼저 올라간 다음 옆으로 가요
+      const len = Math.hypot(vx,vy,vz); if(len>TUNE.maxSpeed){ const k=TUNE.maxSpeed/len; vx*=k; vy*=k; vz*=k; }
+      const g = TUNE.grip;
+      b.setLinvel({x:cur.x+(vx-cur.x)*g, y:cur.y+(vy-cur.y)*g, z:cur.z+(vz-cur.z)*g}, true);
+      b.setAngvel({x:0,y:0,z:0}, true);
+      if(held.spin.length){
+        const r = b.rotation(); q.set(r.x,r.y,r.z,r.w);
+        for(const sp of held.spin){
+          const stepA = Math.sign(sp.left)*Math.min(Math.abs(sp.left), 0.16);
+          dq.setFromAxisAngle(sp.axis, stepA); q.premultiply(dq); sp.left -= stepA;
+        }
+        held.spin = held.spin.filter(sp=>Math.abs(sp.left)>1e-4);
+        b.setRotation({x:q.x,y:q.y,z:q.z,w:q.w}, true);
+      }
+    }
+    world.step();
+    for(const s of stones){
+      const v = s.body.linvel(), sp = Math.hypot(v.x,v.y,v.z);
+      if(s.prevSpeed - sp > 0.7 && (!held || held.s!==s)) clack(s.prevSpeed - sp, s.size);
+      s.prevSpeed = sp;
+      if(s.body.translation().y < -1.6) sendHome(s);       // 물에 빠지면 물가로 돌아와요
+    }
+  }
+
+  function measure(dt: number){
+    let upper = 0, top = 0, calm = true;
+    for(const s of stones){
+      if(held && held.s===s){ calm=false; continue; }
+      const v = s.body.linvel(), w = s.body.angvel();
+      if(Math.hypot(v.x,v.y,v.z) > 0.04 || Math.hypot(w.x,w.y,w.z) > 0.12) calm = false;
+      let onSlab = false;
+      for(const c of slabCols) world.contactPair(c, s.col, m=>{ if(m.numContacts()>0) onSlab = true; });
+      if(!onSlab && s.body.translation().y > 0.1){
+        upper++; box.setFromObject(s.mesh); top = Math.max(top, box.max.y);
+      }
+    }
+    const tall = upper ? upper+1 : 0;
+    if(tall>=3 && calm){ standT += dt; bestStand = Math.max(bestStand, standT); } else standT = 0;
+    $('stand').classList.toggle('on', standT >= TUNE.standSeconds);
+    $('count').textContent = tall ? `쌓은 돌 ${tall}개 · 높이 ${Math.round(top*TUNE.cmPerUnit)}cm` : '돌을 집어 바위 가운데에 올려 보세요';
+    return {tall, calm};
+  }
+
+  let lastT = performance.now(), acc = 0, frames = 0, fpsT = 0, physMs = 0, physN = 0, info = {tall:0,calm:false};
+  function frame(t: number){
+    const dt = Math.min(0.1, (t-lastT)/1000); lastT = t;
+    keyStep(dt); hover();
+    acc += dt; let n = 0;
+    while(acc >= 1/60 && n < 3){ const a=performance.now(); physicsStep(); physMs += performance.now()-a; physN++; acc -= 1/60; n++; }
+    if(n===3) acc = 0;
+    for(const s of stones){
+      const p = s.body.translation(), r = s.body.rotation();
+      s.mesh.position.set(p.x,p.y,p.z); s.mesh.quaternion.set(r.x,r.y,r.z,r.w);
+    }
+    if(!reduce) water.material.color.setHSL(0.49, 0.18, 0.52 + Math.sin(t*0.0006)*0.012);
+    placeSpot();
+    renderer.render(scene, camera);
+    placeRing();
+
+    frames++; fpsT += dt;
+    if(fpsT >= 0.5){
+      info = measure(fpsT);
+      $('meter').innerHTML = `${Math.round(frames/fpsT)} fps<br>물리 ${(physMs/Math.max(1,physN)).toFixed(2)} ms<br>가장 오래 ${bestStand.toFixed(0)}초`;
+      frames=0; fpsT=0; physMs=0; physN=0;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- 시작 · 끝 ---------- */
+  const debug = location.search.includes('debug');
+  $('meter').hidden = !debug;                       // 속도 숫자는 주소 끝에 ?debug를 붙였을 때만
+  build(); label(); $('msg').hidden = true;
+  if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, camera, TUNE};
+  let raf = requestAnimationFrame(frame);
+  return ()=>{
+    cancelAnimationFrame(raf); ctl.abort();
+    void ac?.close(); world.free(); renderer.dispose();
+  };
+}

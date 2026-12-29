@@ -18,6 +18,7 @@
 | `daily-event` (소소 우체국) | 일반 | 실서비스. `feature/daily-event` 브랜치에 있음. `ADSENSE.md`도 읽기. 보이는 변경은 `EN_SYNC.md`에 한 줄 추가 |
 | `dopamine-menu` | 일반 | 실서비스. 활동 목록은 `data/activities.json`, 광고는 `public/js/ads.js`. 인스타·유튜브 자동 게시는 `services/sns-autopost` |
 | `meongtime` (가만히 / Space Out) | 일반 | 실서비스. 문구는 `src/lib/i18n.ts`에서 한국어·영어를 함께 고치기. 폴더·AWS 이름은 meongtime 그대로 |
+| `sowontap` (소원탑) | 일반 | 실서비스, 오픈 전(시험판 단계). 돌탑 쌓기 3D 게임(three.js + Rapier). 정한 것과 지금 상태는 `PLAN.md`. 손맛 값은 `src/game/game.ts`의 `TUNE` |
 | `phone-timer` (자라는 시간) | 일반 | 실서비스, 오픈 미정. 주소 끝 `?fast`로 1분을 1초로 확인 |
 | `life-calc` (생활 계산기) | 일반 | `feat/life-calc` 브랜치에 있음. 포트폴리오 문구 없이 광고를 붙이는 사이트 |
 
@@ -25,7 +26,7 @@
 
 # 스택
 - 기존 사이트는 지금 쓰는 스택을 유지한다
-  - Next.js + TypeScript(정적 내보내기): `dopamine-menu`, `meongtime`
+  - Next.js + TypeScript(정적 내보내기): `dopamine-menu`, `meongtime`, `sowontap`
   - Vite + React: `daily-event`
   - 나머지: HTML · CSS · Vanilla JS (빌드 도구 없음)
 - 새 사이트는 대상(시니어 / 일반)과 스택을 먼저 묻는다. 간단하면 Vanilla, 화면과 기능이 많으면 React나 Next.js를 추천한다
@@ -64,7 +65,7 @@
 | 사이트 | 명령 (그 폴더에서) |
 |---|---|
 | `dopamine-menu` | `npm run typecheck && npm run build && npm test` |
-| `meongtime` | `npm run typecheck && npm run build` |
+| `meongtime` · `sowontap` | `npm run typecheck && npm run build` |
 | `daily-event` | `npm run build && npx vite preview --port 4180` |
 | `golmok-page` | `node scripts/build-shops.mjs` (`shop.json`이 틀리면 멈춤) |
 | 그 밖 | 로컬 서버로 열어 확인 |

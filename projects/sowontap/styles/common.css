@@ -1,0 +1,24 @@
+/* 디자인 토큰 (시험판 단계 — 첫 화면 시안을 고른 뒤 DESIGN.md 기준으로 다시 정함) */
+:root {
+  --color-ink: #2f3a36;
+  --color-mist: #d9e2d6;
+  --color-paper: rgba(246, 243, 234, 0.9);
+  --color-line: rgba(47, 58, 54, 0.22);
+  --color-moss: #4d6a4b;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-title: "Gowun Batang", var(--font-body);
+  --touch: 3rem;
+  --radius-pill: 999px;
+}
+
+html, body { height: 100%; }
+body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; }
+
+.skip-link { position: absolute; left: -999rem; top: 0; z-index: 10; padding: 0.75rem 1rem; background: #fff; color: var(--color-ink); }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+:focus-visible { outline: 3px solid #1b4d8f; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
