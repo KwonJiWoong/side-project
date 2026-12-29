@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:34:25+09:00",
+ "updated": "2026-12-30T01:54:05+09:00",
  "keepDays": 3,
  "sources": [
   {
@@ -80,9 +80,13 @@
   {
    "title": "‘친문’ 임종석 “잘못 끼운 단추 풀어야”… 김민석, ‘탄핵 앞장’ 의원에 “총선 가점”",
    "sourceCount": 9,
-   "latest": "2026-12-30T19:00:55+09:00",
+   "latest": "2026-12-30T19:43:41+09:00",
    "items": [
+    "eaf7784ec732",
     "0add09c3ef71",
+    "a28e77472d62",
+    "5da8b904ca67",
+    "b4e42d23531c",
     "92006c633ead",
     "75c5f692d84e",
     "4f1d008c7d77",
@@ -113,50 +117,15 @@
     "8d97b1f0f6ef",
     "5e68d1e15d5d",
     "ff35ef7e4901",
-    "2eefea29930b",
-    "090ad500c0f2",
-    "a8fa2be07bb8",
-    "bc49cf2c955c"
-   ]
-  },
-  {
-   "title": "김민석 ‘신천지 의혹 제기’ 징계 기각…정청래 “민주당 공정한가” 반발",
-   "sourceCount": 9,
-   "latest": "2026-12-29T18:53:27+09:00",
-   "items": [
-    "800e2162445c",
-    "a0389c7bc8f4",
-    "7bd58eaf9836",
-    "9467cf950f52",
-    "7713e0f2ef5d",
-    "bcccc9e0cc0a",
-    "e8a2e80b6721",
-    "07a8e89188ce",
-    "a12e5e99a07d",
-    "ef0dc8ba8967",
-    "6538c4570137",
-    "d4f01e2c7a50",
-    "7f2c791a143b",
-    "a58819c3e6fc",
-    "7196a2f61783",
-    "f9f9186965aa",
-    "0395ad6f97b4",
-    "e80a7f5cc63d",
-    "4db5e9c30d82",
-    "29004a6869ea",
-    "afd58fcf8092",
-    "a9a6ae5e034b",
-    "8c48d97cded8",
-    "493924446e63",
-    "083d09a963a9",
-    "c079a1c760db"
+    "2eefea29930b"
    ]
   },
   {
    "title": "李대통령 “한준호 장관이 챙겨보시라”…계곡정비 일자리·가짜뉴스 대응 주문",
    "sourceCount": 9,
-   "latest": "2026-12-29T18:00:00+09:00",
+   "latest": "2026-12-30T00:50:00+09:00",
    "items": [
+    "2647bfb21130",
     "1e61987341b0",
     "46838a3773a8",
     "6bc8fc7afd1b",
@@ -181,6 +150,7 @@
    "latest": "2026-12-30T18:46:47+09:00",
    "items": [
     "8b7fed6ed801",
+    "95d367050266",
     "09c41d3fc7c9",
     "a822260c20f7",
     "9cc1df979f51",
@@ -214,15 +184,41 @@
    ]
   },
   {
+   "title": "정청래, 김민석 징계 기각에 연이틀 반발 “납득불가” “당원과 어깨 걸고 나아갈 것”",
+   "sourceCount": 5,
+   "latest": "2026-12-29T18:53:27+09:00",
+   "items": [
+    "800e2162445c",
+    "a0389c7bc8f4",
+    "7bd58eaf9836",
+    "9467cf950f52",
+    "bcccc9e0cc0a"
+   ]
+  },
+  {
    "title": "국회 모인 국민의힘…\"대법원장 탄핵 강력 규탄\"",
    "sourceCount": 4,
-   "latest": "2026-12-29T18:58:17+09:00",
+   "latest": "2026-12-29T20:18:33+09:00",
    "items": [
+    "edb54fecff88",
+    "cbc8606c4b97",
     "5d55adc7ed36",
     "17873dc5c555",
     "d5e75faea6bb",
     "ca5014fb5cbd",
     "af2c2f80a951"
+   ]
+  },
+  {
+   "title": "靑, 직장인 ‘스텔스 증세’ 손본다…“소득세 물가연동제 구현”",
+   "sourceCount": 4,
+   "latest": "2026-12-29T19:43:04+09:00",
+   "items": [
+    "24ab0f2a5b1f",
+    "b6dd8ad387b0",
+    "fa01cc5b0cd5",
+    "252d8d25d264",
+    "cade1819d802"
    ]
   },
   {
@@ -248,17 +244,6 @@
    ]
   },
   {
-   "title": "靑, 직장인 ‘스텔스 증세’ 손본다…“소득세 물가연동제 구현”",
-   "sourceCount": 4,
-   "latest": "2026-12-29T17:07:00+09:00",
-   "items": [
-    "b6dd8ad387b0",
-    "fa01cc5b0cd5",
-    "252d8d25d264",
-    "cade1819d802"
-   ]
-  },
-  {
    "title": "주진우, ‘조희대 탄핵 반대’ 서명 68만 건 제출",
    "sourceCount": 4,
    "latest": "2026-12-29T16:43:53+09:00",
@@ -272,9 +257,35 @@
  ],
  "items": [
   {
+   "id": "76bf6b53bd8e",
+   "source": "kmib",
+   "title": "공공기관 빠져나가는 4곳 중 3곳은 與지역구⋯ 의원들 속앓이",
+   "link": "https://www.kmib.co.kr/article/20261229502029",
+   "published": "2026-12-30T22:58:13+09:00",
+   "people": []
+  },
+  {
+   "id": "eaf7784ec732",
+   "source": "kmib",
+   "title": "어제는 징계 시사, 오늘은 공천 가점⋯ 탄핵 역풍 黨 다잡는 김민석",
+   "link": "https://www.kmib.co.kr/article/20261229501875",
+   "published": "2026-12-30T19:43:41+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "3d234141ca73",
+   "source": "kmib",
+   "title": "“극우가 배후” 김어준·김민웅 음모론에 “학생들 우려 들어야” 다급히 선긋는 與",
+   "link": "https://www.kmib.co.kr/article/20261229501874",
+   "published": "2026-12-30T19:43:35+09:00",
+   "people": []
+  },
+  {
    "id": "0add09c3ef71",
    "source": "kmib",
-   "title": "‘86 대표주자’임종석 “잘못 꿴 단추 풀어야” 번지는 탄핵 철회론",
+   "title": "‘86 대표주자’ 임종석 “잘못 꿴 단추 풀어야”⋯ 번지는 탄핵 철회론",
    "link": "https://www.kmib.co.kr/article/20261229501812",
    "published": "2026-12-30T19:00:55+09:00",
    "people": []
@@ -328,6 +339,100 @@
    "people": []
   },
   {
+   "id": "68ab8bcacbde",
+   "source": "chosun",
+   "title": "민심 대신 ‘내 편’에 SOS 친 대통령",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/30/4XQS4A355BADHHHYKDVYM6V3XI/",
+   "published": "2026-12-30T00:55:00+09:00",
+   "people": []
+  },
+  {
+   "id": "8d4cc72733bb",
+   "source": "chosun",
+   "title": "李 “원잠 건조” 발언 이틀만에… 정부, ‘우라늄 덩어리’ 도입 추진",
+   "link": "https://www.chosun.com/politics/diplomacy-defense/2026/12/30/7KS7ZILQQRELXHFPQCRFGL5D5A/",
+   "published": "2026-12-30T00:50:00+09:00",
+   "people": []
+  },
+  {
+   "id": "2647bfb21130",
+   "source": "chosun",
+   "title": "“좀 챙겨보실랍니까” 李, 한준호에 가짜뉴스 대응 맡겨",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/30/KLIIR4LYPNCSVDMWSBQJ5IQIZI/",
+   "published": "2026-12-30T00:50:00+09:00",
+   "people": []
+  },
+  {
+   "id": "a28e77472d62",
+   "source": "chosun",
+   "title": "김민석, 탄핵 반대 의원엔 “징계”… 앞장선 의원엔 “공천 가점”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/30/GEXWKVBGZBFG7JSMUL2P4GTVU4/",
+   "published": "2026-12-30T00:49:00+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "bd05f288a03f",
+   "source": "chosun",
+   "title": "친청 “엄청난 분노”… ‘김민석 기각’ 집단반발",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/30/PVOM4FGJMFC4HLZPTWPTFPNL2Y/",
+   "published": "2026-12-30T00:49:00+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "5da8b904ca67",
+   "source": "chosun",
+   "title": "임종석, 曺탄핵에 “단추 잘못 뀄다면 일단 풀어야”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/30/XLNZXPPBTVF7ZHLA7YEOFLGNN4/",
+   "published": "2026-12-30T00:49:00+09:00",
+   "people": []
+  },
+  {
+   "id": "620f11ee8a38",
+   "source": "chosun",
+   "title": "조선일보 선정 2026년 국내 10대 뉴스",
+   "link": "https://www.chosun.com/politics/politics_general/2026/12/30/HMHPVF42P5EBPFZQNJ25CDKJ2E/",
+   "published": "2026-12-30T00:45:00+09:00",
+   "people": []
+  },
+  {
+   "id": "6984249dcf36",
+   "source": "dailian",
+   "title": "민생법안 3건 필버 접은 국민의힘…'민생 발목잡기' 프레임 회피 기동",
+   "link": "https://www.dailian.co.kr/news/view/1733434/%EB%AF%BC%EC%83%9D%EB%B2%95%EC%95%88-3%EA%B1%B4-%ED%95%84%EB%B2%84-%EC%A0%91%EC%9D%80-%EA%B5%AD%EB%AF%BC%EC%9D%98%ED%9E%98%EB%AF%BC%EC%83%9D-2026?sc=rss",
+   "published": "2026-12-29T23:20:00+09:00",
+   "people": []
+  },
+  {
+   "id": "250521f2fad2",
+   "source": "dailian",
+   "title": "탄핵심판 본격화에도 침묵하는 李…'헌재 결정은 헌재 몫' 거리두기 속내",
+   "link": "https://www.dailian.co.kr/news/view/1733403/%ED%83%84%ED%95%B5%EC%8B%AC%ED%8C%90-%EB%B3%B8%EA%B2%A9%ED%99%94%EC%97%90%EB%8F%84-%EC%B9%A8%EB%AC%B5%ED%95%98%EB%8A%94-%E6%9D%8E%ED%97%8C%EC%9E%AC-2026?sc=rss",
+   "published": "2026-12-29T23:10:00+09:00",
+   "people": []
+  },
+  {
+   "id": "e89233cdd995",
+   "source": "dailian",
+   "title": "'폐교' 논란 속 국군사관학교 창설 잰걸음…내년 봄 분수령",
+   "link": "https://www.dailian.co.kr/news/view/1733409/%ED%8F%90%EA%B5%90-%EB%85%BC%EB%9E%80-%EC%86%8D-%EA%B5%AD%EA%B5%B0%EC%82%AC%EA%B4%80%ED%95%99%EA%B5%90-%EC%B0%BD%EC%84%A4-%EC%9E%B0%EA%B1%B8-2026?sc=rss",
+   "published": "2026-12-29T23:00:00+09:00",
+   "people": []
+  },
+  {
+   "id": "e15936f10e21",
+   "source": "kmib",
+   "title": "정청래, 김민석 직격 “당 대표 기분 따라 점수 주는 정당 아냐”",
+   "link": "https://www.kmib.co.kr/article/20261229502016",
+   "published": "2026-12-29T22:41:33+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
    "id": "cde881fb7f06",
    "source": "kmib",
    "title": "軍 “독자적 핵잠 개발 가능”⋯ 잠수함용 원자로 기술 관건",
@@ -336,11 +441,97 @@
    "people": []
   },
   {
+   "id": "b4e42d23531c",
+   "source": "segye",
+   "title": "김민석 “탄핵 주도 의원들 총선 때 가점”… 반탄파 전방위 압박 [대법원장 탄핵심판]",
+   "link": "https://www.segye.com/newsView/20261229514953",
+   "published": "2026-12-29T21:00:00+09:00",
+   "people": [
+    "democratic"
+   ]
+  },
+  {
+   "id": "34a087d59509",
+   "source": "dailian",
+   "title": "[데일리안 오늘뉴스 종합] 조희대 탄핵심판 내달 12일 2차 준비기일, 靑 '스텔스 증세' 손질, 홈플러스 \"기소 결정에 유감\" 등",
+   "link": "https://www.dailian.co.kr/news/view/1733455/%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%95%88-%EC%98%A4%EB%8A%98%EB%89%B4%EC%8A%A4-%EC%A2%85%ED%95%A9-%EC%A1%B0%ED%9D%AC%EB%8C%80-%ED%83%84%ED%95%B5%EC%8B%AC-2026?sc=rss",
+   "published": "2026-12-29T20:50:00+09:00",
+   "people": [
+    "president"
+   ]
+  },
+  {
+   "id": "0d2286a9e5e3",
+   "source": "dailian",
+   "title": "법무부 출입국 홈페이지 3곳 해킹…외국인 개인정보 39만 8000건 유출 추정",
+   "link": "https://www.dailian.co.kr/news/view/1733451/%EB%B2%95%EB%AC%B4%EB%B6%80-%EC%B6%9C%EC%9E%85%EA%B5%AD-%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80-3%EA%B3%B3-%ED%95%B4%ED%82%B9%EC%99%B8%EA%B5%AD-2026?sc=rss",
+   "published": "2026-12-29T20:27:00+09:00",
+   "people": []
+  },
+  {
+   "id": "f8d88ff73dbf",
+   "source": "kmib",
+   "title": "“선거 이겼다고 재판까지 지배하나”⋯고등학생들도 탄핵 반대",
+   "link": "https://www.kmib.co.kr/article/20261229501919",
+   "published": "2026-12-29T20:23:57+09:00",
+   "people": []
+  },
+  {
    "id": "edb54fecff88",
    "source": "kmib",
    "title": "툭하면 ‘법관 탄핵’ 언급⋯민주당이 자초한 ‘탄핵 역풍’",
    "link": "https://www.kmib.co.kr/article/20261228501794",
    "published": "2026-12-29T20:18:33+09:00",
+   "people": []
+  },
+  {
+   "id": "95d367050266",
+   "source": "chosun",
+   "title": "주호영 “비대위 길 열어달라” 장동혁 “흔들리지 않는다”",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/29/JYI4ZLCP2ZABRPNSKG7DJSFUIU/",
+   "published": "2026-12-29T20:12:39+09:00",
+   "people": [
+    "ppp"
+   ]
+  },
+  {
+   "id": "90f407a339fc",
+   "source": "segye",
+   "title": "‘두 국가’ 외치는 北, 34년 전엔 “별도 국호 안 돼”",
+   "link": "https://www.segye.com/newsView/20261229514755",
+   "published": "2026-12-29T20:10:00+09:00",
+   "people": []
+  },
+  {
+   "id": "a5837784f029",
+   "source": "segye",
+   "title": "與 토론회서 나온 ‘한반도 영토 개헌론’",
+   "link": "https://www.segye.com/newsView/20261229514787",
+   "published": "2026-12-29T20:00:00+09:00",
+   "people": []
+  },
+  {
+   "id": "2df0b88dc794",
+   "source": "chosun",
+   "title": "[단독]대법원장 탄핵심판에 세금 최소 1억1000만원 투입",
+   "link": "https://www.chosun.com/politics/assembly/2026/12/29/K6ZP72MDONFKDDOPWBBTWVBRUM/",
+   "published": "2026-12-29T19:53:59+09:00",
+   "people": []
+  },
+  {
+   "id": "24ab0f2a5b1f",
+   "source": "segye",
+   "title": "李 대통령 “직장인 스텔스 증세 방치 못해”…소득세 물가연동제 본격 추진",
+   "link": "https://www.segye.com/newsView/20261229517161",
+   "published": "2026-12-29T19:43:04+09:00",
+   "people": []
+  },
+  {
+   "id": "f22ef2047bec",
+   "source": "segye",
+   "title": "“핵잠 우라늄 美서 들여와 연료봉 국내 제작”",
+   "link": "https://www.segye.com/newsView/20261229514757",
+   "published": "2026-12-29T19:30:00+09:00",
    "people": []
   },
   {
@@ -354,6 +545,14 @@
    ]
   },
   {
+   "id": "cbc8606c4b97",
+   "source": "dailian",
+   "title": "'선 탄핵 후 설득' 역풍…제대로 꼬여버린 민주당의 셈법",
+   "link": "https://www.dailian.co.kr/news/view/1733284/%EC%84%A0-%ED%83%84%ED%95%B5-%ED%9B%84-%EC%84%A4%EB%93%9D-%EC%97%AD%ED%92%8D%EC%A0%9C%EB%8C%80%EB%A1%9C-%EA%BC%AC%EC%97%AC%EB%B2%84%EB%A6%B0-2026?sc=rss",
+   "published": "2026-12-29T19:18:00+09:00",
+   "people": []
+  },
+  {
    "id": "35e028d264ed",
    "source": "kmib",
    "title": "[2026 10대 뉴스] AI 대격변에 무너지는 질서⋯ 전쟁 수렁에 빠진 지구촌",
@@ -362,11 +561,35 @@
    "people": []
   },
   {
+   "id": "25a6963a91a4",
+   "source": "segye",
+   "title": "친청 “金 징계 기각, 당 이성 있나” 친명 “윤심원 결정 존중하라”",
+   "link": "https://www.segye.com/newsView/20261229514989",
+   "published": "2026-12-29T19:15:00+09:00",
+   "people": []
+  },
+  {
    "id": "5d55adc7ed36",
    "source": "kmib",
    "title": "국회 찾은 대학생들, 與 면전서 “先 탄핵 後 설득 안 된다”",
    "link": "https://www.kmib.co.kr/article/20261228501729",
    "published": "2026-12-29T18:58:17+09:00",
+   "people": []
+  },
+  {
+   "id": "d66bcab90360",
+   "source": "segye",
+   "title": "野 “민생 고려” 필버 일부 막판 철회… 파병연장안·일몰법안들 본회의 통과",
+   "link": "https://www.segye.com/newsView/20261229514967",
+   "published": "2026-12-29T18:55:00+09:00",
+   "people": []
+  },
+  {
+   "id": "74d9176cc073",
+   "source": "segye",
+   "title": "美, 北 형제국에 잇단 군사행동… 트럼프·김정은 만남 변수되나 [美, 쿠바 공습]",
+   "link": "https://www.segye.com/newsView/20261229514727",
+   "published": "2026-12-29T18:55:00+09:00",
    "people": []
   },
   {
@@ -2828,7 +3051,7 @@
   {
    "id": "22d1b85576e0",
    "source": "chosun",
-   "title": "李, 한준호 임명장 기습 수여… 야당엔 “계엄 반성부터 하라”",
+   "title": "李, 한준호 임명장 수여… 야당엔 “계엄 반성부터 하라”",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/29/YIZ2MUJ4WFHMNBRI2YD7AQQ3CQ/",
    "published": "2026-12-29T00:50:00+09:00",
    "people": []
@@ -4542,26 +4765,6 @@
    ]
   },
   {
-   "id": "8ea54cf8651a",
-   "source": "dailian",
-   "title": "靑 \"한은, 국가 의해 존립 뒷받침되는 기관\"…李 '국민 세금' 발언 해명",
-   "link": "https://www.dailian.co.kr/news/view/1732642/?sc=rss",
-   "published": "2026-12-28T14:17:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "169ab8b7f7cb",
-   "source": "dailian",
-   "title": "靑 \"한은, 국가 의해 존립 뒷받침되는 기관\"…李 '국민 세금' 발언 해명",
-   "link": "https://www.dailian.co.kr/news/view/1732642/%E9%9D%91-%ED%95%9C%EC%9D%80-%EA%B5%AD%EA%B0%80-%EC%9D%98%ED%95%B4-%EC%A1%B4%EB%A6%BD-%EB%92%B7%EB%B0%9B%EC%B9%A8%EB%90%98%EB%8A%94-2026?sc=rss",
-   "published": "2026-12-28T14:17:00+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
    "id": "230628ba166d",
    "source": "newdaily",
    "title": "[포토] 세종대 학생총회 소집...개회 정족수 1,000명",
@@ -4719,28 +4922,6 @@
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1CSmNnM2JXTks3NVhoUjFyNUNHNmZxZFR0bU9hcE1NNmNwcUg3THo4VUxLQW5hN1ExNXRQUHRGY0E2YVFuN01fWDRJZjZZajc2QlplRXp3?oc=5",
    "published": "2026-12-28T12:46:51+09:00",
    "people": []
-  },
-  {
-   "id": "cf440d301893",
-   "source": "dailian",
-   "title": "'대학생 저항 배후설' 김민웅의 배후는 김민석인가 이재명인가 [박영국의 디스]",
-   "link": "https://www.dailian.co.kr/news/view/1732640/?sc=rss",
-   "published": "2026-12-28T12:31:00+09:00",
-   "people": [
-    "president",
-    "democratic"
-   ]
-  },
-  {
-   "id": "236c3bbff0b6",
-   "source": "dailian",
-   "title": "'대학생 저항 배후설' 김민웅의 배후는 김민석인가 이재명인가 [박영국의 디스]",
-   "link": "https://www.dailian.co.kr/news/view/1732640/%EB%8C%80%ED%95%99%EC%83%9D-%EC%A0%80%ED%95%AD-%EB%B0%B0%ED%9B%84%EC%84%A4-%EA%B9%80%EB%AF%BC%EC%9B%85-%EB%B0%B0%ED%9B%84-%EA%B9%80%EB%AF%BC-2026?sc=rss",
-   "published": "2026-12-28T12:31:00+09:00",
-   "people": [
-    "president",
-    "democratic"
-   ]
   },
   {
    "id": "fe3e54fc4c0b",
@@ -4902,22 +5083,6 @@
    "title": "“독재? 왜 시비 거나”… 李의 역공",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1BNFRBQXZwX2hfRS1pdXdWbS05UlZCYlF4N0MxNFVGRzRyQ0pJZVRraFc0YmZSUzlMLW52ZzZ1a2p5eDUycmNZM2pBWkNEUEto?oc=5",
    "published": "2026-12-28T12:04:26+09:00",
-   "people": []
-  },
-  {
-   "id": "6e07af62a466",
-   "source": "dailian",
-   "title": "민주당, '최민희 빈자리' 채운다…\"내년 2월 21일 이전에 최고위원 선출\"",
-   "link": "https://www.dailian.co.kr/news/view/1732633/?sc=rss",
-   "published": "2026-12-28T11:51:00+09:00",
-   "people": []
-  },
-  {
-   "id": "3b23439654e5",
-   "source": "dailian",
-   "title": "민주당, '최민희 빈자리' 채운다…\"내년 2월 21일 이전에 최고위원 선출\"",
-   "link": "https://www.dailian.co.kr/news/view/1732633/%EB%AF%BC%EC%A3%BC%EB%8B%B9-%EC%B5%9C%EB%AF%BC%ED%9D%AC-%EB%B9%88%EC%9E%90%EB%A6%AC-%EC%B1%84%EC%9A%B4%EB%8B%A4%EB%82%B4%EB%85%84-2%EC%9B%94-2026?sc=rss",
-   "published": "2026-12-28T11:51:00+09:00",
    "people": []
   },
   {
@@ -5949,14 +6114,6 @@
    "people": []
   },
   {
-   "id": "0eb24b30b640",
-   "source": "kmib",
-   "title": "“점수 마음에 안든다고 선생님 해고하나”⋯중고생도 국회로",
-   "link": "https://www.kmib.co.kr/article/20261227500404",
-   "published": "2026-12-27T14:33:23+09:00",
-   "people": []
-  },
-  {
    "id": "5cb0c57be684",
    "source": "donga",
    "title": "정점식 “비뚤어진 권력관 李, 비겁한 침묵…절대권력 착각 말라”",
@@ -5986,14 +6143,6 @@
    "title": "美의회조사국 “韓, 대북 억제 1차적 책임질 능력 있어”",
    "link": "https://www.donga.com/news/Politics/article/all/20261227/135270829/1",
    "published": "2026-12-27T14:17:00+09:00",
-   "people": []
-  },
-  {
-   "id": "5f31b84fec0d",
-   "source": "kmib",
-   "title": "3주째 시위 나선 오세훈 “헌정질서 바로 설 때까지 싸울 것”",
-   "link": "https://www.kmib.co.kr/article/20261227500262",
-   "published": "2026-12-27T13:57:43+09:00",
    "people": []
   },
   {
@@ -6095,14 +6244,6 @@
    ]
   },
   {
-   "id": "eb44a3d5d5bf",
-   "source": "kmib",
-   "title": "홍준표 “청년들, 계엄도 曺탄핵도 반대⋯헌법 준수 정치 하라는 것”",
-   "link": "https://www.kmib.co.kr/article/20261227500079",
-   "published": "2026-12-27T10:53:13+09:00",
-   "people": []
-  },
-  {
    "id": "5ca7e9f74e47",
    "source": "chosun",
    "title": "李, X에 글 9개 “기득권 반발은 따르기 마련”...대학생 집회엔 침묵",
@@ -6124,14 +6265,6 @@
    "title": "하루 X글 9개 쏟아낸 李…탄핵엔 침묵 “권한, 의사 반해 강제할수 있는 힘”",
    "link": "https://www.donga.com/news/Politics/article/all/20261227/135269749/2",
    "published": "2026-12-27T08:51:00+09:00",
-   "people": []
-  },
-  {
-   "id": "e209126fc12f",
-   "source": "kmib",
-   "title": "李 “변화에는 늘 기득권 반발 따라⋯해야할 일 할 것”",
-   "link": "https://www.kmib.co.kr/article/20261227500014",
-   "published": "2026-12-27T08:22:59+09:00",
    "people": []
   },
   {
@@ -6172,40 +6305,6 @@
    "title": "‘독선과 선민의식’ 운동권 정치, 사면초가에 몰렸다",
    "link": "https://www.chosun.com/politics/politics_general/2026/12/27/D3LN5L36OVF7TGAULDT2UGMXBU/",
    "published": "2026-12-27T03:00:00+09:00",
-   "people": []
-  },
-  {
-   "id": "ffe9de8fd3bc",
-   "source": "segye",
-   "title": "張 도보투쟁·韓 만민공동회·吳는 1인시위…연휴 탄핵반대 여론전",
-   "link": "https://www.segye.com/newsView/20261226504050",
-   "published": "2026-12-26T23:53:40+09:00",
-   "people": []
-  },
-  {
-   "id": "814f2d4d42be",
-   "source": "kmib",
-   "title": "대통령 성탄 메시지⋯ “국민 목소리 듣겠다”",
-   "link": "https://www.kmib.co.kr/article/20261225500450",
-   "published": "2026-12-26T22:49:01+09:00",
-   "people": []
-  },
-  {
-   "id": "7f50002ed127",
-   "source": "segye",
-   "title": "이 대통령, 국힘에 ‘필버 철회’ 요청…한은 이전엔 “춘천은 되고 세종은 안 되나” 공개질의",
-   "link": "https://www.segye.com/newsView/20261226504509",
-   "published": "2026-12-26T21:35:19+09:00",
-   "people": [
-    "president"
-   ]
-  },
-  {
-   "id": "97fe8aefe2c1",
-   "source": "segye",
-   "title": "조희대 탄핵소추단, ‘찾아가는 대학생 시국대화’ 진행…“탄핵 배경 설명, 의견 경청”",
-   "link": "https://www.segye.com/newsView/20261226504378",
-   "published": "2026-12-26T21:34:01+09:00",
    "people": []
   }
  ]
