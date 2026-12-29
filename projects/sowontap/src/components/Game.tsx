@@ -26,6 +26,7 @@ export default function Game() {
         <h1 className="game__title" data-el="day">오늘의 돌</h1>
         <span className="game__count" data-el="count" aria-live="polite">돌을 집어 바위 가운데에 올려 보세요</span>
         <span className="game__hint" data-el="hint" />
+        <span className="game__live" data-el="live" aria-live="polite" />
       </div>
       <p className="game__stand" data-el="stand" role="status">3초 버텼어요. 여기서 계곡에 남길 수 있어요</p>
       <div className="game__meter" data-el="meter" aria-hidden="true" />

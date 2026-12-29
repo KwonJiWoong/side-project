@@ -3,8 +3,11 @@
 import * as THREE from 'three';
 import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
 import type { Collider, RigidBody, World } from '@dimforge/rapier3d-compat';
+import { openLocalLink, type LiveMsg } from './live';
 
-type Stone = { mesh: THREE.Mesh<ConvexGeometry, THREE.MeshStandardMaterial>; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number };
+type StoneMesh = THREE.Mesh<ConvexGeometry, THREE.MeshStandardMaterial>;
+type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string };
+type Remote = { slot: number; group: THREE.Group; meshes: StoneMesh[]; want: { p: THREE.Vector3; q: THREE.Quaternion }[]; key: string; seen: number; label: HTMLElement };
 type Spin = { axis: THREE.Vector3; left: number };
 type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
 type Saved = { holdMode?: string; moveMode?: string };
@@ -111,11 +114,11 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       new THREE.MeshStandardMaterial({color, roughness:1, flatShading:true}));
     return m;
   }
-  [[-7,-9,2.6],[6.5,-12,3.4],[-12,-18,4.2],[11,-22,5],[1,-26,4.5],[-4.5,-5,1.2],[5,-4.5,1.0]].forEach(([x,z,s])=>{
+  [[-11,-13,3.0],[10.5,-15,3.4],[-14,-22,4.2],[13,-25,5],[1,-30,4.5]].forEach(([x,z,s])=>{
     const m = decoStone(s,'#7f8a82'); m.position.set(x,-0.2,z); m.rotation.y = far()*6; scene.add(m);
   });
-  [[-4.6,-4.6,5],[5.1,-4.2,4],[7.2,-11.4,6]].forEach(([x,z,n])=>{
-    let y = z>-5 ? 0.42 : 1.2, s = 0.42;
+  [[9.6,-14.2,6]].forEach(([x,z,n])=>{
+    let y = 1.35, s = 0.42;
     for(let i=0;i<n;i++){ const m=decoStone(s, i%2?'#a39f93':'#8e948c'); m.position.set(x+(far()-.5)*.08,y,z); m.rotation.y=far()*6; scene.add(m); y+=s*0.62; s*=0.8; }
   });
 
@@ -152,12 +155,12 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   }
 
   /* ---------- 물리 ---------- */
-  let world: World = new RAPIER.World({x:0,y:-9.81,z:0}), slabCols: Collider[] = [], stones: Stone[] = [];
+  let world: World = new RAPIER.World({x:0,y:-9.81,z:0}), slabCols: Collider[] = [], stones: Stone[] = [], buildCount = 0;
   const TONES = ['#a9a69b','#8f958f','#b3aa98','#9aa3a0','#7f8780','#bdb5a6','#8a8f96'];
 
   function build(){
     for(const s of stones){ scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }
-    stones = []; held = null; standT = 0; bestStand = 0;
+    stones = []; held = null; standT = 0; bestStand = 0; buildCount++;
     world.free();
     world = new RAPIER.World({x:0,y:-9.81,z:0});
     world.integrationParameters.numSolverIterations = TUNE.solverIters;
@@ -172,14 +175,15 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     order.forEach((slot, i)=>{
       const size = sizes[i], pts = stonePoints(r,size,TUNE.flat);
       const geo = new ConvexGeometry(toVecs(pts));
-      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:TONES[Math.floor(r()*TONES.length)], roughness:0.93, flatShading:true}));
+      const color = TONES[Math.floor(r()*TONES.length)];
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color, roughness:0.93, flatShading:true}));
       mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
       const ang = Math.PI*(0.04 + 0.92*slot/(n-1));                                  // 탑 자리를 비워 두고 앞쪽에 반원으로 놓아요
       const home = new THREE.Vector3(-Math.cos(ang)*1.85, 0.5 + i*0.12, Math.sin(ang)*1.25);
       const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(home.x,home.y,home.z)
         .setLinearDamping(TUNE.linDamp).setAngularDamping(TUNE.angDamp).setCcdEnabled(true));
       const col = world.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setFriction(TUNE.friction).setRestitution(0).setDensity(TUNE.density), body);
-      const s = {mesh, body, col, home, size, prevSpeed:0};
+      const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color};
       mesh.userData.stone = s; stones.push(s);
     });
     setHand();
@@ -368,6 +372,73 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     put('KeyQ', -Math.PI*0.75, r+24, false); put('KeyE', -Math.PI*0.25, r+24, false);
   }
 
+  /* ---------- 실시간으로 남이 쌓는 모습 보기 (지금은 같은 브라우저의 두 창끼리만) ---------- */
+  const myId = Math.random().toString(36).slice(2,8);
+  const SLOTS = [[-3.3,-5.8],[3.3,-5.8],[0,-10],[-8.5,-10.5],[8.5,-10.5]];     // 옆 바위 자리
+  const remotes = new Map<string, Remote>();
+  const r3 = (v: number) => Math.round(v*1000)/1000;
+  function dropRemote(id: string){
+    const r = remotes.get(id); if(!r) return;
+    scene.remove(r.group); r.meshes.forEach(m=>{ m.geometry.dispose(); m.material.dispose(); }); r.label.remove(); remotes.delete(id);
+  }
+  function getRemote(id: string): Remote | null {
+    const had = remotes.get(id); if(had) return had;
+    const used = new Set([...remotes.values()].map(x=>x.slot));
+    const slot = SLOTS.findIndex((_,i)=>!used.has(i)); if(slot<0) return null;       // 자리가 다 찼어요
+    const group = new THREE.Group(); group.position.set(SLOTS[slot][0], 0, SLOTS[slot][1]);
+    const rock = new THREE.Mesh(slab.geometry, slab.material); rock.receiveShadow = true; group.add(rock); scene.add(group);
+    const label = document.createElement('p'); label.className = 'game__who'; label.textContent = '누군가 쌓고 있어요'; root.appendChild(label);
+    const r: Remote = {slot, group, meshes:[], want:[], key:'', seen:performance.now(), label}; remotes.set(id, r); return r;
+  }
+  function onLive(m: LiveMsg){
+    if(m.id===myId) return;
+    if(m.bye){ dropRemote(m.id); return; }
+    const r = getRemote(m.id); if(!r) return;
+    r.seen = performance.now();
+    if(m.shapes && m.key && r.key!==m.key && m.shapes.length<=12){
+      r.meshes.forEach(x=>{ r.group.remove(x); x.geometry.dispose(); x.material.dispose(); });
+      r.meshes = m.shapes.map(sh=>{
+        const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(Float32Array.from(sh.pts))), new THREE.MeshStandardMaterial({color:sh.color, roughness:0.93, flatShading:true}));
+        mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; r.group.add(mesh); return mesh;
+      });
+      r.key = m.key; r.want = [];
+    }
+    if(m.t && m.key===r.key && m.t.length===r.meshes.length){
+      const first = !r.want.length;
+      r.want = m.t.map(a=>({p:new THREE.Vector3(a[0],a[1],a[2]), q:new THREE.Quaternion(a[3],a[4],a[5],a[6])}));
+      if(first) r.meshes.forEach((mesh,i)=>{ mesh.position.copy(r.want[i].p); mesh.quaternion.copy(r.want[i].q); mesh.visible = true; });
+    }
+  }
+  const link = openLocalLink(onLive);
+  listen(window, 'pagehide', ()=> link?.send({id:myId, bye:true}));
+  let netT = 0, shapeT = 9, aliveT = 0, lastSent = '';
+  function netStep(dt: number){
+    if(link){
+      netT += dt; shapeT += dt; aliveT += dt;
+      if(netT >= 1/link.rate){
+        netT = 0;
+        const t = stones.map(s=>{ const p=s.body.translation(), q=s.body.rotation(); return [r3(p.x),r3(p.y),r3(p.z),r3(q.x),r3(q.y),r3(q.z),r3(q.w)]; });
+        const now = JSON.stringify(t), moved = now!==lastSent;
+        if(moved || aliveT >= 1){                       // 움직일 때만 보내고, 가만히 있을 땐 1초에 한 번 "나 있어요"
+          const msg: LiveMsg = {id:myId, key:daySeed+':'+seedShift+':'+buildCount, t};
+          if(shapeT >= 1){ shapeT = 0; msg.shapes = stones.map(s=>({pts:Array.from(s.pts, r3), color:s.color})); }
+          link.send(msg); lastSent = now; aliveT = 0;
+        }
+      }
+    }
+    // 받은 위치를 부드럽게 따라가요 (보는 쪽은 물리 계산을 하지 않아요)
+    const now = performance.now(), k = 1-Math.pow(0.001, dt*2.2);
+    for(const [id, r] of remotes){
+      if(now - r.seen > 4000){ dropRemote(id); continue; }
+      r.meshes.forEach((mesh,i)=>{ const w=r.want[i]; if(w){ mesh.position.lerp(w.p,k); mesh.quaternion.slerp(w.q,k); } });
+      pv.set(r.group.position.x, 2.0, r.group.position.z).project(camera);
+      const on = pv.z < 1 && Math.abs(pv.x) < 1.05;
+      r.label.hidden = !on;
+      if(on) r.label.style.transform = `translate(-50%,-50%) translate(${(pv.x+1)/2*innerWidth}px,${(1-pv.y)/2*innerHeight}px)`;
+    }
+    $('live').textContent = remotes.size ? `옆 바위에서 ${remotes.size}명이 쌓고 있어요` : '';
+  }
+
   /* ---------- 떨어질 자리 표시 ---------- */
   const spot = new THREE.Mesh(new THREE.RingGeometry(0.16,0.2,28), new THREE.MeshBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.85, depthTest:false}));
   spot.rotation.x = -Math.PI/2; spot.renderOrder = 5; spot.visible = false; scene.add(spot);
@@ -465,7 +536,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     if(!reduce) water.material.color.setHSL(0.49, 0.18, 0.52 + Math.sin(t*0.0006)*0.012);
     placeSpot();
     renderer.render(scene, camera);
-    placeRing(); placeDirs();
+    placeRing(); placeDirs(); netStep(dt);
 
     frames++; fpsT += dt;
     if(fpsT >= 0.5){
@@ -480,10 +551,11 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const debug = location.search.includes('debug');
   $('meter').hidden = !debug;                       // 속도 숫자는 주소 끝에 ?debug를 붙였을 때만
   build(); label(); $('msg').hidden = true;
-  if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, camera, TUNE};
+  if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, get remotes(){return remotes}, camera, TUNE};
   let raf = requestAnimationFrame(frame);
   return ()=>{
     cancelAnimationFrame(raf); ctl.abort();
+    link?.send({id:myId, bye:true}); link?.close(); [...remotes.keys()].forEach(dropRemote);
     void ac?.close(); world.free(); renderer.dispose();
   };
 }

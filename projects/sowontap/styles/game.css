@@ -7,6 +7,9 @@
 .game__count { display: block; font-size: 1rem; }
 .game__hint { display: block; max-width: 56vw; margin-top: 0.125rem; font-size: 0.875rem; }
 
+.game__live { display: block; font-size: 0.875rem; }
+.game__who { position: absolute; left: 0; top: 0; padding: 0.25rem 0.625rem; border: 1px solid var(--color-line); border-radius: var(--radius-pill); background: var(--color-paper); font-size: 0.875rem; white-space: nowrap; pointer-events: none; }
+
 .game__stand { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); padding: 0.5rem 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-pill); background: var(--color-paper); white-space: nowrap; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
 .game__stand.on { opacity: 1; }
 .game__meter { position: absolute; right: 0.75rem; top: 0.75rem; font: 0.75rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: right; pointer-events: none; }
