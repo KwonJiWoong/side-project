@@ -193,7 +193,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   /* ---------- 집기 · 옮기기 · 돌리기 ---------- */
   let held: Held | null = null;                    // {s, target:Vector3, pointerId, spin:[{axis,left}]}
   const PHONE = matchMedia('(pointer: coarse)').matches || innerWidth < 600;
-  let holdMode: 'button' | 'release' = saved.holdMode === 'button' || saved.holdMode === 'release' ? saved.holdMode : (PHONE ? 'button' : 'release');
+  let holdMode: 'button' | 'release' = saved.holdMode === 'button' || saved.holdMode === 'release' ? saved.holdMode : 'button';     // 돌을 띄워 두고 자판·손잡이로 맞춘 뒤 내려놓는 쪽이 기본
   // 옮기는 방식: ground = 바닥을 따라 밀면 돌이 아래 있는 것 위로 알아서 떠요 (폰 기본) / free = 높이까지 직접 (PC 기본)
   let moveMode: 'ground' | 'free' = saved.moveMode === 'ground' || saved.moveMode === 'free' ? saved.moveMode : (PHONE ? 'ground' : 'free');
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -334,11 +334,38 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     $('mode').textContent = holdMode==='release' ? '놓기: 손 떼면' : '놓기: 버튼으로';
     $('move').textContent = moveMode==='ground' ? '옮기기: 바닥 따라' : '옮기기: 자유롭게';
     $('tip').textContent = !on ? '돌을 눌러서 집어요' : (moveMode==='ground' ? '끌어서 옮기고, 고리로 돌려요' : '끌어서 옮기고, 화면을 돌려 깊이를 맞춰요');
-    $('hint').textContent = !on ? '돌을 눌러 집어요 · 빈 곳을 끌면 둘러봐요'
-      : 'WASD 옮기기 · ' + (moveMode==='free' ? '방향키 위아래 올리고 내리기 · ' : '') + 'Q E 돌리기 · R F 기울이기 · Z C 팽이처럼 돌리기 · 방향키 좌우 둘러보기 · 스페이스 놓기';
+    $('hint').textContent = !on ? '돌을 눌러 집어요 · 빈 곳을 끌면 둘러봐요' : '빈 곳을 끌거나 방향키 좌우로 둘러봐요 · 휠로도 돌려요';
   }
   function label(){
     $('day').textContent = `오늘의 돌 · ${now.getMonth()+1}월 ${now.getDate()}일` + (seedShift ? ` (다른 돌 ${seedShift})` : '');
+  }
+
+  // 자판 안내판: 누른 키에 불이 켜지고, 마우스로 눌러도 같은 일을 해요
+  const keyEls = [...root.querySelectorAll<HTMLElement>('[data-k]')];
+  for(const b of root.querySelectorAll<HTMLElement>('.game__key')){
+    const code = b.dataset.k!;
+    listen<PointerEvent>(b, 'pointerdown', e=>{ e.preventDefault(); if(code==='Space') letGo(); else keys.add(code); });
+    for(const ev of ['pointerup','pointerleave','pointercancel']) listen(b, ev, ()=> keys.delete(code));
+  }
+  // 집은 돌 둘레에 W A S D가 어느 쪽인지, Q E가 어느 쪽으로 도는지 보여 줘요 (지금 보는 방향 기준)
+  const dirEls = Object.fromEntries([...root.querySelectorAll<HTMLElement>('.game__dir')].map(d=>[d.dataset.k!, d]));
+  function placeDirs(){
+    for(const el of keyEls) el.classList.toggle('on', keys.has(el.dataset.k!) || (!!el.dataset.also && keys.has(el.dataset.also)));
+    $('keys').classList.toggle('idle', !held);
+    $('keysnote').textContent = held ? (moveMode==='free' ? '방향키 위·아래로 올리고 내려요' : '높이는 알아서 맞춰져요') : '돌을 집으면 쓸 수 있어요';
+    $('dirs').style.display = held && !PHONE ? 'block' : 'none';
+    if(!held || PHONE) return;
+    const p = held.s.mesh.position, [cx,cy] = ringC, r = parseFloat(ring.style.width)/2;
+    const put = (code: string, ang: number, dist: number, arrow: boolean) => {
+      const el = dirEls[code];
+      el.style.transform = `translate(${cx+Math.cos(ang)*dist}px,${cy+Math.sin(ang)*dist}px)`;
+      if(arrow) (el.firstElementChild as HTMLElement).style.transform = `rotate(${ang}rad)`;
+    };
+    const toward = (v: THREE.Vector3) => { pv.set(p.x,p.y,p.z).addScaledVector(v, 0.5).project(camera); return Math.atan2((1-pv.y)/2*innerHeight-cy, (pv.x+1)/2*innerWidth-cx); };
+    const R = rightAxis(), V = viewAxis();
+    put('KeyD', toward(R), r+70, true); put('KeyA', toward(R.negate()), r+70, true);
+    put('KeyS', toward(V), r+70, true); put('KeyW', toward(V.negate()), r+70, true);
+    put('KeyQ', -Math.PI*0.75, r+24, false); put('KeyE', -Math.PI*0.25, r+24, false);
   }
 
   /* ---------- 떨어질 자리 표시 ---------- */
@@ -438,7 +465,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     if(!reduce) water.material.color.setHSL(0.49, 0.18, 0.52 + Math.sin(t*0.0006)*0.012);
     placeSpot();
     renderer.render(scene, camera);
-    placeRing();
+    placeRing(); placeDirs();
 
     frames++; fpsT += dt;
     if(fpsT >= 0.5){

@@ -52,6 +52,33 @@ export default function Game() {
         </div>
       </div>
 
+      {/* PC: 자판 안내판. 누른 키에 불이 켜지고, 마우스로 눌러도 같은 일을 함 */}
+      <div className="game__keys idle" data-el="keys">
+        <p className="game__keys-note" data-el="keysnote">돌을 집으면 쓸 수 있어요</p>
+        <button type="button" className="game__key" data-k="KeyQ"><b>Q</b><span>↺ 돌리기</span></button>
+        <button type="button" className="game__key" data-k="KeyW"><b>W</b><span>안쪽</span></button>
+        <button type="button" className="game__key" data-k="KeyE"><b>E</b><span>돌리기 ↻</span></button>
+        <i />
+        <button type="button" className="game__key" data-k="KeyR"><b>R</b><span>뒤로 눕히기</span></button>
+        <button type="button" className="game__key" data-k="KeyA"><b>A</b><span>왼쪽</span></button>
+        <button type="button" className="game__key" data-k="KeyS"><b>S</b><span>내 쪽</span></button>
+        <button type="button" className="game__key" data-k="KeyD"><b>D</b><span>오른쪽</span></button>
+        <i />
+        <button type="button" className="game__key" data-k="KeyF"><b>F</b><span>앞으로 눕히기</span></button>
+        <button type="button" className="game__key game__key--wide" data-k="Space"><b>스페이스</b><span>내려놓기</span></button>
+        <i />
+        <button type="button" className="game__key" data-k="KeyZ" data-also="KeyC"><b>Z C</b><span>팽이처럼</span></button>
+      </div>
+      {/* 집은 돌 둘레의 방향 표시 (위치는 game.ts가 맞춤) */}
+      <div className="game__dirs" data-el="dirs" aria-hidden="true">
+        <span className="game__dir" data-k="KeyW"><i />W</span>
+        <span className="game__dir" data-k="KeyA"><i />A</span>
+        <span className="game__dir" data-k="KeyS"><i />S</span>
+        <span className="game__dir" data-k="KeyD"><i />D</span>
+        <span className="game__dir" data-k="KeyQ">Q</span>
+        <span className="game__dir" data-k="KeyE">E</span>
+      </div>
+
       <div className="game__hand">
         <button type="button" className="game__btn game__btn--drop" data-el="drop" disabled>내려놓기</button>
       </div>
