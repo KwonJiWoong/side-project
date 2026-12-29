@@ -2,6 +2,8 @@
 .game { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
 .game__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+.game__brand { position: absolute; left: 50%; bottom: 2.125rem; transform: translateX(-50%); font-family: var(--font-title); font-size: 1.75rem; font-weight: 700; letter-spacing: 0.4em; color: var(--color-brand); text-shadow: 0 0 10px rgba(255, 190, 110, 0.35); white-space: nowrap; pointer-events: none; }
+
 .game__note { position: absolute; left: 0.875rem; top: 0.75rem; pointer-events: none; }
 .game__title { font-family: var(--font-title); font-size: 1.125rem; font-weight: 700; }
 .game__count { display: block; font-size: 1rem; }
@@ -16,10 +18,10 @@
 .game__msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; pointer-events: none; }
 
 .game__btn { min-height: var(--touch); padding: 0 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); }
-.game__btn:active { background: #fff; }
+.game__btn:active { background: var(--color-press); }
 .game__btn:disabled { opacity: 0.5; }
-.game__btn--drop { border-color: transparent; background: var(--color-moss); color: #fff; }
-.game__btn--drop:active { background: #3d573c; }
+.game__btn--drop { border-color: transparent; background: var(--color-lamp); color: var(--color-on-lamp); font-weight: 700; }
+.game__btn--drop:active { background: var(--color-lamp-press); }
 
 .game__tools { position: absolute; right: 0.75rem; top: 4.25rem; display: grid; gap: 0.5rem; justify-items: end; }
 .game__btn--menu { display: none; }
@@ -29,9 +31,9 @@
 .game__hand .game__btn { pointer-events: auto; }
 
 /* 돌 둘레 고리와 손잡이 (위치는 game.ts가 매 순간 맞춤) */
-.game__ring { position: absolute; left: 0; top: 0; display: none; border: 1.5px dashed rgba(47, 58, 54, 0.45); border-radius: 50%; pointer-events: none; }
-.game__knob { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 3rem; height: 3rem; margin: -1.5rem; border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-paper); box-shadow: 0 2px 8px rgba(47, 58, 54, 0.2); pointer-events: auto; cursor: grab; touch-action: none; }
-.game__knob:active { background: #fff; cursor: grabbing; }
+.game__ring { position: absolute; left: 0; top: 0; display: none; border: 1.5px dashed rgba(232, 239, 233, 0.5); border-radius: 50%; pointer-events: none; }
+.game__knob { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 3rem; height: 3rem; margin: -1.5rem; border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-paper); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); pointer-events: auto; cursor: grab; touch-action: none; }
+.game__knob:active { background: var(--color-press); cursor: grabbing; }
 .game__knob--tilt { cursor: ns-resize; }
 .game__knob svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--color-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -43,17 +45,18 @@
 .game__key b { font: 700 1.0625rem/1 ui-monospace, Menlo, Consolas, monospace; }
 .game__key span { font-size: 0.75rem; }
 .game__key--wide { grid-column: 1 / 4; grid-auto-flow: column; align-items: center; gap: 0.5rem; height: 3rem; }
-.game__key.on, .game__dir.on { border-color: transparent; background: var(--color-moss); color: #fff; }
+.game__key.on, .game__dir.on { border-color: transparent; background: var(--color-lamp); color: var(--color-on-lamp); }
 .game__dirs { display: none; }
 .game__dir { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.125rem; height: 2.125rem; margin: -1.0625rem; border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-paper); font: 700 0.875rem/1 ui-monospace, Menlo, Consolas, monospace; pointer-events: none; }
 .game__dir i { position: absolute; inset: -9px; display: block; }
 .game__dir i::after { content: ""; position: absolute; right: -3px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 9px solid var(--color-ink); }
-.game__dir.on i::after { border-left-color: var(--color-moss); }
+.game__dir.on i::after { border-left-color: var(--color-lamp); }
 
 /* 폰: 엄지가 닿는 아래쪽에 큰 버튼, 위쪽 버튼은 메뉴 하나로 접음 */
 @media (max-width: 600px), (pointer: coarse) {
   .game__keys, .game__dirs { display: none !important; }
   .game__meter { top: 0.5rem; }
+  .game__brand { bottom: calc(11.5rem + env(safe-area-inset-bottom)); font-size: 1.5rem; }
   .game__tools { top: 3.75rem; }
   .game__btn--menu { display: block; }
   .game__tools:not(.open) .game__btn:not(.game__btn--menu) { display: none; }

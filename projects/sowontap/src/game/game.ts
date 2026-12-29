@@ -67,12 +67,12 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const MIST = new THREE.Color('#d9e2d6');
+  const MIST = new THREE.Color('#13201f');                 // 밤 계곡 (DESIGN.md)
   scene.background = MIST;
-  scene.fog = new THREE.Fog(MIST, 14, 44);
+  scene.fog = new THREE.Fog(MIST, 10, 48);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 120);
-  let camD = 10, camTh = 0, camPh = (matchMedia('(pointer: coarse)').matches || innerWidth < 600) ? 0.42 : 0.16, lookY = 0.9;      // 거리, 좌우 각도, 위아래 각도
+  let camD = 10, camTh = 0, camPh = (matchMedia('(pointer: coarse)').matches || innerWidth < 600) ? 0.4 : 0.2, lookY = 1.1;      // 거리, 좌우 각도, 위아래 각도
   function placeCamera(){
     camera.position.set(Math.sin(camTh)*Math.cos(camPh)*camD, lookY + Math.sin(camPh)*camD, Math.cos(camTh)*Math.cos(camPh)*camD);
     camera.lookAt(0, lookY, 0);
@@ -83,14 +83,14 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     camera.aspect = w/h;
     const half = Math.tan(THREE.MathUtils.degToRad(17)) * camera.aspect;   // 가로 반폭
     camD = Math.max(7.6, 2.75/half);                                         // 바위가 가로로 다 보이게
-    lookY = 0.9 + (w<h ? camD*0.02 : 0);
+    lookY = 1.1 + (w<h ? camD*0.02 : 0);
     placeCamera(); camera.updateProjectionMatrix();
   }
   listen(window, 'resize', fit); fit();
 
-  scene.add(new THREE.HemisphereLight('#f4f1e4', '#6f8478', 1.15));
-  const sun = new THREE.DirectionalLight('#fff2d6', 1.9);
-  sun.position.set(-4, 9, 5); sun.castShadow = true;
+  scene.add(new THREE.HemisphereLight('#8fb0c4', '#0d1718', 0.6));
+  const sun = new THREE.DirectionalLight('#bcd3ff', 0.95);    // 달빛
+  sun.position.set(5, 9, -4); sun.castShadow = true;
   sun.shadow.mapSize.set(1024,1024);
   Object.assign(sun.shadow.camera, {left:-5,right:5,top:6,bottom:-3,near:1,far:24});
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
@@ -98,29 +98,61 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
 
   // 물
   const water = new THREE.Mesh(new THREE.PlaneGeometry(140,140),
-    new THREE.MeshStandardMaterial({color:'#6f9a98', roughness:0.3, metalness:0.15}));
+    new THREE.MeshStandardMaterial({color:'#1d373b', roughness:0.9, metalness:0}));
   water.rotation.x = -Math.PI/2; water.position.y = -0.3; water.receiveShadow = true; scene.add(water);
 
   // 가운데 넓적한 바위 (윗면이 평평해요)
   const slabGeo = new THREE.CylinderGeometry(2.45, 2.8, 0.55, 11, 1);
   slabGeo.scale(1,1,0.8); slabGeo.translate(0,-0.275,0);
-  const slab = new THREE.Mesh(slabGeo.toNonIndexed(), new THREE.MeshStandardMaterial({color:'#8d918a', roughness:0.96, flatShading:true}));
+  const slab = new THREE.Mesh(slabGeo.toNonIndexed(), new THREE.MeshStandardMaterial({color:'#59645f', roughness:0.96, flatShading:true}));
   slab.geometry.computeVertexNormals(); slab.receiveShadow = true; scene.add(slab);
 
   // 멀리 보이는 바위와, 누군가 먼저 두고 간 돌탑 (장식)
   const far = rng(77);
+  // 둘레 풍경: 먼 바위, 남들이 두고 간 탑(지금은 예시로 놓은 장식), 탑 옆 물 위에 띄운 소원 등, 반딧불
   function decoStone(size: number, color: string){
-    const m = new THREE.Mesh(new ConvexGeometry(toVecs(stonePoints(far,size))),
-      new THREE.MeshStandardMaterial({color, roughness:1, flatShading:true}));
-    return m;
+    return new THREE.Mesh(new ConvexGeometry(toVecs(stonePoints(far,size))), new THREE.MeshStandardMaterial({color, roughness:1, flatShading:true}));
   }
-  [[-11,-13,3.0],[10.5,-15,3.4],[-14,-22,4.2],[13,-25,5],[1,-30,4.5]].forEach(([x,z,s])=>{
-    const m = decoStone(s,'#7f8a82'); m.position.set(x,-0.2,z); m.rotation.y = far()*6; scene.add(m);
+  const glowTex = (()=>{
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d')!, gr = g.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,'rgba(255,214,150,1)'); gr.addColorStop(.35,'rgba(255,180,95,.5)'); gr.addColorStop(1,'rgba(255,170,80,0)');
+    g.fillStyle = gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
+  })();
+  type Lantern = { g: THREE.Group; halo: THREE.Sprite; y: number; floats: boolean; ph: number };
+  const lanterns: Lantern[] = [];
+  const lampDark = new THREE.MeshStandardMaterial({color:'#2a2622', roughness:1}), lampPaper = new THREE.MeshBasicMaterial({color:'#ffd49a'});
+  function lantern(x: number, y: number, z: number, k: number, floats: boolean){     // 작은 한지 등 + 옅은 빛무리
+    const g = new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(k);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.12,0.035,10), lampDark); base.position.y = 0.018;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.15,0.2,0.15), lampPaper); body.position.y = 0.135;
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.2,0.025,0.2), lampDark); cap.position.y = 0.25;
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, opacity:0.5, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending}));
+    halo.position.y = 0.16; halo.scale.setScalar(0.8); halo.renderOrder = 3;
+    g.add(base, body, cap, halo); scene.add(g);
+    lanterns.push({g, halo, y, floats, ph: far()*6.28});
+  }
+  function cairn(x: number, z: number, n: number){
+    let y = -0.12, sz = 0.62;
+    for(let i=0;i<n;i++){
+      const m = decoStone(sz, TONES_FAR[i%TONES_FAR.length]); m.scale.y = 0.75; m.material.emissive.set('#6a3d16'); m.material.emissiveIntensity = 0.22;
+      m.position.set(x+(far()-.5)*.1, y+sz*0.25, z+(far()-.5)*.1); m.rotation.y = far()*6; scene.add(m);
+      y += sz*0.42; sz *= 0.8;
+    }
+    lantern(x+0.78+far()*0.25, -0.3, z+0.35+far()*0.3, 1.25, true);
+  }
+  const TONES_FAR = ['#8b938f','#767f7c','#9aa19b','#6b7573','#858c86'];
+  [[-11,-13,3.0],[10.5,-15,3.4],[-14,-24,4.6],[14,-27,5.2],[0,-34,5]].forEach(([x,z,sz])=>{
+    const m = decoStone(sz,'#222d2d'); m.position.set(x,-0.2,z); m.rotation.y = far()*6; scene.add(m);
   });
-  [[9.6,-14.2,6]].forEach(([x,z,n])=>{
-    let y = 1.35, s = 0.42;
-    for(let i=0;i<n;i++){ const m=decoStone(s, i%2?'#a39f93':'#8e948c'); m.position.set(x+(far()-.5)*.08,y,z); m.rotation.y=far()*6; scene.add(m); y+=s*0.62; s*=0.8; }
-  });
+  [[-6.8,-7.5,5],[7.2,-9,4],[-9.5,-15,6],[9.8,-16.5,5],[-4.5,-20,4],[5,-23,6],[-12,-25,5],[12.5,-29,4],[-1.5,-28,5],[2.5,-15.5,3]].forEach(([x,z,n])=>cairn(x,z,n));
+  // 내 바위의 등: 모양 + 둘레 돌을 비추는 빛 (부딪히는 모양은 build에서 넣어요)
+  const LAMP = {x:-1.45, z:-1.3, k:1.7};      // 탑 자리에서 먼 뒤쪽 모서리
+  lantern(LAMP.x, 0, LAMP.z, LAMP.k, false);
+  const lamp = new THREE.PointLight('#ffc070', 11, 8, 1.7); lamp.position.set(LAMP.x, 0.42, LAMP.z); scene.add(lamp);
+  const flies = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({color:'#ffe6a8', size:0.055, transparent:true, opacity:0.75, depthWrite:false, blending:THREE.AdditiveBlending, fog:false}));
+  { const a: number[] = [], fr = rng(5); for(let i=0;i<36;i++) a.push((fr()-.5)*26, 0.4+fr()*3.2, -fr()*22+3); flies.geometry.setAttribute('position', new THREE.Float32BufferAttribute(a,3)); }
+  flies.visible = !reduce; scene.add(flies);
 
   /* ---------- 소리 (코드로 만들어요) ---------- */
   let ac: AudioContext | null = null, master: GainNode | null = null, soundOn = false;
@@ -156,7 +188,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
 
   /* ---------- 물리 ---------- */
   let world: World = new RAPIER.World({x:0,y:-9.81,z:0}), slabCols: Collider[] = [], stones: Stone[] = [], buildCount = 0;
-  const TONES = ['#a9a69b','#8f958f','#b3aa98','#9aa3a0','#7f8780','#bdb5a6','#8a8f96'];
+  const TONES = ['#8b938f','#767f7c','#9aa19b','#6b7573','#858c86'];
 
   function build(){
     for(const s of stones){ scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }
@@ -165,6 +197,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     world = new RAPIER.World({x:0,y:-9.81,z:0});
     world.integrationParameters.numSolverIterations = TUNE.solverIters;
     // 바닥은 단순한 상자 두 개로 둬요. 큰 바위를 통째로 충돌 모양으로 쓰면 돌이 계속 떨려요 (시험으로 확인)
+    world.createCollider(RAPIER.ColliderDesc.cuboid(0.13*LAMP.k,0.14*LAMP.k,0.13*LAMP.k).setTranslation(LAMP.x,0.14*LAMP.k,LAMP.z).setFriction(0.2));   // 등에 돌이 부딪히게
     slabCols = [[2.3,0.7],[1.6,1.5]].map(([hx,hz])=> world.createCollider(
       RAPIER.ColliderDesc.cuboid(hx,0.275,hz).setTranslation(0,-0.275,0).setFriction(1).setRestitution(0)));
 
@@ -533,7 +566,10 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       const p = s.body.translation(), r = s.body.rotation();
       s.mesh.position.set(p.x,p.y,p.z); s.mesh.quaternion.set(r.x,r.y,r.z,r.w);
     }
-    if(!reduce) water.material.color.setHSL(0.49, 0.18, 0.52 + Math.sin(t*0.0006)*0.012);
+    if(!reduce){                                    // 반딧불이 천천히 돌고, 물 위의 등이 살짝 흔들려요
+      flies.rotation.y = t*0.00006; flies.position.y = Math.sin(t*0.0005)*0.15;
+      for(const L of lanterns){ const w = Math.sin(t*0.0012+L.ph); if(L.floats){ L.g.position.y = L.y + w*0.015; L.g.rotation.z = w*0.03; } L.halo.material.opacity = 0.46 + Math.sin(t*0.004+L.ph*3)*0.05; }
+    }
     placeSpot();
     renderer.render(scene, camera);
     placeRing(); placeDirs(); netStep(dt);

@@ -20,10 +20,12 @@ export default function Game() {
 
   return (
     <div className="game" ref={rootRef}>
-      <canvas className="game__canvas" data-el="canvas" aria-label="돌탑을 쌓는 계곡 화면" />
+      <canvas className="game__canvas" data-el="canvas" aria-label="등불이 켜진 밤 계곡. 바위 위에 돌을 쌓아요" />
+
+      <h1 className="game__brand">소원탑</h1>
 
       <div className="game__note">
-        <h1 className="game__title" data-el="day">오늘의 돌</h1>
+        <p className="game__title" data-el="day">오늘의 돌</p>
         <span className="game__count" data-el="count" aria-live="polite">돌을 집어 바위 가운데에 올려 보세요</span>
         <span className="game__hint" data-el="hint" />
         <span className="game__live" data-el="live" aria-live="polite" />

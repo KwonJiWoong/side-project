@@ -3,7 +3,7 @@ import '../styles/reset.css';
 import '../styles/common.css';
 import '../styles/game.css';
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#d9e2d6' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#13201f' };
 
 // 시험판 단계라 검색에 잡히지 않게 둠. 오픈할 때 풀기
 export const metadata: Metadata = {
