@@ -1,8 +1,25 @@
 /* 쌓기 화면: 캔버스가 화면 전체, 글과 버튼은 그 위에 얹음 */
-.game { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
+/* 낮 화면: 하늘이 밝을 때 game.ts가 data-sky="day"로 바꿈. 색 토큰 값만 바뀌고 대비 기준은 같음 */
+.game[data-sky="day"] {
+  --color-ink: #26302c;
+  --color-paper: rgba(246, 243, 234, 0.9);
+  --color-press: #ffffff;
+  --color-line: rgba(38, 48, 44, 0.28);
+  --color-lamp: #b97a22;
+  --color-lamp-press: #a66c1c;
+  --color-on-lamp: #140e04;
+  --color-brand: #26302c;
+  --color-sheet: #f6f3ea;
+  --color-field: #ffffff;
+  --color-guide: rgba(38, 48, 44, 0.5);
+}
+
+.game { color: var(--color-ink); position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
 .game__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.game__brand { position: absolute; left: 50%; bottom: 2.125rem; transform: translateX(-50%); font-family: var(--font-title); font-size: 1.75rem; font-weight: 700; letter-spacing: 0.4em; color: var(--color-brand); text-shadow: 0 0 10px rgba(255, 190, 110, 0.35); white-space: nowrap; pointer-events: none; }
+.game__brand { position: absolute; left: 50%; bottom: 2.125rem; transform: translateX(-50%); font-family: var(--font-title); font-size: 1.75rem; font-weight: 700; letter-spacing: 0.4em; color: var(--color-brand); text-shadow: 0 0 10px rgba(255, 190, 110, 0.35); white-space: nowrap; pointer-events: none; transition: opacity 1s; }
+.game__brand.gone { opacity: 0; }
+.game[data-sky="day"] .game__brand { text-shadow: none; }
 
 .game__note { position: absolute; left: 0.875rem; top: 0.75rem; pointer-events: none; }
 .game__title { font-family: var(--font-title); font-size: 1.125rem; font-weight: 700; }
@@ -31,7 +48,7 @@
 .game__hand .game__btn { pointer-events: auto; }
 
 /* 돌 둘레 고리와 손잡이 (위치는 game.ts가 매 순간 맞춤) */
-.game__ring { position: absolute; left: 0; top: 0; display: none; border: 1.5px dashed rgba(232, 239, 233, 0.5); border-radius: 50%; pointer-events: none; }
+.game__ring { position: absolute; left: 0; top: 0; display: none; border: 1.5px dashed var(--color-guide); border-radius: 50%; pointer-events: none; }
 .game__knob { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 3rem; height: 3rem; margin: -1.5rem; border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-paper); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); pointer-events: auto; cursor: grab; touch-action: none; }
 .game__knob:active { background: var(--color-press); cursor: grabbing; }
 .game__knob--tilt { cursor: ns-resize; }
@@ -40,12 +57,12 @@
 /* 남기기 버튼, 남긴 탑의 소원 카드 */
 .game__leave { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); min-height: 3.25rem; padding: 0 1.5rem; font-size: 1.0625rem; box-shadow: 0 0 24px rgba(255, 190, 110, 0.35); }
 .game__leave[hidden], .game__card[hidden] { display: none; }
-.game__card { position: absolute; left: 50%; bottom: 6rem; transform: translateX(-50%); display: grid; gap: 0.5rem; justify-items: start; width: min(22rem, calc(100% - 2rem)); padding: 1rem 1.125rem; border: 1px solid var(--color-line); border-radius: 1rem; background: #142024; }
+.game__card { position: absolute; left: 50%; bottom: 6rem; transform: translateX(-50%); display: grid; gap: 0.5rem; justify-items: start; width: min(22rem, calc(100% - 2rem)); padding: 1rem 1.125rem; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-sheet); }
 .game__card-head { font-size: 0.875rem; color: var(--color-lamp); }
 .game__card-wish { font-family: var(--font-title); font-size: 1.125rem; word-break: keep-all; overflow-wrap: anywhere; }
 
 /* 소원 적는 창 */
-.wish { width: min(26rem, calc(100% - 2rem)); margin: auto; padding: 0; border: 1px solid var(--color-line); border-radius: 1.25rem; background: #142024; color: var(--color-ink); }
+.wish { width: min(26rem, calc(100% - 2rem)); margin: auto; padding: 0; border: 1px solid var(--color-line); border-radius: 1.25rem; background: var(--color-sheet); color: var(--color-ink); }
 .wish::backdrop { background: rgba(5, 10, 10, 0.6); }
 .wish__form { display: grid; gap: 0.875rem; padding: 1.5rem 1.25rem 1.25rem; }
 .wish__title { font-family: var(--font-title); font-size: 1.375rem; font-weight: 700; }
@@ -55,7 +72,7 @@
 .wish__kind input:checked + span { border-color: transparent; background: var(--color-lamp); color: var(--color-on-lamp); font-weight: 700; }
 .wish__kind input:focus-visible + span { outline: 3px solid var(--color-lamp); outline-offset: 2px; }
 .wish__label span { font-size: 0.875rem; }
-.wish__text { width: 100%; padding: 0.75rem; border: 1px solid var(--color-line); border-radius: 0.75rem; background: #0e1719; color: var(--color-ink); font: inherit; resize: none; }
+.wish__text { width: 100%; padding: 0.75rem; border: 1px solid var(--color-line); border-radius: 0.75rem; background: var(--color-field); color: var(--color-ink); font: inherit; resize: none; }
 .wish__help { font-size: 0.875rem; }
 .wish__actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
 .wish__actions .game__btn--drop { padding: 0 1.5rem; }

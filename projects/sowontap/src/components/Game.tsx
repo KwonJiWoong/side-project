@@ -22,10 +22,10 @@ export default function Game() {
   }, []);
 
   return (
-    <div className="game" ref={rootRef}>
+    <div className="game" ref={rootRef} data-sky="night">
       <canvas className="game__canvas" data-el="canvas" aria-label="등불이 켜진 밤 계곡. 바위 위에 돌을 쌓아요" />
 
-      <h1 className="game__brand">소원탑</h1>
+      <h1 className="game__brand" data-el="brand">소원탑</h1>
 
       <div className="game__note">
         <p className="game__title" data-el="day">오늘의 돌</p>
@@ -67,7 +67,7 @@ export default function Game() {
       </dialog>
       <div className="game__meter" data-el="meter" aria-hidden="true" />
       <p className="game__msg" data-el="msg" role="status">
-        {failed ? '계곡을 불러오지 못했어요. 새로 고침해 보세요.' : '계곡을 준비하고 있어요'}
+        {failed ? '이 브라우저에서는 계곡을 그리지 못했어요. 다른 브라우저나 기기에서 열어 보세요.' : '계곡을 준비하고 있어요'}
       </p>
       <p className="game__tip" data-el="tip" />
 
