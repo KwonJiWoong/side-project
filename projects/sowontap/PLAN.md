@@ -90,7 +90,7 @@
 - 계정: 조직 KwonOtter-Team 안에 전용 멤버 계정 (`kjwworks92+sowontap@gmail.com`), 시드니, 인증서만 us-east-1
   - **계정: `sowontap` (994893308421)** — 12-30, 안 쓰던 `First Principles` 계정의 이름을 바꿔 씀. 이유: 조직 계정 한도 10개가 꽉 차 새로 만들 수 없었음. 버린 안: 한도 증가 승인 기다리기, 계정을 닫고 새로 만들기(닫아도 90일 동안 자리를 차지함)
   - 바꾸기 전 확인: S3·CloudFront·Route 53 없음, 시드니에 자원 없음, 활동은 11-15 가입 설정뿐. IAM 사용자 `Kwon`(비밀번호·키·권한 없음)이 남아 있음. 시드니 밖 리전은 조직 정책으로 조회가 막혀 못 봄
-  - 계정 메일은 아직 `kjobaba@naver.com` (`kjwworks92+sowontap@gmail.com`으로 바꾸려면 새 메일로 오는 인증 번호가 필요)
+  - 계정 메일은 `kjobaba@naver.com` 그대로 (관리 계정과 같은 메일). 12-30에 `kjwworks92+sowontap@gmail.com`으로 바꾸려 했으나 소원탑 계정·관리 계정 모두에서 `account:StartPrimaryEmailUpdate`가 거절됨. 역할 권한은 관리자 전체 권한이라 원인은 AWS 쪽으로 보이며 확인 못 함. 쓰는 데 지장 없음
   - 이 계정은 관리 계정에서 `OrganizationAccountAccessRole`로 들어갈 수 없음. 접속 포털에서 `sowontap` 계정을 골라 로그인한 뒤 연결
   - 한도 증가 신청(10→15, 신청 번호 `263b4866bfc04dfb8ecd58666a1cd1391nKr7K2r`)은 넣어 둔 채로 둠. 다음 새 사이트 때 쓰임
   - `tinydetour` 계정은 소소 우체국용
