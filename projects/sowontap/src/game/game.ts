@@ -36,13 +36,13 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   /* ---------- 조절해 볼 값 (손맛은 여기서 바꿔요) ---------- */
   const TUNE = {
     stones: 5,            // 돌 개수
-    flat: 0.7,            // 돌의 평평함 (1 = 둥글둥글해서 어려움, 0.5 = 납작해서 쉬움)
-    friction: 1.0,        // 미끄러움 (낮을수록 잘 미끄러져요)
+    flat: 0.45,           // 돌의 평평함 (1 = 둥글둥글해서 어려움, 0.5 = 납작해서 쉬움)
+    friction: 1.6,        // 미끄러움 (낮을수록 잘 미끄러져요)
     density: 2.5,
-    linDamp: 0.2, angDamp: 1.4,
+    linDamp: 0.4, angDamp: 4,
     solverIters: 12,
     follow: 14, maxSpeed: 9, grip: 0.45,   // 집은 돌이 손을 따라오는 세기
-    standSeconds: 3,
+    standSeconds: 2,
     cmPerUnit: 30,
   };
 
