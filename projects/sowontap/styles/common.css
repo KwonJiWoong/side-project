@@ -9,6 +9,9 @@
   --color-lamp-press: #c99a4c;
   --color-on-lamp: #1b1408;                /* 등불 색 위의 글자 */
   --color-brand: #f3dcb8;
+  --color-sheet: #142024;                  /* 창·카드 바탕 */
+  --color-field: #0e1719;                  /* 글 적는 칸 */
+  --color-guide: rgba(232, 239, 233, 0.5); /* 돌 둘레 고리 */
   --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-title: "Gowun Batang", var(--font-body);
   --touch: 3rem;

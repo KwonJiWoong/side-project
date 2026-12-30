@@ -95,7 +95,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   }
   listen(window, 'resize', fit); fit();
 
-  scene.add(new THREE.HemisphereLight('#8fb0c4', '#0d1718', 0.6));
+  const hemi = new THREE.HemisphereLight('#8fb0c4', '#0d1718', 0.6); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#bcd3ff', 0.95);    // 달빛
   sun.position.set(5, 9, -4); sun.castShadow = true;
   sun.shadow.mapSize.set(1024,1024);
@@ -139,10 +139,11 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     g.add(base, body, cap, halo); parent.add(g);
     const L: Lantern = {g, halo, y, k, floats, ph: far()*6.28, born}; lanterns.push(L); return L;
   }
+  const warm: THREE.MeshStandardMaterial[] = [];      // 등불 빛을 받는 돌 (밤에만 따뜻하게)
   function cairn(x: number, z: number, n: number){
     let y = -0.12, sz = 0.62;
     for(let i=0;i<n;i++){
-      const m = decoStone(sz, TONES_FAR[i%TONES_FAR.length]); m.scale.y = 0.75; m.material.emissive.set('#6a3d16'); m.material.emissiveIntensity = 0.22;
+      const m = decoStone(sz, TONES_FAR[i%TONES_FAR.length]); m.scale.y = 0.75; m.material.emissive.set('#6a3d16'); m.material.emissiveIntensity = 0.22; warm.push(m.material);
       m.position.set(x+(far()-.5)*.1, y+sz*0.25, z+(far()-.5)*.1); m.rotation.y = far()*6; scene.add(m);
       y += sz*0.42; sz *= 0.8;
     }
@@ -160,6 +161,45 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const flies = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({color:'#ffe6a8', size:0.055, transparent:true, opacity:0.75, depthWrite:false, blending:THREE.AdditiveBlending, fog:false}));
   { const a: number[] = [], fr = rng(5); for(let i=0;i<36;i++) a.push((fr()-.5)*26, 0.4+fr()*3.2, -fr()*22+3); flies.geometry.setAttribute('position', new THREE.Float32BufferAttribute(a,3)); }
   flies.visible = !reduce; scene.add(flies);
+
+  /* ---------- 하늘: 기기의 실제 시각에 맞춰 낮과 밤이 바뀌어요 ---------- */
+  // 주소 끝에 ?hour=14.5 처럼 붙이면 그 시각으로 볼 수 있어요 (확인용)
+  type Sky = { bg: string; fog: [number, number]; hs: string; hg: string; hi: number; sc: string; si: number; sp: [number, number, number]; water: string; rough: number; lamp: number };
+  const SKIES: [number, Sky][] = [
+    [0,    {bg:'#13201f', fog:[10,48], hs:'#8fb0c4', hg:'#0d1718', hi:0.6,  sc:'#bcd3ff', si:0.95, sp:[5,9,-4],   water:'#1d373b', rough:0.9,  lamp:1}],
+    [5,    {bg:'#13201f', fog:[10,48], hs:'#8fb0c4', hg:'#0d1718', hi:0.6,  sc:'#bcd3ff', si:0.95, sp:[5,9,-4],   water:'#1d373b', rough:0.9,  lamp:1}],
+    [6.5,  {bg:'#e2cbbd', fog:[14,60], hs:'#ffe3cf', hg:'#6c6f74', hi:0.95, sc:'#ffc9a0', si:1.4,  sp:[-8,3,2],   water:'#7f9aa3', rough:0.45, lamp:0.35}],
+    [8.5,  {bg:'#d9e2d6', fog:[14,46], hs:'#f4f1e4', hg:'#6f8478', hi:1.15, sc:'#fff2d6', si:1.9,  sp:[-4,9,5],   water:'#6f9a98', rough:0.3,  lamp:0}],
+    [16.5, {bg:'#d9e2d6', fog:[14,46], hs:'#f4f1e4', hg:'#6f8478', hi:1.15, sc:'#fff2d6', si:1.9,  sp:[4,9,5],    water:'#6f9a98', rough:0.3,  lamp:0}],
+    [18.3, {bg:'#efd3ba', fog:[16,70], hs:'#ffe9cf', hg:'#7d6f6a', hi:1.0,  sc:'#ffbf85', si:1.8,  sp:[8,3.2,-1], water:'#7ba0a6', rough:0.4,  lamp:0.5}],
+    [19.8, {bg:'#13201f', fog:[10,48], hs:'#8fb0c4', hg:'#0d1718', hi:0.6,  sc:'#bcd3ff', si:0.95, sp:[5,9,-4],   water:'#1d373b', rough:0.9,  lamp:1}],
+    [24,   {bg:'#13201f', fog:[10,48], hs:'#8fb0c4', hg:'#0d1718', hi:0.6,  sc:'#bcd3ff', si:0.95, sp:[5,9,-4],   water:'#1d373b', rough:0.9,  lamp:1}],
+  ];
+  const sky = { lamp: 1 };
+  const fixedHour = Number(new URLSearchParams(location.search).get('hour') ?? NaN);
+  const ca = new THREE.Color(), cb = new THREE.Color();
+  const mix = (a: string, b: string, k: number, out: THREE.Color) => out.copy(ca.set(a)).lerp(cb.set(b), k);
+  function applySky(){
+    const d = new Date(), hour = Number.isFinite(fixedHour) ? ((fixedHour % 24) + 24) % 24 : d.getHours() + d.getMinutes()/60;
+    let i = 0; while(i < SKIES.length-2 && SKIES[i+1][0] <= hour) i++;
+    const [h0, A] = SKIES[i], [h1, B] = SKIES[i+1], k = Math.min(1, Math.max(0, (hour-h0)/(h1-h0))), L = (x: number, y: number) => x + (y-x)*k;
+    mix(A.bg, B.bg, k, MIST); scene.fog!.color.copy(MIST);
+    (scene.fog as THREE.Fog).near = L(A.fog[0], B.fog[0]); (scene.fog as THREE.Fog).far = L(A.fog[1], B.fog[1]);
+    mix(A.hs, B.hs, k, hemi.color); mix(A.hg, B.hg, k, hemi.groundColor); hemi.intensity = L(A.hi, B.hi);
+    mix(A.sc, B.sc, k, sun.color); sun.intensity = L(A.si, B.si); sun.position.set(L(A.sp[0],B.sp[0]), L(A.sp[1],B.sp[1]), L(A.sp[2],B.sp[2]));
+    mix(A.water, B.water, k, water.material.color); water.material.roughness = L(A.rough, B.rough);
+    sky.lamp = L(A.lamp, B.lamp);
+    lamp.intensity = 11*sky.lamp;                                  // 등은 밤에 켜지고 낮에는 꺼져 있어요
+    mix('#cfc6b3', '#ffd49a', sky.lamp, lampPaper.color);
+    for(const m of warm) m.emissiveIntensity = 0.22*sky.lamp;
+    places.traverse(o=>{ const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if(m && m.emissive && m!==lampDark) m.emissiveIntensity = 0.18*sky.lamp; });
+    flies.visible = !reduce && sky.lamp > 0.8;
+    if(reduce) for(const l of lanterns) l.halo.material.opacity = 0.46*sky.lamp;
+    const dark = MIST.getHSL({h:0,s:0,l:0}).l < 0.35;              // 화면 글자·버튼 색도 하늘 밝기를 따라가요
+    root.dataset.sky = dark ? 'night' : 'day';
+    const ink = dark ? '#f6f3ea' : '#26302c';
+    for(const m of marks) (m.material as THREE.MeshBasicMaterial | THREE.LineBasicMaterial).color.set(ink);
+  }
 
   /* ---------- 소리 (코드로 만들어요) ---------- */
   let ac: AudioContext | null = null, master: GainNode | null = null, soundOn = false;
@@ -284,6 +324,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     aim(e);
     const hits = ray.intersectObjects(stones.map(s=>s.mesh), false);
     cv.setPointerCapture(e.pointerId);
+    $('brand').classList.add('gone');                 // 이름은 처음에만 보이고, 화면을 만지면 물러나요
     if(hits.length) grab(hits[0].object.userData.stone, e);
     else {
       const mine = ray.intersectObjects(places.children, true)[0];
@@ -504,7 +545,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       const rock = decoStone(1.05, '#3b4744'); rock.scale.y = 0.3; rock.position.y = -0.3; g.add(rock);
       const pile = new THREE.Group(); pile.scale.setScalar(0.62); pile.position.y = -0.14; g.add(pile);
       for(const st of rec.stones){
-        const m = new THREE.Mesh(new ConvexGeometry(toVecs(Float32Array.from(st.pts))), new THREE.MeshStandardMaterial({color:st.color, roughness:0.93, flatShading:true, emissive:'#6a3d16', emissiveIntensity:0.18}));
+        const m = new THREE.Mesh(new ConvexGeometry(toVecs(Float32Array.from(st.pts))), new THREE.MeshStandardMaterial({color:st.color, roughness:0.93, flatShading:true, emissive:'#6a3d16', emissiveIntensity:0.18*sky.lamp}));
         m.position.set(st.t[0],st.t[1],st.t[2]); m.quaternion.set(st.t[3],st.t[4],st.t[5],st.t[6]); pile.add(m);
       }
       placeLanterns.push(lantern(0.72, -0.3, 0.42, 1.25, true, g, rec.id===newId && !reduce ? performance.now() : 0));
@@ -542,16 +583,20 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const next = [...towers.filter(t=>t.day!==rec.day), rec].slice(-40);       // 하루에 탑 하나. 오늘 것이 있으면 바꿔요
     wishDlg.close();
     if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
-    towers = next; drawPlaces(rec.id); build();
+    towers = next; drawPlaces(rec.id); applySky(); build();
     toast('등불을 켰어요. 내 바위 뒤에 탑이 남았어요');
   });
 
   /* ---------- 떨어질 자리 표시 ---------- */
-  const spot = new THREE.Mesh(new THREE.RingGeometry(0.16,0.2,28), new THREE.MeshBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.85, depthTest:false}));
-  spot.rotation.x = -Math.PI/2; spot.renderOrder = 5; spot.visible = false; scene.add(spot);
-  const plumb = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0,-1,0)]),
-    new THREE.LineBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.55, depthTest:false}));
-  plumb.renderOrder = 5; plumb.visible = false; scene.add(plumb);
+  // 돌에 가려지면 같이 가려져요. 가려진 동안에는 아주 옅은 자국만 보여서, 앞 돌 위에 있는 것처럼 보이지 않아요
+  const ringGeo = new THREE.RingGeometry(0.16,0.2,28), lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0,-1,0)]);
+  const spot = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.9, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2}));
+  const spotHint = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.14, side:THREE.DoubleSide, depthTest:false}));
+  const plumb = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.6}));
+  const plumbHint = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({color:'#f6f3ea', transparent:true, opacity:0.1, depthTest:false}));
+  const marks = [spot, spotHint, plumb, plumbHint];
+  for(const m of marks){ m.renderOrder = 5; m.visible = false; scene.add(m); }
+  const FLAT = new THREE.Vector3(0,0,1), nv = new THREE.Vector3();
   // 바닥 따라 옮기기: 돌 아래(가운데와 네 귀퉁이)를 내려다보고, 가장 높은 곳 바로 위에 돌을 띄워요
   const DOWN = {x:0,y:-1,z:0};
   function hover(){
@@ -569,13 +614,14 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     t.y += (top + half + 0.16 - t.y)*0.3;
   }
   function placeSpot(){
-    if(!held){ spot.visible = plumb.visible = false; return; }
+    if(!held){ for(const m of marks) m.visible = false; return; }
     const p = held.s.body.translation();
-    const h = world.castRay(new RAPIER.Ray({x:p.x,y:p.y,z:p.z},{x:0,y:-1,z:0}), 12, true, undefined, undefined, held.s.col);
+    const h = world.castRayAndGetNormal(new RAPIER.Ray({x:p.x,y:p.y,z:p.z}, DOWN), 12, true, undefined, undefined, held.s.col);
     const drop = h ? h.timeOfImpact : p.y + 0.3;
-    spot.visible = plumb.visible = true;
-    spot.position.set(p.x, p.y - drop + 0.012, p.z);
-    plumb.position.set(p.x, p.y, p.z); plumb.scale.set(1, drop, 1);
+    if(h) nv.set(h.normal.x, h.normal.y, h.normal.z); else nv.set(0,1,0);       // 닿을 면의 기울기대로 눕혀요
+    for(const m of marks) m.visible = true;
+    for(const m of [spot, spotHint]){ m.position.set(p.x, p.y - drop, p.z).addScaledVector(nv, 0.015); m.quaternion.setFromUnitVectors(FLAT, nv); }
+    for(const m of [plumb, plumbHint]){ m.position.set(p.x, p.y, p.z); m.scale.set(1, drop, 1); }
   }
 
   /* ---------- 매 순간 ---------- */
@@ -650,7 +696,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     if(!reduce){                                    // 반딧불이 천천히 돌고, 물 위의 등이 살짝 흔들려요
       flies.rotation.y = t*0.00006; flies.position.y = Math.sin(t*0.0005)*0.15;
       for(const L of lanterns){ const w = Math.sin(t*0.0012+L.ph);
-        if(L.born){ const a = Math.min(1, (t-L.born)/1400); L.g.scale.setScalar(L.k*(1-Math.pow(1-a,3))); if(a>=1) L.born = 0; } if(L.floats){ L.g.position.y = L.y + w*0.015; L.g.rotation.z = w*0.03; } L.halo.material.opacity = 0.46 + Math.sin(t*0.004+L.ph*3)*0.05; }
+        if(L.born){ const a = Math.min(1, (t-L.born)/1400); L.g.scale.setScalar(L.k*(1-Math.pow(1-a,3))); if(a>=1) L.born = 0; } if(L.floats){ L.g.position.y = L.y + w*0.015; L.g.rotation.z = w*0.03; } L.halo.material.opacity = (0.46 + Math.sin(t*0.004+L.ph*3)*0.05)*sky.lamp; }
     }
     placeSpot();
     renderer.render(scene, camera);
@@ -666,13 +712,15 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   }
 
   /* ---------- 시작 · 끝 ---------- */
+  applySky(); const skyTimer = window.setInterval(applySky, 60000);
+  const brandTimer = window.setTimeout(()=> $('brand').classList.add('gone'), 6000);
   const debug = location.search.includes('debug');
   $('meter').hidden = !debug;                       // 속도 숫자는 주소 끝에 ?debug를 붙였을 때만
   build(); label(); $('msg').hidden = true;
   if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, get remotes(){return remotes}, get towers(){return towers}, camera, TUNE};
   let raf = requestAnimationFrame(frame);
   return ()=>{
-    cancelAnimationFrame(raf); ctl.abort();
+    cancelAnimationFrame(raf); ctl.abort(); clearInterval(skyTimer); clearTimeout(brandTimer);
     link?.send({id:myId, bye:true}); link?.close(); [...remotes.keys()].forEach(dropRemote);
     void ac?.close(); world.free(); renderer.dispose();
   };
