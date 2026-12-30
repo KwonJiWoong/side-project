@@ -13,7 +13,8 @@ type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId:
 type Saved = { holdMode?: string; moveMode?: string; bestCm?: number };
 
 // 남긴 탑: 돌 모양·놓인 자리·소원. 소원 글은 이 기기에만 남아요
-export type TowerRec = { id: string; day: string; kind: string; wish: string; stones: { pts: number[]; color: string; t: number[] }[] };
+// kind·wish는 첫 번째 소원 (예전에 남긴 탑과 맞추려고 그대로 둬요). wishes에 세 개까지 모두 들어 있어요
+export type TowerRec = { id: string; day: string; kind: string; wish: string; wishes?: { kind: string; wish: string }[]; stones: { pts: number[]; color: string; t: number[] }[] };
 const TOWERS = 'sowontap:towers';
 export const KINDS: Record<string, string> = { health:'건강', pass:'합격', family:'가족', love:'사랑', work:'일', just:'그냥' };
 function loadTowers(): TowerRec[] { try { const v = JSON.parse(localStorage.getItem(TOWERS) || '[]'); return Array.isArray(v) ? v as TowerRec[] : []; } catch { return []; } }
@@ -551,7 +552,8 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   let towerNow: Stone[] = [];
   const wishDlg = root.querySelector<HTMLDialogElement>('[data-el="wish"]')!;
   const wishForm = root.querySelector<HTMLFormElement>('[data-el="wishform"]')!;
-  const wishText = root.querySelector<HTMLTextAreaElement>('[data-el="wishtext"]')!;
+  const wishRows = [...root.querySelectorAll<HTMLElement>('[data-el="wishrow"]')];
+  const MAX_WISHES = 3;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
   const places = new THREE.Group(); scene.add(places);
   const SPOTS = [[0,-3.1],[-2.3,-3.3],[2.3,-3.3],[-4.5,-3.6],[4.5,-3.6]];        // 내 자리: 내 바위 바로 뒤, 새 탑이 가운데
@@ -575,8 +577,9 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   drawPlaces();
   function showCard(rec: TowerRec){
     const [, m, d] = rec.day.split('-');
-    $('cardhead').textContent = `${Number(m)}월 ${Number(d)}일 · ${KINDS[rec.kind] ?? '그냥'}`;
-    $('cardwish').textContent = rec.wish || '적어 둔 소원이 없어요';
+    const list = rec.wishes?.length ? rec.wishes : [{kind:rec.kind, wish:rec.wish}];
+    $('cardhead').textContent = `${Number(m)}월 ${Number(d)}일 · 소원 ${list.length}개`;
+    $('cardwish').textContent = list.map(w=> (KINDS[w.kind] ?? '그냥') + (w.wish ? ` · ${w.wish}` : '')).join('\n');
     $('card').hidden = false;
   }
   $('cardclose').onclick = ()=>{ $('card').hidden = true; };
@@ -586,20 +589,32 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   $('leave').onclick = ()=>{
     if(!towerNow.length) return;
     if(held) letGo(); keys.clear();
-    wishText.value = '';
+    $('wishreplace').hidden = !towers.some(t=>t.day===today());
+    wishForm.reset();
+    wishRows.forEach((row,i)=>{ row.hidden = i>0; });
+    $('wishmore').hidden = false;
     wishDlg.showModal();
   };
   $('wishcancel').onclick = ()=> wishDlg.close();
+  $('wishmore').onclick = ()=>{
+    const next = wishRows.find(row=>row.hidden); if(!next) return;
+    next.hidden = false; next.querySelector('textarea')?.focus(); next.scrollIntoView({block:'nearest'});
+    $('wishmore').hidden = wishRows.filter(row=>!row.hidden).length >= MAX_WISHES;
+  };
   listen(wishForm, 'submit', e=>{
     e.preventDefault();
     const members = towerNow; if(!members.length){ wishDlg.close(); return; }
     const b = members[0].body.translation();
+    const fd = new FormData(wishForm);
+    const wishes = wishRows.map((row,i)=> row.hidden ? null : {kind:String(fd.get('kind'+i) || 'just'), wish:String(fd.get('wish'+i) || '').trim().slice(0,60)})
+      .filter((w): w is {kind:string; wish:string} => !!w).slice(0, MAX_WISHES);
+    if(!wishes.length) wishes.push({kind:'just', wish:''});
     const rec: TowerRec = {
       id: Date.now().toString(36), day: today(),
-      kind: String(new FormData(wishForm).get('kind') || 'just'), wish: wishText.value.trim().slice(0,60),
+      kind: wishes[0].kind, wish: wishes[0].wish, wishes,
       stones: members.map(s=>{ const p=s.body.translation(), q=s.body.rotation(); return {pts:Array.from(s.pts, r3), color:s.color, t:[r3(p.x-b.x),r3(p.y),r3(p.z-b.z),r3(q.x),r3(q.y),r3(q.z),r3(q.w)]}; }),
     };
-    const next = [...towers, rec].slice(-40);       // 탑마다 소원 하나. 하루에 여러 개 남길 수 있고 40개까지 보관해요
+    const next = [...towers.filter(t=>t.day!==rec.day), rec].slice(-40);       // 하루에 탑 하나(오늘 것이 있으면 바꿔요), 탑 하나에 소원은 세 개까지
     wishDlg.close();
     if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
     towers = next; drawPlaces(rec.id); applySky(); build();

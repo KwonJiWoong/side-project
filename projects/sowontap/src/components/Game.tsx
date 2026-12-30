@@ -46,17 +46,24 @@ export default function Game() {
       <dialog className="wish" data-el="wish" aria-labelledby="wish-title">
         <form className="wish__form" data-el="wishform">
           <h2 className="wish__title" id="wish-title">어떤 소원을 빌까요?</h2>
-          <fieldset className="wish__kinds">
-            <legend className="sr-only">소원 종류</legend>
-            {KIND_LIST.map(([value, label], i) => (
-              <label className="wish__kind" key={value}>
-                <input type="radio" name="kind" value={value} defaultChecked={i === KIND_LIST.length - 1} />
-                <span>{label}</span>
-              </label>
-            ))}
-          </fieldset>
-          <label className="wish__label" htmlFor="wish-text">소원 적기 <span>(안 적어도 돼요)</span></label>
-          <textarea className="wish__text" id="wish-text" data-el="wishtext" rows={2} maxLength={60} />
+          <p className="wish__help">탑 하나에 소원을 세 개까지 빌 수 있어요.</p>
+          {[0, 1, 2].map((n) => (
+            <div className="wish__row" data-el="wishrow" key={n} hidden={n > 0}>
+              <fieldset className="wish__kinds">
+                <legend className="wish__legend">{['첫 번째 소원', '두 번째 소원', '세 번째 소원'][n]}</legend>
+                {KIND_LIST.map(([value, label], i) => (
+                  <label className="wish__kind" key={value}>
+                    <input type="radio" name={`kind${n}`} value={value} defaultChecked={i === KIND_LIST.length - 1} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <label className="wish__label" htmlFor={`wish-text-${n}`}>소원 적기 <span>(안 적어도 돼요)</span></label>
+              <textarea className="wish__text" id={`wish-text-${n}`} name={`wish${n}`} rows={2} maxLength={60} />
+            </div>
+          ))}
+          <button type="button" className="game__btn wish__more" data-el="wishmore">소원 하나 더 빌기</button>
+          <p className="wish__help" data-el="wishreplace" hidden>오늘 남긴 탑이 있어요. 이 탑으로 바꿔요.</p>
           <p className="wish__help">소원 글은 이 기기에만 남아요. 브라우저 기록을 지우면 사라져요.</p>
           <div className="wish__actions">
             <button type="button" className="game__btn" data-el="wishcancel">돌아가기</button>
