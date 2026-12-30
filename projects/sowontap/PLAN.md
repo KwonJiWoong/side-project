@@ -32,7 +32,7 @@
 - 아직 없음: 서버(남의 탑·실시간), 내 자리 전체 보기, 오늘의 돌 늘리기, 후원, 소개·처리방침
 - **미리 보기**: `bash scripts/preview.sh` → `preview/`를 아티팩트 "소원탑 미리 보기"(https://claude.ai/artifact/F5FT61XnjB1zxA1VPw4e2y)에 올려 사용자가 직접 써 봄. 코드를 바꾸면 다시 올리기
 - 검색에 잡히지 않게 `app/layout.tsx`에서 `robots: noindex`로 둠. 오픈할 때 풀기
-- 배포한 적 없음. AWS 계정·도메인 없음
+- 12-30 처음 배포: https://d2z7bircsm4sfw.cloudfront.net (CloudFront 기본 주소, 도메인 없음). 자원과 순서는 `DEPLOY.md`
 - 확인: `npm run typecheck && npm run build` (out/ 생성). 주소 끝에 `?debug`를 붙이면 fps·물리 시간이 보임
 
 ### 파일 지도
@@ -88,8 +88,12 @@
 | 배포 | CodeBuild (가만히와 같은 방식) |
 
 - 계정: 조직 KwonOtter-Team 안에 전용 멤버 계정 (`kjwworks92+sowontap@gmail.com`), 시드니, 인증서만 us-east-1
-  - **아직 계정 없음** (12-30): 조직 계정 한도 10개가 꽉 차서 만들기가 거절됨. 한도를 15개로 늘려 달라고 신청해 둠 (Service Quotas, organizations `L-E619E033`, 신청 번호 `263b4866bfc04dfb8ecd58666a1cd1391nKr7K2r`, 관리 계정에서 확인). 승인되면 `sowontap` 계정 만들기
-  - `tinydetour` 계정은 소소 우체국용. `First Principles` 계정은 용도를 몰라 건드리지 않음
+  - **계정: `sowontap` (994893308421)** — 12-30, 안 쓰던 `First Principles` 계정의 이름을 바꿔 씀. 이유: 조직 계정 한도 10개가 꽉 차 새로 만들 수 없었음. 버린 안: 한도 증가 승인 기다리기, 계정을 닫고 새로 만들기(닫아도 90일 동안 자리를 차지함)
+  - 바꾸기 전 확인: S3·CloudFront·Route 53 없음, 시드니에 자원 없음, 활동은 11-15 가입 설정뿐. IAM 사용자 `Kwon`(비밀번호·키·권한 없음)이 남아 있음. 시드니 밖 리전은 조직 정책으로 조회가 막혀 못 봄
+  - 계정 메일은 `kjobaba@naver.com` 그대로 (관리 계정과 같은 메일). 12-30에 `kjwworks92+sowontap@gmail.com`으로 바꾸려 했으나 소원탑 계정·관리 계정 모두에서 `account:StartPrimaryEmailUpdate`가 거절됨. 역할 권한은 관리자 전체 권한이라 원인은 AWS 쪽으로 보이며 확인 못 함. 쓰는 데 지장 없음
+  - 이 계정은 관리 계정에서 `OrganizationAccountAccessRole`로 들어갈 수 없음. 접속 포털에서 `sowontap` 계정을 골라 로그인한 뒤 연결
+  - 한도 증가 신청(10→15, 신청 번호 `263b4866bfc04dfb8ecd58666a1cd1391nKr7K2r`)은 넣어 둔 채로 둠. 다음 새 사이트 때 쓰임
+  - `tinydetour` 계정은 소소 우체국용
 - 예상 비용: 방문이 적을 때 Route 53 호스팅 영역 월 0.5달러 + 도메인 값 정도. 나머지는 쓴 만큼
 - 도배 방지: 기기당 하루 1개 + API 호출 수 제한. WAF는 월 고정비가 있어 문제가 생기면 그때
 
@@ -164,5 +168,5 @@
 - [ ] AWS 멤버 계정 + 탑 저장 API + 도배 방지 → 둘러보기 · 작은 돌 얹기
 - [ ] 실시간으로 남이 쌓는 모습 보기 (7-1, 비용 확인 후)
 - [ ] 후원, 소개 · 처리방침 · 약관, sitemap/robots, 메타·OG, /en
-- [ ] S3/CloudFront 배포 + CodeBuild
+- [x] S3/CloudFront 배포 + CodeBuild + 예산 알림 (12-30)
 - [ ] 끝내기 전 확인 (375·768·1280px, 중저가 폰 속도, 콘솔, Lighthouse 접근성 95+)
