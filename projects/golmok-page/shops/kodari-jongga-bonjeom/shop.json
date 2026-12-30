@@ -1,0 +1,124 @@
+{
+  "id": "kodari-jongga-bonjeom",
+  "name": "코다리종가 본점",
+  "type": "restaurant",
+  "theme": "navy",
+  "phone": "031-988-2070",
+  "business": "사업자 정보 확인 중",
+  "hero": {
+    "desc": "싱싱한 명태로 만드는 코다리조림"
+  },
+  "links": {
+    "naverMap": "https://naver.me/5PVDXo7b"
+  },
+  "menu": {
+    "layout": "board",
+    "categories": [
+      {
+        "name": "조림",
+        "items": [
+          {
+            "name": "매콤코다리조림",
+            "sizes": [
+              {
+                "label": "소",
+                "price": 32000
+              },
+              {
+                "label": "중",
+                "price": 42000
+              },
+              {
+                "label": "대",
+                "price": 52000
+              }
+            ],
+            "image": "images/menu-kodari.jpg"
+          },
+          {
+            "name": "시래기코다리조림",
+            "sizes": [
+              {
+                "label": "소",
+                "price": 35000
+              },
+              {
+                "label": "중",
+                "price": 45000
+              },
+              {
+                "label": "대",
+                "price": 55000
+              }
+            ],
+            "image": "images/menu-siraegi.jpg"
+          },
+          {
+            "name": "매콤 가오리조림",
+            "sizes": [
+              {
+                "label": "중",
+                "price": 45000
+              },
+              {
+                "label": "대",
+                "price": 55000
+              }
+            ],
+            "image": "images/menu-gaori.jpg"
+          }
+        ]
+      },
+      {
+        "name": "그 밖에",
+        "items": [
+          {
+            "name": "생태탕",
+            "price": "가격 변동"
+          },
+          {
+            "name": "안심돈까스",
+            "price": 10000
+          }
+        ]
+      }
+    ],
+    "note": "고등어구이 · 우럭구이 · 삼치구이도 있어요. 가격은 가게에 물어봐 주세요."
+  },
+  "hours": {
+    "월": [
+      "10:30-21:30"
+    ],
+    "화": [
+      "10:30-21:30"
+    ],
+    "수": [
+      "10:30-21:30"
+    ],
+    "목": [
+      "10:30-21:30"
+    ],
+    "금": [
+      "10:30-21:30"
+    ],
+    "토": [
+      "10:30-21:30"
+    ],
+    "일": [
+      "10:30-21:30"
+    ]
+  },
+  "lastOrderMinutes": 30,
+  "place": {
+    "address": "경기 김포시 태장로 784 한강블루 2층",
+    "directions": "장기역 5번 출구에서 걸어서 15분",
+    "parking": "건물 주차장을 쓸 수 있어요"
+  },
+  "callout": {
+    "title": "포장 · 단체",
+    "text": "포장과 단체 예약은 전화로 물어봐 주세요.",
+    "label": "전화로 물어보기"
+  },
+  "photoNote": "사진은 연출된 이미지예요. 실제 음식과 다를 수 있어요.",
+  "shareImage": "images/hero.jpg"
+}
