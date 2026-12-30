@@ -1,0 +1,28 @@
+/* 디자인 토큰 — 밤 등불 계곡 (기준은 DESIGN.md) */
+:root {
+  --color-ink: #e8efe9;                    /* 글자 */
+  --color-night: #13201f;                  /* 밤 계곡 바탕 */
+  --color-paper: rgba(20, 32, 36, 0.88);   /* 글·버튼 밑판 */
+  --color-press: #22363b;                  /* 누른 버튼 */
+  --color-line: rgba(232, 239, 233, 0.3);
+  --color-lamp: #e0b060;                   /* 등불 색 — 하나뿐인 강조색 */
+  --color-lamp-press: #c99a4c;
+  --color-on-lamp: #1b1408;                /* 등불 색 위의 글자 */
+  --color-brand: #f3dcb8;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-title: "Gowun Batang", var(--font-body);
+  --touch: 3rem;
+  --radius-pill: 999px;
+}
+
+html, body { height: 100%; }
+body { background: var(--color-night); color: var(--color-ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; }
+
+.skip-link { position: absolute; left: -999rem; top: 0; z-index: 10; padding: 0.75rem 1rem; background: var(--color-lamp); color: var(--color-on-lamp); }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+:focus-visible { outline: 3px solid var(--color-lamp); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
