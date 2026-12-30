@@ -1,0 +1,10 @@
+/* 사장님 확인용 페이지에만 붙는 맨 위 안내 띠 */
+.draft-bar {
+  padding: 0.625rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: #17202b;
+  background: #ffd9c2;
+}
