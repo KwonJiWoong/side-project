@@ -6,7 +6,7 @@ import type { Collider, RigidBody, World } from '@dimforge/rapier3d-compat';
 import { openLocalLink, type LiveMsg } from './live';
 
 type StoneMesh = THREE.Mesh<ConvexGeometry, THREE.MeshStandardMaterial>;
-type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string };
+type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string; rp: THREE.Vector3; rq: THREE.Quaternion; still: boolean };
 type Remote = { slot: number; group: THREE.Group; meshes: StoneMesh[]; want: { p: THREE.Vector3; q: THREE.Quaternion }[]; key: string; seen: number; label: HTMLElement };
 type Spin = { axis: THREE.Vector3; left: number };
 type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
@@ -44,6 +44,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     solverIters: 12,
     follow: 14, maxSpeed: 9, grip: 0.45,   // 집은 돌이 손을 따라오는 세기
     standSeconds: 2,
+    stillEvery: 20, stillMove: 0.005, stillTurn: 0.02,   // 20걸음(1/3초) 동안 5mm·1도쯤보다 덜 움직인 돌은 멈춰 세워요 (잔떨림 막기)
     cmPerUnit: 30,
   };
 
@@ -274,7 +275,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(home.x,home.y,home.z)
       .setLinearDamping(TUNE.linDamp).setAngularDamping(TUNE.angDamp).setCcdEnabled(true));
     const col = world.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setFriction(TUNE.friction).setRestitution(0).setDensity(TUNE.density), body);
-    const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color};
+    const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color, rp:home.clone(), rq:new THREE.Quaternion(), still:false};
     mesh.userData.stone = s; stones.push(s);
     return s;
   }
@@ -585,7 +586,6 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   $('leave').onclick = ()=>{
     if(!towerNow.length) return;
     if(held) letGo(); keys.clear();
-    $('wishreplace').hidden = !towers.some(t=>t.day===today());
     wishText.value = '';
     wishDlg.showModal();
   };
@@ -599,7 +599,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       kind: String(new FormData(wishForm).get('kind') || 'just'), wish: wishText.value.trim().slice(0,60),
       stones: members.map(s=>{ const p=s.body.translation(), q=s.body.rotation(); return {pts:Array.from(s.pts, r3), color:s.color, t:[r3(p.x-b.x),r3(p.y),r3(p.z-b.z),r3(q.x),r3(q.y),r3(q.z),r3(q.w)]}; }),
     };
-    const next = [...towers.filter(t=>t.day!==rec.day), rec].slice(-40);       // 하루에 탑 하나. 오늘 것이 있으면 바꿔요
+    const next = [...towers, rec].slice(-40);       // 탑마다 소원 하나. 하루에 여러 개 남길 수 있고 40개까지 보관해요
     wishDlg.close();
     if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
     towers = next; drawPlaces(rec.id); applySky(); build();
@@ -647,6 +647,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const q = new THREE.Quaternion(), dq = new THREE.Quaternion(), box = new THREE.Box3();
   let standT = 0, bestStand = 0;
 
+  let stepN = 0;
   function physicsStep(){
     if(held){
       const b = held.s.body, p = b.translation(), cur = b.linvel();
@@ -667,12 +668,24 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       }
     }
     world.step();
+    // 납작한 돌은 가만히 있어도 미세하게 계속 떨려요(물리 계산의 한계). 거의 안 움직인 돌은 속도를 지워서 멈춰 세워요.
+    // 밀리거나 받침이 빠지면 1/3초 안에 다시 풀려서 평소처럼 움직여요
+    stepN++;
+    for(const s of stones){
+      if(held && held.s===s){ s.still = false; continue; }
+      if(stepN % TUNE.stillEvery === 0){
+        const p = s.body.translation(), r = s.body.rotation(); q.set(r.x,r.y,r.z,r.w);
+        s.still = Math.hypot(p.x-s.rp.x, p.y-s.rp.y, p.z-s.rp.z) < TUNE.stillMove && s.rq.angleTo(q) < TUNE.stillTurn;
+        s.rp.set(p.x,p.y,p.z); s.rq.copy(q);
+      }
+    }
     for(const s of stones){
       const v = s.body.linvel(), sp = Math.hypot(v.x,v.y,v.z);
       if(s.prevSpeed - sp > 0.7 && (!held || held.s!==s)) clack(s.prevSpeed - sp, s.size);
       s.prevSpeed = sp;
       if(s.body.translation().y < -1.6) sendHome(s);       // 물에 빠지면 물가로 돌아와요
     }
+    for(const s of stones) if(s.still){ s.body.setLinvel({x:0,y:0,z:0}, false); s.body.setAngvel({x:0,y:0,z:0}, false); s.prevSpeed = 0; }
   }
 
   function measure(dt: number){

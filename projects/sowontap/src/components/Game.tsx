@@ -58,7 +58,6 @@ export default function Game() {
           <label className="wish__label" htmlFor="wish-text">소원 적기 <span>(안 적어도 돼요)</span></label>
           <textarea className="wish__text" id="wish-text" data-el="wishtext" rows={2} maxLength={60} />
           <p className="wish__help">소원 글은 이 기기에만 남아요. 브라우저 기록을 지우면 사라져요.</p>
-          <p className="wish__help" data-el="wishreplace" hidden>오늘 남긴 탑이 있어요. 이 탑으로 바꿔요.</p>
           <div className="wish__actions">
             <button type="button" className="game__btn" data-el="wishcancel">돌아가기</button>
             <button type="submit" className="game__btn game__btn--drop">등불 켜기</button>
