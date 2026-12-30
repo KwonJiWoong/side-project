@@ -10,7 +10,7 @@ type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vect
 type Remote = { slot: number; group: THREE.Group; meshes: StoneMesh[]; want: { p: THREE.Vector3; q: THREE.Quaternion }[]; key: string; seen: number; label: HTMLElement };
 type Spin = { axis: THREE.Vector3; left: number };
 type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
-type Saved = { holdMode?: string; moveMode?: string };
+type Saved = { holdMode?: string; moveMode?: string; bestCm?: number };
 
 // 남긴 탑: 돌 모양·놓인 자리·소원. 소원 글은 이 기기에만 남아요
 export type TowerRec = { id: string; day: string; kind: string; wish: string; stones: { pts: number[]; color: string; t: number[] }[] };
@@ -35,7 +35,8 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
 
   /* ---------- 조절해 볼 값 (손맛은 여기서 바꿔요) ---------- */
   const TUNE = {
-    stones: 5,            // 돌 개수
+    stones: 5,            // 처음 주는 돌 개수
+    maxStones: 8,         // 다 쌓으면 하나씩 더 떠올라서 여기까지 늘어요
     flat: 0.45,           // 돌의 평평함 (1 = 둥글둥글해서 어려움, 0.5 = 납작해서 쉬움)
     friction: 1.6,        // 미끄러움 (낮을수록 잘 미끄러져요)
     density: 2.5,
@@ -51,9 +52,15 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const now = new Date();
   const daySeed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
   let seedShift = 0;
+  let bestCm = typeof saved.bestCm === 'number' && saved.bestCm > 0 && saved.bestCm < 2000 ? Math.round(saved.bestCm) : 0;
 
-  function stonePoints(r: () => number, size: number, flat = 1): Float32Array {
-    const a=size*(0.85+r()*0.5), b=size*(0.28+r()*0.22), c=size*(0.7+r()*0.45);
+  // 모양: round = 보통 돌 / long = 길쭉한 돌 / slate = 넓고 얇은 판돌 / pebble = 도톰한 조약돌
+  type Shape = 'round' | 'long' | 'slate' | 'pebble';
+  const SHAPES: Record<Shape, [number, number, number]> = { round:[1,1,1], long:[1.38,0.95,0.6], slate:[1.12,0.62,1.12], pebble:[0.74,1.25,0.8] };
+  const pickShape = (r: () => number): Shape => { const v = r(); return v < 0.46 ? 'round' : v < 0.66 ? 'long' : v < 0.86 ? 'slate' : 'pebble'; };
+  function stonePoints(r: () => number, size: number, flat = 1, shape: Shape = 'round'): Float32Array {
+    const [ka,kb,kc] = SHAPES[shape];
+    const a=size*(0.85+r()*0.5)*ka, b=size*(0.28+r()*0.22)*kb, c=size*(0.7+r()*0.45)*kc;
     const pts=[];
     for(let i=0;i<26;i++){
       let u=r()*2-1; const th=r()*Math.PI*2, s=Math.sqrt(1-u*u), k=0.86+r()*0.22;
@@ -253,20 +260,32 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const sizes = Array.from({length:n},(_,i)=> 0.56 - i*(0.26/(n-1)));
     const order = sizes.map((s,i)=>i).sort(()=>r()-0.5);            // 놓이는 자리는 섞어요
     order.forEach((slot, i)=>{
-      const size = sizes[i], pts = stonePoints(r,size,TUNE.flat);
-      const geo = new ConvexGeometry(toVecs(pts));
-      const color = TONES[Math.floor(r()*TONES.length)];
-      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color, roughness:0.93, flatShading:true}));
-      mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
       const ang = Math.PI*(0.04 + 0.92*slot/(n-1));                                  // 탑 자리를 비워 두고 앞쪽에 반원으로 놓아요
-      const home = new THREE.Vector3(-Math.cos(ang)*1.85, 0.5 + i*0.12, Math.sin(ang)*1.25);
-      const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(home.x,home.y,home.z)
-        .setLinearDamping(TUNE.linDamp).setAngularDamping(TUNE.angDamp).setCcdEnabled(true));
-      const col = world.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setFriction(TUNE.friction).setRestitution(0).setDensity(TUNE.density), body);
-      const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color};
-      mesh.userData.stone = s; stones.push(s);
+      addStone(r, sizes[i], i===0 ? 'round' : pickShape(r), new THREE.Vector3(-Math.cos(ang)*1.85, 0.5 + i*0.12, Math.sin(ang)*1.25));   // 가장 큰 받침돌은 늘 보통 모양
     });
+    extraRng = rng(daySeed*13 + seedShift*977 + 5); told = false;
     setHand();
+  }
+  function addStone(r: () => number, size: number, shape: Shape, home: THREE.Vector3): Stone {
+    const pts = stonePoints(r,size,TUNE.flat,shape);
+    const color = TONES[Math.floor(r()*TONES.length)];
+    const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(pts)), new THREE.MeshStandardMaterial({color, roughness:0.93, flatShading:true}));
+    mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+    const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(home.x,home.y,home.z)
+      .setLinearDamping(TUNE.linDamp).setAngularDamping(TUNE.angDamp).setCcdEnabled(true));
+    const col = world.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setFriction(TUNE.friction).setRestitution(0).setDensity(TUNE.density), body);
+    const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color};
+    mesh.userData.stone = s; stones.push(s);
+    return s;
+  }
+  // 다 쌓고 나면 작은 돌이 하나 더 떠올라요. 뒤로 갈수록 작아져요
+  let extraRng = rng(1), told = false;
+  function oneMore(){
+    const k = stones.length - TUNE.stones, r = extraRng;
+    const ang = Math.PI*(0.2 + 0.6*r());
+    addStone(r, Math.max(0.2, 0.28 - k*0.03), r() < 0.5 ? 'slate' : pickShape(r), new THREE.Vector3(-Math.cos(ang)*1.85, 0.5, Math.sin(ang)*1.25));
+    shapeT = 9;
+    toast(stones.length >= TUNE.maxStones ? '마지막 돌이 떠올랐어요' : '돌이 하나 더 떠올랐어요');
   }
   function sendHome(s: Stone){
     s.body.setTranslation({x:s.home.x,y:0.7,z:s.home.z}, true);
@@ -422,7 +441,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   function setHand(){
     const on = !!held;
     ($('drop') as HTMLButtonElement).disabled = !on; $('drop').style.visibility = (holdMode==='button' && (on || !PHONE)) ? 'visible' : 'hidden';
-    saveSettings({holdMode, moveMode});
+    saveSettings({holdMode, moveMode, bestCm});
     $('mode').textContent = holdMode==='release' ? '놓기: 손 떼면' : '놓기: 버튼으로';
     $('move').textContent = moveMode==='ground' ? '옮기기: 바닥 따라' : '옮기기: 자유롭게';
     $('tip').textContent = !on ? '돌을 눌러서 집어요' : (moveMode==='ground' ? '끌어서 옮기고, 고리로 돌려요' : '끌어서 옮기고, 화면을 돌려 깊이를 맞춰요');
@@ -508,7 +527,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
         const t = stones.map(s=>{ const p=s.body.translation(), q=s.body.rotation(); return [r3(p.x),r3(p.y),r3(p.z),r3(q.x),r3(q.y),r3(q.z),r3(q.w)]; });
         const now = JSON.stringify(t), moved = now!==lastSent;
         if(moved || aliveT >= 1){                       // 움직일 때만 보내고, 가만히 있을 땐 1초에 한 번 "나 있어요"
-          const msg: LiveMsg = {id:myId, key:daySeed+':'+seedShift+':'+buildCount, t};
+          const msg: LiveMsg = {id:myId, key:daySeed+':'+seedShift+':'+buildCount+':'+stones.length, t};
           if(shapeT >= 1){ shapeT = 0; msg.shapes = stones.map(s=>({pts:Array.from(s.pts, r3), color:s.color})); }
           link.send(msg); lastSent = now; aliveT = 0;
         }
@@ -678,7 +697,14 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       towerNow = base ? [base, ...ups] : ups;
     }
     $('leave').hidden = !(standT >= TUNE.standSeconds) || wishDlg.open;
-    $('count').textContent = tall ? `쌓은 돌 ${tall}개 · 높이 ${Math.round(top*TUNE.cmPerUnit)}cm` : '돌을 집어 바위 가운데에 올려 보세요';
+    const cm = Math.round(top*TUNE.cmPerUnit), stood = standT >= TUNE.standSeconds;
+    if(stood && cm > bestCm){                                  // 기록은 탑이 가만히 서 있을 때만 올라가요. 이 기기에만 남아요
+      if(bestCm > 0 && !told){ told = true; toast(`내 가장 높은 탑이에요 · ${cm}cm`); }
+      bestCm = cm; saveSettings({holdMode, moveMode, bestCm});
+    }
+    if(stood && !held && tall === stones.length && stones.length < TUNE.maxStones) oneMore();
+    const mine = bestCm ? ` · 내 기록 ${bestCm}cm` : '';
+    $('count').textContent = (tall ? `쌓은 돌 ${tall}개 · 높이 ${cm}cm` : '돌을 집어 바위 가운데에 올려 보세요') + mine;
     return {tall, calm};
   }
 
