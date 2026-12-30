@@ -32,7 +32,7 @@
 - 아직 없음: 서버(남의 탑·실시간), 내 자리 전체 보기, 오늘의 돌 늘리기, 후원, 소개·처리방침
 - **미리 보기**: `bash scripts/preview.sh` → `preview/`를 아티팩트 "소원탑 미리 보기"(https://claude.ai/artifact/F5FT61XnjB1zxA1VPw4e2y)에 올려 사용자가 직접 써 봄. 코드를 바꾸면 다시 올리기
 - 검색에 잡히지 않게 `app/layout.tsx`에서 `robots: noindex`로 둠. 오픈할 때 풀기
-- 배포한 적 없음. AWS 계정·도메인 없음
+- 12-30 처음 배포: https://d2z7bircsm4sfw.cloudfront.net (CloudFront 기본 주소, 도메인 없음). 자원과 순서는 `DEPLOY.md`
 - 확인: `npm run typecheck && npm run build` (out/ 생성). 주소 끝에 `?debug`를 붙이면 fps·물리 시간이 보임
 
 ### 파일 지도
@@ -168,5 +168,5 @@
 - [ ] AWS 멤버 계정 + 탑 저장 API + 도배 방지 → 둘러보기 · 작은 돌 얹기
 - [ ] 실시간으로 남이 쌓는 모습 보기 (7-1, 비용 확인 후)
 - [ ] 후원, 소개 · 처리방침 · 약관, sitemap/robots, 메타·OG, /en
-- [ ] S3/CloudFront 배포 + CodeBuild
+- [x] S3/CloudFront 배포 + CodeBuild + 예산 알림 (12-30)
 - [ ] 끝내기 전 확인 (375·768·1280px, 중저가 폰 속도, 콘솔, Lighthouse 접근성 95+)
