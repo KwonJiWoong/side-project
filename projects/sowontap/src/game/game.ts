@@ -402,7 +402,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   // 키보드: 글자 대신 자판 위치로 읽어서 한글 입력 상태여도 돼요
   const keys = new Set();
   listen<KeyboardEvent>(window, 'keydown', e=>{
-    if(wishDlg.open || keepDlg.open || bragDlg.open || setDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
+    if(root.querySelector('dialog[open]')) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
     if(e.code==='Space'){ e.preventDefault(); letGo(); return; }
     if(/^(Key[WASDQERFZC]|Arrow)/.test(e.code)){ keys.add(e.code); if(e.code.startsWith('Arrow')) e.preventDefault(); }
   });
@@ -618,9 +618,9 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   listen(window, 'pagehide', ()=> link?.send({id:myId, bye:true}));
   let netT = 0, shapeT = 9, aliveT = 0, lastSent = '';
   // 지금 계곡에 있는 사람 수와 오늘 남겨진 탑 수 (1분마다, 화면이 보일 때만 물어봐요)
-  let stat: {now: number; today: number; best: number} | null = null, lastLive = '';
+  let stat: {now: number; today: number; best: number} | null = null, lastLive = '', wasResting = false;
   async function loadStat(fresh = false){
-    if(!apiUrl || document.hidden) return;
+    if(!apiUrl || document.hidden || (link?.idle() && !fresh)) return;     // 쉬는 중에는 묻지 않아요
     try{
       const res = await fetch(`${apiUrl}/stats?day=${today()}` + (fresh ? `&t=${Date.now()}` : '')); if(!res.ok) return;
       const d = await res.json() as {now?: number; today?: number; best?: number};
@@ -657,7 +657,10 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const near = [...remotes.keys()].filter(id=>id!=='replay').length;
     const people = near ? `옆 바위에서 ${near}명이 쌓고 있어요` + (stat && stat.now > near+1 ? ` · 계곡에 모두 ${stat.now}명` : '')
       : !stat ? '' : stat.now > 1 ? `지금 계곡에 ${stat.now}명이 있어요` : '지금은 계곡에 혼자예요';
-    const liveText = [people, stat && stat.today ? `오늘 남겨진 탑 ${stat.today}개` : '', stat && stat.best ? `가장 높은 탑 ${stat.best}cm` : ''].filter(Boolean).join(' · ');
+    const resting = !!link?.idle();
+    if(wasResting && !resting) void loadStat(true);   // 다시 손대면 숫자부터 새로
+    wasResting = resting;
+    const liveText = resting ? '오래 쉬어서 계곡과 잠시 끊었어요 · 화면을 누르면 다시 이어져요' : [people, stat && stat.today ? `오늘 남겨진 탑 ${stat.today}개` : '', stat && stat.best ? `가장 높은 탑 ${stat.best}cm` : ''].filter(Boolean).join(' · ');
     if(liveText !== lastLive){ lastLive = liveText; $('live').textContent = liveText; }
   }
 
@@ -830,6 +833,10 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     }, 'image/png');
   }
   $('bragclose').onclick = ()=> bragDlg.close();
+  const donateDlg = root.querySelector<HTMLDialogElement>('[data-el="donate"]')!;
+  $('donateopen').onclick = ()=>{ bragDlg.close(); donateDlg.showModal(); track('open_donate'); };
+  $('donateclose').onclick = ()=> donateDlg.close();
+  $('donatego').onclick = ()=> track('click_donate');
   $('bragshare').onclick = async ()=>{
     if(!bragFile) return;
     track('share_tower');

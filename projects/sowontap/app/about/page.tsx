@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import DonateCard, { DONATE_TEXT, DONATE_URL } from '../../src/components/DonateCard';
 
 export const metadata: Metadata = { alternates: { canonical: '/about/' }, title: '소개 · 소원탑', description: '소원탑이 어떤 곳인지, 어떻게 쌓는지, 무엇이 남는지 알려 드려요.' };
 
@@ -36,6 +37,15 @@ export default function AboutPage() {
 
       <h2 className="doc__head">만든 사람</h2>
       <p>한 사람이 만들고 운영해요. 가입도 광고도 없어요. 불편한 점이나 바라는 점은 메일로 알려 주세요.</p>
+
+      <h2 className="doc__head" id="donate">응원하기</h2>
+      <div className="doc__donate">
+        <div>
+          <p>{DONATE_TEXT}</p>
+          <p><a href={DONATE_URL} target="_blank" rel="noopener noreferrer">카카오페이로 후원하기<span className="sr-only"> (새 창)</span></a></p>
+        </div>
+        <DonateCard />
+      </div>
 
       <p className="doc__foot">운영자 작은 웹을 만드는 사람 · 문의 kjwworks92@naver.com · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a></p>
     </main>

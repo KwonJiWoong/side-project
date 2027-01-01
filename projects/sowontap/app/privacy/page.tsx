@@ -45,6 +45,9 @@ export default function PrivacyPage() {
         <li>막는 방법: <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener noreferrer">구글 애널리틱스 차단 부가기능<span className="sr-only"> (새 창으로 열림)</span></a>을 설치하거나, 브라우저 설정에서 쿠키를 막으면 돼요. 막아도 소원탑은 똑같이 쓸 수 있어요.</li>
       </ul>
 
+      <h2 className="doc__head">후원</h2>
+      <p>후원 송금은 카카오페이에서 이뤄져요. 소원탑은 카드 · 계좌 같은 결제 정보를 받지 않아요.</p>
+
       <h2 className="doc__head">광고</h2>
       <p>광고는 싣지 않아요.</p>
 

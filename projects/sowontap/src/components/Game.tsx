@@ -1,6 +1,7 @@
 'use client';
 // ===== 쌓기 화면: 요소를 만들고 game.ts를 시작 · 정리 =====
 import { useEffect, useRef, useState } from 'react';
+import DonateCard, { DONATE_TEXT, DONATE_URL } from './DonateCard';
 
 // 소원 종류 (game.ts의 KINDS와 같은 순서)
 // 메뉴 아이콘 (24x24 선 그림). 이모지 대신 직접 그린 것을 써요
@@ -109,6 +110,19 @@ export default function Game() {
           </div>
         </div>
       </dialog>
+      {/* 응원하기: 쌓는 화면에는 두지 않고, 탑을 남긴 뒤 창에서만 열어요. 후원해도 받는 것은 없어요 */}
+      <dialog className="wish" data-el="donate" aria-labelledby="donate-title">
+        <div className="wish__form">
+          <h2 className="wish__title" id="donate-title">소원탑 응원하기</h2>
+          <p>{DONATE_TEXT}</p>
+          <DonateCard />
+          <p className="wish__help">폰 카메라로 QR을 찍거나, 아래 단추를 눌러요. 송금은 카카오페이에서 이뤄져요.</p>
+          <div className="wish__actions">
+            <button type="button" className="game__btn" data-el="donateclose">닫기</button>
+            <a className="game__btn game__btn--drop game__link" href={DONATE_URL} target="_blank" rel="noopener noreferrer" data-el="donatego">카카오페이 열기<span className="sr-only"> (새 창)</span></a>
+          </div>
+        </div>
+      </dialog>
       {/* 조작 설정: 한 번 정하면 잘 안 바꾸는 것과, 잘못 누르면 안 되는 것을 메뉴에서 한 단계 안에 둬요 */}
       <dialog className="wish wish--set" data-el="settings" aria-labelledby="settings-title">
         <div className="wish__form">
@@ -147,6 +161,7 @@ export default function Game() {
             <button type="button" className="game__btn" data-el="bragclose">닫기</button>
             <button type="button" className="game__btn game__btn--drop" data-el="bragshare">자랑하기</button>
           </div>
+          <button type="button" className="wish__textbtn" data-el="donateopen">소원탑 응원하기</button>
         </div>
       </dialog>
       <div className="game__meter" data-el="meter" aria-hidden="true" />
