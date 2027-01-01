@@ -402,7 +402,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   // 키보드: 글자 대신 자판 위치로 읽어서 한글 입력 상태여도 돼요
   const keys = new Set();
   listen<KeyboardEvent>(window, 'keydown', e=>{
-    if(wishDlg.open || keepDlg.open || bragDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
+    if(wishDlg.open || keepDlg.open || bragDlg.open || setDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
     if(e.code==='Space'){ e.preventDefault(); letGo(); return; }
     if(/^(Key[WASDQERFZC]|Arrow)/.test(e.code)){ keys.add(e.code); if(e.code.startsWith('Arrow')) e.preventDefault(); }
   });
@@ -463,10 +463,18 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   $('drop').onclick = letGo;
   $('again').onclick = build;
   $('other').onclick = ()=>{ seedShift++; build(); label(); };
-  $('mode').onclick = ()=>{ holdMode = holdMode==='release' ? 'button' : 'release'; if(holdMode==='release' && held && held.pointerId===null) letGo(); setHand(); };
-  $('move').onclick = ()=>{ moveMode = moveMode==='ground' ? 'free' : 'ground'; setHand(); };
+  // 조작 설정 창: 놓기·옮기기 방식은 고르는 즉시 바뀌어요
+  const setDlg = root.querySelector<HTMLDialogElement>('[data-el="settings"]')!;
+  const radios = (name: string)=> [...setDlg.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
+  radios('set-hold').forEach(el=>{ el.onchange = ()=>{ holdMode = el.value==='release' ? 'release' : 'button'; if(holdMode==='release' && held && held.pointerId===null) letGo(); setHand(); }; });
+  radios('set-move').forEach(el=>{ el.onchange = ()=>{ moveMode = el.value==='free' ? 'free' : 'ground'; setHand(); }; });
+  const closeMenu = ()=>{ $('tools').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); $('menutext').textContent = '메뉴'; };
   $('menu').onclick = ()=>{ const o = $('tools').classList.toggle('open'); $('menu').setAttribute('aria-expanded', String(o)); $('menutext').textContent = o ? '닫기' : '메뉴'; };
-  $('more').onclick = ()=>{ const o = $('tools').classList.toggle('more'); $('more').setAttribute('aria-expanded', String(o)); };
+  $('more').onclick = ()=>{
+    radios('set-hold').forEach(el=>{ el.checked = el.value===holdMode; }); radios('set-move').forEach(el=>{ el.checked = el.value===moveMode; });
+    closeMenu(); setDlg.showModal();
+  };
+  $('setclose').onclick = ()=> setDlg.close();
   $('sound').onclick = ()=>{
     if(!soundOn){ soundOn = startSound(); } else { soundOn=false; ac?.suspend?.(); }
     $('soundtext').textContent = soundOn ? '소리 끄기' : '소리 켜기';
@@ -475,8 +483,6 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const on = !!held;
     ($('drop') as HTMLButtonElement).disabled = !on; $('drop').style.visibility = (holdMode==='button' && (on || !PHONE)) ? 'visible' : 'hidden';
     saveAll();
-    $('modetext').textContent = holdMode==='release' ? '놓기: 손 떼면' : '놓기: 버튼으로';
-    $('movetext').textContent = moveMode==='ground' ? '옮기기: 바닥 따라' : '옮기기: 자유롭게';
     $('tip').textContent = !on ? '돌을 눌러서 집어요' : (moveMode==='ground' ? '끌어서 옮기고, 고리로 돌려요' : '끌어서 옮기고, 화면을 돌려 깊이를 맞춰요');
     $('hint').textContent = !on ? '돌을 눌러 집어요 · 빈 곳을 끌면 둘러봐요' : '빈 곳을 끌거나 방향키 좌우로 둘러봐요 · 휠로도 돌려요';
   }
@@ -759,10 +765,10 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   let keepSeen = saved.keepSeen === true;
   const saveAll = ()=> saveSettings({holdMode, moveMode, bestCm, keepSeen});
   function openKeep(thenLeave: boolean){ $('keepgo').hidden = !thenLeave; keepDlg.showModal(); }
-  if(isIOS && !atHome){ $('keepopen').hidden = false; $('keepopen').onclick = ()=> openKeep(false); }
+  if(isIOS && !atHome){ $('keepopen').hidden = false; $('settools').hidden = false; $('keepopen').onclick = ()=>{ setDlg.close(); openKeep(false); }; }
   $('keepclose').onclick = ()=> keepDlg.close();
   if(apiUrl && anon){
-    $('wipe').hidden = false;
+    $('wipe').hidden = false; $('settools').hidden = false;
     $('wipe').onclick = async ()=>{
       if(!window.confirm('계곡에 올린 내 탑을 모두 지울까요? 남들에게 더는 보이지 않아요. 이 기기의 내 바위 뒤 탑은 그대로예요.')) return;
       try{
