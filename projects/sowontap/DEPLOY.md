@@ -36,8 +36,8 @@ CodeBuild: 저장소 받기 → npm run build → out/ → S3 (비공개) ← Cl
 | 스택 | 만든 것 |
 |---|---|
 | `sowontap-api-deploy` | CodeBuild `sowontap-api-deploy`, 역할 `sowontap-api-codebuild-role`, 버킷 `sowontap-api-artifacts-994893308421`(30일 뒤 자동 삭제) |
-| `sowontap-api` | DynamoDB 표 `sowontap-api`, 함수 `sowontap-api-http`·`sowontap-api-ws`, HTTP API(`https://er4auc68s0.execute-api.ap-southeast-2.amazonaws.com`), WebSocket API(`wss://9c8912amsj.execute-api.ap-southeast-2.amazonaws.com/live`), 기록 묶음 `/sowontap-api/*`(14일) |
+| `sowontap-api` | DynamoDB 표 `sowontap-api`, 함수 `sowontap-api-http`(`towers.mjs`)·`sowontap-api-ws`(`relay.mjs`), HTTP API(`https://er4auc68s0.execute-api.ap-southeast-2.amazonaws.com`), WebSocket API(`wss://9c8912amsj.execute-api.ap-southeast-2.amazonaws.com/live`), 기록 묶음 `/sowontap-api/*`(14일) |
 
 - 올리기: CodeBuild `sowontap-api-deploy` 실행 (main 기준). 화면 배포(`sowontap-deploy`)와 따로예요
 - 서버는 `SiteOrigins`에 적힌 화면 주소에서만 부를 수 있어요. 지금은 `https://d2z7bircsm4sfw.cloudfront.net` 하나. 도메인을 붙이면 스택 `sowontap-api-deploy`의 이 값을 고치고 다시 올리기
-- 처음 만들 때 겪은 것: 접속 기록 형식에 요청 번호가 꼭 있어야 함 / WebSocket 접속 기록은 계정에 API Gateway용 기록 역할이 있어야 해서 끔 / 함수 파일 이름 `http.mjs`는 Node 기본 모듈과 겹침
+- 처음 만들 때 겪은 것: 접속 기록 형식에 요청 번호가 꼭 있어야 함 / WebSocket 접속 기록은 계정에 API Gateway용 기록 역할이 있어야 해서 끔 / 함수 파일 이름 `http.mjs`는 Node 기본 모듈과 겹침 / `CodeUri`는 Globals가 아니라 함수마다 적어야 `src`만 묶임
