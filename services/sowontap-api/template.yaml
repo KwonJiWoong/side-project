@@ -1,0 +1,114 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 소원탑 서버 - 남긴 탑 저장·둘러보기·다시 보기(HTTP)와 실시간으로 쌓는 모습 전달(WebSocket). 시드니
+
+Parameters:
+  SiteOrigins:
+    Type: CommaDelimitedList
+    Description: 소원탑 화면 주소들 (쉼표로 구분, 끝에 / 없이)
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 10
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref Table
+
+Resources:
+  # 남긴 탑(30일 뒤 자동 삭제) · 다시 보기 · 실시간 접속 목록(2시간 뒤 자동 삭제)
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: sowontap-api
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification: { AttributeName: expireAt, Enabled: true }
+      SSESpecification: { SSEEnabled: true }
+
+  # 기록은 14일만 둬요 (처리방침과 같아야 해요)
+  HttpFnLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /sowontap-api/http-fn, RetentionInDays: 14 } }
+  WsFnLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /sowontap-api/ws-fn, RetentionInDays: 14 } }
+  HttpAccessLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /sowontap-api/http-access, RetentionInDays: 14 } }
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: !Ref SiteOrigins
+        AllowMethods: [GET, POST, DELETE]
+        AllowHeaders: [content-type]
+        MaxAge: 600
+      DefaultRouteSettings: { ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10 }
+      AccessLogSettings:
+        DestinationArn: !GetAtt HttpAccessLogs.Arn
+        Format: '{"id":"$context.requestId","time":"$context.requestTime","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status","ua":"$context.identity.userAgent"}'
+
+  HttpFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: sowontap-api-http
+      CodeUri: src/          # Globals에 두면 aws cloudformation package가 못 읽고 폴더 전체를 묶어요
+      Handler: towers.handler
+      LoggingConfig: { LogGroup: !Ref HttpFnLogs }
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+      Events:
+        Save: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /towers } }
+        List: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /towers } }
+        Mine: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: DELETE, Path: /towers } }
+        Replay: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /replay } }
+
+  WsFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: sowontap-api-ws
+      CodeUri: src/          # Globals에 두면 aws cloudformation package가 못 읽고 폴더 전체를 묶어요
+      Handler: relay.handler
+      LoggingConfig: { LogGroup: !Ref WsFnLogs }
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - Statement:
+            - Effect: Allow
+              Action: execute-api:ManageConnections
+              Resource: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WsApi}/*
+
+  WsApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties: { Name: sowontap-api-ws, ProtocolType: WEBSOCKET, RouteSelectionExpression: $request.body.action }
+  WsIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref WsApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WsFn.Arn}/invocations
+  WsConnect: { Type: AWS::ApiGatewayV2::Route, Properties: { ApiId: !Ref WsApi, RouteKey: $connect, Target: !Sub 'integrations/${WsIntegration}' } }
+  WsDisconnect: { Type: AWS::ApiGatewayV2::Route, Properties: { ApiId: !Ref WsApi, RouteKey: $disconnect, Target: !Sub 'integrations/${WsIntegration}' } }
+  WsDefault: { Type: AWS::ApiGatewayV2::Route, Properties: { ApiId: !Ref WsApi, RouteKey: $default, Target: !Sub 'integrations/${WsIntegration}' } }
+  WsStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [WsConnect, WsDisconnect, WsDefault]
+    Properties:
+      ApiId: !Ref WsApi
+      StageName: live
+      AutoDeploy: true
+      DefaultRouteSettings: { ThrottlingBurstLimit: 40, ThrottlingRateLimit: 20 }     # 모두 합쳐 1초에 20건까지 (비용 상한)
+      # 접속 기록(IP)은 HTTP 쪽에만 남겨요. WebSocket 기록은 계정 설정이 따로 필요해서 켜지 않았어요
+  WsPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref WsFn
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WsApi}/*
+
+Outputs:
+  HttpUrl: { Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com' }
+  WsUrl: { Value: !Sub 'wss://${WsApi}.execute-api.${AWS::Region}.amazonaws.com/live' }

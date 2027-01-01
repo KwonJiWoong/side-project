@@ -1,0 +1,12 @@
+version: 0.2
+# CodeBuild 프로젝트 sowontap-api-deploy가 쓰는 순서. 테스트 → 묶기 → CloudFormation 스택 sowontap-api 올리기
+phases:
+  install:
+    runtime-versions: { nodejs: 20 }
+  build:
+    commands:
+      - cd services/sowontap-api
+      - npm test
+      - aws cloudformation package --template-file template.yaml --s3-bucket "$ARTIFACT_BUCKET" --s3-prefix sowontap-api --output-template-file packaged.yaml
+      - aws cloudformation deploy --template-file packaged.yaml --stack-name sowontap-api --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset --parameter-overrides "SiteOrigins=$SITE_ORIGINS"
+      - aws cloudformation describe-stacks --stack-name sowontap-api --query "Stacks[0].Outputs" --output table

@@ -18,7 +18,7 @@
 | `daily-event` (소소 우체국) | 일반 | 실서비스. `feature/daily-event` 브랜치에 있음. `ADSENSE.md`도 읽기. 보이는 변경은 `EN_SYNC.md`에 한 줄 추가 |
 | `dopamine-menu` | 일반 | 실서비스. 활동 목록은 `data/activities.json`, 광고는 `public/js/ads.js`. 인스타·유튜브 자동 게시는 `services/sns-autopost` |
 | `meongtime` (가만히 / Space Out) | 일반 | 실서비스. 문구는 `src/lib/i18n.ts`에서 한국어·영어를 함께 고치기. 폴더·AWS 이름은 meongtime 그대로 |
-| `sowontap` (소원탑) | 일반 | 실서비스, 기본 주소로만 열어 둠(검색 노출 전). 돌탑 쌓기 3D 게임(three.js + Rapier). 정한 것과 지금 상태는 `PLAN.md`, 화면은 `DESIGN.md`, 배포는 `DEPLOY.md`. 손맛 값은 `src/game/game.ts`의 `TUNE` |
+| `sowontap` (소원탑) | 일반 | 실서비스, 기본 주소로만 열어 둠(검색 노출 전). 돌탑 쌓기 3D 게임(three.js + Rapier). 정한 것과 지금 상태는 `PLAN.md`, 화면은 `DESIGN.md`, 배포는 `DEPLOY.md`. 손맛 값은 `src/game/game.ts`의 `TUNE`. 탑 저장·실시간 서버는 `services/sowontap-api` (처리방침 `app/privacy`와 보관 기간을 맞출 것) |
 | `phone-timer` (자라는 시간) | 일반 | 실서비스, 오픈 미정. 주소 끝 `?fast`로 1분을 1초로 확인 |
 | `life-calc` (생활 계산기) | 일반 | `feat/life-calc` 브랜치에 있음. 포트폴리오 문구 없이 광고를 붙이는 사이트 |
 

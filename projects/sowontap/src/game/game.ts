@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
 import type { Collider, RigidBody, World } from '@dimforge/rapier3d-compat';
-import { openLocalLink, type LiveMsg } from './live';
+import { API_URL, WS_URL } from './config';
+import { openServerLink, openLocalLink, type LiveShape, type LiveMsg } from './live';
 
 type StoneMesh = THREE.Mesh<ConvexGeometry, THREE.MeshStandardMaterial>;
 type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string; rp: THREE.Vector3; rq: THREE.Quaternion; still: boolean };
@@ -14,7 +15,7 @@ type Saved = { holdMode?: string; moveMode?: string; bestCm?: number; keepSeen?:
 
 // 남긴 탑: 돌 모양·놓인 자리·소원. 소원 글은 이 기기에만 남아요
 // kind·wish는 첫 번째 소원 (예전에 남긴 탑과 맞추려고 그대로 둬요). wishes에 세 개까지 모두 들어 있어요
-export type TowerRec = { id: string; day: string; kind: string; wish: string; wishes?: { kind: string; wish: string }[]; stones: { pts: number[]; color: string; t: number[] }[] };
+export type TowerRec = { id: string; day: string; kind: string; wish: string; wishes?: { kind: string; wish: string }[]; sid?: string; stones: { pts: number[]; color: string; t: number[] }[] };
 const TOWERS = 'sowontap:towers';
 export const KINDS: Record<string, string> = { health:'건강', pass:'합격', family:'가족', love:'사랑', work:'일', just:'그냥' };
 function loadTowers(): TowerRec[] { try { const v = JSON.parse(localStorage.getItem(TOWERS) || '[]'); return Array.isArray(v) ? v as TowerRec[] : []; } catch { return []; } }
@@ -149,20 +150,23 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const L: Lantern = {g, halo, y, k, floats, ph: far()*6.28, born}; lanterns.push(L); return L;
   }
   const warm: THREE.MeshStandardMaterial[] = [];      // 등불 빛을 받는 돌 (밤에만 따뜻하게)
+  const decoCairns: THREE.Group[] = [];               // 장식 탑. 남이 남긴 탑이 오면 가까운 것부터 자리를 내줘요
   function cairn(x: number, z: number, n: number){
+    const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); decoCairns.push(g);
     let y = -0.12, sz = 0.62;
     for(let i=0;i<n;i++){
       const m = decoStone(sz, TONES_FAR[i%TONES_FAR.length]); m.scale.y = 0.75; m.material.emissive.set('#6a3d16'); m.material.emissiveIntensity = 0.22; warm.push(m.material);
-      m.position.set(x+(far()-.5)*.1, y+sz*0.25, z+(far()-.5)*.1); m.rotation.y = far()*6; scene.add(m);
+      m.position.set((far()-.5)*.1, y+sz*0.25, (far()-.5)*.1); m.rotation.y = far()*6; g.add(m);
       y += sz*0.42; sz *= 0.8;
     }
-    lantern(x+0.78+far()*0.25, -0.3, z+0.35+far()*0.3, 1.25, true);
+    lantern(0.78+far()*0.25, -0.3, 0.35+far()*0.3, 1.25, true, g);
   }
   const TONES_FAR = ['#8b938f','#767f7c','#9aa19b','#6b7573','#858c86'];
   [[-11,-13,3.0],[10.5,-15,3.4],[-14,-24,4.6],[14,-27,5.2],[0,-34,5]].forEach(([x,z,sz])=>{
     const m = decoStone(sz,'#222d2d'); m.position.set(x,-0.2,z); m.rotation.y = far()*6; scene.add(m);
   });
-  [[-6.8,-7.5,5],[7.2,-9,4],[-9.5,-15,6],[9.8,-16.5,5],[-4.5,-20,4],[5,-23,6],[-12,-25,5],[12.5,-29,4],[-1.5,-28,5],[2.5,-15.5,3]].forEach(([x,z,n])=>cairn(x,z,n));
+  const FAR_SPOTS = [[-6.8,-7.5,5],[7.2,-9,4],[-9.5,-15,6],[9.8,-16.5,5],[-4.5,-20,4],[5,-23,6],[-12,-25,5],[12.5,-29,4],[-1.5,-28,5],[2.5,-15.5,3]];
+  FAR_SPOTS.forEach(([x,z,n])=>cairn(x,z,n));
   // 내 바위의 등: 모양 + 둘레 돌을 비추는 빛 (부딪히는 모양은 build에서 넣어요)
   const LAMP = {x:-1.45, z:-1.3, k:1.7};      // 탑 자리에서 먼 뒤쪽 모서리
   lantern(LAMP.x, 0, LAMP.z, LAMP.k, false);
@@ -202,6 +206,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     mix('#cfc6b3', '#ffd49a', sky.lamp, lampPaper.color);
     for(const m of warm) m.emissiveIntensity = 0.22*sky.lamp;
     places.traverse(o=>{ const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if(m && m.emissive && m!==lampDark) m.emissiveIntensity = 0.18*sky.lamp; });
+    others.traverse(o=>{ const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if(m && m.emissive && m!==lampDark) m.emissiveIntensity = 0.18*sky.lamp; });
     flies.visible = !reduce && sky.lamp > 0.8;
     if(reduce) for(const l of lanterns) l.halo.material.opacity = 0.46*sky.lamp;
     const dark = MIST.getHSL({h:0,s:0,l:0}).l < 0.35;              // 화면 글자·버튼 색도 하늘 밝기를 따라가요
@@ -248,7 +253,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
 
   function build(){
     for(const s of stones){ scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }
-    stones = []; held = null; standT = 0; bestStand = 0; buildCount++;
+    stones = []; held = null; standT = 0; bestStand = 0; buildCount++; recReset();
     world.free();
     world = new RAPIER.World({x:0,y:-9.81,z:0});
     world.integrationParameters.numSolverIterations = TUNE.solverIters;
@@ -348,10 +353,11 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     $('brand').classList.add('gone');                 // 이름은 처음에만 보이고, 화면을 만지면 물러나요
     if(hits.length) grab(hits[0].object.userData.stone, e);
     else {
-      const mine = ray.intersectObjects(places.children, true)[0];
+      const mine = ray.intersectObjects([...places.children, ...others.children], true)[0];
       let o: THREE.Object3D | null = mine ? mine.object : null;
-      while(o && !o.userData.rec) o = o.parent;
-      if(o) showCard(o.userData.rec as TowerRec); else $('card').hidden = true;
+      while(o && !o.userData.rec && !o.userData.pub) o = o.parent;
+      if(o && o.userData.pub) showPub(o.userData.pub as Pub);
+      else if(o) showCard(o.userData.rec as TowerRec); else $('card').hidden = true;
       orbitId = e.pointerId; orbitX = e.clientX; orbitY = e.clientY;                // 빈 곳을 끌면 둘러보기
     }
   });
@@ -483,6 +489,62 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
 
   /* ---------- 실시간으로 남이 쌓는 모습 보기 (지금은 같은 브라우저의 두 창끼리만) ---------- */
   const myId = Math.random().toString(36).slice(2,8);
+  const qs = new URLSearchParams(location.search);
+  const dbg = qs.has('debug');
+  const apiUrl = (dbg && qs.get('api')) || API_URL;          // ?debug&api=주소 로 시험용 서버를 볼 수 있어요
+  const wsUrl = (dbg && qs.get('ws')) || WS_URL;
+  // 기기마다 무작위 익명 번호 (누구인지 알 수 없는 번호). 탑을 올리고 지울 때만 써요
+  let anon = '';
+  try{
+    anon = localStorage.getItem('sowontap:anon') || '';
+    if(!/^[0-9a-f-]{32,40}$/.test(anon)){ anon = crypto.randomUUID(); localStorage.setItem('sowontap:anon', anon); }
+  }catch{ anon = ''; }
+
+  /* ---------- 쌓는 과정 기록 (계곡에 남길 때 함께 올라가요) · 다시 보기 ---------- */
+  // 0.5초마다, 움직인 돌만 [지난 시간(0.1초 단위), 돌 번호, x, y, z, qx, qy, qz, qw, 돌 번호, ...]로 적어요. 쉬는 시간은 2초로 줄여요
+  let recFrames: number[][] = [], recLast: number[][] = [], recT = 0, recGap = 0, recNums = 0;
+  function recReset(){ recFrames = []; recLast = []; recT = 0; recGap = 0; recNums = 0; }
+  const poseOf = (s: Stone) => { const p=s.body.translation(), q=s.body.rotation(); return [r3(p.x),r3(p.y),r3(p.z),r3(q.x),r3(q.y),r3(q.z),r3(q.w)]; };
+  function recStep(dt: number){
+    recT += dt; recGap += dt; if(recT < 0.5) return; recT = 0;
+    if(recNums > 7000 || recFrames.length >= 680) return;          // 너무 길면 그만 적어요. 마지막 모습은 남길 때 따로 붙여요
+    const f: number[] = [Math.min(20, Math.round(recGap*10))];
+    stones.forEach((s,i)=>{
+      const a = poseOf(s), b = recLast[i];
+      if(b && a.every((v,k)=>Math.abs(v-b[k]) < 0.004)) return;
+      recLast[i] = a; f.push(i, ...a);
+    });
+    if(f.length > 1){ recFrames.push(f); recNums += f.length; recGap = 0; }
+  }
+  function recNow(){
+    const last: number[] = [5]; stones.forEach((s,i)=> last.push(i, ...poseOf(s)));
+    return {shapes: stones.map(s=>({pts:Array.from(s.pts, r3), color:s.color})), frames: [...recFrames, last]};
+  }
+  let replayRun: {frames: number[][]; i: number; wait: number; end: number} | null = null;
+  function playReplay(rp: {shapes: LiveShape[]; frames: number[][]}){
+    dropRemote('replay');
+    const r = getRemote('replay'); if(!r){ toast('옆 바위가 다 차서 지금은 볼 수 없어요'); return; }
+    r.label.textContent = '쌓는 모습을 다시 보고 있어요';
+    setShapes(r, rp.shapes, 'replay');
+    replayRun = {frames: rp.frames, i: 0, wait: 0, end: 0};
+  }
+  function replayStep(dt: number){
+    const run = replayRun; if(!run) return;
+    const r = remotes.get('replay'); if(!r){ replayRun = null; return; }
+    r.seen = performance.now();
+    if(run.i >= run.frames.length){ run.end += dt; if(run.end > 6){ dropRemote('replay'); replayRun = null; } return; }
+    run.wait -= dt*2.5;                                            // 2.5배 빠르게 보여 줘요
+    while(run.wait <= 0 && run.i < run.frames.length){
+      const f = run.frames[run.i++];
+      for(let k=1; k+7<f.length; k+=8){
+        const mesh = r.meshes[f[k]]; if(!mesh) continue;
+        const w = {p:new THREE.Vector3(f[k+1],f[k+2],f[k+3]), q:new THREE.Quaternion(f[k+4],f[k+5],f[k+6],f[k+7])};
+        r.want[f[k]] = w;
+        if(!mesh.visible){ mesh.position.copy(w.p); mesh.quaternion.copy(w.q); mesh.visible = true; }
+      }
+      run.wait += (run.frames[run.i]?.[0] ?? 0)/10;
+    }
+  }
   const SLOTS = [[-3.3,-5.8],[3.3,-5.8],[0,-10],[-8.5,-10.5],[8.5,-10.5]];     // 옆 바위 자리
   const remotes = new Map<string, Remote>();
   const r3 = (v: number) => Math.round(v*1000)/1000;
@@ -499,26 +561,27 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const label = document.createElement('p'); label.className = 'game__who'; label.textContent = '누군가 쌓고 있어요'; root.appendChild(label);
     const r: Remote = {slot, group, meshes:[], want:[], key:'', seen:performance.now(), label}; remotes.set(id, r); return r;
   }
+  function setShapes(r: Remote, shapes: LiveShape[], key: string){
+    r.meshes.forEach(x=>{ r.group.remove(x); x.geometry.dispose(); x.material.dispose(); });
+    r.meshes = shapes.map(sh=>{
+      const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(Float32Array.from(sh.pts))), new THREE.MeshStandardMaterial({color:sh.color, roughness:0.93, flatShading:true}));
+      mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; r.group.add(mesh); return mesh;
+    });
+    r.key = key; r.want = [];
+  }
   function onLive(m: LiveMsg){
-    if(m.id===myId) return;
+    if(m.id===myId || m.id==='replay') return;
     if(m.bye){ dropRemote(m.id); return; }
     const r = getRemote(m.id); if(!r) return;
     r.seen = performance.now();
-    if(m.shapes && m.key && r.key!==m.key && m.shapes.length<=12){
-      r.meshes.forEach(x=>{ r.group.remove(x); x.geometry.dispose(); x.material.dispose(); });
-      r.meshes = m.shapes.map(sh=>{
-        const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(Float32Array.from(sh.pts))), new THREE.MeshStandardMaterial({color:sh.color, roughness:0.93, flatShading:true}));
-        mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; r.group.add(mesh); return mesh;
-      });
-      r.key = m.key; r.want = [];
-    }
+    if(m.shapes && m.key && r.key!==m.key && m.shapes.length<=12) setShapes(r, m.shapes, m.key);
     if(m.t && m.key===r.key && m.t.length===r.meshes.length){
       const first = !r.want.length;
       r.want = m.t.map(a=>({p:new THREE.Vector3(a[0],a[1],a[2]), q:new THREE.Quaternion(a[3],a[4],a[5],a[6])}));
       if(first) r.meshes.forEach((mesh,i)=>{ mesh.position.copy(r.want[i].p); mesh.quaternion.copy(r.want[i].q); mesh.visible = true; });
     }
   }
-  const link = openLocalLink(onLive);
+  const link = wsUrl ? openServerLink(wsUrl, onLive) : openLocalLink(onLive);
   listen(window, 'pagehide', ()=> link?.send({id:myId, bye:true}));
   let netT = 0, shapeT = 9, aliveT = 0, lastSent = '';
   function netStep(dt: number){
@@ -526,19 +589,20 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       netT += dt; shapeT += dt; aliveT += dt;
       if(netT >= 1/link.rate){
         netT = 0;
-        const t = stones.map(s=>{ const p=s.body.translation(), q=s.body.rotation(); return [r3(p.x),r3(p.y),r3(p.z),r3(q.x),r3(q.y),r3(q.z),r3(q.w)]; });
+        const t = stones.map(poseOf);
         const now = JSON.stringify(t), moved = now!==lastSent;
-        if(moved || aliveT >= 1){                       // 움직일 때만 보내고, 가만히 있을 땐 1초에 한 번 "나 있어요"
+        if(moved || aliveT >= link.alive){                       // 움직일 때만 보내고, 가만히 있을 땐 1초에 한 번 "나 있어요"
           const msg: LiveMsg = {id:myId, key:daySeed+':'+seedShift+':'+buildCount+':'+stones.length, t};
-          if(shapeT >= 1){ shapeT = 0; msg.shapes = stones.map(s=>({pts:Array.from(s.pts, r3), color:s.color})); }
+          if(shapeT >= link.shapes){ shapeT = 0; msg.shapes = stones.map(s=>({pts:Array.from(s.pts, r3), color:s.color})); }
           link.send(msg); lastSent = now; aliveT = 0;
         }
       }
     }
+    recStep(dt); replayStep(dt);
     // 받은 위치를 부드럽게 따라가요 (보는 쪽은 물리 계산을 하지 않아요)
     const now = performance.now(), k = 1-Math.pow(0.001, dt*2.2);
     for(const [id, r] of remotes){
-      if(now - r.seen > 4000){ dropRemote(id); continue; }
+      if(now - r.seen > (link ? link.alive*2500+1500 : 4000)){ dropRemote(id); continue; }
       r.meshes.forEach((mesh,i)=>{ const w=r.want[i]; if(w){ mesh.position.lerp(w.p,k); mesh.quaternion.slerp(w.q,k); } });
       pv.set(r.group.position.x, 2.0, r.group.position.z).project(camera);
       const on = pv.z < 1 && Math.abs(pv.x) < 1.05;
@@ -575,7 +639,64 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     });
   }
   drawPlaces();
+
+  /* ---------- 남들이 계곡에 남긴 탑 (서버에서 받아 와요. 30일 동안 보여요) ---------- */
+  type Pub = { id: string; day: string; kinds: string[]; stones: TowerRec['stones']; hasReplay: boolean };
+  const others = new THREE.Group(); scene.add(others);
+  let otherLanterns: Lantern[] = [];
+  function drawOthers(list: Pub[]){
+    for(const L of otherLanterns){ const i = lanterns.indexOf(L); if(i>=0) lanterns.splice(i,1); }
+    otherLanterns = [];
+    for(const g of [...others.children]){ others.remove(g); g.traverse(o=>{ const m = o as THREE.Mesh; if(m.geometry && m.material!==lampDark && m.material!==lampPaper){ m.geometry.dispose(); (m.material as THREE.Material).dispose?.(); } }); }
+    const mine = new Set(towers.map(t=>t.sid));
+    const show = list.filter(t=>!mine.has(t.id)).slice(0, FAR_SPOTS.length);
+    const ORDER = [1,9,0,4,3,2,5,8,6,7];                       // 화면 가운데에서 잘 보이는 자리부터 채워요
+    const taken = new Set(ORDER.slice(0, show.length));
+    decoCairns.forEach((g,i)=>{ g.visible = !taken.has(i); });
+    show.forEach((pub, n)=>{
+      const i = ORDER[n];
+      const g = new THREE.Group(); g.position.set(FAR_SPOTS[i][0], 0, FAR_SPOTS[i][1]); g.userData.pub = pub;
+      const rock = decoStone(1.5, '#3b4744'); rock.scale.y = 0.3; rock.position.y = -0.34; g.add(rock);
+      const pile = new THREE.Group(); pile.scale.setScalar(1.15); pile.position.y = -0.12; g.add(pile);
+      for(const st of pub.stones){
+        const m = new THREE.Mesh(new ConvexGeometry(toVecs(Float32Array.from(st.pts))), new THREE.MeshStandardMaterial({color:st.color, roughness:0.93, flatShading:true, emissive:'#6a3d16', emissiveIntensity:0.18*sky.lamp}));
+        m.position.set(st.t[0],st.t[1],st.t[2]); m.quaternion.set(st.t[3],st.t[4],st.t[5],st.t[6]); pile.add(m);
+      }
+      otherLanterns.push(lantern(1.0, -0.3, 0.5, 1.25, true, g));
+      others.add(g);
+    });
+    applySky();
+  }
+  let pubs: Pub[] = [];
+  async function loadOthers(){
+    if(!apiUrl) return;
+    try{
+      const res = await fetch(apiUrl + '/towers'); if(!res.ok) return;
+      const data = await res.json() as { towers?: Pub[] };
+      pubs = Array.isArray(data.towers) ? data.towers.filter(t=>t && Array.isArray(t.stones) && t.stones.length <= 8) : [];
+      drawOthers(pubs);
+    }catch{ /* 서버에 닿지 않으면 장식 탑만 보여요 */ }
+  }
+  void loadOthers();
+  let cardPub: Pub | null = null;
+  function showPub(pub: Pub){
+    const [, m, d] = pub.day.split('-');
+    $('cardhead').textContent = `${Number(m)}월 ${Number(d)}일 · 누군가 남긴 탑`;
+    $('cardwish').textContent = pub.kinds.map(k=>KINDS[k] ?? '그냥').join(' · ');
+    cardPub = pub; $('cardplay').hidden = !pub.hasReplay; $('card').hidden = false;
+  }
+  $('cardplay').onclick = async ()=>{
+    const pub = cardPub; if(!pub || !apiUrl) return;
+    $('card').hidden = true;
+    try{
+      const res = await fetch(`${apiUrl}/replay?day=${pub.day}&id=${pub.id}`);
+      if(!res.ok) throw new Error('none');
+      playReplay(await res.json());
+      toast('옆 바위에서 쌓는 모습이 다시 보여요');
+    }catch{ toast('쌓는 모습을 불러오지 못했어요'); }
+  };
   function showCard(rec: TowerRec){
+    cardPub = null; $('cardplay').hidden = true;
     const [, m, d] = rec.day.split('-');
     const list = rec.wishes?.length ? rec.wishes : [{kind:rec.kind, wish:rec.wish}];
     $('cardhead').textContent = `${Number(m)}월 ${Number(d)}일 · 소원 ${list.length}개`;
@@ -596,6 +717,18 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   function openKeep(thenLeave: boolean){ $('keepgo').hidden = !thenLeave; keepDlg.showModal(); }
   if(isIOS && !atHome){ $('keepopen').hidden = false; $('keepopen').onclick = ()=> openKeep(false); }
   $('keepclose').onclick = ()=> keepDlg.close();
+  if(apiUrl && anon){
+    $('wipe').hidden = false;
+    $('wipe').onclick = async ()=>{
+      if(!window.confirm('계곡에 올린 내 탑을 모두 지울까요? 남들에게 더는 보이지 않아요. 이 기기의 내 바위 뒤 탑은 그대로예요.')) return;
+      try{
+        const res = await fetch(apiUrl + '/towers', {method:'DELETE', headers:{'content-type':'application/json'}, body: JSON.stringify({anon})});
+        if(!res.ok) throw new Error(String(res.status));
+        towers.forEach(t=>{ delete t.sid; }); saveTowers(towers);
+        toast('계곡에 올린 내 탑을 지웠어요');
+      }catch{ toast('지우지 못했어요. 잠시 뒤에 다시 해 주세요'); }
+    };
+  }
   $('keepgo').onclick = ()=>{ keepDlg.close(); openWish(); };
   $('leave').onclick = ()=>{
     if(!towerNow.length) return;
@@ -633,8 +766,16 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const next = [...towers.filter(t=>t.day!==rec.day), rec].slice(-40);       // 하루에 탑 하나(오늘 것이 있으면 바꿔요), 탑 하나에 소원은 세 개까지
     wishDlg.close();
     if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
+    const replay = recNow();
     towers = next; drawPlaces(rec.id); applySky(); build();
     toast('등불을 켰어요. 내 바위 뒤에 탑이 남았어요');
+    if(apiUrl && anon){                                  // 계곡에도 올려요. 소원 글은 보내지 않고 종류만 보내요
+      fetch(apiUrl + '/towers', {method:'POST', headers:{'content-type':'application/json'},
+        body: JSON.stringify({anon, day: rec.day, kinds: wishes.map(w=>w.kind), stones: rec.stones, replay})})
+        .then(res=> res.ok ? res.json() as Promise<{id?: string}> : Promise.reject(new Error(String(res.status))))
+        .then(data=>{ if(data.id){ rec.sid = data.id; saveTowers(towers); drawOthers(pubs); } })
+        .catch(()=> toast('내 바위 뒤에는 남았지만, 계곡에는 올리지 못했어요'));
+    }
     if(!/Firefox/.test(nav.userAgent)) nav.storage?.persist?.().catch(()=>{});      // 브라우저에 오래 보관해 달라고 부탁 (파이어폭스는 허락 창이 떠서 뺌)
   });
 
@@ -788,7 +929,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const debug = location.search.includes('debug');
   $('meter').hidden = !debug;                       // 속도 숫자는 주소 끝에 ?debug를 붙였을 때만
   build(); label(); $('msg').hidden = true;
-  if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, get remotes(){return remotes}, get towers(){return towers}, camera, TUNE};
+  if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get others(){return others.children.map(g=>g.userData.pub)}, get shown(){return [...remotes.entries()].map(([id,r])=>[id, r.meshes.filter(m=>m.visible).length])}, showPub, get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, get remotes(){return remotes}, get towers(){return towers}, camera, TUNE};
   let raf = requestAnimationFrame(frame);
   return ()=>{
     cancelAnimationFrame(raf); ctl.abort(); clearInterval(skyTimer); clearTimeout(brandTimer);
