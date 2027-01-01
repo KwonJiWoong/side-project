@@ -26,6 +26,23 @@ function pose(t) {
   return t.map(r3);
 }
 
+// 탑 높이(cm): 돌마다 꼭짓점을 기울기대로 돌려 가장 높은 점을 찾아요. 화면과 같은 셈법(1 = 30cm)이고,
+// 올라온 숫자를 믿지 않고 돌 모양으로 서버가 직접 계산해요
+export const CM_PER_UNIT = 30;
+export function heightCm(stones) {
+  let top = 0;
+  for (const s of stones) {
+    const [, ty, , qx, qy, qz, qw] = s.t;
+    for (let i = 0; i < s.pts.length; i += 3) {
+      const x = s.pts[i], y = s.pts[i + 1], z = s.pts[i + 2];
+      // 사원수로 돌린 뒤의 y 좌표만 계산
+      const ry = 2 * (qx * qy + qw * qz) * x + (1 - 2 * (qx * qx + qz * qz)) * y + 2 * (qy * qz - qw * qx) * z;
+      top = Math.max(top, ty + ry);
+    }
+  }
+  return Math.round(top * CM_PER_UNIT);
+}
+
 // 올라온 탑을 검사해서 저장할 모양으로 바꿔요. 틀리면 이유를 돌려줘요
 export function cleanTower(body, nowMs) {
   if (!body || !isAnon(body.anon)) return { error: 'anon' };
@@ -68,10 +85,11 @@ export function makeStore(db) {
   return {
     async putTower(t, nowMs) {
       const id = pubId(t.anon, t.day), exp = expireAt(nowMs);
-      await db.put({ pk: 'DAY#' + t.day, sk: 'T#' + t.anon, id, day: t.day, kinds: t.kinds, stones: JSON.stringify(t.stones), hasReplay: !!t.replay, at: nowMs, expireAt: exp });
+      const cm = heightCm(t.stones);
+      await db.put({ pk: 'DAY#' + t.day, sk: 'T#' + t.anon, id, day: t.day, kinds: t.kinds, stones: JSON.stringify(t.stones), cm, hasReplay: !!t.replay, at: nowMs, expireAt: exp });
       if (t.replay) await db.put({ pk: 'RP#' + t.day, sk: id, replay: JSON.stringify(t.replay), expireAt: exp });
       else await db.del('RP#' + t.day, id);
-      return id;
+      return { id, cm };
     },
     // 가까운 날부터 거슬러 올라가며 want개가 찰 때까지 모아요
     async recentTowers(nowMs, want) {
@@ -88,10 +106,10 @@ export function makeStore(db) {
       const r = await db.get('RP#' + day, id);
       return r ? JSON.parse(r.replay) : null;
     },
-    // 지금 접속한 사람 수(실시간 접속 목록)와 그날 남겨진 탑 수. 숫자만 내보내요
+    // 지금 접속한 사람 수(실시간 접속 목록), 그날 남겨진 탑 수, 그날 가장 높은 탑. 숫자만 내보내요
     async stats(day) {
-      const [now, today] = await Promise.all([db.count('CONN'), db.count('DAY#' + day)]);
-      return { now, today };
+      const [now, cms] = await Promise.all([db.count('CONN'), db.cms('DAY#' + day)]);
+      return { now, today: cms.length, best: cms.reduce((a, b) => Math.max(a, b), 0) };      // best: 그날 가장 높은 탑(cm)
     },
     async deleteMine(anon, nowMs) {
       let n = 0;
