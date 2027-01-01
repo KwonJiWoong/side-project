@@ -6,8 +6,4 @@
 .doc__head { margin: 2rem 0 0.5rem; font-size: 1.125rem; font-weight: 700; }
 .doc__list { display: grid; gap: 0.375rem; padding-left: 1.25rem; list-style: disc; }
 .doc__foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-line); font-size: 0.875rem; }
-.doc__donate { display: grid; gap: 1.25rem; align-items: center; }
-.doc__donate p + p { margin-top: 0.5rem; }
-.doc__donate a { display: inline-flex; align-items: center; min-height: var(--touch); }
-@media (min-width: 768px) { .doc__donate { grid-template-columns: minmax(0, 1fr) 15rem; gap: 2rem; } .doc__donate .donate { margin: 0; } }
 .doc p, .doc li { text-wrap: pretty; }
