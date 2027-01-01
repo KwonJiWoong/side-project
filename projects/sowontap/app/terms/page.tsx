@@ -47,7 +47,7 @@ export default function TermsPage() {
       <h2 className="doc__head">6. 개인정보</h2>
       <p>무엇을 모으고 얼마나 보관하는지는 <a href="/privacy/">개인정보처리방침</a>에 적혀 있어요.</p>
 
-      <p className="doc__foot">운영자 권지웅 · 문의 kjwworks92@naver.com · 시행일 2027년 1월 1일</p>
+      <p className="doc__foot">운영자 작은 웹을 만드는 사람 · 문의 kjwworks92@naver.com · 시행일 2027년 1월 1일</p>
     </main>
   );
 }
