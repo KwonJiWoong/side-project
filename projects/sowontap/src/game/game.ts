@@ -261,7 +261,8 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   ];
   // 아주 드물게 나오는 귀한 돌. first: 처음 주는 돌, more: 다 쌓아서 떠오르는 돌에서 나올 확률. 무게·모양은 보통 돌과 같아요
   const GEMS = [
-    {name:'금빛 돌', color:'#d9a441', rough:0.3, metal:0.85, glow:'#6b4308', glowK:0.3, opacity:1, first:0.02, more:0.06},
+    // 금속 느낌(metal)을 높이면 비칠 하늘이 없어 갈색으로 죽어요. 밝은 노랑에 스스로 내는 빛을 조금 더해 금빛을 내요
+    {name:'금빛 돌', color:'#ffd24a', rough:0.38, metal:0.15, glow:'#c98a00', glowK:0.42, opacity:1, first:0.02, more:0.06},
     {name:'수정 돌', color:'#e6f3f5', rough:0.1, metal:0, glow:'#8fd0e0', glowK:0.45, opacity:0.78, first:0.01, more:0.03},
   ];
 
