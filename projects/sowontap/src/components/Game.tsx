@@ -3,6 +3,23 @@
 import { useEffect, useRef, useState } from 'react';
 
 // 소원 종류 (game.ts의 KINDS와 같은 순서)
+// 메뉴 아이콘 (24x24 선 그림). 이모지 대신 직접 그린 것을 써요
+const ICONS = {
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  again: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/>',
+  other: '<path d="M3.5 15.5l2-4 5-1.5 4 2 .5 4-3.5 2.5h-5z"/><path d="M13 9l1.5-3.5 4-.5 2.5 3-1 3.5-3 .5"/>',
+  sound: '<path d="M4 10v4h3l4 3.5v-11L7 10z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17.5 7a7 7 0 0 1 0 10"/>',
+  more: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  mode: '<path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/>',
+  move: '<path d="M12 3v18M3 12h18M9.5 5.5L12 3l2.5 2.5M9.5 18.5L12 21l2.5-2.5M5.5 9.5L3 12l2.5 2.5M18.5 9.5L21 12l-2.5 2.5"/>',
+  keepopen: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+  wipe: '<path d="M5 7h14M9.5 7V5h5v2M7 7l.8 12h8.4L17 7M10.5 10.5v5M13.5 10.5v5"/>',
+  privacy: '<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/>',
+} as const;
+function Ico({ d }: { d: string }) {
+  return <svg className="game__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: d }} />;
+}
+
 const KIND_LIST = [['health', '건강'], ['pass', '합격'], ['family', '가족'], ['love', '사랑'], ['work', '일'], ['just', '그냥']] as const;
 
 export default function Game() {
@@ -97,16 +114,22 @@ export default function Game() {
       </p>
       <p className="game__tip" data-el="tip" />
 
+      {/* 오른쪽 위 메뉴: 자주 쓰는 것 셋은 늘 보이고, 나머지는 [설정] 안에. 폰에서는 [메뉴] 하나로 접어요 */}
       <div className="game__tools" data-el="tools">
-        <button type="button" className="game__btn game__btn--menu" data-el="menu" aria-expanded="false">메뉴</button>
-        <button type="button" className="game__btn" data-el="again">다시 놓기</button>
-        <button type="button" className="game__btn" data-el="other">다른 돌</button>
-        <button type="button" className="game__btn" data-el="sound">소리 켜기</button>
-        <button type="button" className="game__btn" data-el="mode" />
-        <button type="button" className="game__btn" data-el="move" />
-        <button type="button" className="game__btn" data-el="keepopen" hidden>홈 화면에 추가</button>
-        <button type="button" className="game__btn" data-el="wipe" hidden>계곡에 올린 내 탑 지우기</button>
-        <a className="game__btn game__link" href="/privacy/">처리방침</a>
+        <button type="button" className="game__btn game__btn--menu" data-el="menu" aria-expanded="false"><Ico d={ICONS.menu} /><span data-el="menutext">메뉴</span></button>
+        <div className="game__dock">
+          <button type="button" className="game__btn" data-el="again"><Ico d={ICONS.again} /><span>다시 놓기</span></button>
+          <button type="button" className="game__btn" data-el="other"><Ico d={ICONS.other} /><span>다른 돌</span></button>
+          <button type="button" className="game__btn" data-el="sound"><Ico d={ICONS.sound} /><span data-el="soundtext">소리 켜기</span></button>
+          <button type="button" className="game__btn game__btn--more" data-el="more" aria-expanded="false"><Ico d={ICONS.more} /><span>설정</span></button>
+        </div>
+        <div className="game__more">
+          <button type="button" className="game__btn" data-el="mode"><Ico d={ICONS.mode} /><span data-el="modetext" /></button>
+          <button type="button" className="game__btn" data-el="move"><Ico d={ICONS.move} /><span data-el="movetext" /></button>
+          <button type="button" className="game__btn" data-el="keepopen" hidden><Ico d={ICONS.keepopen} /><span>홈 화면에 추가</span></button>
+          <button type="button" className="game__btn" data-el="wipe" hidden><Ico d={ICONS.wipe} /><span>계곡에 올린 내 탑 지우기</span></button>
+          <a className="game__btn game__link" href="/privacy/"><Ico d={ICONS.privacy} /><span>처리방침</span></a>
+        </div>
       </div>
 
       <div className="game__ring" data-el="ring">

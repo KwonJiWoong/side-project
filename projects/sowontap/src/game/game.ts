@@ -270,7 +270,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       const ang = Math.PI*(0.04 + 0.92*slot/(n-1));                                  // 탑 자리를 비워 두고 앞쪽에 반원으로 놓아요
       addStone(r, sizes[i], i===0 ? 'round' : pickShape(r), new THREE.Vector3(-Math.cos(ang)*1.85, 0.5 + i*0.12, Math.sin(ang)*1.25));   // 가장 큰 받침돌은 늘 보통 모양
     });
-    extraRng = rng(daySeed*13 + seedShift*977 + 5); told = false;
+    extraRng = rng(daySeed*13 + seedShift*977 + 5); told = false; nudged = false;
     setHand();
   }
   function addStone(r: () => number, size: number, shape: Shape, home: THREE.Vector3): Stone {
@@ -286,7 +286,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     return s;
   }
   // 다 쌓고 나면 작은 돌이 하나 더 떠올라요. 뒤로 갈수록 작아져요
-  let extraRng = rng(1), told = false;
+  let extraRng = rng(1), told = false, nudged = false;
   function oneMore(){
     const k = stones.length - TUNE.stones, r = extraRng;
     const ang = Math.PI*(0.2 + 0.6*r());
@@ -441,17 +441,18 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   $('other').onclick = ()=>{ seedShift++; build(); label(); };
   $('mode').onclick = ()=>{ holdMode = holdMode==='release' ? 'button' : 'release'; if(holdMode==='release' && held && held.pointerId===null) letGo(); setHand(); };
   $('move').onclick = ()=>{ moveMode = moveMode==='ground' ? 'free' : 'ground'; setHand(); };
-  $('menu').onclick = ()=>{ const o = $('tools').classList.toggle('open'); $('menu').setAttribute('aria-expanded', String(o)); $('menu').textContent = o ? '닫기' : '메뉴'; };
+  $('menu').onclick = ()=>{ const o = $('tools').classList.toggle('open'); $('menu').setAttribute('aria-expanded', String(o)); $('menutext').textContent = o ? '닫기' : '메뉴'; };
+  $('more').onclick = ()=>{ const o = $('tools').classList.toggle('more'); $('more').setAttribute('aria-expanded', String(o)); };
   $('sound').onclick = ()=>{
     if(!soundOn){ soundOn = startSound(); } else { soundOn=false; ac?.suspend?.(); }
-    $('sound').textContent = soundOn ? '소리 끄기' : '소리 켜기';
+    $('soundtext').textContent = soundOn ? '소리 끄기' : '소리 켜기';
   };
   function setHand(){
     const on = !!held;
     ($('drop') as HTMLButtonElement).disabled = !on; $('drop').style.visibility = (holdMode==='button' && (on || !PHONE)) ? 'visible' : 'hidden';
     saveAll();
-    $('mode').textContent = holdMode==='release' ? '놓기: 손 떼면' : '놓기: 버튼으로';
-    $('move').textContent = moveMode==='ground' ? '옮기기: 바닥 따라' : '옮기기: 자유롭게';
+    $('modetext').textContent = holdMode==='release' ? '놓기: 손 떼면' : '놓기: 버튼으로';
+    $('movetext').textContent = moveMode==='ground' ? '옮기기: 바닥 따라' : '옮기기: 자유롭게';
     $('tip').textContent = !on ? '돌을 눌러서 집어요' : (moveMode==='ground' ? '끌어서 옮기고, 고리로 돌려요' : '끌어서 옮기고, 화면을 돌려 깊이를 맞춰요');
     $('hint').textContent = !on ? '돌을 눌러 집어요 · 빈 곳을 끌면 둘러봐요' : '빈 곳을 끌거나 방향키 좌우로 둘러봐요 · 휠로도 돌려요';
   }
@@ -893,6 +894,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       bestCm = cm; saveAll();
     }
     if(stood && !held && tall === stones.length && stones.length < TUNE.maxStones) oneMore();
+    else if(stood && !nudged && tall === stones.length-1 && stones.length < TUNE.maxStones){ nudged = true; toast('남은 돌 하나까지 올리면 새 돌이 떠올라요'); }
     const mine = bestCm ? ` · 내 기록 ${bestCm}cm` : '';
     $('count').textContent = (tall ? `쌓은 돌 ${tall}개 · 높이 ${cm}cm` : '돌을 집어 바위 가운데에 올려 보세요') + mine;
     return {tall, calm};
