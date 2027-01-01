@@ -7,7 +7,7 @@ import { API_URL, WS_URL } from './config';
 import { openServerLink, openLocalLink, type LiveShape, type LiveMsg } from './live';
 
 type StoneMesh = THREE.Mesh<ConvexGeometry, THREE.MeshStandardMaterial>;
-type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string; rare: string; rp: THREE.Vector3; rq: THREE.Quaternion; still: boolean };
+type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string; rare: string; gem: boolean; rp: THREE.Vector3; rq: THREE.Quaternion; still: boolean };
 type Remote = { slot: number; group: THREE.Group; meshes: StoneMesh[]; want: { p: THREE.Vector3; q: THREE.Quaternion }[]; key: string; seen: number; label: HTMLElement };
 type Spin = { axis: THREE.Vector3; left: number };
 type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
@@ -259,6 +259,11 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     {name:'붉은 돌', color:'#9a5f4a', rough:0.9},
     {name:'이끼 낀 돌', color:'#6f8a5c', rough:1},
   ];
+  // 아주 드물게 나오는 귀한 돌. first: 처음 주는 돌, more: 다 쌓아서 떠오르는 돌에서 나올 확률. 무게·모양은 보통 돌과 같아요
+  const GEMS = [
+    {name:'금빛 돌', color:'#d9a441', rough:0.3, metal:0.85, glow:'#6b4308', glowK:0.3, opacity:1, first:0.02, more:0.06},
+    {name:'수정 돌', color:'#e6f3f5', rough:0.1, metal:0, glow:'#8fd0e0', glowK:0.45, opacity:0.78, first:0.01, more:0.03},
+  ];
 
   function build(){
     for(const s of stones){ scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }
@@ -280,18 +285,26 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       addStone(r, sizes[i], i===0 ? 'round' : pickShape(r), new THREE.Vector3(-Math.cos(ang)*1.85, 0.5 + i*0.12, Math.sin(ang)*1.25));   // 가장 큰 받침돌은 늘 보통 모양
     });
     extraRng = rng(daySeed*13 + seedShift*977 + 5); told = false; nudged = false;
+    const lucky = stones.find(x=>x.gem);
+    if(lucky) window.setTimeout(()=> toast(`오늘은 ${lucky.rare}이 있는 날이에요`), 1500);
     setHand();
   }
   function addStone(r: () => number, size: number, shape: Shape, home: THREE.Vector3, rareChance = 0.1): Stone {
     const pts = stonePoints(r,size,TUNE.flat,shape);
-    const rare = r() < rareChance ? RARE[Math.floor(r()*RARE.length)] : null;
-    const color = rare ? rare.color : TONES[Math.floor(r()*TONES.length)];
-    const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(pts)), new THREE.MeshStandardMaterial({color, roughness: rare ? rare.rough : 0.93, flatShading:true}));
+    const more = rareChance > 0.2, roll = r();
+    const forced = stones.length === 1 ? /[?&]gem=(gold|crystal)/.exec(location.search)?.[1] : '';      // 확인용: ?gem=gold
+    let acc = 0;
+    const gem = forced ? GEMS[forced === 'gold' ? 0 : 1] : GEMS.find(g=> roll < (acc += more ? g.more : g.first)) ?? null;
+    const rare = !gem && r() < rareChance ? RARE[Math.floor(r()*RARE.length)] : null;
+    const color = gem ? gem.color : rare ? rare.color : TONES[Math.floor(r()*TONES.length)];
+    const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(pts)), new THREE.MeshStandardMaterial(gem
+      ? {color, roughness:gem.rough, metalness:gem.metal, emissive:gem.glow, emissiveIntensity:gem.glowK, transparent:gem.opacity < 1, opacity:gem.opacity, flatShading:true}
+      : {color, roughness: rare ? rare.rough : 0.93, flatShading:true}));
     mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(home.x,home.y,home.z)
       .setLinearDamping(TUNE.linDamp).setAngularDamping(TUNE.angDamp).setCcdEnabled(true));
     const col = world.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setFriction(TUNE.friction).setRestitution(0).setDensity(TUNE.density), body);
-    const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color, rare: rare ? rare.name : '', rp:home.clone(), rq:new THREE.Quaternion(), still:false};
+    const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color, rare: gem ? gem.name : rare ? rare.name : '', gem: !!gem, rp:home.clone(), rq:new THREE.Quaternion(), still:false};
     mesh.userData.stone = s; stones.push(s);
     return s;
   }
@@ -783,7 +796,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       return {shot, cm: Math.round(b3.max.y*TUNE.cmPerUnit)};
     }catch{ return null; }
   }
-  function openBrag(shot: HTMLCanvasElement, cm: number, count: number, day: string, isTop: boolean){
+  function openBrag(shot: HTMLCanvasElement, cm: number, count: number, day: string, isTop: boolean, gemName = ''){
     const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'); if(!g) return;
     g.drawImage(shot, 0, 0);
@@ -794,7 +807,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     if(isTop){ g.fillStyle = '#e0b060'; g.font = `700 34px ${body}`; g.fillText('오늘 계곡에서 가장 높은 탑', 64, 1150); }
     g.fillStyle = '#e8efe9'; g.font = `700 112px ${title}`; g.fillText(`${cm}cm`, 60, isTop ? 1262 : 1232);
     const [, m, d] = day.split('-');
-    g.font = `500 36px ${body}`; g.fillStyle = '#b9c6bf'; g.fillText(`돌 ${count}개 · ${Number(m)}월 ${Number(d)}일`, 64, isTop ? 1314 : 1292);
+    g.font = `500 36px ${body}`; g.fillStyle = '#b9c6bf'; g.fillText(`돌 ${count}개 · ${Number(m)}월 ${Number(d)}일` + (gemName ? ` · ${gemName}이 든 탑` : ''), 64, isTop ? 1314 : 1292);
     g.textAlign = 'right';
     g.fillStyle = '#e8efe9'; g.font = `700 52px ${title}`; g.fillText('소원탑', W-64, 1226);
     g.fillStyle = '#e0b060'; g.font = `500 32px ${body}`; g.fillText('sowontop.com', W-64, 1282);
@@ -858,7 +871,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const next = [...towers.filter(t=>t.day!==rec.day), rec].slice(-40);       // 하루에 탑 하나(오늘 것이 있으면 바꿔요), 탑 하나에 소원은 세 개까지
     wishDlg.close();
     if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
-    const replay = recNow(), snap = snapTower(members), count = members.length;
+    const replay = recNow(), snap = snapTower(members), count = members.length, gemName = members.find(x=>x.gem)?.rare ?? '';
     towers = next; drawPlaces(rec.id); applySky(); build();
     toast('등불을 켰어요. 내 바위 뒤에 탑이 남았어요');
     track('leave_tower', {stones: rec.stones.length, wishes: wishes.length});
@@ -870,10 +883,10 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
           if(data.id){ rec.sid = data.id; saveTowers(towers); drawOthers(pubs); }
           await loadStat(true);                            // 오늘 가장 높은 탑인지 보려고 바로 다시 물어봐요
           const cm = typeof data.cm === 'number' ? data.cm : snap ? snap.cm : 0;
-          if(snap) openBrag(snap.shot, cm, count, rec.day, !!stat && stat.best > 0 && cm >= stat.best);
+          if(snap) openBrag(snap.shot, cm, count, rec.day, !!stat && stat.best > 0 && cm >= stat.best, gemName);
         })
-        .catch(()=>{ toast('내 바위 뒤에는 남았지만, 계곡에는 올리지 못했어요'); if(snap) openBrag(snap.shot, snap.cm, count, rec.day, false); });
-    } else if(snap) openBrag(snap.shot, snap.cm, count, rec.day, false);
+        .catch(()=>{ toast('내 바위 뒤에는 남았지만, 계곡에는 올리지 못했어요'); if(snap) openBrag(snap.shot, snap.cm, count, rec.day, false, gemName); });
+    } else if(snap) openBrag(snap.shot, snap.cm, count, rec.day, false, gemName);
     if(!/Firefox/.test(nav.userAgent)) nav.storage?.persist?.().catch(()=>{});      // 브라우저에 오래 보관해 달라고 부탁 (파이어폭스는 허락 창이 떠서 뺌)
   });
 
