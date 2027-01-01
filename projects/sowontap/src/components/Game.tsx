@@ -10,6 +10,7 @@ const ICONS = {
   again: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/>',
   other: '<path d="M3.5 15.5l2-4 5-1.5 4 2 .5 4-3.5 2.5h-5z"/><path d="M13 9l1.5-3.5 4-.5 2.5 3-1 3.5-3 .5"/>',
   sound: '<path d="M4 10v4h3l4 3.5v-11L7 10z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17.5 7a7 7 0 0 1 0 10"/>',
+  heart: '<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>',
   more: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
   mode: '<path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/>',
   move: '<path d="M12 3v18M3 12h18M9.5 5.5L12 3l2.5 2.5M9.5 18.5L12 21l2.5-2.5M5.5 9.5L3 12l2.5 2.5M18.5 9.5L21 12l-2.5 2.5"/>',
@@ -110,7 +111,7 @@ export default function Game() {
           </div>
         </div>
       </dialog>
-      {/* 응원하기: 쌓는 화면에는 두지 않고, 탑을 남긴 뒤 창에서만 열어요. 후원해도 받는 것은 없어요 */}
+      {/* 응원하기: 메뉴의 [응원하기]로만 열어요. 탑을 남긴 뒤에는 권하지 않아요. 후원해도 받는 것은 없어요 */}
       <dialog className="wish" data-el="donate" aria-labelledby="donate-title">
         <div className="wish__form">
           <h2 className="wish__title" id="donate-title">소원탑 응원하기</h2>
@@ -161,7 +162,6 @@ export default function Game() {
             <button type="button" className="game__btn" data-el="bragclose">닫기</button>
             <button type="button" className="game__btn game__btn--drop" data-el="bragshare">자랑하기</button>
           </div>
-          <button type="button" className="wish__textbtn" data-el="donateopen">소원탑 응원하기</button>
         </div>
       </dialog>
       <div className="game__meter" data-el="meter" aria-hidden="true" />
@@ -170,7 +170,7 @@ export default function Game() {
       </p>
       <p className="game__tip" data-el="tip" />
 
-      {/* 오른쪽 위 메뉴: 다섯 가지만 둬요. 조작 방식·내 탑 지우기는 [조작 설정] 창에, 처리방침·약관은 소개 페이지에. 폰에서는 [메뉴] 하나로 접어요 */}
+      {/* 오른쪽 위 메뉴: 여섯 가지만 둬요. 후원은 탑을 남긴 뒤에 권하지 않고, 메뉴 끝에 [응원하기]로만 둬요. 조작 방식·내 탑 지우기는 [조작 설정] 창에, 처리방침·약관은 소개 페이지에. 폰에서는 [메뉴] 하나로 접어요 */}
       <div className="game__tools" data-el="tools">
         <button type="button" className="game__btn game__btn--menu" data-el="menu" aria-expanded="false"><Ico d={ICONS.menu} /><span data-el="menutext">메뉴</span></button>
         <div className="game__dock">
@@ -179,6 +179,7 @@ export default function Game() {
           <button type="button" className="game__btn" data-el="sound"><Ico d={ICONS.sound} /><span data-el="soundtext">소리 켜기</span></button>
           <button type="button" className="game__btn" data-el="more"><Ico d={ICONS.more} /><span>조작 설정</span></button>
           <a className="game__btn game__link" href="/about/"><Ico d={ICONS.about} /><span>소개</span></a>
+          <button type="button" className="game__btn" data-el="donateopen"><Ico d={ICONS.heart} /><span>응원하기</span></button>
         </div>
       </div>
 
