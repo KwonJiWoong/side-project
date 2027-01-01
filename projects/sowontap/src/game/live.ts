@@ -30,7 +30,7 @@ export function openLocalLink(onMsg: (m: LiveMsg) => void): LiveLink | null {
 
 // 서버로 주고받기. 보내는 만큼 요금이 들어서 1초에 2번까지만 보내고, 화면이 가려지면 끊었다가 돌아오면 다시 이어요.
 // 화면을 켜 둔 채 자리를 비운 사람도 있어서, IDLE_MS 동안 손대지 않으면 끊고 다시 손대면 이어요
-export const IDLE_MS = 10 * 60 * 1000;
+export const IDLE_MS = 5 * 60 * 1000;
 export function openServerLink(url: string, onMsg: (m: LiveMsg) => void): LiveLink | null {
   if (typeof WebSocket === 'undefined') return null;
   let ws: WebSocket | null = null, closed = false, tries = 0, timer = 0, lastInput = Date.now(), idle = false;

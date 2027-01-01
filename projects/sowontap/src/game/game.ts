@@ -344,6 +344,16 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     if(moveMode==='ground') plane.set(UP, 0); else plane.setFromNormalAndCoplanarPoint(nrm.copy(viewAxis()), held!.target);
     return ray.ray.intersectPlane(plane, hit) ? hit : null;
   }
+  // 이 돌 위에 다른 돌이 닿아 얹혀 있는지
+  function covered(s: Stone){
+    const y = s.body.translation().y; let on = false;
+    for(const o of stones){
+      if(o===s || o===held?.s || o.body.translation().y <= y + 0.02) continue;
+      world.contactPair(s.col, o.col, (m)=>{ if(m.numContacts() > 0) on = true; });
+      if(on) return true;
+    }
+    return false;
+  }
   function grab(s: Stone, e: PointerEvent){
     if(held && held.s!==s) letGo();
     if(!held){
@@ -378,7 +388,12 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const hits = ray.intersectObjects(stones.map(s=>s.mesh), false);
     cv.setPointerCapture(e.pointerId);
     $('brand').classList.add('gone');                 // 이름은 처음에만 보이고, 화면을 만지면 물러나요
-    if(hits.length) grab(hits[0].object.userData.stone, e);
+    if(hits.length){
+      const st = hits[0].object.userData.stone as Stone;
+      // 위에 다른 돌이 얹힌 돌은 집지 않아요. 맨 위 돌부터 하나씩 내려요 (들고 있는 돌을 다시 누르는 것은 그대로)
+      if(held?.s!==st && covered(st)){ toast('위에 얹힌 돌부터 내려 주세요'); return; }
+      grab(st, e);
+    }
     else {
       const mine = ray.intersectObjects([...places.children, ...others.children], true)[0];
       let o: THREE.Object3D | null = mine ? mine.object : null;
