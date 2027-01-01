@@ -8,6 +8,7 @@
 | `POST /towers` | 탑 올리기 `{ anon, day, kinds, stones, replay? }` → `{ id }`. 기기마다 하루 하나(다시 올리면 바뀜) |
 | `GET /towers` | 최근에 남긴 탑 24개까지 (30초 캐시). 익명 번호는 내보내지 않아요 |
 | `GET /replay?day=&id=` | 그 탑을 쌓은 과정 |
+| `GET /stats?day=` | 지금 접속한 사람 수와 그날 남겨진 탑 수 (30초 캐시) |
 | `DELETE /towers` | `{ anon }` → 그 기기가 올린 탑을 모두 지움 |
 | WebSocket `/live` | 같은 계곡(최대 6명)에 있는 사람에게 돌 위치를 그대로 넘겨줌. 저장하지 않음 |
 

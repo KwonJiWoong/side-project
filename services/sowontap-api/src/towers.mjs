@@ -2,6 +2,7 @@
 //   POST   /towers          { anon, day, kinds, stones, replay? } → { id }
 //   GET    /towers          → { towers: [{ id, day, kinds, stones, hasReplay }] }   (30초 캐시)
 //   GET    /replay?day=&id= → { shapes, frames }
+//   GET    /stats?day=      → { now: 지금 접속한 사람 수, today: 그날 남겨진 탑 수 }   (30초 캐시)
 //   DELETE /towers          { anon } → { deleted }
 import { cleanTower, makeStore, isAnon, isDay } from './lib.mjs';
 
@@ -24,6 +25,11 @@ export function makeHandler(db, now = () => Date.now()) {
     }
     if (method === 'GET' && path === '/towers') {
       return json(200, { towers: await store.recentTowers(now(), 24) }, { 'cache-control': 'public, max-age=30' });
+    }
+    if (method === 'GET' && path === '/stats') {
+      const day = (event.queryStringParameters || {}).day;
+      if (!isDay(day)) return json(400, { error: 'query' });
+      return json(200, await store.stats(day), { 'cache-control': 'public, max-age=30' });
     }
     if (method === 'GET' && path === '/replay') {
       const q = event.queryStringParameters || {};

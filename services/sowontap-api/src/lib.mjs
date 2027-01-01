@@ -88,6 +88,11 @@ export function makeStore(db) {
       const r = await db.get('RP#' + day, id);
       return r ? JSON.parse(r.replay) : null;
     },
+    // 지금 접속한 사람 수(실시간 접속 목록)와 그날 남겨진 탑 수. 숫자만 내보내요
+    async stats(day) {
+      const [now, today] = await Promise.all([db.count('CONN'), db.count('DAY#' + day)]);
+      return { now, today };
+    },
     async deleteMine(anon, nowMs) {
       let n = 0;
       for (let d = -1; d <= KEEP_DAYS; d++) {

@@ -6,7 +6,7 @@ import { pubId } from '../src/lib.mjs';
 function fakeDb() {
   const m = new Map();
   return { m, put: async (it) => void m.set(it.pk + '|' + it.sk, it), get: async (pk, sk) => m.get(pk + '|' + sk) ?? null, del: async (pk, sk) => void m.delete(pk + '|' + sk),
-    query: async (pk) => [...m.values()].filter((x) => x.pk === pk) };
+    query: async (pk) => [...m.values()].filter((x) => x.pk === pk), count: async (pk) => [...m.values()].filter((x) => x.pk === pk).length };
 }
 const NOW = Date.parse('2027-01-01T03:00:00Z');
 const anon = '0123456789abcdef0123456789abcdef';
@@ -44,4 +44,11 @@ test('저장 기한은 30일', async () => {
   const db = fakeDb(), h = makeHandler(db, () => NOW);
   await call(h, 'POST', '/towers', tower());
   assert.equal([...db.m.values()][0].expireAt, Math.floor(NOW / 1000) + 30 * 86400);
+});
+test('지금 사람 수와 오늘 탑 수', async () => {
+  const db = fakeDb(), h = makeHandler(db, () => NOW);
+  await db.put({ pk: 'CONN', sk: 'a', room: 'r' }); await db.put({ pk: 'CONN', sk: 'b', room: 'r' });
+  await call(h, 'POST', '/towers', tower());
+  assert.deepEqual((await call(h, 'GET', '/stats', null, { day: '2027-01-01' })).json, { now: 2, today: 1 });
+  assert.equal((await call(h, 'GET', '/stats', null, {})).statusCode, 400);
 });

@@ -9,5 +9,6 @@ export const db = {
   put: (Item) => doc.send(new PutCommand({ TableName, Item })),
   get: async (pk, sk) => (await doc.send(new GetCommand({ TableName, Key: { pk, sk } }))).Item ?? null,
   del: (pk, sk) => doc.send(new DeleteCommand({ TableName, Key: { pk, sk } })),
+  count: async (pk) => (await doc.send(new QueryCommand({ TableName, KeyConditionExpression: 'pk = :p', ExpressionAttributeValues: { ':p': pk }, Select: 'COUNT' }))).Count ?? 0,
   query: async (pk, Limit) => (await doc.send(new QueryCommand({ TableName, KeyConditionExpression: 'pk = :p', ExpressionAttributeValues: { ':p': pk }, Limit }))).Items ?? [],
 };

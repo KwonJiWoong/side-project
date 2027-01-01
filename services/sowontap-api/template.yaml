@@ -65,6 +65,7 @@ Resources:
         List: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /towers } }
         Mine: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: DELETE, Path: /towers } }
         Replay: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /replay } }
+        Stats: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /stats } }
 
   WsFn:
     Type: AWS::Serverless::Function
