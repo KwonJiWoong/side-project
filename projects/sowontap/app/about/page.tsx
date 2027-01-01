@@ -37,7 +37,7 @@ export default function AboutPage() {
       <h2 className="doc__head">만든 사람</h2>
       <p>한 사람이 만들고 운영해요. 가입도 광고도 없어요. 불편한 점이나 바라는 점은 메일로 알려 주세요.</p>
 
-      <p className="doc__foot">운영자 권지웅 · 문의 kjwworks92@naver.com · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a></p>
+      <p className="doc__foot">운영자 작은 웹을 만드는 사람 · 문의 kjwworks92@naver.com · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a></p>
     </main>
   );
 }
