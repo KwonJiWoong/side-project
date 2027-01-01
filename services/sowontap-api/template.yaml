@@ -38,7 +38,6 @@ Resources:
   HttpFnLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /sowontap-api/http-fn, RetentionInDays: 14 } }
   WsFnLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /sowontap-api/ws-fn, RetentionInDays: 14 } }
   HttpAccessLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /sowontap-api/http-access, RetentionInDays: 14 } }
-  WsAccessLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /sowontap-api/ws-access, RetentionInDays: 14 } }
 
   HttpApi:
     Type: AWS::Serverless::HttpApi
@@ -100,9 +99,7 @@ Resources:
       StageName: live
       AutoDeploy: true
       DefaultRouteSettings: { ThrottlingBurstLimit: 40, ThrottlingRateLimit: 20 }     # 모두 합쳐 1초에 20건까지 (비용 상한)
-      AccessLogSettings:
-        DestinationArn: !GetAtt WsAccessLogs.Arn
-        Format: '{"id":"$context.requestId","time":"$context.requestTime","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status"}'
+      # 접속 기록(IP)은 HTTP 쪽에만 남겨요. WebSocket 기록은 계정 설정이 따로 필요해서 켜지 않았어요
   WsPermission:
     Type: AWS::Lambda::Permission
     Properties:
