@@ -34,10 +34,10 @@ CodeBuild: 저장소 받기 → npm run build → out/ → S3 (비공개) ← Cl
 | 인증서 (us-east-1) | `arn:aws:acm:us-east-1:994893308421:certificate/5768f3b2-d11a-4112-a643-1f1effa0a077` (`sowontop.com` + `www.`, 자동 갱신) |
 | 가비아 네임서버 | `ns-2046.awsdns-63.co.uk` · `ns-459.awsdns-57.com` · `ns-613.awsdns-12.net` · `ns-1527.awsdns-62.org` (사용자가 바꿈) |
 | 스택 `sowontap-site` | `DomainName=sowontop.com`, `CertificateArn=` 위 값 |
+| 구글 서치 콘솔 확인용 | Route 53 TXT `sowontop.com` = `google-site-verification=0s67FVQ3wCWe7G3PdZMJV0znpr-EJo17EvTKO1UjBwc` (지우면 서치 콘솔 소유 확인이 풀림) |
 | 스택 `sowontap-api-deploy` | `SiteOrigins=https://sowontop.com,https://www.sowontop.com,https://d2z7bircsm4sfw.cloudfront.net` |
 
 ## 아직 없는 것
-- 검색 노출: `app/layout.tsx`가 `noindex`라 지금은 검색에 잡히지 않음. 처리방침·소개 페이지를 만든 뒤 풀기
 
 ## 지우기
 스택 `sowontap-deploy` → `sowontap-site` 순서로 지운다. S3 버킷은 실수로 지워지지 않게 남는다(`DeletionPolicy: Retain`).

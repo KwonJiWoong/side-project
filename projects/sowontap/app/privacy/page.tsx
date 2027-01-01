@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: '개인정보처리방침 · 소원탑' };
+export const metadata: Metadata = { alternates: { canonical: '/privacy/' }, title: '개인정보처리방침 · 소원탑' };
 
 // 내용을 바꾸면 PLAN.md 9장과 services/sowontap-api(보관 기간)도 같이 맞춰요
 export default function PrivacyPage() {

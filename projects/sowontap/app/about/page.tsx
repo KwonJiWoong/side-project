@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: '소개 · 소원탑', description: '소원탑이 어떤 곳인지, 어떻게 쌓는지, 무엇이 남는지 알려 드려요.' };
+export const metadata: Metadata = { alternates: { canonical: '/about/' }, title: '소개 · 소원탑', description: '소원탑이 어떤 곳인지, 어떻게 쌓는지, 무엇이 남는지 알려 드려요.' };
 
 // 여기 적은 내용이 바뀌면 PLAN.md와 SNS.md의 "글에 써도 되는 사실"도 같이 맞춰요
 export default function AboutPage() {

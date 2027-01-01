@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: '이용약관 · 소원탑' };
+export const metadata: Metadata = { alternates: { canonical: '/terms/' }, title: '이용약관 · 소원탑' };
 
 // 내용을 바꾸면 시행일도 고치고 PLAN.md에 적어요. 보관 기간은 처리방침·서버(KEEP_DAYS)와 같아야 해요
 export default function TermsPage() {
