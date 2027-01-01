@@ -291,7 +291,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const k = stones.length - TUNE.stones, r = extraRng;
     const ang = Math.PI*(0.2 + 0.6*r());
     addStone(r, Math.max(0.2, 0.28 - k*0.03), r() < 0.5 ? 'slate' : pickShape(r), new THREE.Vector3(-Math.cos(ang)*1.85, 0.5, Math.sin(ang)*1.25));
-    shapeT = 9;
+    shapeT = 9; track('extra_stone', {count: stones.length});
     toast(stones.length >= TUNE.maxStones ? '마지막 돌이 떠올랐어요' : '돌이 하나 더 떠올랐어요');
   }
   function sendHome(s: Stone){
@@ -488,6 +488,8 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   }
 
   /* ---------- 실시간으로 남이 쌓는 모습 보기 (지금은 같은 브라우저의 두 창끼리만) ---------- */
+  // 방문 통계: 횟수와 개수만 보내요. 소원 글·소원 종류는 보내지 않아요 (public/js/analytics.js)
+  const track = (name: string, params: Record<string, number | string> = {}) => { try{ (window as unknown as {sowonTrack?: (n: string, p: object) => void}).sowonTrack?.(name, params); }catch{ /* 통계가 막혀 있어도 게임은 그대로 */ } };
   const myId = Math.random().toString(36).slice(2,8);
   const qs = new URLSearchParams(location.search);
   const dbg = qs.has('debug');
@@ -692,6 +694,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       const res = await fetch(`${apiUrl}/replay?day=${pub.day}&id=${pub.id}`);
       if(!res.ok) throw new Error('none');
       playReplay(await res.json());
+      track('view_replay');
       toast('옆 바위에서 쌓는 모습이 다시 보여요');
     }catch{ toast('쌓는 모습을 불러오지 못했어요'); }
   };
@@ -769,6 +772,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const replay = recNow();
     towers = next; drawPlaces(rec.id); applySky(); build();
     toast('등불을 켰어요. 내 바위 뒤에 탑이 남았어요');
+    track('leave_tower', {stones: rec.stones.length, wishes: wishes.length});
     if(apiUrl && anon){                                  // 계곡에도 올려요. 소원 글은 보내지 않고 종류만 보내요
       fetch(apiUrl + '/towers', {method:'POST', headers:{'content-type':'application/json'},
         body: JSON.stringify({anon, day: rec.day, kinds: wishes.map(w=>w.kind), stones: rec.stones, replay})})
