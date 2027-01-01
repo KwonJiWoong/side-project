@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import '../styles/reset.css';
 import '../styles/common.css';
 import '../styles/game.css';
@@ -22,7 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script src="/js/analytics.js" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }
