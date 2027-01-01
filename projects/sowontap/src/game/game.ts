@@ -350,6 +350,9 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       s.body.setGravityScale(0,true); s.body.lockRotations(true,true); s.body.wakeUp();
       const p = s.body.translation();
       held = {s, target:new THREE.Vector3(p.x,p.y,p.z), offset:new THREE.Vector3(), pointerId:null, spin:[]}; knobAng = 0;
+      // 탑 아래쪽 돌을 집으면 위에 얹힌 돌은 '바닥'으로 치지 않아요. 안 그러면 집은 돌이 탑 꼭대기 위로 솟구쳐요
+      skipAbove.clear();
+      for(const o of stones) if(o!==s && o.body.translation().y > p.y) skipAbove.add(o.col.handle);
     }
     held.pointerId = e.pointerId;
     const h = onWall(e);
@@ -834,7 +837,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   }
   $('bragclose').onclick = ()=> bragDlg.close();
   const donateDlg = root.querySelector<HTMLDialogElement>('[data-el="donate"]')!;
-  $('donateopen').onclick = ()=>{ bragDlg.close(); donateDlg.showModal(); track('open_donate'); };
+  $('donateopen').onclick = ()=>{ closeMenu(); donateDlg.showModal(); track('open_donate'); };
   $('donateclose').onclick = ()=> donateDlg.close();
   $('donatego').onclick = ()=> track('click_donate');
   $('bragshare').onclick = async ()=>{
@@ -916,15 +919,24 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const FLAT = new THREE.Vector3(0,0,1), nv = new THREE.Vector3();
   // 바닥 따라 옮기기: 돌 아래(가운데와 네 귀퉁이)를 내려다보고, 가장 높은 곳 바로 위에 돌을 띄워요
   const DOWN = {x:0,y:-1,z:0};
+  const skipAbove = new Set<number>();
+  const notAbove = (c: {handle: number})=> !skipAbove.has(c.handle);
   function hover(){
     if(!held || moveMode!=='ground') return;
     box.setFromObject(held.s.mesh);
     const half=(box.max.y-box.min.y)/2, hx=(box.max.x-box.min.x)*0.5, hz=(box.max.z-box.min.z)*0.5, t=held.target, p=held.s.body.translation();
+    if(skipAbove.size){                              // 얹혀 있던 돌이 옆으로 떨어졌거나 아래로 내려갔으면 다시 보통 돌로 봐요
+      for(const o of stones){
+        if(!skipAbove.has(o.col.handle)) continue;
+        const q2 = o.body.translation();
+        if(q2.y < p.y || Math.hypot(q2.x-p.x, q2.z-p.z) > Math.max(hx,hz) + 0.3) skipAbove.delete(o.col.handle);
+      }
+    }
     let top = -0.3;
     for(const f of [0,0.5,1]){                       // 지금 자리부터 가려는 자리까지, 가는 길 위도 같이 봐요 (탑 옆구리를 치지 않게)
       const cx=p.x+(t.x-p.x)*f, cz=p.z+(t.z-p.z)*f;
       for(const [ox,oz] of [[0,0],[hx,0],[-hx,0],[0,hz],[0,-hz]]){
-        const h = world.castRay(new RAPIER.Ray({x:cx+ox,y:9,z:cz+oz}, DOWN), 12, true, undefined, undefined, held.s.col);
+        const h = world.castRay(new RAPIER.Ray({x:cx+ox,y:9,z:cz+oz}, DOWN), 12, true, undefined, undefined, held.s.col, undefined, notAbove);
         if(h) top = Math.max(top, 9-h.timeOfImpact);
       }
     }
