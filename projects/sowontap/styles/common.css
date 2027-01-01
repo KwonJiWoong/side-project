@@ -29,3 +29,9 @@ body { background: var(--color-night); color: var(--color-ink); font-family: var
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 후원 카드: QR을 읽을 수 있게 낮·밤 모두 흰 카드 */
+.donate { display: grid; justify-items: center; gap: 0.5rem; width: min(100%, 15rem); margin: 0 auto; padding: 0.875rem 1rem 1rem; border-radius: 1.25rem; background: #f7f8fa; color: #16181c; }
+.donate__pay { justify-self: start; font-size: 0.875rem; font-weight: 700; }
+.donate__qr { display: block; width: 100%; height: auto; border-radius: 0.5rem; background: #fff; }
+.donate__name { font-size: 0.9375rem; }

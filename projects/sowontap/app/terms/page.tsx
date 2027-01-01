@@ -44,7 +44,13 @@ export default function TermsPage() {
         <li>소원탑은 놀이예요. 소원이 이루어지는 것을 약속하지 않아요.</li>
       </ul>
 
-      <h2 className="doc__head">6. 개인정보</h2>
+      <h2 className="doc__head">6. 후원</h2>
+      <ul className="doc__list">
+        <li>후원은 하고 싶은 분만 하는 것이고, 대가가 없어요. 후원해도 소원탑에서 달라지거나 받는 것은 없어요.</li>
+        <li>송금은 카카오페이에서 이뤄져요.</li>
+      </ul>
+
+      <h2 className="doc__head">7. 개인정보</h2>
       <p>무엇을 모으고 얼마나 보관하는지는 <a href="/privacy/">개인정보처리방침</a>에 적혀 있어요.</p>
 
       <p className="doc__foot">운영자 작은 웹을 만드는 사람 · 문의 kjwworks92@naver.com · 시행일 2027년 1월 1일</p>

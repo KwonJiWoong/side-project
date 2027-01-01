@@ -15,6 +15,7 @@ export type LiveLink = {
   rate: number;          // 1초에 위치를 몇 번까지 보낼지
   alive: number;         // 가만히 있을 때 "나 있어요"를 몇 초마다 보낼지
   shapes: number;        // 돌 모양을 몇 초마다 다시 보낼지
+  idle: () => boolean;   // 오래 손대지 않아 연결을 쉬는 중인지
   send: (m: LiveMsg) => void;
   close: () => void;
 };
@@ -24,15 +25,17 @@ export function openLocalLink(onMsg: (m: LiveMsg) => void): LiveLink | null {
   let chan: BroadcastChannel;
   try { chan = new BroadcastChannel('sowontap-live'); } catch { return null; }
   chan.onmessage = (ev: MessageEvent<LiveMsg>) => { if (ev.data && typeof ev.data.id === 'string') onMsg(ev.data); };
-  return { rate: 10, alive: 1, shapes: 1, send: (m) => chan.postMessage(m), close: () => chan.close() };
+  return { rate: 10, alive: 1, shapes: 1, idle: () => false, send: (m) => chan.postMessage(m), close: () => chan.close() };
 }
 
-// 서버로 주고받기. 보내는 만큼 요금이 들어서 1초에 2번까지만 보내고, 화면이 가려지면 끊었다가 돌아오면 다시 이어요
+// 서버로 주고받기. 보내는 만큼 요금이 들어서 1초에 2번까지만 보내고, 화면이 가려지면 끊었다가 돌아오면 다시 이어요.
+// 화면을 켜 둔 채 자리를 비운 사람도 있어서, IDLE_MS 동안 손대지 않으면 끊고 다시 손대면 이어요
+export const IDLE_MS = 10 * 60 * 1000;
 export function openServerLink(url: string, onMsg: (m: LiveMsg) => void): LiveLink | null {
   if (typeof WebSocket === 'undefined') return null;
-  let ws: WebSocket | null = null, closed = false, tries = 0, timer = 0;
+  let ws: WebSocket | null = null, closed = false, tries = 0, timer = 0, lastInput = Date.now(), idle = false;
   const open = () => {
-    if (closed || ws || document.hidden) return;
+    if (closed || ws || idle || document.hidden) return;
     let sock: WebSocket;
     try { sock = new WebSocket(url); } catch { return; }
     ws = sock;
@@ -40,15 +43,22 @@ export function openServerLink(url: string, onMsg: (m: LiveMsg) => void): LiveLi
     sock.onmessage = (ev) => { try { const m = JSON.parse(String(ev.data)) as LiveMsg; if (m && typeof m.id === 'string') onMsg(m); } catch { /* 모르는 내용은 넘겨요 */ } };
     sock.onclose = () => {
       if (ws === sock) ws = null;
-      if (!closed && !document.hidden) timer = window.setTimeout(open, Math.min(60000, 3000 * 2 ** tries++));
+      if (!closed && !idle && !document.hidden) timer = window.setTimeout(open, Math.min(60000, 3000 * 2 ** tries++));
     };
   };
   const onVis = () => { if (document.hidden) { ws?.close(); ws = null; } else open(); };
   document.addEventListener('visibilitychange', onVis);
+  const idleMs = Number(new URLSearchParams(location.search).get('idle')) * 1000 || IDLE_MS;   // 확인용: ?idle=20 이면 20초
+  const onInput = () => { lastInput = Date.now(); if (idle) { idle = false; tries = 0; open(); } };
+  const INPUTS = ['pointerdown', 'keydown', 'wheel'] as const;
+  INPUTS.forEach((ev) => window.addEventListener(ev, onInput, { passive: true }));
+  const idleTimer = window.setInterval(() => {
+    if (!idle && Date.now() - lastInput > idleMs) { idle = true; clearTimeout(timer); ws?.close(); ws = null; }
+  }, Math.min(30000, idleMs / 2));
   open();
   return {
-    rate: 2, alive: 3, shapes: 4,
+    rate: 2, alive: 3, shapes: 4, idle: () => idle,
     send: (m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); },
-    close: () => { closed = true; clearTimeout(timer); document.removeEventListener('visibilitychange', onVis); ws?.close(); ws = null; },
+    close: () => { closed = true; clearTimeout(timer); clearInterval(idleTimer); INPUTS.forEach((ev) => window.removeEventListener(ev, onInput)); document.removeEventListener('visibilitychange', onVis); ws?.close(); ws = null; },
   };
 }
