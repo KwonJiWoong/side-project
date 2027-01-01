@@ -7,7 +7,7 @@ import { API_URL, WS_URL } from './config';
 import { openServerLink, openLocalLink, type LiveShape, type LiveMsg } from './live';
 
 type StoneMesh = THREE.Mesh<ConvexGeometry, THREE.MeshStandardMaterial>;
-type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string; rp: THREE.Vector3; rq: THREE.Quaternion; still: boolean };
+type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vector3; size: number; prevSpeed: number; pts: Float32Array; color: string; rare: string; rp: THREE.Vector3; rq: THREE.Quaternion; still: boolean };
 type Remote = { slot: number; group: THREE.Group; meshes: StoneMesh[]; want: { p: THREE.Vector3; q: THREE.Quaternion }[]; key: string; seen: number; label: HTMLElement };
 type Spin = { axis: THREE.Vector3; left: number };
 type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
@@ -38,6 +38,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   /* ---------- 조절해 볼 값 (손맛은 여기서 바꿔요) ---------- */
   const TUNE = {
     stones: 5,            // 처음 주는 돌 개수
+    minHalf: 0.06,        // 돌 두께의 절반이 이보다 얇아지지 않게 (얇은 돌은 물리 계산이 불안정함)
     maxStones: 8,         // 다 쌓으면 하나씩 더 떠올라서 여기까지 늘어요
     flat: 0.45,           // 돌의 평평함 (1 = 둥글둥글해서 어려움, 0.5 = 납작해서 쉬움)
     friction: 1.6,        // 미끄러움 (낮을수록 잘 미끄러져요)
@@ -59,11 +60,12 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
 
   // 모양: round = 보통 돌 / long = 길쭉한 돌 / slate = 넓고 얇은 판돌 / pebble = 도톰한 조약돌
   type Shape = 'round' | 'long' | 'slate' | 'pebble';
-  const SHAPES: Record<Shape, [number, number, number]> = { round:[1,1,1], long:[1.38,0.95,0.6], slate:[1.12,0.62,1.12], pebble:[0.74,1.25,0.8] };
+  const SHAPES: Record<Shape, [number, number, number]> = { round:[1,1,1], long:[1.38,0.95,0.6], slate:[1.12,0.78,1.12], pebble:[0.74,1.25,0.8] };
   const pickShape = (r: () => number): Shape => { const v = r(); return v < 0.46 ? 'round' : v < 0.66 ? 'long' : v < 0.86 ? 'slate' : 'pebble'; };
   function stonePoints(r: () => number, size: number, flat = 1, shape: Shape = 'round'): Float32Array {
     const [ka,kb,kc] = SHAPES[shape];
-    const a=size*(0.85+r()*0.5)*ka, b=size*(0.28+r()*0.22)*kb, c=size*(0.7+r()*0.45)*kc;
+    const a=size*(0.85+r()*0.5)*ka, c=size*(0.7+r()*0.45)*kc;
+    const b=Math.max(size*(0.28+r()*0.22)*kb, TUNE.minHalf/Math.min(1,flat));     // 너무 얇은 돌은 서로 파고들거나 떨려서, 두께에 바닥을 둬요
     const pts=[];
     for(let i=0;i<26;i++){
       let u=r()*2-1; const th=r()*Math.PI*2, s=Math.sqrt(1-u*u), k=0.86+r()*0.22;
@@ -250,6 +252,13 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   /* ---------- 물리 ---------- */
   let world: World = new RAPIER.World({x:0,y:-9.81,z:0}), slabCols: Collider[] = [], stones: Stone[] = [], buildCount = 0;
   const TONES = ['#8b938f','#767f7c','#9aa19b','#6b7573','#858c86'];
+  // 가끔 섞여 나오는 색다른 돌 (모양·무게는 같고 빛깔과 결만 달라요)
+  const RARE = [
+    {name:'흰 차돌', color:'#e4e0d4', rough:0.55},
+    {name:'검은 오석', color:'#2c2f31', rough:0.45},
+    {name:'붉은 돌', color:'#9a5f4a', rough:0.9},
+    {name:'이끼 낀 돌', color:'#6f8a5c', rough:1},
+  ];
 
   function build(){
     for(const s of stones){ scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }
@@ -273,15 +282,16 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     extraRng = rng(daySeed*13 + seedShift*977 + 5); told = false; nudged = false;
     setHand();
   }
-  function addStone(r: () => number, size: number, shape: Shape, home: THREE.Vector3): Stone {
+  function addStone(r: () => number, size: number, shape: Shape, home: THREE.Vector3, rareChance = 0.1): Stone {
     const pts = stonePoints(r,size,TUNE.flat,shape);
-    const color = TONES[Math.floor(r()*TONES.length)];
-    const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(pts)), new THREE.MeshStandardMaterial({color, roughness:0.93, flatShading:true}));
+    const rare = r() < rareChance ? RARE[Math.floor(r()*RARE.length)] : null;
+    const color = rare ? rare.color : TONES[Math.floor(r()*TONES.length)];
+    const mesh: StoneMesh = new THREE.Mesh(new ConvexGeometry(toVecs(pts)), new THREE.MeshStandardMaterial({color, roughness: rare ? rare.rough : 0.93, flatShading:true}));
     mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(home.x,home.y,home.z)
       .setLinearDamping(TUNE.linDamp).setAngularDamping(TUNE.angDamp).setCcdEnabled(true));
     const col = world.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setFriction(TUNE.friction).setRestitution(0).setDensity(TUNE.density), body);
-    const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color, rp:home.clone(), rq:new THREE.Quaternion(), still:false};
+    const s: Stone = {mesh, body, col, home, size, prevSpeed:0, pts, color, rare: rare ? rare.name : '', rp:home.clone(), rq:new THREE.Quaternion(), still:false};
     mesh.userData.stone = s; stones.push(s);
     return s;
   }
@@ -290,9 +300,9 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   function oneMore(){
     const k = stones.length - TUNE.stones, r = extraRng;
     const ang = Math.PI*(0.2 + 0.6*r());
-    addStone(r, Math.max(0.2, 0.28 - k*0.03), r() < 0.5 ? 'slate' : pickShape(r), new THREE.Vector3(-Math.cos(ang)*1.85, 0.5, Math.sin(ang)*1.25));
+    const added = addStone(r, Math.max(0.24, 0.3 - k*0.02), r() < 0.5 ? 'slate' : pickShape(r), new THREE.Vector3(-Math.cos(ang)*1.85, 0.5, Math.sin(ang)*1.25), 0.35);      // 더 떠오르는 돌은 셋 중 하나쯤이 색다른 돌
     shapeT = 9; track('extra_stone', {count: stones.length});
-    toast(stones.length >= TUNE.maxStones ? '마지막 돌이 떠올랐어요' : '돌이 하나 더 떠올랐어요');
+    toast(added.rare ? `${added.rare}이 떠올랐어요` : stones.length >= TUNE.maxStones ? '마지막 돌이 떠올랐어요' : '돌이 하나 더 떠올랐어요');
   }
   function sendHome(s: Stone){
     s.body.setTranslation({x:s.home.x,y:0.7,z:s.home.z}, true);
@@ -587,6 +597,18 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   const link = wsUrl ? openServerLink(wsUrl, onLive) : openLocalLink(onLive);
   listen(window, 'pagehide', ()=> link?.send({id:myId, bye:true}));
   let netT = 0, shapeT = 9, aliveT = 0, lastSent = '';
+  // 지금 계곡에 있는 사람 수와 오늘 남겨진 탑 수 (1분마다, 화면이 보일 때만 물어봐요)
+  let stat: {now: number; today: number} | null = null, lastLive = '';
+  async function loadStat(){
+    if(!apiUrl || document.hidden) return;
+    try{
+      const res = await fetch(`${apiUrl}/stats?day=${today()}`); if(!res.ok) return;
+      const d = await res.json() as {now?: number; today?: number};
+      stat = {now: Math.max(1, Number(d.now) || 0), today: Number(d.today) || 0};      // 나도 한 명이에요
+    }catch{ /* 숫자가 없으면 표시하지 않아요 */ }
+  }
+  window.setTimeout(loadStat, 2500);
+  const statTimer = window.setInterval(loadStat, 60000);
   function netStep(dt: number){
     if(link){
       netT += dt; shapeT += dt; aliveT += dt;
@@ -612,7 +634,11 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       r.label.hidden = !on;
       if(on) r.label.style.transform = `translate(-50%,-50%) translate(${(pv.x+1)/2*innerWidth}px,${(1-pv.y)/2*innerHeight}px)`;
     }
-    $('live').textContent = remotes.size ? `옆 바위에서 ${remotes.size}명이 쌓고 있어요` : '';
+    const near = [...remotes.keys()].filter(id=>id!=='replay').length;
+    const people = near ? `옆 바위에서 ${near}명이 쌓고 있어요` + (stat && stat.now > near+1 ? ` · 계곡에 모두 ${stat.now}명` : '')
+      : !stat ? '' : stat.now > 1 ? `지금 계곡에 ${stat.now}명이 있어요` : '지금은 계곡에 혼자예요';
+    const liveText = [people, stat && stat.today ? `오늘 남겨진 탑 ${stat.today}개` : ''].filter(Boolean).join(' · ');
+    if(liveText !== lastLive){ lastLive = liveText; $('live').textContent = liveText; }
   }
 
   /* ---------- 계곡에 남기기: 소원 종류 + 소원 적기 → 내 바위 뒤에 탑과 등이 남아요 ---------- */
@@ -938,7 +964,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   if(debug) (window as unknown as {__sowontap: unknown}).__sowontap = {get others(){return others.children.map(g=>g.userData.pub)}, get shown(){return [...remotes.entries()].map(([id,r])=>[id, r.meshes.filter(m=>m.visible).length])}, showPub, get stones(){return stones}, get held(){return held}, get info(){return info}, get cam(){return [camTh,camPh]}, get remotes(){return remotes}, get towers(){return towers}, camera, TUNE};
   let raf = requestAnimationFrame(frame);
   return ()=>{
-    cancelAnimationFrame(raf); ctl.abort(); clearInterval(skyTimer); clearTimeout(brandTimer);
+    cancelAnimationFrame(raf); ctl.abort(); clearInterval(skyTimer); clearInterval(statTimer); clearTimeout(brandTimer);
     link?.send({id:myId, bye:true}); link?.close(); [...remotes.keys()].forEach(dropRemote);
     void ac?.close(); world.free(); renderer.dispose();
   };
