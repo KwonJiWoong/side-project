@@ -10,7 +10,7 @@ type Stone = { mesh: StoneMesh; body: RigidBody; col: Collider; home: THREE.Vect
 type Remote = { slot: number; group: THREE.Group; meshes: StoneMesh[]; want: { p: THREE.Vector3; q: THREE.Quaternion }[]; key: string; seen: number; label: HTMLElement };
 type Spin = { axis: THREE.Vector3; left: number };
 type Held = { s: Stone; target: THREE.Vector3; offset: THREE.Vector3; pointerId: number | null; spin: Spin[] };
-type Saved = { holdMode?: string; moveMode?: string; bestCm?: number };
+type Saved = { holdMode?: string; moveMode?: string; bestCm?: number; keepSeen?: boolean };
 
 // 남긴 탑: 돌 모양·놓인 자리·소원. 소원 글은 이 기기에만 남아요
 // kind·wish는 첫 번째 소원 (예전에 남긴 탑과 맞추려고 그대로 둬요). wishes에 세 개까지 모두 들어 있어요
@@ -372,7 +372,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   // 키보드: 글자 대신 자판 위치로 읽어서 한글 입력 상태여도 돼요
   const keys = new Set();
   listen<KeyboardEvent>(window, 'keydown', e=>{
-    if(wishDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
+    if(wishDlg.open || keepDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
     if(e.code==='Space'){ e.preventDefault(); letGo(); return; }
     if(/^(Key[WASDQERFZC]|Arrow)/.test(e.code)){ keys.add(e.code); if(e.code.startsWith('Arrow')) e.preventDefault(); }
   });
@@ -443,7 +443,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   function setHand(){
     const on = !!held;
     ($('drop') as HTMLButtonElement).disabled = !on; $('drop').style.visibility = (holdMode==='button' && (on || !PHONE)) ? 'visible' : 'hidden';
-    saveSettings({holdMode, moveMode, bestCm});
+    saveAll();
     $('mode').textContent = holdMode==='release' ? '놓기: 손 떼면' : '놓기: 버튼으로';
     $('move').textContent = moveMode==='ground' ? '옮기기: 바닥 따라' : '옮기기: 자유롭게';
     $('tip').textContent = !on ? '돌을 눌러서 집어요' : (moveMode==='ground' ? '끌어서 옮기고, 고리로 돌려요' : '끌어서 옮기고, 화면을 돌려 깊이를 맞춰요');
@@ -586,15 +586,31 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   let toastT = 0;
   function toast(text: string){ $('stand').textContent = text; $('stand').classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(()=> $('stand').classList.remove('on'), 5000); }
 
+  // 아이폰 사파리는 일주일쯤 안 들르면 이 사이트의 저장을 지워요. 홈 화면에 추가한 쪽은 따로 세서 남아 있어요 (PLAN.md 9장)
+  const nav = navigator as Navigator & { standalone?: boolean };
+  const isIOS = /iPhone|iPad|iPod/.test(nav.userAgent) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
+  const atHome = nav.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const keepDlg = root.querySelector<HTMLDialogElement>('[data-el="keep"]')!;
+  let keepSeen = saved.keepSeen === true;
+  const saveAll = ()=> saveSettings({holdMode, moveMode, bestCm, keepSeen});
+  function openKeep(thenLeave: boolean){ $('keepgo').hidden = !thenLeave; keepDlg.showModal(); }
+  if(isIOS && !atHome){ $('keepopen').hidden = false; $('keepopen').onclick = ()=> openKeep(false); }
+  $('keepclose').onclick = ()=> keepDlg.close();
+  $('keepgo').onclick = ()=>{ keepDlg.close(); openWish(); };
   $('leave').onclick = ()=>{
     if(!towerNow.length) return;
     if(held) letGo(); keys.clear();
+    if(isIOS && !atHome && !keepSeen){ keepSeen = true; saveAll(); openKeep(true); return; }   // 처음 남길 때 한 번만
+    openWish();
+  };
+  function openWish(){
+    if(!towerNow.length) return;
     $('wishreplace').hidden = !towers.some(t=>t.day===today());
     wishForm.reset();
     wishRows.forEach((row,i)=>{ row.hidden = i>0; });
     $('wishmore').hidden = false;
     wishDlg.showModal();
-  };
+  }
   $('wishcancel').onclick = ()=> wishDlg.close();
   $('wishmore').onclick = ()=>{
     const next = wishRows.find(row=>row.hidden); if(!next) return;
@@ -619,6 +635,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
     towers = next; drawPlaces(rec.id); applySky(); build();
     toast('등불을 켰어요. 내 바위 뒤에 탑이 남았어요');
+    if(!/Firefox/.test(nav.userAgent)) nav.storage?.persist?.().catch(()=>{});      // 브라우저에 오래 보관해 달라고 부탁 (파이어폭스는 허락 창이 떠서 뺌)
   });
 
   /* ---------- 떨어질 자리 표시 ---------- */
@@ -728,7 +745,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const cm = Math.round(top*TUNE.cmPerUnit), stood = standT >= TUNE.standSeconds;
     if(stood && cm > bestCm){                                  // 기록은 탑이 가만히 서 있을 때만 올라가요. 이 기기에만 남아요
       if(bestCm > 0 && !told){ told = true; toast(`내 가장 높은 탑이에요 · ${cm}cm`); }
-      bestCm = cm; saveSettings({holdMode, moveMode, bestCm});
+      bestCm = cm; saveAll();
     }
     if(stood && !held && tall === stones.length && stones.length < TUNE.maxStones) oneMore();
     const mine = bestCm ? ` · 내 기록 ${bestCm}cm` : '';
