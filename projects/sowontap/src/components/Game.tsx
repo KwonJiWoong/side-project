@@ -109,6 +109,33 @@ export default function Game() {
           </div>
         </div>
       </dialog>
+      {/* 조작 설정: 한 번 정하면 잘 안 바꾸는 것과, 잘못 누르면 안 되는 것을 메뉴에서 한 단계 안에 둬요 */}
+      <dialog className="wish wish--set" data-el="settings" aria-labelledby="settings-title">
+        <div className="wish__form">
+          <h2 className="wish__title" id="settings-title">조작 설정</h2>
+          <fieldset className="wish__row">
+            <legend className="wish__legend">돌을 놓을 때</legend>
+            <div className="wish__kinds">
+              <label className="wish__kind"><input type="radio" name="set-hold" value="button" /><span>버튼으로</span></label>
+              <label className="wish__kind"><input type="radio" name="set-hold" value="release" /><span>손 떼면</span></label>
+            </div>
+          </fieldset>
+          <fieldset className="wish__row">
+            <legend className="wish__legend">돌을 옮길 때</legend>
+            <div className="wish__kinds">
+              <label className="wish__kind"><input type="radio" name="set-move" value="ground" /><span>바닥 따라</span></label>
+              <label className="wish__kind"><input type="radio" name="set-move" value="free" /><span>자유롭게</span></label>
+            </div>
+          </fieldset>
+          <div className="wish__row wish__row--tools" data-el="settools" hidden>
+            <button type="button" className="game__btn" data-el="keepopen" hidden>홈 화면에 추가</button>
+            <button type="button" className="game__btn" data-el="wipe" hidden>계곡에 올린 내 탑 지우기</button>
+          </div>
+          <div className="wish__actions">
+            <button type="button" className="game__btn game__btn--drop" data-el="setclose">닫기</button>
+          </div>
+        </div>
+      </dialog>
       {/* 남긴 뒤: 내 탑 그림(높이·돌 개수·날짜)을 만들어 자랑할 수 있어요. 소원 글은 그림에 넣지 않아요 */}
       <dialog className="wish" data-el="brag" aria-labelledby="brag-title">
         <div className="wish__form">
@@ -128,23 +155,15 @@ export default function Game() {
       </p>
       <p className="game__tip" data-el="tip" />
 
-      {/* 오른쪽 위 메뉴: 자주 쓰는 것 셋은 늘 보이고, 나머지는 [설정] 안에. 폰에서는 [메뉴] 하나로 접어요 */}
+      {/* 오른쪽 위 메뉴: 다섯 가지만 둬요. 조작 방식·내 탑 지우기는 [조작 설정] 창에, 처리방침·약관은 소개 페이지에. 폰에서는 [메뉴] 하나로 접어요 */}
       <div className="game__tools" data-el="tools">
         <button type="button" className="game__btn game__btn--menu" data-el="menu" aria-expanded="false"><Ico d={ICONS.menu} /><span data-el="menutext">메뉴</span></button>
         <div className="game__dock">
           <button type="button" className="game__btn" data-el="again"><Ico d={ICONS.again} /><span>다시 놓기</span></button>
           <button type="button" className="game__btn" data-el="other"><Ico d={ICONS.other} /><span>다른 돌</span></button>
           <button type="button" className="game__btn" data-el="sound"><Ico d={ICONS.sound} /><span data-el="soundtext">소리 켜기</span></button>
-          <button type="button" className="game__btn game__btn--more" data-el="more" aria-expanded="false"><Ico d={ICONS.more} /><span>설정</span></button>
-        </div>
-        <div className="game__more">
-          <button type="button" className="game__btn" data-el="mode"><Ico d={ICONS.mode} /><span data-el="modetext" /></button>
-          <button type="button" className="game__btn" data-el="move"><Ico d={ICONS.move} /><span data-el="movetext" /></button>
-          <button type="button" className="game__btn" data-el="keepopen" hidden><Ico d={ICONS.keepopen} /><span>홈 화면에 추가</span></button>
-          <button type="button" className="game__btn" data-el="wipe" hidden><Ico d={ICONS.wipe} /><span>계곡에 올린 내 탑 지우기</span></button>
+          <button type="button" className="game__btn" data-el="more"><Ico d={ICONS.more} /><span>조작 설정</span></button>
           <a className="game__btn game__link" href="/about/"><Ico d={ICONS.about} /><span>소개</span></a>
-        <a className="game__btn game__link" href="/privacy/"><Ico d={ICONS.privacy} /><span>처리방침</span></a>
-        <a className="game__btn game__link" href="/terms/"><Ico d={ICONS.privacy} /><span>이용약관</span></a>
         </div>
       </div>
 
