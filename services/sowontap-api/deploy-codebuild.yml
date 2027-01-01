@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 소원탑 서버를 올리는 CodeBuild (sowontap-api-deploy). 공개 GitHub 저장소에서 받아 buildspec.yml대로 실행. 시드니
+
+Parameters:
+  Branch: { Type: String, Default: main }
+  SiteOrigins: { Type: String, Description: 소원탑 화면 주소들 (쉼표로 구분) }
+
+Resources:
+  Artifacts:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub sowontap-api-artifacts-${AWS::AccountId}
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      LifecycleConfiguration: { Rules: [{ Id: old, Status: Enabled, ExpirationInDays: 30 }] }
+  Logs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: /aws/codebuild/sowontap-api-deploy, RetentionInDays: 14 } }
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: sowontap-api-codebuild-role
+      AssumeRolePolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: Allow, Principal: { Service: codebuild.amazonaws.com }, Action: sts:AssumeRole }] }
+      Policies:
+        - PolicyName: deploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - { Effect: Allow, Action: ['logs:*'], Resource: '*' }
+              - { Effect: Allow, Action: ['s3:GetObject', 's3:PutObject', 's3:ListBucket', 's3:GetBucketLocation'], Resource: [!GetAtt Artifacts.Arn, !Sub '${Artifacts.Arn}/*'] }
+              - { Effect: Allow, Action: ['cloudformation:*'], Resource: [!Sub 'arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/sowontap-api/*', !Sub 'arn:aws:cloudformation:${AWS::Region}:aws:transform/Serverless-2016-10-31'] }
+              - { Effect: Allow, Action: ['lambda:*'], Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:sowontap-api-*' }
+              - { Effect: Allow, Action: ['dynamodb:*'], Resource: !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/sowontap-api' }
+              - { Effect: Allow, Action: ['apigateway:*'], Resource: !Sub 'arn:aws:apigateway:${AWS::Region}::/*' }
+              - { Effect: Allow, Action: ['iam:CreateRole', 'iam:DeleteRole', 'iam:GetRole', 'iam:PassRole', 'iam:TagRole', 'iam:UntagRole', 'iam:AttachRolePolicy', 'iam:DetachRolePolicy', 'iam:PutRolePolicy', 'iam:DeleteRolePolicy', 'iam:GetRolePolicy'], Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/sowontap-api-*' }
+              - { Effect: Allow, Action: ['iam:CreateServiceLinkedRole'], Resource: '*', Condition: { StringEquals: { 'iam:AWSServiceName': ['ops.apigateway.amazonaws.com'] } } }
+  Project:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: sowontap-api-deploy
+      ServiceRole: !GetAtt Role.Arn
+      Source: { Type: GITHUB, Location: 'https://github.com/KwonJiWoong/side-project.git', BuildSpec: services/sowontap-api/buildspec.yml, GitCloneDepth: 1 }
+      SourceVersion: !Ref Branch
+      Artifacts: { Type: NO_ARTIFACTS }
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/standard:7.0
+        EnvironmentVariables:
+          - { Name: ARTIFACT_BUCKET, Value: !Ref Artifacts }
+          - { Name: SITE_ORIGINS, Value: !Ref SiteOrigins }
+      LogsConfig: { CloudWatchLogs: { Status: ENABLED, GroupName: !Ref Logs } }
+      TimeoutInMinutes: 15
