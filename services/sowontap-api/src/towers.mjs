@@ -1,8 +1,8 @@
 // 탑 저장 · 둘러보기 · 다시 보기 · 내 탑 지우기
-//   POST   /towers          { anon, day, kinds, stones, replay? } → { id }
+//   POST   /towers          { anon, day, kinds, stones, replay? } → { id, cm }
 //   GET    /towers          → { towers: [{ id, day, kinds, stones, hasReplay }] }   (30초 캐시)
 //   GET    /replay?day=&id= → { shapes, frames }
-//   GET    /stats?day=      → { now: 지금 접속한 사람 수, today: 그날 남겨진 탑 수 }   (30초 캐시)
+//   GET    /stats?day=      → { now: 지금 접속한 사람 수, today: 그날 남겨진 탑 수, best: 그날 가장 높은 탑(cm) }   (30초 캐시)
 //   DELETE /towers          { anon } → { deleted }
 import { cleanTower, makeStore, isAnon, isDay } from './lib.mjs';
 
@@ -21,7 +21,7 @@ export function makeHandler(db, now = () => Date.now()) {
     if (method === 'POST' && path === '/towers') {
       const t = cleanTower(body, now());
       if (t.error) return json(400, { error: t.error });
-      return json(200, { id: await store.putTower(t, now()) });
+      return json(200, await store.putTower(t, now()));      // { id, cm }
     }
     if (method === 'GET' && path === '/towers') {
       return json(200, { towers: await store.recentTowers(now(), 24) }, { 'cache-control': 'public, max-age=30' });

@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: '소원탑',
   description: '돌을 하나씩 올려 돌탑을 쌓고 소원을 비는 곳이에요.',
   robots: { index: false, follow: false },
+  metadataBase: new URL('https://sowontop.com'),
+  // 카톡 등에 주소를 붙였을 때 뜨는 미리보기 (public/og.png: 실제 밤 화면을 찍은 것)
+  openGraph: { type: 'website', locale: 'ko_KR', url: '/', siteName: '소원탑', title: '소원탑', description: '돌을 하나씩 올려 돌탑을 쌓고 소원을 비는 곳이에요.', images: [{ url: '/og.png', width: 1200, height: 630, alt: '등불이 켜진 밤 계곡의 바위 위에 쌓인 돌탑' }] },
+  twitter: { card: 'summary_large_image', title: '소원탑', description: '돌을 하나씩 올려 돌탑을 쌓고 소원을 비는 곳이에요.', images: ['/og.png'] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

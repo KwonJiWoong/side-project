@@ -388,7 +388,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   // 키보드: 글자 대신 자판 위치로 읽어서 한글 입력 상태여도 돼요
   const keys = new Set();
   listen<KeyboardEvent>(window, 'keydown', e=>{
-    if(wishDlg.open || keepDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
+    if(wishDlg.open || keepDlg.open || bragDlg.open) return;                          // 소원을 적는 동안에는 자판이 돌을 움직이지 않아요
     if(e.code==='Space'){ e.preventDefault(); letGo(); return; }
     if(/^(Key[WASDQERFZC]|Arrow)/.test(e.code)){ keys.add(e.code); if(e.code.startsWith('Arrow')) e.preventDefault(); }
   });
@@ -598,17 +598,17 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
   listen(window, 'pagehide', ()=> link?.send({id:myId, bye:true}));
   let netT = 0, shapeT = 9, aliveT = 0, lastSent = '';
   // 지금 계곡에 있는 사람 수와 오늘 남겨진 탑 수 (1분마다, 화면이 보일 때만 물어봐요)
-  let stat: {now: number; today: number} | null = null, lastLive = '';
-  async function loadStat(){
+  let stat: {now: number; today: number; best: number} | null = null, lastLive = '';
+  async function loadStat(fresh = false){
     if(!apiUrl || document.hidden) return;
     try{
-      const res = await fetch(`${apiUrl}/stats?day=${today()}`); if(!res.ok) return;
-      const d = await res.json() as {now?: number; today?: number};
-      stat = {now: Math.max(1, Number(d.now) || 0), today: Number(d.today) || 0};      // 나도 한 명이에요
+      const res = await fetch(`${apiUrl}/stats?day=${today()}` + (fresh ? `&t=${Date.now()}` : '')); if(!res.ok) return;
+      const d = await res.json() as {now?: number; today?: number; best?: number};
+      stat = {now: Math.max(1, Number(d.now) || 0), today: Number(d.today) || 0, best: Number(d.best) || 0};      // 나도 한 명이에요
     }catch{ /* 숫자가 없으면 표시하지 않아요 */ }
   }
-  window.setTimeout(loadStat, 2500);
-  const statTimer = window.setInterval(loadStat, 60000);
+  window.setTimeout(()=>void loadStat(), 2500);
+  const statTimer = window.setInterval(()=>void loadStat(), 60000);
   function netStep(dt: number){
     if(link){
       netT += dt; shapeT += dt; aliveT += dt;
@@ -637,7 +637,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const near = [...remotes.keys()].filter(id=>id!=='replay').length;
     const people = near ? `옆 바위에서 ${near}명이 쌓고 있어요` + (stat && stat.now > near+1 ? ` · 계곡에 모두 ${stat.now}명` : '')
       : !stat ? '' : stat.now > 1 ? `지금 계곡에 ${stat.now}명이 있어요` : '지금은 계곡에 혼자예요';
-    const liveText = [people, stat && stat.today ? `오늘 남겨진 탑 ${stat.today}개` : ''].filter(Boolean).join(' · ');
+    const liveText = [people, stat && stat.today ? `오늘 남겨진 탑 ${stat.today}개` : '', stat && stat.best ? `가장 높은 탑 ${stat.best}cm` : ''].filter(Boolean).join(' · ');
     if(liveText !== lastLive){ lastLive = liveText; $('live').textContent = liveText; }
   }
 
@@ -760,6 +760,68 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     };
   }
   $('keepgo').onclick = ()=>{ keepDlg.close(); openWish(); };
+  /* ---------- 자랑하기: 남긴 탑을 그림으로 (탑 모습 · 높이 · 돌 개수 · 날짜). 소원 글은 넣지 않아요 ---------- */
+  const bragDlg = root.querySelector<HTMLDialogElement>('[data-el="brag"]')!;
+  const bragImg = root.querySelector<HTMLImageElement>('[data-el="bragimg"]')!;
+  let bragFile: File | null = null, bragUrl = '', bragCm = 0;
+  // 탑을 정면에서 조금 내려다본 모습으로 한 장 찍어요 (화면에 보이기 전에 원래 시점으로 다시 그려요)
+  function snapTower(members: Stone[]): {shot: HTMLCanvasElement; cm: number} | null {
+    try{
+      const b3 = new THREE.Box3(); members.forEach(s=> b3.expandByObject(s.mesh, true));
+      const c = b3.getCenter(new THREE.Vector3()), h = Math.max(0.3, b3.max.y);
+      const cam = camera.clone(); cam.fov = 30; cam.aspect = cv.width/cv.height;
+      const dist = 2.3 + h*2.3, th = camTh;
+      cam.position.set(c.x + Math.sin(th)*dist, h*0.55 + dist*0.34, c.z + Math.cos(th)*dist);
+      cam.lookAt(c.x, h*0.5, c.z); cam.updateProjectionMatrix();
+      const hide = [spot, spotHint, plumb, plumbHint], was = hide.map(o=>o.visible);
+      hide.forEach(o=>{ o.visible = false; });
+      renderer.render(scene, cam);
+      const side = Math.min(cv.width, cv.height), shot = document.createElement('canvas'); shot.width = shot.height = 1080;
+      shot.getContext('2d')!.drawImage(cv, (cv.width-side)/2, (cv.height-side)/2, side, side, 0, 0, 1080, 1080);
+      hide.forEach((o,i)=>{ o.visible = was[i]; });
+      renderer.render(scene, camera);
+      return {shot, cm: Math.round(b3.max.y*TUNE.cmPerUnit)};
+    }catch{ return null; }
+  }
+  function openBrag(shot: HTMLCanvasElement, cm: number, count: number, day: string, isTop: boolean){
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); if(!g) return;
+    g.drawImage(shot, 0, 0);
+    g.fillStyle = '#13201f'; g.fillRect(0, 1080, W, H-1080);
+    g.fillStyle = '#e0b060'; g.fillRect(0, 1080, W, 6);
+    const title = '"Gowun Batang", "Noto Serif KR", serif', body = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    g.textBaseline = 'alphabetic';
+    if(isTop){ g.fillStyle = '#e0b060'; g.font = `700 34px ${body}`; g.fillText('오늘 계곡에서 가장 높은 탑', 64, 1150); }
+    g.fillStyle = '#e8efe9'; g.font = `700 112px ${title}`; g.fillText(`${cm}cm`, 60, isTop ? 1262 : 1232);
+    const [, m, d] = day.split('-');
+    g.font = `500 36px ${body}`; g.fillStyle = '#b9c6bf'; g.fillText(`돌 ${count}개 · ${Number(m)}월 ${Number(d)}일`, 64, isTop ? 1314 : 1292);
+    g.textAlign = 'right';
+    g.fillStyle = '#e8efe9'; g.font = `700 52px ${title}`; g.fillText('소원탑', W-64, 1226);
+    g.fillStyle = '#e0b060'; g.font = `500 32px ${body}`; g.fillText('sowontop.com', W-64, 1282);
+    c.toBlob(blob=>{
+      if(!blob) return;
+      bragFile = new File([blob], `sowontap-${day}.png`, {type:'image/png'}); bragCm = cm;
+      if(bragUrl) URL.revokeObjectURL(bragUrl);
+      bragUrl = URL.createObjectURL(blob); bragImg.src = bragUrl;
+      $('bragtitle').textContent = isTop ? '오늘 계곡에서 가장 높은 탑이에요' : '탑을 남겼어요';
+      const canShare = !!bragFile && !!navigator.canShare && navigator.canShare({files:[bragFile]});
+      $('bragshare').textContent = canShare ? '자랑하기' : '그림 저장하기';
+      if(!bragDlg.open && !wishDlg.open) bragDlg.showModal();
+    }, 'image/png');
+  }
+  $('bragclose').onclick = ()=> bragDlg.close();
+  $('bragshare').onclick = async ()=>{
+    if(!bragFile) return;
+    track('share_tower');
+    try{
+      if(navigator.canShare && navigator.canShare({files:[bragFile]})){
+        await navigator.share({files:[bragFile], title:'소원탑', text:`소원탑에서 ${bragCm}cm 돌탑을 쌓았어요 · sowontop.com`});
+        return;
+      }
+    }catch(e){ if((e as Error).name === 'AbortError') return; }      // 공유 창을 그냥 닫은 경우
+    const a = document.createElement('a'); a.href = bragUrl; a.download = bragFile.name; a.click();
+    toast('그림을 저장했어요');
+  };
   $('leave').onclick = ()=>{
     if(!towerNow.length) return;
     if(held) letGo(); keys.clear();
@@ -796,7 +858,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
     const next = [...towers.filter(t=>t.day!==rec.day), rec].slice(-40);       // 하루에 탑 하나(오늘 것이 있으면 바꿔요), 탑 하나에 소원은 세 개까지
     wishDlg.close();
     if(!saveTowers(next)){ toast('이 브라우저에서는 저장이 막혀 있어서 남기지 못했어요'); return; }
-    const replay = recNow();
+    const replay = recNow(), snap = snapTower(members), count = members.length;
     towers = next; drawPlaces(rec.id); applySky(); build();
     toast('등불을 켰어요. 내 바위 뒤에 탑이 남았어요');
     track('leave_tower', {stones: rec.stones.length, wishes: wishes.length});
@@ -804,9 +866,14 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       fetch(apiUrl + '/towers', {method:'POST', headers:{'content-type':'application/json'},
         body: JSON.stringify({anon, day: rec.day, kinds: wishes.map(w=>w.kind), stones: rec.stones, replay})})
         .then(res=> res.ok ? res.json() as Promise<{id?: string}> : Promise.reject(new Error(String(res.status))))
-        .then(data=>{ if(data.id){ rec.sid = data.id; saveTowers(towers); drawOthers(pubs); } })
-        .catch(()=> toast('내 바위 뒤에는 남았지만, 계곡에는 올리지 못했어요'));
-    }
+        .then(async (data: {id?: string; cm?: number})=>{
+          if(data.id){ rec.sid = data.id; saveTowers(towers); drawOthers(pubs); }
+          await loadStat(true);                            // 오늘 가장 높은 탑인지 보려고 바로 다시 물어봐요
+          const cm = typeof data.cm === 'number' ? data.cm : snap ? snap.cm : 0;
+          if(snap) openBrag(snap.shot, cm, count, rec.day, !!stat && stat.best > 0 && cm >= stat.best);
+        })
+        .catch(()=>{ toast('내 바위 뒤에는 남았지만, 계곡에는 올리지 못했어요'); if(snap) openBrag(snap.shot, snap.cm, count, rec.day, false); });
+    } else if(snap) openBrag(snap.shot, snap.cm, count, rec.day, false);
     if(!/Firefox/.test(nav.userAgent)) nav.storage?.persist?.().catch(()=>{});      // 브라우저에 오래 보관해 달라고 부탁 (파이어폭스는 허락 창이 떠서 뺌)
   });
 
@@ -901,7 +968,7 @@ export async function startGame(root: HTMLElement): Promise<() => void> {
       let onSlab = false;
       for(const c of slabCols) world.contactPair(c, s.col, m=>{ if(m.numContacts()>0) onSlab = true; });
       if(!onSlab && s.body.translation().y > 0.1){
-        upper++; ups.push(s); box.setFromObject(s.mesh); top = Math.max(top, box.max.y);
+        upper++; ups.push(s); box.setFromObject(s.mesh, true); top = Math.max(top, box.max.y);       // true: 기울어진 돌도 실제 꼭짓점으로 재요 (서버 계산과 같게)
       } else downs.push(s);
     }
     const tall = upper ? upper+1 : 0;

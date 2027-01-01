@@ -108,6 +108,19 @@ export default function Game() {
           </div>
         </div>
       </dialog>
+      {/* 남긴 뒤: 내 탑 그림(높이·돌 개수·날짜)을 만들어 자랑할 수 있어요. 소원 글은 그림에 넣지 않아요 */}
+      <dialog className="wish" data-el="brag" aria-labelledby="brag-title">
+        <div className="wish__form">
+          <h2 className="wish__title" id="brag-title" data-el="bragtitle">탑을 남겼어요</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="wish__shot" data-el="bragimg" alt="내가 쌓은 탑과 높이가 담긴 그림" width={1080} height={1350} />
+          <p className="wish__help">그림에는 탑 모습, 높이, 돌 개수, 날짜만 들어가요. 소원 글은 들어가지 않아요.</p>
+          <div className="wish__actions">
+            <button type="button" className="game__btn" data-el="bragclose">닫기</button>
+            <button type="button" className="game__btn game__btn--drop" data-el="bragshare">자랑하기</button>
+          </div>
+        </div>
+      </dialog>
       <div className="game__meter" data-el="meter" aria-hidden="true" />
       <p className="game__msg" data-el="msg" role="status">
         {failed ? '이 브라우저에서는 계곡을 그리지 못했어요. 다른 브라우저나 기기에서 열어 보세요.' : '계곡을 준비하고 있어요'}
