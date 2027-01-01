@@ -51,7 +51,7 @@ Resources:
       DefaultRouteSettings: { ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10 }
       AccessLogSettings:
         DestinationArn: !GetAtt HttpAccessLogs.Arn
-        Format: '{"time":"$context.requestTime","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status","ua":"$context.identity.userAgent"}'
+        Format: '{"id":"$context.requestId","time":"$context.requestTime","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status","ua":"$context.identity.userAgent"}'
 
   HttpFn:
     Type: AWS::Serverless::Function
@@ -102,7 +102,7 @@ Resources:
       DefaultRouteSettings: { ThrottlingBurstLimit: 40, ThrottlingRateLimit: 20 }     # 모두 합쳐 1초에 20건까지 (비용 상한)
       AccessLogSettings:
         DestinationArn: !GetAtt WsAccessLogs.Arn
-        Format: '{"time":"$context.requestTime","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status"}'
+        Format: '{"id":"$context.requestId","time":"$context.requestTime","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status"}'
   WsPermission:
     Type: AWS::Lambda::Permission
     Properties:
