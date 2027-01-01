@@ -14,6 +14,7 @@ const ICONS = {
   move: '<path d="M12 3v18M3 12h18M9.5 5.5L12 3l2.5 2.5M9.5 18.5L12 21l2.5-2.5M5.5 9.5L3 12l2.5 2.5M18.5 9.5L21 12l-2.5 2.5"/>',
   keepopen: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
   wipe: '<path d="M5 7h14M9.5 7V5h5v2M7 7l.8 12h8.4L17 7M10.5 10.5v5M13.5 10.5v5"/>',
+  about: '<circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5M12 7.8v.4" />',
   privacy: '<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/>',
 } as const;
 function Ico({ d }: { d: string }) {
@@ -141,7 +142,9 @@ export default function Game() {
           <button type="button" className="game__btn" data-el="move"><Ico d={ICONS.move} /><span data-el="movetext" /></button>
           <button type="button" className="game__btn" data-el="keepopen" hidden><Ico d={ICONS.keepopen} /><span>홈 화면에 추가</span></button>
           <button type="button" className="game__btn" data-el="wipe" hidden><Ico d={ICONS.wipe} /><span>계곡에 올린 내 탑 지우기</span></button>
-          <a className="game__btn game__link" href="/privacy/"><Ico d={ICONS.privacy} /><span>처리방침</span></a>
+          <a className="game__btn game__link" href="/about/"><Ico d={ICONS.about} /><span>소개</span></a>
+        <a className="game__btn game__link" href="/privacy/"><Ico d={ICONS.privacy} /><span>처리방침</span></a>
+        <a className="game__btn game__link" href="/terms/"><Ico d={ICONS.privacy} /><span>이용약관</span></a>
         </div>
       </div>
 
