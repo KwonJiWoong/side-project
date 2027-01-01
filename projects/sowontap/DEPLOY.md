@@ -24,9 +24,19 @@ CodeBuild: 저장소 받기 → npm run build → out/ → S3 (비공개) ← Cl
 2. CodeBuild(시드니) → `sowontap-deploy` → **빌드 시작** (또는 AWS 연결로 StartBuild)
 3. 1~3분 뒤 주소에서 확인
 
+## 도메인 `sowontop.com` 연결 (2027-01-01 진행 중)
+사용자가 가비아에서 `sowontop.com`을 샀다 (철자 주의: sowont**o**p. 서비스·자원 이름은 sowont**a**p 그대로).
+
+| 단계 | 상태 |
+|---|---|
+| Route 53 호스팅 영역 `sowontop.com` (`Z08576652WSM479XAODZV`, 월 0.5달러) | 만듦 |
+| 인증서 (us-east-1, `sowontop.com` + `www.`) `arn:aws:acm:us-east-1:994893308421:certificate/5768f3b2-d11a-4112-a643-1f1effa0a077` | 신청함, 확인용 레코드 2개 넣음. 네임서버가 바뀌어야 발급됨 |
+| 가비아 네임서버를 `ns-2046.awsdns-63.co.uk` · `ns-459.awsdns-57.com` · `ns-613.awsdns-12.net` · `ns-1527.awsdns-62.org`로 | 사용자가 바꾸는 중 |
+| 스택 `sowontap-site`에 `DomainName`·`CertificateArn` 넣기 → Route 53에 A·AAAA(별칭) 레코드 (`sowontop.com`, `www`) | 아직 |
+| 서버 허용 주소: 스택 `sowontap-api-deploy`의 `SiteOrigins`에 `https://sowontop.com` 추가 후 `sowontap-api-deploy` 실행 | 아직 |
+| GA 스트림 주소, `app/layout.tsx`의 대표 주소 | 아직 |
+
 ## 아직 없는 것
-- 도메인 (나중에 가비아에서 사서 Route 53으로 연결. 순서는 가만히 `DEPLOY.md` 3번과 같음)
-- 실시간 서버 (WebSocket + Lambda + DynamoDB) — `PLAN.md` 7-1
 - 검색 노출: `app/layout.tsx`가 `noindex`라 지금은 검색에 잡히지 않음. 처리방침·소개 페이지를 만든 뒤 풀기
 
 ## 지우기
