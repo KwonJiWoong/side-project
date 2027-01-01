@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeHandler } from '../src/http.mjs';
+import { makeHandler } from '../src/towers.mjs';
 import { pubId } from '../src/lib.mjs';
 
 function fakeDb() {

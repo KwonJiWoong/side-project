@@ -56,7 +56,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: sowontap-api-http
-      Handler: http.handler
+      Handler: towers.handler
       LoggingConfig: { LogGroup: !Ref HttpFnLogs }
       Policies:
         - DynamoDBCrudPolicy: { TableName: !Ref Table }
@@ -70,7 +70,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: sowontap-api-ws
-      Handler: ws.handler
+      Handler: relay.handler
       LoggingConfig: { LogGroup: !Ref WsFnLogs }
       Policies:
         - DynamoDBCrudPolicy: { TableName: !Ref Table }
