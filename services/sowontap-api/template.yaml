@@ -13,7 +13,6 @@ Globals:
     Architectures: [arm64]
     MemorySize: 256
     Timeout: 10
-    CodeUri: src/
     Environment:
       Variables:
         TABLE_NAME: !Ref Table
@@ -56,6 +55,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: sowontap-api-http
+      CodeUri: src/          # Globals에 두면 aws cloudformation package가 못 읽고 폴더 전체를 묶어요
       Handler: towers.handler
       LoggingConfig: { LogGroup: !Ref HttpFnLogs }
       Policies:
@@ -70,6 +70,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: sowontap-api-ws
+      CodeUri: src/          # Globals에 두면 aws cloudformation package가 못 읽고 폴더 전체를 묶어요
       Handler: relay.handler
       LoggingConfig: { LogGroup: !Ref WsFnLogs }
       Policies:
