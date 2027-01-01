@@ -40,7 +40,10 @@ export default function Game() {
       <div className="game__card" data-el="card" hidden>
         <p className="game__card-head" data-el="cardhead" />
         <p className="game__card-wish" data-el="cardwish" />
-        <button type="button" className="game__btn" data-el="cardclose">닫기</button>
+        <div className="game__card-actions">
+          <button type="button" className="game__btn" data-el="cardclose">닫기</button>
+          <button type="button" className="game__btn game__btn--drop" data-el="cardplay" hidden>쌓는 모습 보기</button>
+        </div>
       </div>
 
       <dialog className="wish" data-el="wish" aria-labelledby="wish-title">
@@ -64,7 +67,7 @@ export default function Game() {
           ))}
           <button type="button" className="game__btn wish__more" data-el="wishmore">소원 하나 더 빌기</button>
           <p className="wish__help" data-el="wishreplace" hidden>오늘 남긴 탑이 있어요. 이 탑으로 바꿔요.</p>
-          <p className="wish__help">소원 글은 이 기기에만 남아요. 브라우저 기록을 지우면 사라져요.</p>
+          <p className="wish__help">소원 글은 이 기기에만 남아요. 브라우저 기록을 지우면 사라져요. 탑의 모양과 소원의 종류는 계곡에 30일 동안 보여요.</p>
           <div className="wish__actions">
             <button type="button" className="game__btn" data-el="wishcancel">돌아가기</button>
             <button type="submit" className="game__btn game__btn--drop">등불 켜기</button>
@@ -102,6 +105,8 @@ export default function Game() {
         <button type="button" className="game__btn" data-el="mode" />
         <button type="button" className="game__btn" data-el="move" />
         <button type="button" className="game__btn" data-el="keepopen" hidden>홈 화면에 추가</button>
+        <button type="button" className="game__btn" data-el="wipe" hidden>계곡에 올린 내 탑 지우기</button>
+        <a className="game__btn game__link" href="/privacy/">처리방침</a>
       </div>
 
       <div className="game__ring" data-el="ring">

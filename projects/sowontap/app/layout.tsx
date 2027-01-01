@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../styles/reset.css';
 import '../styles/common.css';
 import '../styles/game.css';
+import '../styles/doc.css';
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#13201f' };
 
