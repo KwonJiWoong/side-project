@@ -19,6 +19,8 @@
 }
 
 html, body { height: 100%; }
+/* 안드로이드 크롬이 누른 곳에 씌우는 청록색 네모를 끈다. 누른 느낌은 단추마다의 :active, 자판 초점은 :focus-visible이 맡는다 */
+html { -webkit-tap-highlight-color: transparent; }
 body { background: var(--color-night); color: var(--color-ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; }
 
 .skip-link { position: absolute; left: -999rem; top: 0; z-index: 10; padding: 0.75rem 1rem; background: var(--color-lamp); color: var(--color-on-lamp); }
