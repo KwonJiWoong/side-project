@@ -8,7 +8,8 @@ export const SCENES: SceneName[] = ['fire', 'rain', 'snow'];
 // 도메인은 .env.production 의 NEXT_PUBLIC_SITE_URL 로 정함
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://gamanhi.app').replace(/\/$/, '');
 
-export const OPERATOR = { ko: '권지웅', en: 'Jiwoong Kwon (권지웅)' };
+// 실명은 화면에 쓰지 않아요 (2027-01-02, 소원탑과 같은 이름)
+export const OPERATOR = { ko: '작은 웹을 만드는 사람', en: 'Small Web Maker (작은 웹을 만드는 사람)' };
 export const EMAIL = 'kjwworks92@naver.com';
 export const UPDATED = '2026-12-12';
 

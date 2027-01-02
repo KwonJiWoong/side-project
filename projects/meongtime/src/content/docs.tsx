@@ -35,7 +35,7 @@ export function AboutKo() {
       <h2 id="contact">문의</h2>
       <p>불편한 점이나 바라는 풍경이 있으면 편하게 알려 주세요.</p>
       <div className="doc__box">
-      <p>운영자: 권지웅</p>
+      <p>운영자: 작은 웹을 만드는 사람</p>
       <p>이메일: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
       </section>
@@ -74,7 +74,7 @@ export function AboutEn() {
       <h2 id="contact">Contact</h2>
       <p>Questions, problems or a scene you’d love to see? Let us know.</p>
       <div className="doc__box">
-      <p>Operator: Jiwoong Kwon (권지웅)</p>
+      <p>Operator: Small Web Maker (작은 웹을 만드는 사람)</p>
       <p>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
       </section>
@@ -143,7 +143,7 @@ export function PrivacyKo() {
       <section aria-labelledby="p7">
       <h2 id="p7">7. 개인정보 보호책임자</h2>
       <div className="doc__box">
-      <p>이름: 권지웅</p>
+      <p>이름: 작은 웹을 만드는 사람</p>
       <p>이메일: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
       <p>개인정보 침해 신고나 상담이 필요하면 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118)에도 문의할 수 있어요.</p>
@@ -218,7 +218,7 @@ export function PrivacyEn() {
       <section aria-labelledby="p7">
       <h2 id="p7">7. Contact</h2>
       <div className="doc__box">
-      <p>Privacy contact: Jiwoong Kwon (권지웅)</p>
+      <p>Privacy contact: Small Web Maker (작은 웹을 만드는 사람)</p>
       <p>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
       </section>
@@ -281,7 +281,7 @@ export function TermsKo() {
 
       <section aria-labelledby="t8">
       <h2 id="t8">8. 문의</h2>
-      <p>운영자 권지웅 · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      <p>운영자 작은 웹을 만드는 사람 · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </section>
     </>
   );
@@ -337,7 +337,7 @@ export function TermsEn() {
 
       <section aria-labelledby="t8">
       <h2 id="t8">8. Contact</h2>
-      <p>Jiwoong Kwon (권지웅) · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      <p>Small Web Maker (작은 웹을 만드는 사람) · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </section>
     </>
   );
